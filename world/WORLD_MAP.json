@@ -1,7 +1,7 @@
 {
   "project": "Lina Siete Stories",
   "neighborhood": "Jackson Heights, Queens, NY",
-  "style": "Flat Horizontal 3/4 Oblique · Golden Hour Painterly Pixel-Art",
+  "style": "Flat Horizontal 3/4 Oblique \u00b7 Golden Hour Painterly Pixel-Art",
   "heightRulerPx": {
     "canvas": "1280x720",
     "adultCharacter": 114,
@@ -16,12 +16,19 @@
       "sceneId": "post_office_ext",
       "status": "live",
       "qaPassed": true,
-      "mapPos": { "x": 48, "y": 46 },
+      "mapPos": {
+        "x": 48,
+        "y": 46
+      },
       "edges": {
         "west": "78th St intersection + NYC crosswalk + 37 AVE / 78 ST corner sign",
         "east": "Mid-block storefront continuing east toward 79th St (no corner sign)"
       },
-      "neighbors": { "interior": "post_office_lobby", "west": "ps69_ext", "east": "corner_79th_parva" },
+      "neighbors": {
+        "interior": "post_office_lobby",
+        "west": "ps69_ext",
+        "east": "corner_79th_parva"
+      },
       "notes": "Two benches left, center USPS entrance w/ DO NOT ENTER & EXIT signs, fenced hydrangea garden w/ 3 windows right, blue mailbox & pigeon."
     },
     {
@@ -31,42 +38,59 @@
       "sceneId": "post_office_lobby",
       "status": "live",
       "qaPassed": true,
-      "mapPos": { "x": 48, "y": 34 },
+      "mapPos": {
+        "x": 48,
+        "y": 34
+      },
       "edges": {
         "south": "Double exit doors back to 37th Ave"
       },
-      "neighbors": { "exterior": "post_office_ext" },
+      "neighbors": {
+        "exterior": "post_office_ext"
+      },
       "notes": "Features inspectable 1940 Jackson Heights Post Office mural."
     },
     {
       "id": "ps69_ext",
       "name": "P.S. 69Q Schoolyard",
       "address": "77-02 37th Ave",
-      "sceneId": null,
-      "status": "planned",
-      "qaPassed": false,
-      "mapPos": { "x": 30, "y": 46 },
-      "edges": {
-        "west": "77th St intersection + crosswalk",
-        "east": "78th St intersection facing Post Office"
+      "sceneId": "ps69_ext",
+      "status": "live",
+      "qaPassed": true,
+      "mapPos": {
+        "x": 30,
+        "y": 46
       },
-      "neighbors": { "east": "post_office_ext" },
-      "notes": "Hero Screen 2 candidate — brick schoolyard, iron fence, golden-hour trees."
+      "edges": {
+        "west": "77th St intersection + NYC crosswalk + 37 AVE / 77 ST sign",
+        "east": "78th St intersection + NYC crosswalk + 37 AVE / 78 ST sign facing Post Office"
+      },
+      "neighbors": {
+        "east": "post_office_ext",
+        "south": "roosevelt_7train"
+      },
+      "notes": "Hero Screen 2 live \u2014 historic red-brick P.S. 69Q facade, black iron fence, golden-hour street tree, and Chapter 1 yellow folder clue."
     },
     {
       "id": "corner_79th_parva",
-      "name": "37th Ave & 79th St · Parva Cafe",
+      "name": "37th Ave & 79th St \u00b7 Parva Cafe",
       "address": "79th St & 37th Ave",
       "sceneId": null,
       "status": "planned",
       "qaPassed": false,
-      "mapPos": { "x": 66, "y": 46 },
+      "mapPos": {
+        "x": 66,
+        "y": 46
+      },
       "edges": {
         "west": "Mid-block from Post Office",
         "east": "79th St intersection + crosswalk + 37 AVE / 79 ST sign"
       },
-      "neighbors": { "west": "post_office_ext", "north": "travers_park" },
-      "notes": "Hero Screen 3 candidate — neighborhood cafe & 79th St corner."
+      "neighbors": {
+        "west": "post_office_ext",
+        "north": "travers_park"
+      },
+      "notes": "Hero Screen 3 candidate \u2014 neighborhood cafe & 79th St corner."
     },
     {
       "id": "travers_park",
@@ -75,25 +99,35 @@
       "sceneId": null,
       "status": "planned",
       "qaPassed": false,
-      "mapPos": { "x": 48, "y": 20 },
+      "mapPos": {
+        "x": 48,
+        "y": 20
+      },
       "edges": {
         "south": "Open street walkway along 78th St"
       },
-      "neighbors": { "south": "post_office_ext" },
+      "neighbors": {
+        "south": "post_office_ext"
+      },
       "notes": "Community hub, benches, market tents, Spencer walk area."
     },
     {
       "id": "roosevelt_7train",
-      "name": "74th St–Broadway / 7 Train El",
+      "name": "74th St\u2013Broadway / 7 Train El",
       "address": "Roosevelt Ave & 74th St",
       "sceneId": null,
       "status": "planned",
       "qaPassed": false,
-      "mapPos": { "x": 18, "y": 76 },
+      "mapPos": {
+        "x": 18,
+        "y": 76
+      },
       "edges": {
         "north": "74th St transit plaza"
       },
-      "neighbors": { "north": "ps69_ext" },
+      "neighbors": {
+        "north": "ps69_ext"
+      },
       "notes": "Elevated 7 train tracks, warm dusk shadows, transit hub."
     }
   ]
