@@ -10,26 +10,47 @@
   },
   "landmarks": [
     {
+      "id": "ps69_ext",
+      "name": "P.S. 69Q Schoolyard",
+      "address": "77-02 37th Ave",
+      "sceneId": "ps69_ext",
+      "status": "live",
+      "qaPassed": true,
+      "mapPos": {
+        "x": 22,
+        "y": 46
+      },
+      "edges": {
+        "west": "77th St crosswalk + 37 AVE / 77 ST sign",
+        "east": "78th St crosswalk facing Post Office"
+      },
+      "neighbors": {
+        "east": "post_office_ext",
+        "south": "roosevelt_7train"
+      },
+      "notes": "Ch. 1 & Ch. 7 \u2014 Historic red-brick school, iron fence, yellow folder clue."
+    },
+    {
       "id": "post_office_ext",
-      "name": "78-02 Post Office (37th Ave & 78th St)",
+      "name": "78-02 Post Office",
       "address": "78-02 37th Ave",
       "sceneId": "post_office_ext",
       "status": "live",
       "qaPassed": true,
       "mapPos": {
-        "x": 48,
+        "x": 42,
         "y": 46
       },
       "edges": {
-        "west": "78th St intersection + NYC crosswalk + 37 AVE / 78 ST corner sign",
-        "east": "Mid-block storefront continuing east toward 79th St (no corner sign)"
+        "west": "78th St crosswalk + 37 AVE / 78 ST sign",
+        "east": "Mid-block continuing east to 79th St"
       },
       "neighbors": {
         "interior": "post_office_lobby",
         "west": "ps69_ext",
         "east": "corner_79th_parva"
       },
-      "notes": "Two benches left, center USPS entrance w/ DO NOT ENTER & EXIT signs, fenced hydrangea garden w/ 3 windows right, blue mailbox & pigeon."
+      "notes": "Ch. 1 Hub \u2014 Benches, USPS entrance, blue mailbox, hydrangea garden."
     },
     {
       "id": "post_office_lobby",
@@ -39,96 +60,137 @@
       "status": "live",
       "qaPassed": true,
       "mapPos": {
-        "x": 48,
-        "y": 34
+        "x": 42,
+        "y": 33
       },
       "edges": {
-        "south": "Double exit doors back to 37th Ave"
+        "south": "Welcome mat exit back to 37th Ave"
       },
       "neighbors": {
         "exterior": "post_office_ext"
       },
-      "notes": "Features inspectable 1940 Jackson Heights Post Office mural."
-    },
-    {
-      "id": "ps69_ext",
-      "name": "P.S. 69Q Schoolyard",
-      "address": "77-02 37th Ave",
-      "sceneId": "ps69_ext",
-      "status": "live",
-      "qaPassed": true,
-      "mapPos": {
-        "x": 30,
-        "y": 46
-      },
-      "edges": {
-        "west": "77th St intersection + NYC crosswalk + 37 AVE / 77 ST sign",
-        "east": "78th St intersection + NYC crosswalk + 37 AVE / 78 ST sign facing Post Office"
-      },
-      "neighbors": {
-        "east": "post_office_ext",
-        "south": "roosevelt_7train"
-      },
-      "notes": "Hero Screen 2 live \u2014 historic red-brick P.S. 69Q facade, black iron fence, golden-hour street tree, and Chapter 1 yellow folder clue."
+      "notes": "Ch. 1 & Ch. 6 \u2014 1940 New Deal mural, brass P.O. boxes, Postal Clerk counter."
     },
     {
       "id": "corner_79th_parva",
-      "name": "37th Ave & 79th St \u00b7 Parva Cafe",
+      "name": "Parva Cafe (79th St)",
       "address": "79th St & 37th Ave",
       "sceneId": "corner_79th_parva",
       "status": "live",
       "qaPassed": true,
       "mapPos": {
-        "x": 66,
+        "x": 62,
         "y": 46
       },
       "edges": {
         "west": "Mid-block from Post Office",
-        "east": "79th St intersection + crosswalk + 37 AVE / 79 ST sign"
+        "east": "79th St crosswalk + 37 AVE / 79 ST sign"
       },
       "neighbors": {
         "west": "post_office_ext",
+        "east": "garden_courtyard",
         "north": "travers_park"
       },
-      "notes": "Hero Screen 3 live \u2014 mid-block brick shopfront left, Parva Cafe & bistro tables center, 79th St crosswalk & 37 AVE / 79 ST sign right."
+      "notes": "Ch. 1 & Ch. 6 \u2014 Bistro tables, Andrea & Joshua debrief spot."
+    },
+    {
+      "id": "garden_courtyard",
+      "name": "Garden Apts & Lety Bakery",
+      "address": "81st St & 37th Ave",
+      "sceneId": "garden_courtyard",
+      "status": "live",
+      "qaPassed": true,
+      "mapPos": {
+        "x": 82,
+        "y": 46
+      },
+      "edges": {
+        "west": "Mid-block from 79th St",
+        "east": "81st St crosswalk + 37 AVE / 81 ST sign"
+      },
+      "neighbors": {
+        "west": "corner_79th_parva",
+        "north": "northern_blvd"
+      },
+      "notes": "Ch. 4 & Ch. 7 \u2014 Historic garden courtyard, Lety Bakery, 2nd Story Pilates."
     },
     {
       "id": "travers_park",
-      "name": "Travers Park & Sunday Farmers Market",
+      "name": "Travers Park & Market",
       "address": "34th Ave & 78th St",
       "sceneId": "travers_park",
       "status": "live",
       "qaPassed": true,
       "mapPos": {
-        "x": 48,
-        "y": 20
+        "x": 42,
+        "y": 19
       },
       "edges": {
-        "south": "Open street walkway along 78th St"
+        "west": "78th St crosswalk + 34 AVE / 78 ST sign"
       },
       "neighbors": {
-        "south": "post_office_ext"
+        "south": "corner_79th_parva",
+        "east": "northern_blvd"
       },
-      "notes": "Hero Screen 4 live \u2014 34th Ave Open Street, Travers Park canopy, Sunday Farmers Market tents, and Chapter 2 lead."
+      "notes": "Ch. 3 \u2014 Sunday Farmers Market tents, 34th Ave Open Street, Sasha & twins cameo."
+    },
+    {
+      "id": "northern_blvd",
+      "name": "K & L Deli (Northern Blvd)",
+      "address": "82nd St & Northern Blvd",
+      "sceneId": "northern_blvd",
+      "status": "live",
+      "qaPassed": true,
+      "mapPos": {
+        "x": 76,
+        "y": 19
+      },
+      "edges": {
+        "west": "82nd St crosswalk + NORTHERN BLVD / 82 ST sign"
+      },
+      "neighbors": {
+        "west": "travers_park",
+        "south": "garden_courtyard"
+      },
+      "notes": "Ch. 5 & Ch. 7 \u2014 K & L Deli, Q66 Bus Stop, Citi Bike dock, Lizzy cameo."
     },
     {
       "id": "roosevelt_7train",
-      "name": "74th St\u2013Broadway / 7 Train El",
+      "name": "74th St / 7 Train El",
       "address": "Roosevelt Ave & 74th St",
-      "sceneId": null,
-      "status": "planned",
-      "qaPassed": false,
+      "sceneId": "roosevelt_7train",
+      "status": "live",
+      "qaPassed": true,
       "mapPos": {
-        "x": 18,
+        "x": 22,
         "y": 76
       },
       "edges": {
-        "north": "74th St transit plaza"
+        "east": "74th St crosswalk + ROOSEVELT AVE / 74 ST sign"
       },
       "neighbors": {
         "north": "ps69_ext"
       },
-      "notes": "Elevated 7 train tracks, warm dusk shadows, transit hub."
+      "notes": "Ch. 2 \u2014 Elevated 7 train viaduct, Mango Rico, MetroCard newsstand."
+    },
+    {
+      "id": "dusk_37th_finale",
+      "name": "Twilight Block Finale",
+      "address": "34th Ave Open Street (Dusk)",
+      "sceneId": "dusk_37th_finale",
+      "status": "live",
+      "qaPassed": true,
+      "mapPos": {
+        "x": 62,
+        "y": 76
+      },
+      "edges": {
+        "west": "78th St twilight crosswalk + 34 AVE / 78 ST sign"
+      },
+      "neighbors": {
+        "north": "travers_park"
+      },
+      "notes": "Ch. 8 Grand Finale \u2014 String lights, community podium, full neighborhood celebration."
     }
   ]
 }
