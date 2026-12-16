@@ -96,9 +96,9 @@
       "id": "travers_park",
       "name": "Travers Park & Sunday Farmers Market",
       "address": "34th Ave & 78th St",
-      "sceneId": null,
-      "status": "planned",
-      "qaPassed": false,
+      "sceneId": "travers_park",
+      "status": "live",
+      "qaPassed": true,
       "mapPos": {
         "x": 48,
         "y": 20
@@ -109,7 +109,7 @@
       "neighbors": {
         "south": "post_office_ext"
       },
-      "notes": "Community hub, benches, market tents, Spencer walk area."
+      "notes": "Hero Screen 4 live \u2014 34th Ave Open Street, Travers Park canopy, Sunday Farmers Market tents, and Chapter 2 lead."
     },
     {
       "id": "roosevelt_7train",
