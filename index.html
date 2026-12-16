@@ -135,11 +135,11 @@
     <canvas id="game" width="1280" height="720"></canvas>
     <div id="hud">
       <div class="pill"><span>LINA SIETE STORIES</span> · <b id="loc-name">37th Ave &amp; 78th St</b></div>
-      <div class="pill" id="status-pill">Cloud V1</div>
+      <div class="pill" id="status-pill">Cloud V1.1</div>
     </div>
     <div id="prompt-chip">Press E / Tap Interact</div>
     <div id="dialogue">
-      <img id="dialogue-portrait" src="game/assets/portraits/jusselia_v3_portrait.png" alt="Jusselia" />
+      <img id="dialogue-portrait" src="assets/jusselia_v3_portrait.png" alt="Jusselia" />
       <div id="dialogue-body">
         <div id="dialogue-speaker">Jusselia</div>
         <div id="dialogue-text"></div>
@@ -147,7 +147,7 @@
       </div>
     </div>
     <div id="mural-modal">
-      <img src="game/assets/slice1_path2/mural_1940_inspect.png" alt="1940 Post Office Mural" />
+      <img src="assets/mural_1940_inspect.png" alt="1940 Post Office Mural" />
       <div class="caption"><b>1940 Jackson Heights Post Office Mural</b> — Painted for the neighborhood's 78-02 37th Ave branch. A quiet clue to how this block grew together.</div>
       <button id="mural-close">Back to Lobby</button>
     </div>
@@ -188,12 +188,18 @@
     }
 
     const assets = {
-      street: loadImg('game/assets/slice1_path2/street_block_3840x720.png'),
-      lobby: loadImg('game/assets/slice1_path2/post_office_lobby_1280x720.png'),
-      mailbox: loadImg('game/assets/slice1_path2/fg_mailbox.png'),
-      walk: loadImg('game/assets/slice1_path2/walk_atlas.png'),
-      shadow: loadImg('game/assets/slice1_path2/shadow.png')
+      street: loadImg('assets/street_block_3840x720.png'),
+      lobby: loadImg('assets/post_office_lobby_1280x720.png'),
+      walk: loadImg('assets/walk_atlas.png'),
+      shadow: loadImg('assets/shadow.png')
     };
+
+    // walk_atlas.png is 180x216 -> 5 columns x 4 rows (36x54 per frame)
+    // Row 0: down, Row 1: left, Row 2: right, Row 3: up
+    // Col 0: idle, Cols 1-4: walk cycle
+    const SPRITE_COLS = 5;
+    const SPRITE_ROWS = 4;
+    const DIR_ROW = { down: 0, left: 1, right: 2, up: 3 };
 
     const scenes = {
       street: {
@@ -242,7 +248,7 @@
     };
 
     let currentScene = 'street';
-    const player = { x: 1720, y: 575, speed: 320, dir: 1, moving: false, step: 0 };
+    const player = { x: 1720, y: 575, speed: 300, facing: 'down', moving: false, step: 0 };
     const keys = {};
     let dialogueQueue = [];
 
@@ -250,6 +256,7 @@
       currentScene = name;
       player.x = x;
       player.y = y;
+      player.facing = name === 'lobby' ? 'up' : 'down';
       locName.textContent = scenes[name].label;
     }
 
@@ -328,9 +335,13 @@
       if (keys.ArrowDown || keys.s || keys.S) dy += 1;
 
       if (dx !== 0 || dy !== 0) {
+        if (Math.abs(dx) >= Math.abs(dy)) {
+          player.facing = dx < 0 ? 'left' : 'right';
+        } else {
+          player.facing = dy < 0 ? 'up' : 'down';
+        }
         const len = Math.hypot(dx, dy);
         dx /= len; dy /= len;
-        if (dx !== 0) player.dir = dx < 0 ? -1 : 1;
         const sc = scenes[currentScene];
         player.x = Math.max(70, Math.min(sc.width - 70, player.x + dx * player.speed * dt));
         player.y = Math.max(sc.minY, Math.min(sc.maxY, player.y + dy * player.speed * 0.65 * dt));
@@ -353,7 +364,6 @@
     function drawPlayer(camX) {
       const sx = Math.round(player.x - camX);
       const sy = Math.round(player.y);
-      const bob = player.moving ? Math.abs(Math.sin(player.step)) * 4 : 0;
 
       if (assets.shadow.ready) {
         ctx.drawImage(assets.shadow, sx - 28, sy - 10, 56, 20);
@@ -363,23 +373,21 @@
       }
 
       if (assets.walk.ready) {
-        const w = assets.walk.naturalWidth;
-        const h = assets.walk.naturalHeight;
-        const cols = Math.max(1, Math.round(w / Math.max(1, h)));
-        const fw = w / cols;
-        const fh = h;
-        const frame = player.moving ? Math.floor(player.step) % cols : 0;
-        const drawH = 112;
-        const drawW = Math.round(drawH * (fw / fh));
+        const fw = assets.walk.naturalWidth / SPRITE_COLS;
+        const fh = assets.walk.naturalHeight / SPRITE_ROWS;
+        const row = DIR_ROW[player.facing] ?? 0;
+        const col = player.moving ? 1 + (Math.floor(player.step) % (SPRITE_COLS - 1)) : 0;
+        const drawW = Math.round(fw * 2); // 72px crisp 2x
+        const drawH = Math.round(fh * 2); // 108px crisp 2x
 
-        ctx.save();
-        ctx.translate(sx, sy - bob);
-        if (player.dir < 0) ctx.scale(-1, 1);
-        ctx.drawImage(assets.walk, frame * fw, 0, fw, fh, -drawW / 2, -drawH + 6, drawW, drawH);
-        ctx.restore();
+        ctx.drawImage(
+          assets.walk,
+          col * fw, row * fh, fw, fh,
+          Math.round(sx - drawW / 2), Math.round(sy - drawH + 8), drawW, drawH
+        );
       } else {
         ctx.fillStyle = '#c83e4d';
-        ctx.fillRect(sx - 16, sy - 76 - bob, 32, 76);
+        ctx.fillRect(sx - 16, sy - 76, 32, 76);
       }
     }
 
@@ -406,13 +414,6 @@
       }
 
       drawPlayer(camX);
-
-      if (currentScene === 'street' && assets.mailbox.ready) {
-        const mx = Math.round(1545 - camX);
-        if (mx > -140 && mx < 1420) {
-          ctx.drawImage(assets.mailbox, mx, 505, 84, 108);
-        }
-      }
     }
 
     let last = performance.now();
