@@ -435,11 +435,93 @@
           "x": 1165,
           "y": 590,
           "r": 85,
-          "label": "37 Ave & 79 St Crosswalk",
+          "label": "Walk North \u2192 Travers Park (34th Ave)",
+          "transition": {
+            "target": "travers_park",
+            "x": 165,
+            "y": 592,
+            "facing": "right"
+          }
+        }
+      ]
+    },
+    "travers_park": {
+      "label": "34th Ave & 78th St \u00b7 Travers Park",
+      "bg": "assets/bg_travers_park.jpg",
+      "exterior": true,
+      "minX": 95,
+      "maxX": 1190,
+      "minY": 545,
+      "maxY": 635,
+      "ambient": {
+        "sunbeams": true,
+        "windLeaves": true,
+        "dustMotes": true,
+        "pigeons": true,
+        "canopyZones": [
+          {
+            "x": 200,
+            "y": 0,
+            "w": 390,
+            "h": 270
+          },
+          {
+            "x": 1000,
+            "y": 0,
+            "w": 280,
+            "h": 260
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "sign_34_78",
+          "x": 120,
+          "y": 592,
+          "r": 85,
+          "label": "Walk South \u2192 37th Ave & Parva Cafe",
+          "transition": {
+            "target": "corner_79th_parva",
+            "x": 1110,
+            "y": 590,
+            "facing": "left"
+          }
+        },
+        {
+          "id": "park_bench",
+          "x": 555,
+          "y": 555,
+          "r": 82,
+          "label": "Rest on Travers Park Bench",
           "dialogue": [
             {
               "speaker": "Jusselia",
-              "text": "79th Street corner\u2014heading north from here takes you right up to Travers Park and the Sunday Farmers Market."
+              "text": "Golden hour along 34th Ave Open Street. No cars, just neighbors, trees, and the hum of Jackson Heights."
+            },
+            {
+              "speaker": "Spencer",
+              "text": "*Happy sigh!* Best nap bench in all of Queens."
+            }
+          ]
+        },
+        {
+          "id": "farmers_market",
+          "x": 855,
+          "y": 565,
+          "r": 105,
+          "label": "Inspect Sunday Farmers Market",
+          "dialogue": [
+            {
+              "speaker": "Jusselia",
+              "text": "Fresh Hudson Valley apples, sunflowers, and warm sourdough loaves\u2014and look, someone pinned a handwritten flyer to the bread crate."
+            },
+            {
+              "speaker": "Jusselia",
+              "text": "It mentions the same mysterious 78-02 Annex stamp we found in Case #1... pointing west toward the 7 Train at 74th St\u2013Broadway. Chapter 2 is officially underway!"
+            },
+            {
+              "speaker": "Spencer",
+              "text": "*Tail wagging!* Next stop: the elevated 7 train! (Right after we grab a sunflower.)"
             }
           ]
         }
