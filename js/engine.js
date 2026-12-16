@@ -1,6 +1,87 @@
 (function () {
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
+  const stageWrap = document.getElementById('stage-wrap');
+  const soundBtnModal = document.getElementById('sound-btn-modal');
+  let cw = 1280, ch = 720;
+  function syncCanvasSize() {
+    if (!stageWrap) return;
+    const r = stageWrap.getBoundingClientRect();
+    if (r.width < 10 || r.height < 10) return;
+    const aspect = r.width / r.height;
+    if (aspect >= 1.2) {
+      cw = 1280; ch = Math.round(1280 / aspect);
+    } else {
+      cw = 720; ch = Math.round(720 / aspect);
+    }
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+  }
+  syncCanvasSize();
+  window.addEventListener('resize', syncCanvasSize);
+
+  // Direct touch-and-drag virtual joystick on the canvas
+  const joy = { active: false, id: null, ox: 0, oy: 0, cx: 0, cy: 0, dx: 0, dy: 0 };
+  function canvasPt(touch) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (touch.clientX - r.left) * (cw / r.width),
+      y: (touch.clientY - r.top) * (ch / r.height)
+    };
+  }
+  canvas.addEventListener('touchstart', (e) => {
+    if (titleActive || anyModalOpen() || dialogueEl.style.display === 'flex') return;
+    e.preventDefault();
+    const t = e.changedTouches[0];
+    const p = canvasPt(t);
+    joy.active = true; joy.id = t.identifier;
+    joy.ox = p.x; joy.oy = p.y; joy.cx = p.x; joy.cy = p.y;
+    joy.dx = 0; joy.dy = 0;
+  }, { passive: false });
+  canvas.addEventListener('touchmove', (e) => {
+    if (!joy.active) return;
+    e.preventDefault();
+    for (const t of e.changedTouches) {
+      if (t.identifier === joy.id) {
+        const p = canvasPt(t);
+        const rx = p.x - joy.ox, ry = p.y - joy.oy;
+        const dist = Math.hypot(rx, ry);
+        const maxR = 64;
+        if (dist > 8) {
+          joy.dx = rx / Math.max(dist, maxR);
+          joy.dy = ry / Math.max(dist, maxR);
+          const clamp = Math.min(dist, maxR);
+          joy.cx = joy.ox + (rx / dist) * clamp;
+          joy.cy = joy.oy + (ry / dist) * clamp;
+        } else {
+          joy.dx = 0; joy.dy = 0; joy.cx = joy.ox; joy.cy = joy.oy;
+        }
+      }
+    }
+  }, { passive: false });
+  const endJoy = (e) => {
+    if (!joy.active) return;
+    for (const t of e.changedTouches) {
+      if (t.identifier === joy.id) {
+        joy.active = false; joy.id = null; joy.dx = 0; joy.dy = 0;
+      }
+    }
+  };
+  canvas.addEventListener('touchend', endJoy, { passive: false });
+  canvas.addEventListener('touchcancel', endJoy, { passive: false });
+
+  function drawJoystick() {
+    if (!joy.active) return;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(joy.ox, joy.oy, 44, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(25, 20, 34, 0.35)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(244, 193, 93, 0.72)'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(joy.cx, joy.cy, 19, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(244, 193, 93, 0.85)'; ctx.fill();
+    ctx.restore();
+  }
 
   const locName = document.getElementById('loc-name');
   const promptChip = document.getElementById('prompt-chip');
@@ -81,7 +162,7 @@
     if (!audioCtx) return;
     if (audioCtx.state === 'suspended') audioCtx.resume();
     soundOn = !soundOn;
-    soundBtn.textContent = soundOn ? 'Sound: On' : 'Sound: Off';
+    const stxt = soundOn ? 'Sound: On' : 'Sound: Off'; soundBtn.textContent = stxt; if (soundBtnModal) soundBtnModal.textContent = stxt;
     updateWindVolume();
   }
 
@@ -116,7 +197,7 @@
     playBlip(135 + Math.random() * 25, 0.035, 0.025);
   }
 
-  soundBtn.addEventListener('click', toggleSound);
+  soundBtn.addEventListener('click', toggleSound); if (soundBtnModal) soundBtnModal.addEventListener('click', toggleSound);
 
   // --- Asset Loader ---
   const imageCache = {};
@@ -487,7 +568,7 @@
       return;
     }
     mode = 'overworld';
-    twinBtn.textContent = 'Street View';
+    twinBtn.textContent = 'Street';
     bikeBtn.style.display = 'inline-block';
     if (anchorSceneId) {
       const match = twinData.places.find(p => p.scene === anchorSceneId);
@@ -504,7 +585,7 @@
 
   function exitOverworldToScene(sceneId) {
     mode = 'scene';
-    twinBtn.textContent = 'Back to World';
+    twinBtn.textContent = 'World';
     bikeBtn.style.display = 'none';
     const sc = sceneData.scenes[sceneId] || sceneData.scenes[currentScene];
     transitionScene(sceneId || currentScene, (sc.minX + sc.maxX) / 2, (sc.minY + sc.maxY) / 2, 'right');
@@ -528,6 +609,7 @@
     if (keys.ArrowRight || keys.d || keys.D) dx += 1;
     if (keys.ArrowUp || keys.w || keys.W) dy -= 1;
     if (keys.ArrowDown || keys.s || keys.S) dy += 1;
+    if (joy.active && (joy.dx || joy.dy)) { dx += joy.dx; dy += joy.dy; }
 
     const spd = onBike ? 480 : 195;
     if (dx !== 0 || dy !== 0) {
@@ -586,12 +668,13 @@
   function renderOverworld() {
     if (!twinData) return;
     // Warm sunlit concrete ground base
+    syncCanvasSize();
     ctx.fillStyle = '#e4d5bc';
-    ctx.fillRect(0, 0, 1280, 720);
+    ctx.fillRect(0, 0, cw, ch);
 
-    const zoom = onBike ? 1.0 : 1.35;
-    const viewW = 1280 / zoom;
-    const viewH = 720 / zoom;
+    const zoom = onBike ? 0.95 : (cw < 900 ? 1.2 : 1.35);
+    const viewW = cw / zoom;
+    const viewH = ch / zoom;
     const camX = Math.max(0, Math.min(twinData.meta.worldW - viewW, twinPlayer.x - viewW / 2));
     const camY = Math.max(0, Math.min(twinData.meta.worldH - viewH, twinPlayer.y - viewH / 2));
 
@@ -772,6 +855,7 @@
       ctx.restore();
     }
     drawGoldenVignette();
+    drawJoystick();
   }
 
   function handleInteract() {
@@ -881,12 +965,15 @@
 
   document.querySelectorAll('.dpad .btn').forEach((btn) => {
     const k = btn.dataset.key;
-    const down = (e) => { e.preventDefault(); keys[k] = true; btn.classList.add('active'); };
-    const up = (e) => { e.preventDefault(); keys[k] = false; btn.classList.remove('active'); };
-    btn.addEventListener('pointerdown', down);
-    btn.addEventListener('pointerup', up);
-    btn.addEventListener('pointerleave', up);
-    btn.addEventListener('pointercancel', up);
+    const down = (e) => { e.preventDefault(); e.stopPropagation(); keys[k] = true; btn.classList.add('active'); };
+    const up = (e) => { if (e && e.cancelable) e.preventDefault(); keys[k] = false; btn.classList.remove('active'); };
+    btn.addEventListener('touchstart', down, { passive: false });
+    btn.addEventListener('touchend', up, { passive: false });
+    btn.addEventListener('touchcancel', up, { passive: false });
+    btn.addEventListener('mousedown', down);
+    btn.addEventListener('mouseup', up);
+    btn.addEventListener('mouseleave', up);
+    btn.addEventListener('contextmenu', (e) => e.preventDefault());
   });
 
   function update(dt) {
@@ -940,6 +1027,7 @@
     if (keys.ArrowRight || keys.d || keys.D) dx += 1;
     if (keys.ArrowUp || keys.w || keys.W) dy -= 1;
     if (keys.ArrowDown || keys.s || keys.S) dy += 1;
+    if (joy.active && (joy.dx || joy.dy)) { dx += joy.dx; dy += joy.dy; }
 
     if (dx !== 0 || dy !== 0) {
       if (dx < 0) player.facing = 'left';
@@ -1046,9 +1134,19 @@
 
   function render() {
     if (mode === 'overworld') { renderOverworld(); return; }
+    syncCanvasSize();
     const sc = sceneData.scenes[currentScene];
     ctx.fillStyle = '#231c2c';
-    ctx.fillRect(0, 0, 1280, 720);
+    ctx.fillRect(0, 0, cw, ch);
+
+    const scScale = Math.max(cw / 1280, ch / 720);
+    const visW = cw / scScale;
+    const visH = ch / scScale;
+    const scCamX = Math.max(0, Math.min(1280 - visW, player.x - visW / 2));
+    const scCamY = Math.max(0, Math.min(720 - visH, (720 - visH) * 0.65));
+    ctx.save();
+    ctx.scale(scScale, scScale);
+    ctx.translate(-scCamX, -scCamY);
 
     const bg = loadImg(sc.bg);
     if (bg.ready) {
@@ -1097,6 +1195,8 @@
       }
     }
     drawGoldenVignette();
+    ctx.restore();
+    drawJoystick();
   }
 
   let last = performance.now();
@@ -1153,7 +1253,7 @@
         locName.textContent = sceneData.scenes[currentScene].label;
         loadImg(sceneData.scenes[currentScene].bg);
       }
-      if (!goTwin) { mode = 'scene'; twinBtn.textContent = 'Back to World'; bikeBtn.style.display = 'none'; }
+      if (!goTwin) { mode = 'scene'; twinBtn.textContent = 'World'; bikeBtn.style.display = 'none'; }
       if (goTwin) {
         if (twinData) {
           enterOverworld('post_office_ext');
@@ -1187,7 +1287,7 @@
     bindTap(titleNewBtn, () => startFromTitle(true, true));
     bindTap(titleTwinBtn, () => startFromTitle(false, false));
 
-    fetch('world/queens_twin.json?v=12')
+    fetch('world/queens_twin.json?v=13')
       .then(r => r.json())
       .then(d => {
         twinData = d;
