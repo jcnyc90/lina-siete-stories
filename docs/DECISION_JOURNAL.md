@@ -2,14 +2,14 @@ Recovered historical record on 2026-12-11 from Git HEAD 039174fd0227bac5dfb908ba
 
 # Decision Journal
 
-**Project:** Paseo Park Chronicles (`Paseo Studio`)  
+**Project:** Lina Siete Stories (`Lina Siete Studio`)  
 **Seeded:** 2026-12-03 (Phase 0 Initialization)
 
 ---
 
 ### DJ-001 — Fixed-Angle Oblique 2.5D Pixel-Art RPG in Godot 4.7.2
 - **Status:** Locked (Director + Gemini + ChatGPT sign-off)
-- **Decision:** Build *Paseo Park Chronicles* in Godot `4.7.2` as a 2D world drawn from a fixed oblique angle showing roofs, fronts, and side walls together on a continuous walking plane, retiring free-orbit 3D, Forward+, Blender character sculpting, and VRM pipelines.
+- **Decision:** Build *Lina Siete Stories* in Godot `4.7.2` as a 2D world drawn from a fixed oblique angle showing roofs, fronts, and side walls together on a continuous walking plane, retiring free-orbit 3D, Forward+, Blender character sculpting, and VRM pipelines.
 - **Pros:** Crisp visual readability on a 16 GB MacBook Air M4 (`~140 FPS` potential vs. heavy 3D shader/VRAM budgets), zero AI-3D character uncanny-valley failures, faster art iteration, and strong alignment with EarthBound / Mother 3 / Stardew Valley inspiration.
 - **Cons:** Leaves behind 3D GLB assets and cel-outline shaders built in `Jackson_Heights_3D_Studio` / `nbp` Styles #3–#4; requires hand-authored or tightly curated 2D oblique pixel art.
 - **Why:** R&D across Styles #2, #3, and #4 proved 2D pixel art scored highest (`7.0/10` vs. `4.7` and `3.5`) while staying lightweight, sharp, and maintainable solo.
@@ -91,7 +91,7 @@ Recovered historical record on 2026-12-11 from Git HEAD 039174fd0227bac5dfb908ba
 
 ### DJ-010 — Zero Paid APIs, Slice-by-Slice Tooling, Atomic Lock & Command Station Reuse
 - **Status:** Locked
-- **Decision:** Operate strictly with zero paid APIs/billing and zero heavy local AI weights; install zero plugins/tools in Phase 0 (deferring `godot-ai`, Phantom Camera 2D, Universal LPC, OpenPixel Mode 3, Sprite-stacking, Animation Principles until their slice opens); enforce `state/active_writer.lock`, independent read-only verification, and reuse of the existing Paseo Studio command station (`studio/app.js`, `studio/roadmap.json`, `state/studio-state.json`, `docs/2.5D-plan.pdf`).
+- **Decision:** Operate strictly with zero paid APIs/billing and zero heavy local AI weights; install zero plugins/tools in Phase 0 (deferring `godot-ai`, Phantom Camera 2D, Universal LPC, OpenPixel Mode 3, Sprite-stacking, Animation Principles until their slice opens); enforce `state/active_writer.lock`, independent read-only verification, and reuse of the existing Lina Siete Studio command station (`studio/app.js`, `studio/roadmap.json`, `state/studio-state.json`, `docs/2.5D-plan.pdf`).
 - **Pros:** Zero surprise costs, clean Godot 4.7.2 shell free of unused plugin clutter, deterministic recovery bundles, and no lost Director state.
 - **Cons:** Extra preflight discipline and manual/curated workflows instead of paid cloud generators.
 - **Why:** Protects budget, M4 hardware stability, and studio trust across multi-agent sessions.
@@ -114,8 +114,8 @@ Josh locked the painterly V3 red sunflower dress and V1 campus outfit on 2026-12
 ### DJ-013 — *Cozy Grove* 2D Ink & Watercolor Storybook Pivot (earlier prototype direction)
 
 - **Status:** Locked by Director Josh (2026-12-03T20:01-05:00); supersedes pixel-art/zero-mixel visual constraints in `DJ-01`, `DJ-02`, `DJ-011`, and `DJ-012` (those pixel-art artifacts remain preserved cleanly in git history and `proofs/slice1/`).
-- **Decision:** Pivot the entire visual direction of *Paseo Park Chronicles* to the exact **hand-drawn ink-and-watercolor aesthetic of *Cozy Grove*** (Spry Fox) in Godot `4.7.2` HD 2D (`1280×720`+ linear/mipmap filtering, `Skeleton2D` cutout paper-doll rigs, subtle watercolor paper grain + `.gdshader` edge bleed, soft ground shadow blobs, and optional grayscale-to-color progress bloom), retaining all Jackson Heights canon, 8-slice architecture, Case #1 (`$1,500` Notario Ring), Spencer, Rolling Resolve, and zero-paid-API guardrails.
-- **Why:** Low-res pixel grids repeatedly stripped warmth and facial expression from Jusselia, whereas Director Josh's own preferred character turnarounds (`05_target_character_v1_backpack.JPG`, `07_target_character_v3_red_dress.JPG`) and concept illustration (`ref_paseo_post_office_concept.jpg`) already live in a warm ink-and-watercolor storybook register. Cutout `Skeleton2D` animation also unblocks modular `V1`/`V3` outfits and expressive motion without crude procedural pixel hacks.
+- **Decision:** Pivot the entire visual direction of *Lina Siete Stories* to the exact **hand-drawn ink-and-watercolor aesthetic of *Cozy Grove*** (Spry Fox) in Godot `4.7.2` HD 2D (`1280×720`+ linear/mipmap filtering, `Skeleton2D` cutout paper-doll rigs, subtle watercolor paper grain + `.gdshader` edge bleed, soft ground shadow blobs, and optional grayscale-to-color progress bloom), retaining all Jackson Heights canon, 8-slice architecture, Case #1 (`$1,500` Notario Ring), Spencer, Rolling Resolve, and zero-paid-API guardrails.
+- **Why:** Low-res pixel grids repeatedly stripped warmth and facial expression from Jusselia, whereas Director Josh's own preferred character turnarounds (`05_target_character_v1_backpack.JPG`, `07_target_character_v3_red_dress.JPG`) and concept illustration (`ref_lina_siete_post_office_concept.jpg`) already live in a warm ink-and-watercolor storybook register. Cutout `Skeleton2D` animation also unblocks modular `V1`/`V3` outfits and expressive motion without crude procedural pixel hacks.
 - **Next Gate:** Pause Slice 1 art generation until the free built-in image generator quota resets (~9:00 PM EST / `01:59 UTC`), then generate cohesive *Cozy Grove* watercolor assets for Jusselia (`V1`/`V3`), `78-02` Post Office, `77-02` P.S. 69Q, `79-06` Robert Morris, and street props before running live Godot Slice 1 verification.
 
 ### DJ-014 — Director reopens the art direction
@@ -245,7 +245,7 @@ On December 5, 2026, Director Josh selected Option A and closed DJ-014. The appr
 
 ### DJ-030 — Canonical `384 × 216` Zero-Mixel Slice 1 Promotion, `V1`/`V3` Toggle, Craft Linters & `DG-06` Pre-Slice 2 Brief
 
-- **Date / Status:** Promoted `2026-12-06` (`game/Play_Paseo.command`). Formal slice approvals remain **`0 of 8`** in `state/studio-state.json` pending Director Josh's hands-on playtest sign-off (`DG-02` measured on Apple M4, closure owned by Josh).
+- **Date / Status:** Promoted `2026-12-06` (`game/Play_Lina Siete.command`). Formal slice approvals remain **`0 of 8`** in `state/studio-state.json` pending Director Josh's hands-on playtest sign-off (`DG-02` measured on Apple M4, closure owned by Josh).
 - **Supersedes `DJ-029` Path 2 Draft Note:** Returns live `game/` Slice 1 to the strict **`384 × 216` native zero-mixel `DJ-027` pixel grid** displayed at exact **`3×` integer nearest-neighbor (`1,152 × 648`)** with `scale_mode="integer"`, `default_texture_filter=0`, and pixel-snapped transforms (`game/project.godot`).
 - **Promoted Data-Driven `game/` Slice 1:**
   - `game/scenes/slice1_m3_main.tscn`, `game/scripts/slice1_m3_world.gd`, `game/data/slice1_world.json`, `GameState` (`game/scripts/game_state.gd`), and `AudioManager` (`game/scripts/audio_manager.gd`).

@@ -1,4 +1,4 @@
-# Paseo Park Chronicles — Shared World-Building System
+# Lina Siete Stories — Shared World-Building System
 
 **Purpose:** Give every researcher, art director, artist, builder and reviewer one repeatable method for turning the full Jackson Heights source world into a coherent, playable game world. This system governs future world work across all eight slices. It does not change the approved game, camera, art, map boundary, or approval gates by itself.
 

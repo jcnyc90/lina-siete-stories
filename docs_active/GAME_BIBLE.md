@@ -1,11 +1,11 @@
-# Paseo Park Chronicles — Game Bible (Phase 0 Canon)
+# Lina Siete Stories — Game Bible (Phase 0 Canon)
 
 > Josh requested gameplay-first review on December 4, 2026 (DJ-015). Use controllable prototypes to judge movement, camera, readability and interaction before further art commitments. The DJ-027 movement test is in `proofs/slice1/native_walk_test/`.
 
 > **Current art direction (DJ-027).** Josh approved the warm-lit oblique pixel art of DJ-027 and closed DJ-014 on December 5, 2026. Use the 35 × 69 red-dress Jusselia, the 384 × 216 native street grid and integer nearest-neighbor display. The four-direction walk is the next motion review. [Approved street](../proofs/slice1/native_ruler_street_slice/native_ruler_playing_size.png)
 
 **Status:** Phase 0 Baseline Locked (2026-12-03)  
-**Active Home:** `/Users/computer/Desktop/Paseo Studio`  
+**Active Home:** `/Users/computer/Desktop/Lina Siete Studio`  
 **Governing Charter:** `docs/charter.txt`  
 **Zero Gameplay Code / Zero Tool Installs in Phase 0:** Production builds begin only after Director Josh signs off on Phase 0 and unlocks Slice 1.
 

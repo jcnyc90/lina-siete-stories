@@ -1,4 +1,4 @@
-# Paseo Painterly Art Direction
+# Lina Siete Painterly Art Direction
 
 > Josh requested gameplay-first review on December 4, 2026 (DJ-015). Use controllable prototypes to judge movement, camera, readability and interaction before further art commitments. The DJ-027 movement test is in `proofs/slice1/native_walk_test/`.
 

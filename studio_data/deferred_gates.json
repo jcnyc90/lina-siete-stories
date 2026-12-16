@@ -22,7 +22,7 @@
       "substatus": "measured_awaiting_director_signoff",
       "owner_role": "director_and_builder",
       "acceptance_check": "Placeholder section in docs/WHAT_FINISHED_MEANS.md updated with measured numbers from Josh's approved Slice 1 Godot walk in the DJ-027 style.",
-      "progress_notes": "2026-12-06 Measured on Apple M4 in Track A EarthBound 3/4 game/Play_Paseo.command (--bench-dg02, DJ-032): 1280x720 HD 3/4 side-wall oblique + 2x nearest Mother 3 sprites, 60.00 mean FPS, 16.667 ms mean, 16.880 ms p95, 0.000 px return drift recorded in docs/WHAT_FINISHED_MEANS.md (Track B 2:1 Isometric frozen at docs/TRACK_B_ISOMETRIC_CHECKPOINT.md). Remains open pending Josh's hands-on playtest and Slice 1 gate approval."
+      "progress_notes": "2026-12-06 Measured on Apple M4 in Track A EarthBound 3/4 game/Play_Lina Siete.command (--bench-dg02, DJ-032): 1280x720 HD 3/4 side-wall oblique + 2x nearest Mother 3 sprites, 60.00 mean FPS, 16.667 ms mean, 16.880 ms p95, 0.000 px return drift recorded in docs/WHAT_FINISHED_MEANS.md (Track B 2:1 Isometric frozen at docs/TRACK_B_ISOMETRIC_CHECKPOINT.md). Remains open pending Josh's hands-on playtest and Slice 1 gate approval."
     },
     {
       "id": "DG-03",

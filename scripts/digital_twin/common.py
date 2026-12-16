@@ -21,7 +21,7 @@ CACHE_DIR = OUT_DIR / "cache"
 # Read-only cached archive locations (checked in priority order, NEVER written to)
 ARCHIVE_CANDIDATES = [
     Path("/Users/computer/Desktop/Jackson_Heights_3D_Studio"),
-    Path("/Users/computer/Desktop/Paseo_Archive_Staging/Game inspiration/Jackson_Heights_3D_Studio"),
+    Path("/Users/computer/Desktop/Lina Siete_Archive_Staging/Game inspiration/Jackson_Heights_3D_Studio"),
 ]
 
 # Source-query envelope; full intersecting footprints and anchor tax-lot members retained.
@@ -210,7 +210,7 @@ def fetch_json_cached(cache_key: str, url: str, post_data: bytes | None = None, 
         if hashlib.sha256(path.read_bytes()).hexdigest() != meta["sha256"]: raise ValueError(f"Cache hash mismatch: {path}")
         SOURCES.append({**meta,"cache":str(path.relative_to(ROOT)),"access":"cache"})
         return json.loads(path.read_text())
-    req=urllib.request.Request(url,data=post_data,headers=headers or {"User-Agent":"PaseoStudio-source-validation/2.0","Accept":"application/json"})
+    req=urllib.request.Request(url,data=post_data,headers=headers or {"User-Agent":"Lina SieteStudio-source-validation/2.0","Accept":"application/json"})
     try:
         with urllib.request.urlopen(req,timeout=timeout) as response:
             data=json.loads(response.read().decode("utf-8"))

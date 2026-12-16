@@ -1,6 +1,6 @@
 extends SceneTree
 
-var out_dir := "/tmp/paseo_qa_out"
+var out_dir := "/tmp/lina_siete_qa_out"
 
 func _initialize() -> void:
 	for arg in OS.get_cmdline_user_args():

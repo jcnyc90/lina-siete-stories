@@ -1,4 +1,4 @@
-"""Unit tests for Paseo Studio's shared scale contract, pixel kit, and automated art linter."""
+"""Unit tests for Lina Siete Studio's shared scale contract, pixel kit, and automated art linter."""
 from __future__ import annotations
 
 import json

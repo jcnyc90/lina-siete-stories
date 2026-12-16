@@ -50,7 +50,7 @@ The remaining sections preserve historical generation prompts and reviews. Their
 
 ## Historical Director review
 
-Promoted `game/` Slice 1 (`DJ-032` **Track A: True *EarthBound* 3/4 Side-Wall Oblique**, with alternate **Track B: True `2:1` Isometric Corner** frozen as Critical Decision Point in [`docs/TRACK_B_ISOMETRIC_CHECKPOINT.md`](docs/TRACK_B_ISOMETRIC_CHECKPOINT.md) + [`archive/track-b-isometric-checkpoint-2026-12-06.zip`](archive/track-b-isometric-checkpoint-2026-12-06.zip)) runs at `1280 × 720` HD 3/4 side-wall oblique (`canvas_items`, Linear environments) across `3,840 × 720` `37th Ave` (`77-02` P.S. 69Q -> `78-02` US Post Office anchored to [`street_source.png`](proofs/slice1/mother3_oblique_style_slice/street_source.png) -> `79-02` Robert Morris) + `1,280 × 720` enterable `78-02` Lobby with the 1940 Mangravite mural, paired with Mother 3 `32/28 × 53` Jusselia rendered crisp at `2×` `TEXTURE_FILTER_NEAREST` (`64 × 106` px = `14.7%` height; Option A `V1` Black-Yoke Lavender Nuptse + Drenched Gray Beats Solo 4, glasses off, no backpack [default] & `V3` Chili Red dress w/ `#10 Sheer Lavender` glasses). Launch [`game/Play_Paseo.command`](game/Play_Paseo.command) (or frozen Track B [`proofs/slice1/iso_corner_walk/Play.command`](proofs/slice1/iso_corner_walk/Play.command); WASD/Arrows walk, Shift dash, E/Enter/Space interact/enter door, `Tab`/`F2` toggle `V1`↔`V3`). Slice approvals remain `0 of 8` pending Josh's live playtest and `DG-02` sign-off; Pre-Slice 2 legal research is archived in [`data_reference/research/legal/DG-06_pre_slice2_legal_brief.md`](data_reference/research/legal/DG-06_pre_slice2_legal_brief.md) (`DG-03` clinic reviewer remains `PENDING`).
+Promoted `game/` Slice 1 (`DJ-032` **Track A: True *EarthBound* 3/4 Side-Wall Oblique**, with alternate **Track B: True `2:1` Isometric Corner** frozen as Critical Decision Point in [`docs/TRACK_B_ISOMETRIC_CHECKPOINT.md`](docs/TRACK_B_ISOMETRIC_CHECKPOINT.md) + [`archive/track-b-isometric-checkpoint-2026-12-06.zip`](archive/track-b-isometric-checkpoint-2026-12-06.zip)) runs at `1280 × 720` HD 3/4 side-wall oblique (`canvas_items`, Linear environments) across `3,840 × 720` `37th Ave` (`77-02` P.S. 69Q -> `78-02` US Post Office anchored to [`street_source.png`](proofs/slice1/mother3_oblique_style_slice/street_source.png) -> `79-02` Robert Morris) + `1,280 × 720` enterable `78-02` Lobby with the 1940 Mangravite mural, paired with Mother 3 `32/28 × 53` Jusselia rendered crisp at `2×` `TEXTURE_FILTER_NEAREST` (`64 × 106` px = `14.7%` height; Option A `V1` Black-Yoke Lavender Nuptse + Drenched Gray Beats Solo 4, glasses off, no backpack [default] & `V3` Chili Red dress w/ `#10 Sheer Lavender` glasses). Launch [`game/Play_Lina Siete.command`](game/Play_Lina Siete.command) (or frozen Track B [`proofs/slice1/iso_corner_walk/Play.command`](proofs/slice1/iso_corner_walk/Play.command); WASD/Arrows walk, Shift dash, E/Enter/Space interact/enter door, `Tab`/`F2` toggle `V1`↔`V3`). Slice approvals remain `0 of 8` pending Josh's live playtest and `DG-02` sign-off; Pre-Slice 2 legal research is archived in [`data_reference/research/legal/DG-06_pre_slice2_legal_brief.md`](data_reference/research/legal/DG-06_pre_slice2_legal_brief.md) (`DG-03` clinic reviewer remains `PENDING`).
 
 ## Historical review — December 4 standing studies
 
@@ -82,12 +82,12 @@ Josh authorized preserving the existing dirty checkout and committing scoped wor
 ---
 
 ## 1. Authoritative Paths
-- **Single Writable Root:** `"/Users/computer/Desktop/Paseo Studio"`
+- **Single Writable Root:** `"/Users/computer/Desktop/Lina Siete Studio"`
 - **Strictly Read-Only Archives (ZERO writes, ZERO git writes):**
   1. `"/Users/computer/Desktop/Game inspiration/Jackson_Heights_3D_Studio"`
   2. `"/Users/computer/Desktop/Game inspiration/Neighborhood Prototype (nbp)"`
-  3. `"/Users/computer/Desktop/Paseo AI Studio "` *(note single trailing space)*
-  4. `"/Users/computer/Documents/Codex/2026-12-02/jackson-heights-3d-studio/outputs/Paseo Studio"`
+  3. `"/Users/computer/Desktop/Lina Siete AI Studio "` *(note single trailing space)*
+  4. `"/Users/computer/Documents/Codex/2026-12-02/jackson-heights-3d-studio/outputs/Lina Siete Studio"`
 
 ## 2. Mandatory Startup Reading Order
 1. `HANDOFF_ANY_LLM.md` (this document)

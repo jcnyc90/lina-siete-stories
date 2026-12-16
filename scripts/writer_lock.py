@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Atomic single-writer lock helper for Paseo Studio (state/active_writer.lock)."""
+"""Atomic single-writer lock helper for Lina Siete Studio (state/active_writer.lock)."""
 import argparse
 from datetime import datetime
 import json
@@ -60,7 +60,7 @@ def cmd_status(_args: argparse.Namespace) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Manage Paseo Studio's atomic writer lock (state/active_writer.lock)."
+        description="Manage Lina Siete Studio's atomic writer lock (state/active_writer.lock)."
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

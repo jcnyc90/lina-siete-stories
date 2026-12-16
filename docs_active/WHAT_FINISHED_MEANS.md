@@ -2,14 +2,14 @@
 
 > **Current art direction (`DJ-032` Track A True *EarthBound* 3/4 Side-Wall Oblique + Option A `V1`/`V3`, 2026-12-06).** Live `game/` Slice 1 runs at **`1280 × 720` HD True *EarthBound* 3/4 Side-Wall Oblique** (`3,840 × 720` `37th Ave` block + `1,280 × 720` `78-02` lobby) paired with our locked **Mother 3 `32/28 × 53` Jusselia** at **`2×` integer `TEXTURE_FILTER_NEAREST` (`64 × 106` px = `14.7%` height)** (**Option A `V1`** Lavender Nuptse + Drenched Gray Beats Solo 4, glasses off, no backpack [default] + **`V3`** Chili Red dress `Tab`/`F2` toggle; governed by `world_metrics.json`, `master_palette.json`, `pixel_kit.py`, `art_lint.py`). Alternate **Track B (`2:1` Isometric Corner)** is frozen at `docs/TRACK_B_ISOMETRIC_CHECKPOINT.md`.
 
-**Project:** Paseo Park Chronicles (`Paseo Studio`)  
+**Project:** Lina Siete Stories (`Lina Siete Studio`)  
 **Phase:** Slice 1 Playable in `game/` (`0 of 8` slices approved — awaiting Director sign-off)
 
 ---
 
 ## Target Technical Baseline (`DG-02` Measured on Apple M4 — Awaiting Director Sign-Off)
 
-Measured in Godot `4.7.2-stable` (OpenGL Compatibility / Apple M4 Metal, 16 GB MacBook Air) across a 360-frame real-time scripted tour (excluding first 60 warmup ticks) walking P.S. 69Q → `78-02` Post Office → Lobby → Robert Morris (`game/Play_Paseo.command -- --bench-dg02`):
+Measured in Godot `4.7.2-stable` (OpenGL Compatibility / Apple M4 Metal, 16 GB MacBook Air) across a 360-frame real-time scripted tour (excluding first 60 warmup ticks) walking P.S. 69Q → `78-02` Post Office → Lobby → Robert Morris (`game/Play_Lina Siete.command -- --bench-dg02`):
 - **Viewport & sprite scaling (Track A EarthBound 3/4):** `1280 × 720` HD 3/4 side-wall oblique (`canvas_items`, `keep`, `default_texture_filter=1` Linear environments) paired with `PixelActorNode` `TEXTURE_FILTER_NEAREST` (`2×` = `64 × 106` px actors) and pixel-snapped transforms.
 - **Measured real-time performance (Apple M4):** **`60.00` mean FPS** (locked 60 Hz VSync), **`16.667 ms`** mean frame time, **`16.880 ms`** p95 frame time.
 - **Doorway return precision:** **`0.000 px`** drift returning from `78-02` Post Office Lobby to `37th Ave`.

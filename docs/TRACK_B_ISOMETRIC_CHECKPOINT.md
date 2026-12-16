@@ -1,6 +1,6 @@
 Recovered historical record on 2026-12-11 from Git HEAD 039174fd0227bac5dfb908ba8c5215aa1dc024e4. The readable mirror contained identical bytes. The dated record follows intact. Current runtime observations, proof identity and review priorities are in docs/AUDIT_STATUS.md. Current operating and visual constraints are in docs/ARCHITECTURE_OWNERSHIP.md and docs/VISUAL_STYLE_ETHOS.md.
 
-# Paseo Park Chronicles — Critical Decision Point (`Track B: True 2:1 Isometric Corner`)
+# Lina Siete Stories — Critical Decision Point (`Track B: True 2:1 Isometric Corner`)
 
 **Decision Date:** `2026-12-06` (`DJ-032`)  
 **Decision Status:** Frozen Alternate Fork Checkpoint (`Track B`)  
@@ -22,7 +22,7 @@ At the same time, Josh directed that our playable **2:1 Isometric Corner** proto
 - **Finder / macOS Double-Click:** [`proofs/slice1/iso_corner_walk/Play.command`](../proofs/slice1/iso_corner_walk/Play.command)
 - **Terminal Launch:**
   ```sh
-  godot --path "/Users/computer/Desktop/Paseo Studio/proofs/slice1/iso_corner_walk"
+  godot --path "/Users/computer/Desktop/Lina Siete Studio/proofs/slice1/iso_corner_walk"
   ```
 - **Immutable Zip Snapshot:** [`archive/track-b-isometric-checkpoint-2026-12-06.zip`](../archive/track-b-isometric-checkpoint-2026-12-06.zip)
 - **SHA-256 Inventory Manifest:** [`studio_data/track_b_isometric_manifest.json`](../studio_data/track_b_isometric_manifest.json)

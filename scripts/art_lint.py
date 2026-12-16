@@ -1,4 +1,4 @@
-"""Automated Paseo Studio Art-Architecture & Scale Linter (`scripts/art_lint.py`).
+"""Automated Lina Siete Studio Art-Architecture & Scale Linter (`scripts/art_lint.py`).
 
 Mechanically enforces the Director's non-negotiable craft rules against
 `studio_data/world_metrics.json` and `studio_data/eb_materials.json`:

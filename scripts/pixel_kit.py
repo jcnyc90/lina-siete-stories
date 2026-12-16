@@ -1,4 +1,4 @@
-"""Shared Paseo Studio Pixel-Art Component Library & Scale Contract (`scripts/pixel_kit.py`).
+"""Shared Lina Siete Studio Pixel-Art Component Library & Scale Contract (`scripts/pixel_kit.py`).
 
 Every exterior/interior builder and NPC script MUST import canonical metrics,
 hand-pixelated multi-tone foliage stamps, Mother 3-scaled NPC builders, and the

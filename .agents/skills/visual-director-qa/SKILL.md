@@ -1,6 +1,6 @@
 ---
 name: visual-director-qa
-description: Mandatory human-eye visual critic gate and Path B art-architecture contract for Paseo Park Chronicles. Load before generating, stitching, updating, or promoting any 2D background plate, sprite, prop, or Godot scene screenshot into game/.
+description: Mandatory human-eye visual critic gate and Path B art-architecture contract for Lina Siete Stories. Load before generating, stitching, updating, or promoting any 2D background plate, sprite, prop, or Godot scene screenshot into game/.
 ---
 
 # Visual Director QA & Path B Art Architecture (`visual-director-qa`)

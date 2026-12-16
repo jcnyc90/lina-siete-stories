@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "locked_date": "2026-12-06",
-  "description": "Canonical Paseo Studio Master Palette & Lighting Bible. All exterior, interior, character, and UI pixel art must sample from these cohesive ramps.",
+  "description": "Canonical Lina Siete Studio Master Palette & Lighting Bible. All exterior, interior, character, and UI pixel art must sample from these cohesive ramps.",
   "exterior_daylight_dj027": {
     "ink": "#392e40",
     "deep_shadow": "#614451",

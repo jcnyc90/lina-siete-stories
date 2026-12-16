@@ -1,12 +1,12 @@
 ; Engine configuration file.
-; Paseo Park Chronicles — Slice 1 Path 2 Runtime (1280x720 HD Oblique + 2x Nearest-Neighbor Mother 3 Sprites)
+; Lina Siete Stories — Slice 1 Path 2 Runtime (1280x720 HD Oblique + 2x Nearest-Neighbor Mother 3 Sprites)
 
 config_version=5
 
 [application]
 
-config/name="Paseo Park Chronicles"
-config/description="Paseo Park Chronicles — Slice 1: Walk the Block (37th Ave 77th-79th St & 78-02 US Post Office Lobby)."
+config/name="Lina Siete Stories"
+config/description="Lina Siete Stories — Slice 1: Walk the Block (37th Ave 77th-79th St & 78-02 US Post Office Lobby)."
 run/main_scene="res://scenes/slice1_m3_main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 

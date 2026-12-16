@@ -126,4 +126,4 @@ window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 (async()=>{try{
  [state,report,roadmap]=await Promise.all(['/api/state','/api/report','/roadmap.json'].map(async u=>{const r=await fetch(u);if(!r.ok)throw Error('Workspace unavailable');return r.json()}));
  stages=roadmap.map(s=>s.name);desc=roadmap.map(s=>s.goal);$('#save').textContent='Saved on this Mac';render();
-}catch(e){$('#view').textContent='Open Paseo Studio.command from the workspace to connect to the project.';$('#save').textContent='Workspace unavailable'}})();
+}catch(e){$('#view').textContent='Open Lina Siete Studio.command from the workspace to connect to the project.';$('#save').textContent='Workspace unavailable'}})();

@@ -99,7 +99,7 @@
   "note_colab": "2026-12-03: Added AGENTS.md/GEMINI.md Section 6 (proactive Colab use for environment art; not for characters). Test images were kept outside the project.",
   "note_dj_021": "2026-12-04: DJ-021 recorded \u2014 Slice 1 is set AFTER the 2025 Post Office ramp. The 78-02 entrance needs the ADA ramp in the garden to the RIGHT of the main doors plus an automatic left door. The current sprite's diagonal element sits to the LEFT and is NOT confirmed as a ramp. No sprite edits made. Evidence and the Manford/Julio Rivera naming questions are in data_reference/photos/GROUNDING_ADDENDUM_2026-12-04.md.",
   "note_dj_022": "2026-12-05: DJ-022 recorded \u2014 Director Josh retired 'cozy' framing and DJ-013 Cozy Grove watercolor direction. Replacement tone is Grounded Queens + EarthBound / Mother 3 Quirky Edge (lived-in, sharp, satirical Jackson Heights civic-law vibe; real-world grit + humor, never precious or 'cozy'). Final art medium remains OPEN under DJ-014. Historical docs/archives remain intact; stop referencing 'cozy' or Cozy Grove as active targets going forward. The 2026-12-05 12:15:53 AM EST (05:15:53Z) image quota reset has passed.",
-  "note_verifier_restore": "2026-12-09: Ported .agents/verifier.md into the writable tree (ROOT=/Users/computer/Desktop/Paseo Studio, PROJECT=$ROOT/game, concept image path corrected to references/ref_paseo_post_office_concept.jpg); restored scripts/audit_paseo_adversarial.gd (output_dir default updated), scripts/run_standard_qa_headless.gd (comment paths updated), scripts/review_visual_goal_checkpoint.gd (as-is), scripts/run_visual_goal_checks.py ('paseo_godot' project path -> 'game'); restored references/ref_paseo_post_office_concept.jpg, references/ref_paseo_four_cameras.jpg, prototypes/paseo_post_office_walk_storyboard.jpg; created LESSONS.md; updated AGENTS.md/GEMINI.md (byte-identical) to reference HANDOFF.md, STATUS_BOARD.md, LESSONS.md.",
+  "note_verifier_restore": "2026-12-09: Ported .agents/verifier.md into the writable tree (ROOT=/Users/computer/Desktop/Lina Siete Studio, PROJECT=$ROOT/game, concept image path corrected to references/ref_lina_siete_post_office_concept.jpg); restored scripts/audit_lina_siete_adversarial.gd (output_dir default updated), scripts/run_standard_qa_headless.gd (comment paths updated), scripts/review_visual_goal_checkpoint.gd (as-is), scripts/run_visual_goal_checks.py ('lina_siete_godot' project path -> 'game'); restored references/ref_lina_siete_post_office_concept.jpg, references/ref_lina_siete_four_cameras.jpg, prototypes/lina_siete_post_office_walk_storyboard.jpg; created LESSONS.md; updated AGENTS.md/GEMINI.md (byte-identical) to reference HANDOFF.md, STATUS_BOARD.md, LESSONS.md.",
   "verification": {
     "godot_headless": "Slice 1 verifier passed with 0.000 px doorway return drift.",
     "python_unittest": "15 tests passed.",
@@ -577,7 +577,7 @@
     "sheets": {
       "oblique_vs_isometric": "proofs/slice1/projection_and_history_review/oblique_vs_isometric_comparison.png (1600x2092)",
       "history_sheet_1": "proofs/slice1/projection_and_history_review/history_sheet_1_early_concepts_and_nbp.png (2412x2298, Panels 01-12)",
-      "history_sheet_2": "proofs/slice1/projection_and_history_review/history_sheet_2_paseo_studio_slice1.png (2412x2298, Panels 13-24)"
+      "history_sheet_2": "proofs/slice1/projection_and_history_review/history_sheet_2_lina_siete_studio_slice1.png (2412x2298, Panels 13-24)"
     },
     "image_quota_note": "gemini-3.1-flash-image generated Scene B (2:1 Isometric) cleanly, then hit 429 RESOURCE_EXHAUSTED (quotaResetTimeStamp: 2026-12-10T20:59:27Z) on Scene A and Scene B polish; Scene A uses the verified DJ-024 wide oblique plate + locked Mother 3 Jusselia at 3x nearest-neighbor (16.9% height)."
   },
@@ -619,7 +619,7 @@
     "live_frame": "proofs/slice1/path2_hd_oblique_walk/live_godot_frame.png (1280x720)",
     "checks": "Godot 4.7.2-stable passed both --headless -- --verify and graphical Apple M4 Metal -- --verify (1280x720 viewport & window, linear HD backdrop + TEXTURE_FILTER_NEAREST 2x pixel actor, 180x216 atlas, 8 keys, Shift dash boost, 16 moving cels, 4 idles, mailbox/pigeon/steps/curb). Recorded 117+ frame 30fps tour; inspected live_godot_frame.png and decoded GIF frame visually."
   },
-  "note_dj_030": "2026-12-06: DJ-030 synced studio canon to the promoted 384x216 @ 3x (1152x648) zero-mixel Slice 1 runtime in game/Play_Paseo.command (superseding DJ-029 Path 2 draft), promoted Director-chosen Option A Mother 3 V1 (Classic Black-Yoke Lavender Nuptse + Drenched Gray Beats Solo 4, glasses off, no backpack, plumb-aligned joggers & trail boots) + Tab/F2 toggle, updated manifest_checksums.json to 42/42 entries, and completed the Pre-Slice 2 DG-06 legal brief. Slice approvals remain 0 of 8.",
+  "note_dj_030": "2026-12-06: DJ-030 synced studio canon to the promoted 384x216 @ 3x (1152x648) zero-mixel Slice 1 runtime in game/Play_Lina Siete.command (superseding DJ-029 Path 2 draft), promoted Director-chosen Option A Mother 3 V1 (Classic Black-Yoke Lavender Nuptse + Drenched Gray Beats Solo 4, glasses off, no backpack, plumb-aligned joggers & trail boots) + Tab/F2 toggle, updated manifest_checksums.json to 42/42 entries, and completed the Pre-Slice 2 DG-06 legal brief. Slice approvals remain 0 of 8.",
   "v1_wardrobe_mother3": {
     "status": "implemented_and_verified",
     "option_locked": "Option A \u2014 Classic Black-Yoke Lavender Nuptse + Drenched Gray Beats Solo 4, glasses off, no backpack, plumb-aligned joggers & trail boots",
@@ -1050,7 +1050,7 @@
       "Civic and route feature index (DWB21): 17 source-backed cues across 419/419 area feature notes, with current/proposed/historic/archived status labels and three material access/crossing checks queued.",
       "Final 90 in-bound areas (DWB20): 19 northeast edge + 71 southern/eastern pockets, 2,068 footprints; note names 419/419 total areas and separates dated DOT facts from estimates.",
       "Northern Boulevard interior arterial spine (69th\u201399th, 90 areas): enforced strict Q66/78th St placement on Northern Blvd, separated 2016 vs. 2021 DOT work, anchored Travers Park north edge, 80th St home turn toward Apt 4B, FDNY E307/L154, 115th Precinct, I.S. 227Q, Playground Ninety, Junction Blvd Post Office, and 2,769 footprints with dated shell ranges.",
-      "34th Avenue Open Street / Paseo Park spine (69th\u201399th, 92 areas): separated operating Open Street (9 DOT plaza segments + 78th St Plaza + 30 center islands) from proposed capital phases, anchored Travers Park / Greenmarket / I.S. 145Q / I.S. 230Q / St. Mark's / P.S. 212Q / P.S. 149Q / P.S. 280Q / Junction Playground / P.S. 92Q, and 3 provisional manhole photo sightings with dated shell ranges.",
+      "34th Avenue Open Street / Lina Siete spine (69th\u201399th, 92 areas): separated operating Open Street (9 DOT plaza segments + 78th St Plaza + 30 center islands) from proposed capital phases, anchored Travers Park / Greenmarket / I.S. 145Q / I.S. 230Q / St. Mark's / P.S. 212Q / P.S. 149Q / P.S. 280Q / Junction Playground / P.S. 92Q, and 3 provisional manhole photo sightings with dated shell ranges.",
       "37th Avenue interior spine (69th\u201377th and 80th\u201394th): linked BQE/Pigeon Paradise, Diversity Plaza, historic-district edge, and Junction Boulevard; all 48 corridor area IDs listed with dated shell estimates; no canonical geometry or runtime changes.",
       "Opening-route interior connector (37th Ave 77th\u201380th & 77th\u201380th St to Roosevelt): links Post Office, P.S. 69Q, and Robert Morris estimates down tree-lined 77th\u201380th Streets (59 Scope 1 height envelopes, 123 mapped props, LP-01831 garden-apartment ranges) into the Roosevelt under-el walk.",
       "Southern edge 69th\u201379th Roosevelt/Broadway feature note: closes the 4-side neighborhood perimeter loop across BQE underpass, Diversity Plaza, 74th St\u2013Broadway 5-line transit hub & bus terminal, Broadway divergence, and 77th\u201379th opening-route under-el link.",
@@ -1106,7 +1106,7 @@
   "schedule_rollover_2026_12_13": {
     "status": "verified_PAUSED_for_DWB02_independent_review",
     "automation_id": "eb4a1e47-2e85-4d7a-93d6-9b8c1c387f65",
-    "name": "Paseo Studio worldbuilding",
+    "name": "Lina Siete Studio worldbuilding",
     "cadence": "every 8 minutes, paused",
     "target_thread_id": "01a2744d-1ef1-79a1-8b64-b1e52e2138a3",
     "verified_at_local": "2026-12-14T10:34:35-05:00",
@@ -1115,7 +1115,7 @@
       "7c29133e-92a3-443c-94c0-9d2fa064ee7c",
       "fa8fdf9f-9d7d-40a1-97d1-bba8d7d1acc9"
     ],
-    "source_boundary": "This chat started with a generated output-workspace cwd; /Users/computer/Desktop/Paseo Studio remains the sole project source.",
+    "source_boundary": "This chat started with a generated output-workspace cwd; /Users/computer/Desktop/Lina Siete Studio remains the sole project source.",
     "context_meter": "Unavailable; rollover instruction is conservative and does not claim an exact percentage.",
     "previous_target_thread_id": "01a27130-6aab-7861-91ca-bf3ee52d2c1b",
     "last_prompt_update_2026_12_14": "Director working-ruler authorization and STOP for independent review replace prior quota-recovery and unresolved-height instructions."
@@ -1160,7 +1160,7 @@
     },
     "shared_allowance_guidance": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
     "next_external_conversation": "b327e89b-ef4f-4161-92b3-425c6f1efe02",
-    "managed_chat_note": "Registered Antigravity conversation b327e89b-ef4f-4161-92b3-425c6f1efe02 (Orchestrator Carbon) on /Users/computer/Desktop/Paseo Studio as the active Antigravity helper (superseding 7afeed8a-a50d-4169-b38a-b9653bc0e5d5).",
+    "managed_chat_note": "Registered Antigravity conversation b327e89b-ef4f-4161-92b3-425c6f1efe02 (Orchestrator Carbon) on /Users/computer/Desktop/Lina Siete Studio as the active Antigravity helper (superseding 7afeed8a-a50d-4169-b38a-b9653bc0e5d5).",
     "antigravity_watcher": {
       "status": "paused_until_quota_refresh",
       "paused_at_local": "2026-12-14",
@@ -1573,7 +1573,7 @@
   },
   "production_board_mobile_view": {
     "status": "same_wifi_only",
-    "launcher": "Share Paseo Production Board on Wi-Fi.command",
+    "launcher": "Share Lina Siete Production Board on Wi-Fi.command",
     "default_mode": "127.0.0.1 loopback-only",
     "share_mode": "Binds to selected local IPv4 and requires random unguessable token path; read-only board, live signal API, and proof images only.",
     "constraints": [

@@ -1,11 +1,11 @@
-# Paseo Studio — Agent Operations Reference
+# Lina Siete Studio — Agent Operations Reference
 
 Situational operational guides moved out of `AGENTS.md` / `GEMINI.md` to keep the core rules lean and high-signal. Open this file when working on capacity handoffs, Colab GPU runs, the live production board, interior floor plans, or formal collaboration-log maintenance.
 
 ## 1. Capacity Failover & Tool Chain (Josh, 2026-12-12 to 2026-12-14)
 - **Sequential single-writer work:** Target the **16 GB MacBook Air M4** with zero paid APIs/billing and zero heavy local AI model weights on disk.
 - **4-tier capacity fallback chain** (on confirmed Codex or Antigravity quota limit, continue the same `next_action` immediately without waiting for reset):
-  1. **Gemini Mac Task** (connected to `/Users/computer/Desktop/Paseo Studio`) for specs, planning, checklists, scripts, and QA.
+  1. **Gemini Mac Task** (connected to `/Users/computer/Desktop/Lina Siete Studio`) for specs, planning, checklists, scripts, and QA.
   2. **Termius (SSH over Tailscale from Josh's iPhone/Mac)** for one-line host execution when Mac apps (`Godot.app`, `Blender.app`) are blocked in Gemini's macOS sandbox.
   3. **Prepaid Google Colab (`~/.local/bin/colab`)** for GPU-backed Style-LoRA or batch QA (weights stay on the VM; never use Colab for characters or raw/base SDXL; run T4/L4 `< 30 min` autonomously, ask before A100/H100/TPU or `> 30 min`, always `colab stop` and confirm `colab sessions` is empty).
   4. **Local Qwen / OpenCode** for local read-only extraction, drafting, or offline coding within the 16 GB M4 RAM budget.

@@ -1,4 +1,4 @@
-# Director collaboration log — Paseo Studio
+# Director collaboration log — Lina Siete Studio
 
 Started December 11, 2026 (America/New_York). Maintained jointly by the project agents when they have authorized write access to this shared Desktop project.
 
@@ -245,9 +245,9 @@ Josh clarified that his Gemini path is the web/app chat with project files attac
 
 **Source and observation:** While setting up the requested reusable Gemini web/app learning companion, the signed-in personal account's Gems page showed “Your Gems are now skills,” and the “New Gem” control was disabled. The Skills page offered manual skill creation and confirmed a skill could be saved. Google's in-app notice says migrated Gem files can be downloaded until December 23, 2026.
 
-**Direction and boundary:** Josh asked for the same learning workflow as Codex, with this repository log as the source of truth and no Drive source unless specifically requested. The earlier note that a Gemini web Gem could hold the shared setup was out of date for this account. Gemini web/app cannot read `/Users/computer/Desktop/Paseo Studio` by path, and uploading a local file to a Skill would make a separate copy.
+**Direction and boundary:** Josh asked for the same learning workflow as Codex, with this repository log as the source of truth and no Drive source unless specifically requested. The earlier note that a Gemini web Gem could hold the shared setup was out of date for this account. Gemini web/app cannot read `/Users/computer/Desktop/Lina Siete Studio` by path, and uploading a local file to a Skill would make a separate copy.
 
-**Adaptation and result:** Created and verified an installed Gemini Skill named `paseo-studio-learning-partner`, with workflow and access-limit instructions only; no project files or collaboration-log copy were attached. It tells Gemini to request current project files for each substantive task, assign the first lesson record to the agent that received the correction, and keep the repository log canonical. Updated this guide and both agent harnesses to match the account's current Skills UI.
+**Adaptation and result:** Created and verified an installed Gemini Skill named `lina_siete-studio-learning-partner`, with workflow and access-limit instructions only; no project files or collaboration-log copy were attached. It tells Gemini to request current project files for each substantive task, assign the first lesson record to the agent that received the correction, and keep the repository log canonical. Updated this guide and both agent harnesses to match the account's current Skills UI.
 
 **Next step and owner:** Josh can invoke the installed Skill in Gemini. For each substantive Gemini web/app task, attach current `AGENTS.md`, `GEMINI.md`, `docs/LEARNING_WORKFLOW.md`, `.agents/skills/lesson-capture/SKILL.md`, and `docs/DIRECTOR_COLLABORATION_LOG.md`, plus only task-specific files. Gemini cannot sync or write back to the local repository itself; an agent with repository access must update the shared log.
 
@@ -277,7 +277,7 @@ Josh clarified that his Gemini path is the web/app chat with project files attac
 
 **Josh's direct feedback:** Josh said much of his participation feels like repeating “yes, continue.” He described uncertainty about whether the project has the tools and process to climb toward completion and asked for a visible production or manufacturing-style view of where the game stands and what v1 needs. He asked whether he should be involved in all the details.
 
-**Concrete miss and evidence:** Agents kept routing routine continuation and technical details to Josh. The current status is spread across a long historical `STATUS_BOARD.md`, audit and relay handoffs; the old `Open Paseo Studio.command` points to `tools/station.py`, which is absent from this checkout. The project does have a playable Slice 1 prototype, approved proof direction, explicit Slice 1/Case/v1 milestones in `docs/WHAT_FINISHED_MEANS.md`, and an approval record showing 0 of 8 slices. Those facts were not presented as one usable production view.
+**Concrete miss and evidence:** Agents kept routing routine continuation and technical details to Josh. The current status is spread across a long historical `STATUS_BOARD.md`, audit and relay handoffs; the old `Open Lina Siete Studio.command` points to `tools/station.py`, which is absent from this checkout. The project does have a playable Slice 1 prototype, approved proof direction, explicit Slice 1/Case/v1 milestones in `docs/WHAT_FINISHED_MEANS.md`, and an approval record showing 0 of 8 slices. Those facts were not presented as one usable production view.
 
 **Agent interpretation and correction:** Within already authorized work, run a bounded batch from source check through proof/build, agent review, visible result, and record update without asking for another “continue.” Josh handles creative tradeoffs and formal gates after seeing the result. Keep one main slice deliverable in progress and show the route to the first playable block, complete case, and v1 Episode 1. This is a workflow change, not approval to bypass existing art, camera, scope, legal, or release gates.
 
@@ -297,7 +297,7 @@ Josh clarified that his Gemini path is the web/app chat with project files attac
 
 **Josh's direct question:** After the board was opened and Codex described what agents would do next, Josh asked, “So do I just sit back now and you’ll notify me something at some point?”
 
-**Concrete miss and evidence:** Codex said Josh needed no decision and described the next agent batch, then ended the turn. The board only displays signals from an active local agent; it cannot start a task or send a notification. A check of scheduled automations found no Paseo run. The wording suggested unattended progress that was not actually configured.
+**Concrete miss and evidence:** Codex said Josh needed no decision and described the next agent batch, then ended the turn. The board only displays signals from an active local agent; it cannot start a task or send a notification. A check of scheduled automations found no Lina Siete run. The wording suggested unattended progress that was not actually configured.
 
 **Agent interpretation and workflow correction:** Josh is asking whether waiting will produce a result; this is not permission to assume a notification schedule or to claim a background worker exists. State explicitly whether any work is active or scheduled. Finish authorized batches during an active session. Promise a later notification only after a scheduled local run is created and verified. Keep the passive board distinct from a work scheduler.
 
@@ -307,7 +307,7 @@ Josh clarified that his Gemini path is the web/app chat with project files attac
 
 **Josh's direct direction:** Josh said he wants work to continue through available usage rather than stop after each small handoff. He suggested directing Gemini or Antigravity on his desktop to carry token-heavy work, then having Codex take over when that route reaches its actual limit. This supersedes the earlier assumption that he wanted a fixed daily check-in; it does not itself approve a production camera, live-game integration, asset promotion or a slice.
 
-**Concrete miss and new evidence:** Codex previously described Gemini “web/app” as unable to read the local project and offered a time-based schedule when Josh wanted an active capacity-aware production loop. That access claim was too broad. In a verified Gemini Mac Task, the connected `Paseo Studio` folder resolved to `/Users/computer/Desktop/Paseo Studio` and the current project files were read directly. A separate sandboxed Antigravity CLI run read the same local source and independently confirmed two stale statements in the full-frontage layout draft. Antigravity quota inspection returned remaining capacity; no quota handoff was actually needed. Gemini web remains distinct from the Mac Task app.
+**Concrete miss and new evidence:** Codex previously described Gemini “web/app” as unable to read the local project and offered a time-based schedule when Josh wanted an active capacity-aware production loop. That access claim was too broad. In a verified Gemini Mac Task, the connected `Lina Siete Studio` folder resolved to `/Users/computer/Desktop/Lina Siete Studio` and the current project files were read directly. A separate sandboxed Antigravity CLI run read the same local source and independently confirmed two stale statements in the full-frontage layout draft. Antigravity quota inspection returned remaining capacity; no quota handoff was actually needed. Gemini web remains distinct from the Mac Task app.
 
 **Agent interpretation and reusable correction:** Within an active session and authorized scope, continue bounded work until a real project gate, actual usage limit or concrete blocker. Route suitable tasks sequentially to the connected Gemini Mac Task app or sandboxed Antigravity CLI, verify their results, and record handoffs in the existing repository. Check a limit before switching; do not burn quota for its own sake, use paid overages, or imply agents run after the session ends. Only a verified scheduled run creates unattended continuation. A local writer still owns the shared log; a read-only receiving agent proposes its own lesson entry for local recording.
 
@@ -394,7 +394,7 @@ Josh clarified that his Gemini path is the web/app chat with project files attac
 
 **Source and correction:** During the authorized context rollover, the first recreated heartbeat remained bound to the parent thread despite an attempted `targetThreadId`; its saved configuration still named the parent. The app tool rejected creation with neither a thread destination nor target, then accepted `destination: "thread"` with no explicit target ID.
 
-**Verified result:** Deleted the misbound heartbeat and created exactly one active 30-minute heartbeat, `eb4a1e47-2e85-4d7a-93d6-9b8c1c387f65`. Its saved config names receiving thread `01a26f83-a8dd-7ab0-b98a-2cf536015ece`; the former config is absent. The current chat began in a generated output workspace, so the prompt and handoff explicitly retain `/Users/computer/Desktop/Paseo Studio` as the sole project source.
+**Verified result:** Deleted the misbound heartbeat and created exactly one active 30-minute heartbeat, `eb4a1e47-2e85-4d7a-93d6-9b8c1c387f65`. Its saved config names receiving thread `01a26f83-a8dd-7ab0-b98a-2cf536015ece`; the former config is absent. The current chat began in a generated output workspace, so the prompt and handoff explicitly retain `/Users/computer/Desktop/Lina Siete Studio` as the sole project source.
 
 **Reusable correction:** For local heartbeat rollover, verify the saved `target_thread_id`, not just the creation response. Use the scheduler's current-thread destination when omitting an explicit target, keep exactly one schedule, and distinguish the receiving chat from the authoritative project folder. Context telemetry is unavailable here; hand off conservatively without claiming an exact threshold.
 
@@ -462,11 +462,11 @@ Josh clarified that his Gemini path is the web/app chat with project files attac
 
 ## 2026-12-13 — Resolve the authoritative project before checking its lock
 
-**Source and concrete miss (Codex owns this first reflection):** Josh asked why the project lock had not been acquired and files had not been written. My first `writer_lock.py status` ran from `/Users/computer/Documents/ChatGPT/Paseo Studio`, which is an empty generated chat workspace, and failed because `scripts/writer_lock.py` was absent. The authoritative folder is `/Users/computer/Desktop/Paseo Studio`, as Josh had already specified. Once I checked it, `state/active_writer.lock` named PID 95723; `ps` showed no such process. The Desktop repository already contained prior proof and documentation edits, but no new Gem-setup handoff for this task.
+**Source and concrete miss (Codex owns this first reflection):** Josh asked why the project lock had not been acquired and files had not been written. My first `writer_lock.py status` ran from `/Users/computer/Documents/ChatGPT/Lina Siete Studio`, which is an empty generated chat workspace, and failed because `scripts/writer_lock.py` was absent. The authoritative folder is `/Users/computer/Desktop/Lina Siete Studio`, as Josh had already specified. Once I checked it, `state/active_writer.lock` named PID 95723; `ps` showed no such process. The Desktop repository already contained prior proof and documentation edits, but no new Gem-setup handoff for this task.
 
 **Josh's explicit direction versus agent interpretation:** Josh explicitly named the Desktop folder as the source and prohibited Drive unless asked. My mistaken assumption was that the current shell working directory was the project root. The lock file alone also looked like active work until its recorded PID was checked.
 
-**Correction and evidence:** Verified the Desktop project, checked the recorded PID was dead, cleared only that stale lock, and acquired the lock as PID 95899 before writing. Gemini web shows the personal account has migrated Gems to Skills, the New Gem control is disabled, and the existing `paseo-studio-learning-partner` Skill is installed. It does not have a live connection to the Desktop project.
+**Correction and evidence:** Verified the Desktop project, checked the recorded PID was dead, cleared only that stale lock, and acquired the lock as PID 95899 before writing. Gemini web shows the personal account has migrated Gems to Skills, the New Gem control is disabled, and the existing `lina_siete-studio-learning-partner` Skill is installed. It does not have a live connection to the Desktop project.
 
 **Reusable workflow change and follow-up:** Resolve and verify the authoritative project root before any project status/lock command. If the lock exists, check its owner process before treating it as active; clear only a confirmed stale lock, then acquire and verify. The copy-ready Gemini Skill instructions and the five files to attach to each substantive web task are now in `docs/LEARNING_WORKFLOW.md`. No second log or permanent log attachment was created.
 
@@ -510,9 +510,9 @@ Josh clarified that his Gemini path is the web/app chat with project files attac
 
 ## 2026-12-13 — Make the production floor visible on phone and desktop
 
-**Josh’s explicit direction:** The attached Antigravity example communicates agents working in a visual flow. Josh wants the Paseo production process to be similarly watchable on his iPhone and desktop.
+**Josh’s explicit direction:** The attached Antigravity example communicates agents working in a visual flow. Josh wants the Lina Siete production process to be similarly watchable on his iPhone and desktop.
 
-**Current architecture and correction:** The production board already maps actual activity into five stages, an event feed and the eight-slice approval map; its CSS reflows for narrow screens. It previously bound only to `127.0.0.1`, so the mobile layout could not be reached from a phone. The X post depicts many specialized workers and deployment tools that are not Paseo’s current architecture: the Mac workflow is one authorized bounded task and one writer at a time, with a Codex/Gemini/Antigravity role acting only when it is actually assigned. Do not animate idle roles or imply eight concurrent builders. The board reports activity; it does not stream the Godot game.
+**Current architecture and correction:** The production board already maps actual activity into five stages, an event feed and the eight-slice approval map; its CSS reflows for narrow screens. It previously bound only to `127.0.0.1`, so the mobile layout could not be reached from a phone. The X post depicts many specialized workers and deployment tools that are not Lina Siete’s current architecture: the Mac workflow is one authorized bounded task and one writer at a time, with a Codex/Gemini/Antigravity role acting only when it is actually assigned. Do not animate idle roles or imply eight concurrent builders. The board reports activity; it does not stream the Godot game.
 
 **Workflow change:** Added an optional read-only same-Wi-Fi view behind a random token path while retaining the loopback-only default. The shared link is intended for a trusted private network and grants view access to the board and proof images. Preserve actual task signals, the three-minute stale state, Josh-owned approvals and all game/art gates.
 
@@ -585,7 +585,7 @@ Josh clarified that his Gemini path is the web/app chat with project files attac
 
 **Josh’s direction:** “Find online or build the source graph yourself.”
 
-**Attempt and fallback:** The public Overpass request returned a permanent service refusal and supplied no data. Rather than retry that endpoint, Codex built a deterministic project-local graph from the archived compact road polylines and pedestrian planning geometry already inside Paseo Studio.
+**Attempt and fallback:** The public Overpass request returned a permanent service refusal and supplied no data. Rather than retry that endpoint, Codex built a deterministic project-local graph from the archived compact road polylines and pedestrian planning geometry already inside Lina Siete Studio.
 
 **Limits preserved:** Road/node IDs are derived internal IDs scoped to the exact input hashes, not upstream OSM IDs. Exact source vertices join road features; cross-layer matches after 0.1-unit quantization remain unconnected review candidates. The 419 area-to-frontage links are name-only; curb/ramp/accessibility are still unknown.
 
@@ -715,7 +715,7 @@ Josh authorized best-effort, confidence-labeled building estimates from public r
 
 ### Keep conversation projects separate from local source folders — 2026-12-14
 
-**Source and observation:** Josh clarified that Paseo Studio already exists as a project in the iOS ChatGPT app. The local Codex project picker separately listed a Paseo Studio entry rooted at a different path. The chat/project label alone did not establish the authorized Desktop source.
+**Source and observation:** Josh clarified that Lina Siete Studio already exists as a project in the iOS ChatGPT app. The local Codex project picker separately listed a Lina Siete Studio entry rooted at a different path. The chat/project label alone did not establish the authorized Desktop source.
 
 **Workflow:** Treat a ChatGPT project as a place for conversation context and attached project material; verify the actual local filesystem root separately before reading or writing. When local sources are explicitly limited to a path, compare the registered folder path against that exact path and do not substitute another same-named project.
 

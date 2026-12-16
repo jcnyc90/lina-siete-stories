@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build stable project-local graph IDs from Paseo's archived compact geometry.
+"""Build stable project-local graph IDs from Lina Siete's archived compact geometry.
 
 No input is mutated. IDs generated here are derived project IDs, never OSM IDs.
 """
@@ -202,7 +202,7 @@ def main():
         "length_m":j.get("length_m"),"status":"provisional_not_in_archived_source_graph"} for i,j in enumerate(prov)]
     summaries = inv["summary"]
     graph = {
-      "schema":"paseo.derived_network_graph.v1", "status":"derived_candidate_needs_independent_review",
+      "schema":"lina_siete.derived_network_graph.v1", "status":"derived_candidate_needs_independent_review",
       "provenance":{"created_utc":"2026-12-14","creator":"scripts/digital_twin/build_derived_network_graph.py",
         "source_files":{"world_json":{"path":"proofs/opening/the_letter_v1_2026-12-13/runtime/data/world.json","sha256":digest_bytes(raw_world)},
           "neighborhood_inventory":{"path":"proofs/opening/the_letter_v1_2026-12-13/runtime/data/neighborhood_inventory.json","sha256":digest_bytes(raw_inv)},

@@ -96,7 +96,7 @@ Every flanking plate **MUST** match `street_source.png` / `po_1280x720.png` on a
   3. Run `python3 -m unittest discover -s tests -v` → confirm all tests pass (includes `check_godot_project.py --strict` `0 errors, 0 warnings`).
   4. Run `godot --headless --path game -- --verify` and graphical Apple M4 `--verify` + `--bench-dg02` → confirm `0.000 px` lobby return drift and inspect fresh `live_eb_*.png` captures.
   5. Run `python3 scripts/export_readable_audit_mirror.py`, update `studio_data/relay_handoff.json`, and release `state/active_writer.lock`.
-  6. Keep **`DG-03` Supervising Clinic Review** marked **`PENDING`** (until a real reviewer name and review date exist) and leave `state/studio-state.json` at **`0 of 8`** until Director Josh personally plays `game/Play_Paseo.command` and signs off Slice 1 + `DG-02`.
+  6. Keep **`DG-03` Supervising Clinic Review** marked **`PENDING`** (until a real reviewer name and review date exist) and leave `state/studio-state.json` at **`0 of 8`** until Director Josh personally plays `game/Play_Lina Siete.command` and signs off Slice 1 + `DG-02`.
 
 ---
 

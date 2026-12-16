@@ -1,4 +1,4 @@
-# Paseo Park Chronicles — Master Visual Style Ethos
+# Lina Siete Stories — Master Visual Style Ethos
 
 ## Scope 1 foundation priority — December 12, 2026
 
@@ -18,7 +18,7 @@ Current status and candidate identity are recorded in `docs/AUDIT_STATUS.md`. Re
 
 ## 1. Purpose & Scope
 
-This document defines the permanent visual rendering and art-direction ethos of *Paseo Park Chronicles* (`Paseo Studio`), derived directly from Director Josh's locked `street.png` reference (`data_reference/style_targets/street_ethos_target.png`). Every exterior street, building facade, street prop, indoor room, service counter, dialogue badge, emote, and character sprite across Slices 1–8 and v2.0+ MUST adhere to this ethos.
+This document defines the permanent visual rendering and art-direction ethos of *Lina Siete Stories* (`Lina Siete Studio`), derived directly from Director Josh's locked `street.png` reference (`data_reference/style_targets/street_ethos_target.png`). Every exterior street, building facade, street prop, indoor room, service counter, dialogue badge, emote, and character sprite across Slices 1–8 and v2.0+ MUST adhere to this ethos.
 
 ---
 

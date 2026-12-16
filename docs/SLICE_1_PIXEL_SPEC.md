@@ -1,4 +1,4 @@
-# Paseo Studio — Slice 1 Pixel Art & Camera Specification
+# Lina Siete Studio — Slice 1 Pixel Art & Camera Specification
 
 **Status:** Slice 1 Visual Gate #1 (UNAPPROVED — awaiting Director Josh sign-off)  
 **Engine:** Godot `4.7.2` (`GL Compatibility`)  

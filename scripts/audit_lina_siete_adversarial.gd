@@ -1,18 +1,18 @@
 extends SceneTree
 
 # ==============================================================================
-# PASEO PARK CHRONICLES — PERMANENT EXTERNAL ADVERSARIAL AUDIT PROBE
-# Enforces AGENTS.md Rule #8 & .agents/skills/paseo-adversarial-audit/SKILL.md
+# Lina Siete Stories — PERMANENT EXTERNAL ADVERSARIAL AUDIT PROBE
+# Enforces AGENTS.md Rule #8 & .agents/skills/lina_siete-adversarial-audit/SKILL.md
 #
 # Run:
 #   /Applications/Godot.app/Contents/MacOS/Godot --path game \
-#       --script ../scripts/audit_paseo_adversarial.gd
+#       --script ../scripts/audit_lina_siete_adversarial.gd
 # Optional:
 #   -- --out=/abs/path/to/output_dir
 # ==============================================================================
 
 var game
-var output_dir := "/Users/computer/Desktop/Paseo Studio/prototypes/adversarial_audit"
+var output_dir := "/Users/computer/Desktop/Lina Siete Studio/prototypes/adversarial_audit"
 var report: Dictionary = {}
 var is_headless := false
 
@@ -103,7 +103,7 @@ func _run_audit() -> void:
 		if f2:
 			f2.store_string(JSON.stringify({"all_passed": blockers_2d.is_empty(), "checks": checks_2d, "blockers": blockers_2d}, "  ") + "\n")
 			f2.close()
-		print("[Paseo-Adversarial-Audit-2D] all_passed=%s | checks=%d/%d | blockers=%s -> %s" % [str(blockers_2d.is_empty()), checks_2d.size() - blockers_2d.size(), checks_2d.size(), str(blockers_2d), out_2d])
+		print("[Lina Siete-Adversarial-Audit-2D] all_passed=%s | checks=%d/%d | blockers=%s -> %s" % [str(blockers_2d.is_empty()), checks_2d.size() - blockers_2d.size(), checks_2d.size(), str(blockers_2d), out_2d])
 		quit(0 if blockers_2d.is_empty() else 1)
 		return
 	game._dev_jump_to_landmark("post_office")
@@ -556,7 +556,7 @@ func _run_audit() -> void:
 		int(telemetry["draw_calls"]),
 		float(telemetry["video_mem_mb"]),
 	]
-	print("[Paseo-Adversarial-Audit] all_passed=%s | checks=%d/%d | blockers=%s | fps=%.1f | %s -> %s" % [
+	print("[Lina Siete-Adversarial-Audit] all_passed=%s | checks=%d/%d | blockers=%s | fps=%.1f | %s -> %s" % [
 		str(report["all_passed"]),
 		checks.size() - blockers.size(),
 		checks.size(),

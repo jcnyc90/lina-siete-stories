@@ -1,9 +1,9 @@
 #!/opt/homebrew/bin/python3
 """
-Paseo Studio Local Folder Bridge (MCP Streamable HTTP Server)
+Lina Siete Studio Local Folder Bridge (MCP Streamable HTTP Server)
 -------------------------------------------------------------
 Zero-dependency Python 3 MCP server scoped strictly to:
-  /Users/computer/Desktop/Paseo Studio
+  /Users/computer/Desktop/Lina Siete Studio
 
 Designed to be exposed privately via Tailscale Funnel using a
 256-bit secret URL path (/mcp/<SECRET_TOKEN>) for ChatGPT custom
@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT_DIR = Path(
-    os.environ.get("PASEO_BRIDGE_ROOT", "/Users/computer/Desktop/Paseo Studio")
+    os.environ.get("PASEO_BRIDGE_ROOT", "/Users/computer/Desktop/Lina Siete Studio")
 ).resolve()
 HOST = os.environ.get("PASEO_BRIDGE_HOST", "127.0.0.1")
 PORT = int(os.environ.get("PASEO_BRIDGE_PORT", "18250"))
@@ -63,7 +63,7 @@ def resolve_safe_path(rel_path: str) -> Path:
     try:
         target.relative_to(ROOT_DIR)
     except ValueError as exc:
-        raise ValueError("Path escapes Paseo Studio root directory.") from exc
+        raise ValueError("Path escapes Lina Siete Studio root directory.") from exc
     return target
 
 
@@ -72,7 +72,7 @@ def check_writable(target: Path) -> None:
     for prefix in PROTECTED_PREFIXES:
         if rel == prefix or rel.startswith(prefix + "/"):
             raise PermissionError(
-                f"Write blocked: '{rel}' is a protected Paseo Studio path."
+                f"Write blocked: '{rel}' is a protected Lina Siete Studio path."
             )
 
 
@@ -195,13 +195,13 @@ def tool_replace_in_file(args: dict[str, Any]) -> str:
 TOOLS = [
     {
         "name": "list_dir",
-        "description": "List files and subfolders inside the Paseo Studio folder.",
+        "description": "List files and subfolders inside the Lina Siete Studio folder.",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "path": {
                     "type": "string",
-                    "description": "Relative path inside Paseo Studio (default '.').",
+                    "description": "Relative path inside Lina Siete Studio (default '.').",
                 }
             },
         },
@@ -209,11 +209,11 @@ TOOLS = [
     },
     {
         "name": "read_file",
-        "description": "Read a text file inside Paseo Studio with optional start_line and end_line.",
+        "description": "Read a text file inside Lina Siete Studio with optional start_line and end_line.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "path": {"type": "string", "description": "Relative file path inside Paseo Studio."},
+                "path": {"type": "string", "description": "Relative file path inside Lina Siete Studio."},
                 "start_line": {"type": "integer", "description": "1-based start line (optional)."},
                 "end_line": {"type": "integer", "description": "1-based end line (optional)."},
             },
@@ -223,7 +223,7 @@ TOOLS = [
     },
     {
         "name": "find_files",
-        "description": "Find files by filename glob pattern (e.g. '*.md', '*slice1*') inside Paseo Studio.",
+        "description": "Find files by filename glob pattern (e.g. '*.md', '*slice1*') inside Lina Siete Studio.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -235,7 +235,7 @@ TOOLS = [
     },
     {
         "name": "search_text",
-        "description": "Case-insensitive text search across files in Paseo Studio.",
+        "description": "Case-insensitive text search across files in Lina Siete Studio.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -248,11 +248,11 @@ TOOLS = [
     },
     {
         "name": "write_file",
-        "description": "Create or overwrite a non-protected text file inside Paseo Studio.",
+        "description": "Create or overwrite a non-protected text file inside Lina Siete Studio.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "path": {"type": "string", "description": "Relative file path inside Paseo Studio."},
+                "path": {"type": "string", "description": "Relative file path inside Lina Siete Studio."},
                 "content": {"type": "string", "description": "Full text content to write."},
             },
             "required": ["path", "content"],
@@ -261,11 +261,11 @@ TOOLS = [
     },
     {
         "name": "replace_in_file",
-        "description": "Replace an exact text snippet inside a non-protected file in Paseo Studio.",
+        "description": "Replace an exact text snippet inside a non-protected file in Lina Siete Studio.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "path": {"type": "string", "description": "Relative file path inside Paseo Studio."},
+                "path": {"type": "string", "description": "Relative file path inside Lina Siete Studio."},
                 "old_text": {"type": "string", "description": "Exact existing text to replace."},
                 "new_text": {"type": "string", "description": "Replacement text."},
             },
@@ -300,7 +300,7 @@ def handle_rpc(msg: dict[str, Any]) -> dict[str, Any] | None:
             "result": {
                 "protocolVersion": params.get("protocolVersion") or PROTOCOL_VERSION,
                 "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "paseo-studio-bridge", "version": "1.0.0"},
+                "serverInfo": {"name": "lina_siete-studio-bridge", "version": "1.0.0"},
             },
         }
 
@@ -351,7 +351,7 @@ class MCPHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
     def log_message(self, fmt: str, *args: Any) -> None:
-        sys.stderr.write(f"[paseo-bridge] {self.address_string()} {self.command} (redacted)\n")
+        sys.stderr.write(f"[lina_siete-bridge] {self.address_string()} {self.command} (redacted)\n")
 
     def _send_json(self, status: int, payload: Any) -> None:
         body = json.dumps(payload).encode("utf-8")
@@ -430,7 +430,7 @@ def main() -> None:
         print(f"ERROR: Root directory does not exist: {ROOT_DIR}", file=sys.stderr)
         sys.exit(1)
     server = ThreadingHTTPServer((HOST, PORT), MCPHandler)
-    print(f"Paseo Studio MCP Bridge listening on {HOST}:{PORT}", flush=True)
+    print(f"Lina Siete Studio MCP Bridge listening on {HOST}:{PORT}", flush=True)
     print(f"Root folder: {ROOT_DIR}", flush=True)
     print(f"Protected paths (read-only): {', '.join(PROTECTED_PREFIXES)}", flush=True)
     try:

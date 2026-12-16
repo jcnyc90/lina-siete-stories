@@ -8,7 +8,7 @@ OpenAI's Persistent Mode is a Codex setting for GPT-6.3 Astra. It gives one requ
 
 Antigravity uses different controls. Its `/schedule` command starts a timer or polling loop in the current conversation. Its `/automation` command creates recurring work that can run when the conversation is closed. Google's [Antigravity guide](https://codelabs.developers.google.com/getting-started-google-antigravity) explains the difference.
 
-## How it fits Paseo
+## How it fits Lina Siete
 
 Use Persistent Mode for one hard task with a clear end, such as reconciling one corridor's sources, recording the evidence, checking area coverage, and handing off. Give it the same project folder, one writer, a finish condition, and the current stop rules. Do not use it to keep searching after the required evidence is absent. DWB24 is an example: no same-place measured-ground/Track-A-pixel pair appeared, so the correct finish was to record the gap and stop.
 

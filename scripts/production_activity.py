@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Emit truthful, short-lived signals for the local Paseo production floor.
+"""Emit truthful, short-lived signals for the local Lina Siete production floor.
 
 This is transient telemetry in the user's temp directory, not a project log or
 an approval record. The board stops animating after three minutes without a
@@ -21,7 +21,7 @@ from typing import Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 KEY = hashlib.sha256(str(ROOT).encode()).hexdigest()[:12]
-ACTIVITY_FILE = Path(os.environ.get("PASEO_ACTIVITY_FILE") or f"/private/tmp/paseo-production-{KEY}.json")
+ACTIVITY_FILE = Path(os.environ.get("PASEO_ACTIVITY_FILE") or f"/private/tmp/lina_siete-production-{KEY}.json")
 LOCK_FILE = ACTIVITY_FILE.with_suffix(".lock")
 STEPS = ("research", "build", "verify", "package", "review")
 STALE_SECONDS = 180
@@ -65,7 +65,7 @@ def public_activity(value: Optional[dict] = None) -> dict:
 def save_activity(value: dict) -> None:
     ACTIVITY_FILE.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(value, ensure_ascii=False, indent=2) + "\n"
-    fd, name = tempfile.mkstemp(prefix="paseo-activity-", suffix=".tmp", dir=ACTIVITY_FILE.parent)
+    fd, name = tempfile.mkstemp(prefix="lina_siete-activity-", suffix=".tmp", dir=ACTIVITY_FILE.parent)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as stream:
             stream.write(payload)

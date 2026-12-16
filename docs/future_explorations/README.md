@@ -1,4 +1,4 @@
-# Paseo Park Chronicles — Future Explorations & Cut-Room Archive
+# Lina Siete Stories — Future Explorations & Cut-Room Archive
 
 A structured archive of creative directions, art experiments, and architectural ideas that were intentionally shelved during V1 production to protect shipping momentum—preserved here for post-launch exploration, remasters, and the final project retrospective report.
 

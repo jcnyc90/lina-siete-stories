@@ -1,4 +1,4 @@
-# Paseo Studio — architecture ownership and change gate
+# Lina Siete Studio — architecture ownership and change gate
 
 For map and environment production, the role contracts and end-to-end gates in [WORLD_BUILDING_SYSTEM.md](WORLD_BUILDING_SYSTEM.md) are canonical. They expand these owners without changing Josh’s approval authority or the single-writer rule.
 

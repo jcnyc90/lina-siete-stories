@@ -1,6 +1,6 @@
 # Foundation check — geography, proportions, and camera
 
-December 11, 2026. Active project: `/Users/computer/Desktop/Paseo Studio`.
+December 11, 2026. Active project: `/Users/computer/Desktop/Lina Siete Studio`.
 
 **Verdict: FOUNDATION FAIL for the claim that the current candidate is a proportionally consistent digital twin.** This check diagnoses the existing foundation; it does not approve a camera, rewrite Work Order 3, promote art, or change the playable game.
 

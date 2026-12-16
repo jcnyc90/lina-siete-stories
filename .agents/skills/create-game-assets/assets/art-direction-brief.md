@@ -1,8 +1,8 @@
-# Art direction brief — Paseo Park Chronicles (Slice 1, Track A)
+# Art direction brief — Lina Siete Stories (Slice 1, Track A)
 
 ## Game frame
 
-- Player fantasy: Play as **Jusselia** alongside **Spencer** (doodle puppy) in *Paseo Park Chronicles*, a grounded, satirical civic-law RPG set in Jackson Heights, Queens.
+- Player fantasy: Play as **Jusselia** alongside **Spencer** (doodle puppy) in *Lina Siete Stories*, a grounded, satirical civic-law RPG set in Jackson Heights, Queens.
 - Core verbs: Walk and explore 37th Ave (`77-02` to `79-28`), inspect civic landmarks and murals, enter interiors (`78-02` US Post Office lobby), toggle wardrobe (`Tab` / `F2`), and investigate neighborhood legal/civic cases.
 - Engine and renderer: Godot `4.7.2` (`canvas_items` stretch mode, `keep` aspect, `Linear` world texture filter, `TEXTURE_FILTER_NEAREST` for pixel actors).
 - Target platforms: macOS (Apple M4, 16 GB RAM primary target; `60.00` FPS target).
@@ -42,5 +42,5 @@
 
 - Approved seed/reference paths: `proofs/slice1/mother3_oblique_style_slice/street_source.png` (`1672 × 941`, Director Josh's #1 plate) and `data_reference/style_targets/street_ethos_target.png`.
 - Required do/don't examples: Do anchor `1:1` to `street_source.png` + dated `data_reference/photos/` and pass `proofs/slice1/earthbound_3q_block/eb_material_parity_4x.png` (`4×` zoom), `scripts/art_lint.py`, and `unittest`; don't mix painterly plates, *Cozy Grove* shaders, or raw SDXL outputs.
-- Native-scale gameplay capture: `game/Play_Paseo.command --bench-dg02` (`1280 × 720` Track A walk).
+- Native-scale gameplay capture: `game/Play_Lina Siete.command --bench-dg02` (`1280 × 720` Track A walk).
 - Approval owner/date: Director Josh (`0 of 8` slices formally approved in `state/studio-state.json`; `DG-01` closed `2026-12-03`, `DG-02` measured `2026-12-06` and awaiting Director signoff).

@@ -1,6 +1,6 @@
 # Scope 1 implementation and verification — December 12, 2026
 
-**Status: implemented, builder checks PASS; fresh independent review REQUIRED.** This is the bounded source/identity/metric-world repair, not acceptance of a digital twin, camera, artwork or slice. Active root: `/Users/computer/Desktop/Paseo Studio`. Original authorization: Josh's “Auth scope 1 and 79th and 37” in Gemini “Foundation and Work Order Review” (`c_8ea4280bf8d7af5f`), directly inspected before implementation. No subagents were launched.
+**Status: implemented, builder checks PASS; fresh independent review REQUIRED.** This is the bounded source/identity/metric-world repair, not acceptance of a digital twin, camera, artwork or slice. Active root: `/Users/computer/Desktop/Lina Siete Studio`. Original authorization: Josh's “Auth scope 1 and 79th and 37” in Gemini “Foundation and Work Order Review” (`c_8ea4280bf8d7af5f`), directly inspected before implementation. No subagents were launched.
 
 ## Tree identity and protected state
 
@@ -42,11 +42,11 @@ Preflight / baton:
 
 ```text
 GIT_OPTIONAL_LOCKS=0 PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3 scripts/writer_lock.py status
-CLEAR: /Users/computer/Desktop/Paseo Studio/state/active_writer.lock is not held.
+CLEAR: /Users/computer/Desktop/Lina Siete Studio/state/active_writer.lock is not held.
 exit_code=0
 
 PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3 scripts/writer_lock.py acquire --writer codex --task scope1-source-metric-repairs-and-provenance
-ACQUIRED: /Users/computer/Desktop/Paseo Studio/state/active_writer.lock (writer_id=codex, pid=58352)
+ACQUIRED: /Users/computer/Desktop/Lina Siete Studio/state/active_writer.lock (writer_id=codex, pid=58352)
 exit_code=0
 ```
 

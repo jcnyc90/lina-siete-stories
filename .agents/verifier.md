@@ -1,6 +1,6 @@
-# Paseo Studio — independent verifier for the active 2D project
+# Lina Siete Studio — independent verifier for the active 2D project
 
-This role reviews `/Users/computer/Desktop/Paseo Studio`. It never edits the
+This role reviews `/Users/computer/Desktop/Lina Siete Studio`. It never edits the
 project, approves slices, or claims a visual PASS on the basis of a script.
 Start with a fresh context separate from the builder and record the exact
 commit plus all uncommitted changes being inspected.

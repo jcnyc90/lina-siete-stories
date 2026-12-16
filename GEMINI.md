@@ -1,6 +1,6 @@
-# Paseo Park Chronicles — Core Agent Rules (`AGENTS.md` / `GEMINI.md`)
+# Lina Siete Stories — Core Agent Rules (`AGENTS.md` / `GEMINI.md`)
 
-**Authoritative Root:** `"/Users/computer/Desktop/Paseo Studio"` · **Approvals:** Director Josh only (`0 of 8` in `state/studio-state.json`; `DG-03` Clinic Review stays `PENDING`).
+**Authoritative Root:** `"/Users/computer/Desktop/Lina Siete Studio"` · **Approvals:** Director Josh only (`0 of 8` in `state/studio-state.json`; `DG-03` Clinic Review stays `PENDING`).
 **Current Status & Logs:** Read `docs/AUDIT_STATUS.md`, `studio_data/relay_handoff.json` (`next_action`), `docs/WORLD_BUILDING_SYSTEM.md`, and `docs/DIRECTOR_COLLABORATION_LOG.md` before substantive work. Situational guides (Colab, quota failover, Wi-Fi board, interior rules, decision cards) live in `docs/AGENT_OPERATIONS_REFERENCE.md`.
 
 ## 1. Hard 5-Check Stop Gate (Before Any Street Art or Godot Build)
@@ -11,7 +11,7 @@
 5. **Zero-Shortcut Gate:** Never skip a required architectural or layer step just to show a fast Godot result. If a build needs modular work first, stop and say so.
 
 ## 2. What We Are Building
-- **Game:** *Paseo Park Chronicles*, a 2.5D oblique civic-law RPG in **Godot 4.7.2** (`game/`) set in Jackson Heights, Queens, starring **Jusselia** and **Spencer**. Tone (`DJ-022`): *Grounded Queens + EarthBound / Mother 3 Quirky Edge* (never "cozy").
+- **Game:** *Lina Siete Stories*, a 2.5D oblique civic-law RPG in **Godot 4.7.2** (`game/`) set in Jackson Heights, Queens, starring **Jusselia** and **Spencer**. Tone (`DJ-022`): *Grounded Queens + EarthBound / Mother 3 Quirky Edge* (never "cozy").
 - **Target (`DJ-032` Track A):** `1280 × 720` HD oblique with locked `2×` nearest-neighbor Mother 3 Jusselia (`64 × 106` px; `V3` chili-red dress default, `V1` Lavender Nuptse + Beats Solo 4 via `Tab`/`F2`). Anchored to `proofs/slice1/mother3_oblique_style_slice/street_source.png`, `docs/VISUAL_STYLE_ETHOS.md`, and `studio_data/eb_materials.json` (`8 px` single / `16 px` 2-course brick, warm plum/espresso outlines, golden-hour warmth).
 - **Art Pipeline (`DJ-033`):** Use style-matched image generation anchored to approved plates and dated photos (`data_reference/photos/`). **Never** use code-drawn Python/Pillow buildings or visible street props, raw/base SDXL, `.polygon()` (zero exceptions), or unannotated `.ellipse()`.
 - **Representative Reviews:** Never ask Josh to judge camera, scale, or street feel from unfinished placeholders, and never ask him to review code, JSON, hashes, or test logs. Speak to Josh in short, plain English sentences.
@@ -20,8 +20,8 @@
 - **4 Strictly Read-Only Archives (zero writes, zero Git locks):**
   1. `"/Users/computer/Desktop/Game inspiration/Jackson_Heights_3D_Studio"`
   2. `"/Users/computer/Desktop/Game inspiration/Neighborhood Prototype (nbp)"`
-  3. `"/Users/computer/Desktop/Paseo AI Studio "` *(trailing space)*
-  4. `"/Users/computer/Documents/Codex/2026-12-02/jackson-heights-3d-studio/outputs/Paseo Studio"`
+  3. `"/Users/computer/Desktop/Lina Siete AI Studio "` *(trailing space)*
+  4. `"/Users/computer/Documents/Codex/2026-12-02/jackson-heights-3d-studio/outputs/Lina Siete Studio"`
 - **Protected State:** Never alter `game/`, canonical `data_reference/` (`419` areas, `12,502` footprints, `1,349` observations), `state/studio-state.json`, or approved source plates without explicit Director authorization. Zero paid APIs/billing; zero heavy local AI weights on the 16 GB M4 Mac.
 
 ## 4. Lock, Spec & Automated Verification

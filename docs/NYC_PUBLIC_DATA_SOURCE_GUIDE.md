@@ -1,4 +1,4 @@
-# NYC public data guide for Paseo Studio
+# NYC public data guide for Lina Siete Studio
 
 This is a practical source list for building a believable Jackson Heights neighborhood block and keeping storefront names and dates grounded. The City publishes many useful datasets, but no single one lists every occupant, the exact words painted on a storefront sign, the exact retail bay, and when each occupant was there. Use city records to build the broad roster; check dated photos only where records cannot answer the visible-sign or bay question.
 
@@ -49,7 +49,7 @@ For schools, libraries, public safety buildings, community facilities, and comme
 
 ## How we will build the roster
 
-**Exploratory lead from Josh, 2026-12-12:** His screenshot points to [userisaziz/google-maps-leads-scraper](https://github.com/userisaziz/google-maps-leads-scraper), a local tool whose author says it scans Google Maps by area and exports business listings to CSV. It has not been installed or run for Paseo, and its coverage claims have not been independently checked. If the roster is revisited, its output could supply candidate current business names and addresses for comparison with city records. A Maps listing alone cannot establish 2026 occupancy, exact storefront bay, or visible sign wording; keep dated city records and storefront photos as the deciding evidence. Contact-email extraction is not needed for this research.
+**Exploratory lead from Josh, 2026-12-12:** His screenshot points to [userisaziz/google-maps-leads-scraper](https://github.com/userisaziz/google-maps-leads-scraper), a local tool whose author says it scans Google Maps by area and exports business listings to CSV. It has not been installed or run for Lina Siete, and its coverage claims have not been independently checked. If the roster is revisited, its output could supply candidate current business names and addresses for comparison with city records. A Maps listing alone cannot establish 2026 occupancy, exact storefront bay, or visible sign wording; keep dated city records and storefront photos as the deciding evidence. Contact-email extraction is not needed for this research.
 
 1. Start from the modeled street frontage and building addresses, using building footprints and parcel/address references to organize the block.
 2. Build candidate business names and date ranges from DOHMH, DCWP, and any applicable agency license/permit records. Preserve each source’s actual dates and name spelling.

@@ -13,6 +13,6 @@
 - **Note:** Universal LPC plugin remains **UNINSTALLED** in `game/addons/` per `DG-04`; this baseline asset was authored cleanly for Slice 1 Visual Gate #1 comparison only.
 
 ## Candidate B: Native-Grid Custom Redraw (`body_base_sheet.png`, `outfit_v1_crewneck_sheet.png`, `outfit_v3_red_dress_sheet.png`, `acc_v1_osprey_pack_sheet.png`)
-- **Author:** Paseo Studio (Slice 1 original pixel-art redraw on `32x48` grid, *Stardew Valley* proportions + *Mother 3* bold dark outlines).
+- **Author:** Lina Siete Studio (Slice 1 original pixel-art redraw on `32x48` grid, *Stardew Valley* proportions + *Mother 3* bold dark outlines).
 - **Reference Ground Truth:** `data_reference/characters/05_target_character_v1_backpack.JPG` (`V1`) and `data_reference/characters/07_target_character_v3_red_dress.JPG` (`V3`).
-- **License Terms:** Original Paseo Studio project asset (no third-party GPL/CC-BY-SA copyleft dependency).
+- **License Terms:** Original Lina Siete Studio project asset (no third-party GPL/CC-BY-SA copyleft dependency).

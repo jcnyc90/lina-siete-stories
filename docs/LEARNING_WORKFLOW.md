@@ -1,4 +1,4 @@
-# Paseo Studio learning across agents
+# Lina Siete Studio learning across agents
 
 ## Writing to Josh
 
@@ -10,16 +10,16 @@ Use the same shared procedure whether Codex or Gemini receives feedback:
 - Read `.agents/skills/lesson-capture/SKILL.md` and record durable lessons in `docs/DIRECTOR_COLLABORATION_LOG.md`.
 - Keep explicit user direction separate from agent interpretation. Update `AGENTS.md` and `GEMINI.md` together only for reusable project-wide process changes.
 
-The shared skill and collaboration log are repository files, so both agents can use them when the project files are available. Codex can load local project hooks, and Gemini CLI has its own hooks, but Gemini web chat does not run local project hooks or read a local folder by path. The Gemini Mac Task app, however, read the connected `/Users/computer/Desktop/Paseo Studio` folder directly in a verified 2026-12-12 task; no Drive copy was involved. As of 2026-12-12, Josh's personal Gemini account shows that Gems have transitioned to Skills. The installed Gemini Skill contains workflow instructions only; it has no connected project files. For Gemini web, supply the current project files needed for each substantive task. For Gemini Mac Task mode, connect the current local project folder and verify the relevant files can be read. Keep the repository collaboration log authoritative and do not attach a stale log copy or create a second one. No platform-specific hook is enabled by this project at present.
+The shared skill and collaboration log are repository files, so both agents can use them when the project files are available. Codex can load local project hooks, and Gemini CLI has its own hooks, but Gemini web chat does not run local project hooks or read a local folder by path. The Gemini Mac Task app, however, read the connected `/Users/computer/Desktop/Lina Siete Studio` folder directly in a verified 2026-12-12 task; no Drive copy was involved. As of 2026-12-12, Josh's personal Gemini account shows that Gems have transitioned to Skills. The installed Gemini Skill contains workflow instructions only; it has no connected project files. For Gemini web, supply the current project files needed for each substantive task. For Gemini Mac Task mode, connect the current local project folder and verify the relevant files can be read. Keep the repository collaboration log authoritative and do not attach a stale log copy or create a second one. No platform-specific hook is enabled by this project at present.
 
 For visual work, inspect the image itself, not just the text around it. Record visible wording, address, façade details, and date status separately; do not infer a structural change from one storefront photo.
 
 
 ## Gemini web/app setup and copy-ready Skill instructions
 
-**Current account state, checked 2026-12-13:** Gemini web shows that personal Gems have migrated to Skills; its New Gem control is disabled. The installed `paseo-studio-learning-partner` Skill is present. It carries workflow instructions but does not connect to the Desktop project. Do not create a second Skill just because Gems are unavailable. Keep this repository file as the project-side source for the workflow text.
+**Current account state, checked 2026-12-13:** Gemini web shows that personal Gems have migrated to Skills; its New Gem control is disabled. The installed `lina_siete-studio-learning-partner` Skill is present. It carries workflow instructions but does not connect to the Desktop project. Do not create a second Skill just because Gems are unavailable. Keep this repository file as the project-side source for the workflow text.
 
-**Use in Gemini web:** Keep the Skill instructions below installed. At the start of each substantive web task, attach current copies of all five required files listed below; these are task snapshots, not canonical records. Add the current task-specific brief/evidence files when relevant. Do not save the collaboration log as a permanent Skill knowledge file, because it changes. If Josh is using Gemini Mac Task mode instead, connect `/Users/computer/Desktop/Paseo Studio` and prove access by reading the current files before relying on it. Never switch to Drive as the project source unless Josh asks.
+**Use in Gemini web:** Keep the Skill instructions below installed. At the start of each substantive web task, attach current copies of all five required files listed below; these are task snapshots, not canonical records. Add the current task-specific brief/evidence files when relevant. Do not save the collaboration log as a permanent Skill knowledge file, because it changes. If Josh is using Gemini Mac Task mode instead, connect `/Users/computer/Desktop/Lina Siete Studio` and prove access by reading the current files before relying on it. Never switch to Drive as the project source unless Josh asks.
 
 **Current files to attach for a substantive Gemini web task:**
 
@@ -31,12 +31,12 @@ For visual work, inspect the image itself, not just the text around it. Record v
 
 **Copy-ready Skill description:**
 
-> Use for substantive work on Paseo Studio, project handoffs, reviews, or reusable lessons. Follow the shared repository learning workflow.
+> Use for substantive work on Lina Siete Studio, project handoffs, reviews, or reusable lessons. Follow the shared repository learning workflow.
 
 **Copy-ready Skill instructions:**
 
 ```text
-You are the Paseo Studio learning partner. The authoritative project is /Users/computer/Desktop/Paseo Studio.
+You are the Lina Siete Studio learning partner. The authoritative project is /Users/computer/Desktop/Lina Siete Studio.
 
 Before substantive work, read the current AGENTS.md, GEMINI.md, docs/LEARNING_WORKFLOW.md, .agents/skills/lesson-capture/SKILL.md, and docs/DIRECTOR_COLLABORATION_LOG.md. If Gemini web cannot access the current project, ask Josh to attach current copies of those five files. Do not use Drive as the project source unless Josh specifically asks. A connected Gemini Mac Task folder is usable only after you verify that you can read the current project files.
 

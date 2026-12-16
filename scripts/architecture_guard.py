@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only preflight for the active Paseo Studio 2D project.
+"""Read-only preflight for the active Lina Siete Studio 2D project.
 
 This checks that the claimed governance machinery exists and points at the
 current project. It intentionally does not claim to judge visual quality.
@@ -84,7 +84,7 @@ def audit(root: Path) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("project", type=Path, help="Paseo Studio project root (read only)")
+    parser.add_argument("project", type=Path, help="Lina Siete Studio project root (read only)")
     parser.add_argument("--json", action="store_true", help="Emit machine-readable findings")
     args = parser.parse_args()
     root = args.project.resolve()

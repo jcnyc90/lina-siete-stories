@@ -1,6 +1,6 @@
-# Paseo Studio
+# Lina Siete Studio
 
-Double-click **Paseo Studio.app** on this Mac. Keep the app in this folder with its sibling files. **Open Paseo Studio.command** opens the same workspace in a browser. The app and browser share the same state. The app uses the installed Python 3 (3.9+), the native macOS WebKit view and a private loopback server. It needs no account, installation service or internet connection.
+Double-click **Lina Siete Studio.app** on this Mac. Keep the app in this folder with its sibling files. **Open Lina Siete Studio.command** opens the same workspace in a browser. The app and browser share the same state. The app uses the installed Python 3 (3.9+), the native macOS WebKit view and a private loopback server. It needs no account, installation service or internet connection.
 
 The active plan is in docs/2.5D-plan.pdf. The game is a Godot 4 2D RPG with a fixed oblique drawing angle.
 
@@ -17,4 +17,4 @@ Run from this folder:
     python3 -m unittest discover -s tests -v
     python3 tools/station.py --open
 
-For the Mac shell, build tools/MacApp.swift with swiftc, place the executable at Paseo Studio.app/Contents/MacOS/PaseoStudio, then ad-hoc sign the local app with codesign. The shell and browser launcher use this folder as their project root. The source repo excludes runtime caches, mutable state and the large separate recovery bundle.
+For the Mac shell, build tools/MacApp.swift with swiftc, place the executable at Lina Siete Studio.app/Contents/MacOS/Lina SieteStudio, then ad-hoc sign the local app with codesign. The shell and browser launcher use this folder as their project root. The source repo excludes runtime caches, mutable state and the large separate recovery bundle.

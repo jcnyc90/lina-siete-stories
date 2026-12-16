@@ -1,5 +1,5 @@
 extends Node
-## Centralized AudioManager autoload stub for Paseo Park Chronicles.
+## Centralized AudioManager autoload stub for Lina Siete Stories.
 ## Provides named SFX/BGM hooks (`play_step`, `play_blip`, `play_door`, `play_bgm`)
 ## and volume state ready for Slice 2–8 sound drops without rewriting scene scripts.
 
