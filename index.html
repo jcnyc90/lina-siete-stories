@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Lina Siete Stories — 37th Ave</title>
+  <style>
+    :root {
+      --bg: #17131d;
+      --ink: #392e40;
+      --cream: #fff7e8;
+      --gold: #f4c15d;
+      --rose: #ffc2d1;
+      --panel: rgba(25, 20, 34, 0.92);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: var(--bg); color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden; touch-action: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    #stage-wrap {
+      position: relative;
+      width: 100vw;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      max-height: 78vh;
+      background: #231c2c;
+      border: 2px solid #4c3e59;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+    }
+    canvas {
+      width: 100%; height: 100%; display: block;
+      image-rendering: pixelated; image-rendering: crisp-edges;
+    }
+    #hud {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      pointer-events: none; gap: 8px;
+    }
+    .pill {
+      background: var(--panel);
+      border: 1.5px solid rgba(255, 247, 232, 0.25);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.3px;
+      color: var(--cream);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    }
+    .pill span { color: var(--gold); }
+    #prompt-chip {
+      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: var(--panel); border: 2px solid var(--gold);
+      color: var(--cream); padding: 7px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; display: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+      pointer-events: none; white-space: nowrap;
+    }
+    #dialogue {
+      position: absolute; left: 14px; right: 14px; bottom: 14px;
+      background: var(--panel);
+      border: 2.5px solid var(--cream);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: none; gap: 12px; align-items: center;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.65);
+      cursor: pointer;
+    }
+    #dialogue img {
+      width: 64px; height: 64px; border-radius: 8px;
+      border: 2px solid var(--rose); object-fit: cover;
+      image-rendering: pixelated; flex-shrink: 0; background: #2c2336;
+    }
+    #dialogue-body { flex: 1; min-width: 0; }
+    #dialogue-speaker {
+      font-size: 12px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.8px; color: var(--rose); margin-bottom: 4px;
+    }
+    #dialogue-text { font-size: 14px; line-height: 1.4; color: var(--cream); }
+    #dialogue-hint { font-size: 11px; color: var(--gold); margin-top: 6px; text-align: right; }
+    #mural-modal {
+      position: absolute; inset: 0;
+      background: rgba(15, 11, 20, 0.88);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 16px; gap: 10px; z-index: 5;
+    }
+    #mural-modal img {
+      max-width: 92%; max-height: 68%;
+      border: 3px solid var(--gold); border-radius: 8px;
+      image-rendering: pixelated; box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+    #mural-modal .caption {
+      max-width: 560px; text-align: center; font-size: 13px; line-height: 1.4; color: var(--cream);
+    }
+    #mural-close {
+      background: var(--gold); color: #1b1424; border: none;
+      border-radius: 999px; padding: 8px 18px; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    #controls {
+      width: 100vw; max-width: 1280px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 18px; gap: 12px;
+    }
+    .dpad {
+      display: grid; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(2, 46px);
+      gap: 6px;
+    }
+    .btn {
+      background: #2b2236; color: var(--cream);
+      border: 1.5px solid #5a496a; border-radius: 10px;
+      font-size: 18px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; touch-action: none;
+    }
+    .btn:active, .btn.active { background: #4a3a5c; border-color: var(--gold); }
+    .btn-action {
+      padding: 0 22px; height: 54px; border-radius: 999px;
+      background: var(--gold); color: #1b1424; border: 2px solid #ffe4a3;
+      font-size: 15px; font-weight: 800; letter-spacing: 0.3px;
+    }
+    .btn-action:active { transform: scale(0.97); }
+    #desktop-hint { font-size: 12px; color: #b9adc8; text-align: center; }
+    @media (max-width: 640px) {
+      #desktop-hint { display: none; }
+      #stage-wrap { border-radius: 0; border-left: none; border-right: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stage-wrap">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div id="hud">
+      <div class="pill"><span>LINA SIETE STORIES</span> · <b id="loc-name">37th Ave &amp; 78th St</b></div>
+      <div class="pill" id="status-pill">Cloud V1</div>
+    </div>
+    <div id="prompt-chip">Press E / Tap Interact</div>
+    <div id="dialogue">
+      <img id="dialogue-portrait" src="game/assets/portraits/jusselia_v3_portrait.png" alt="Jusselia" />
+      <div id="dialogue-body">
+        <div id="dialogue-speaker">Jusselia</div>
+        <div id="dialogue-text"></div>
+        <div id="dialogue-hint">Tap or press Space / E to continue ▸</div>
+      </div>
+    </div>
+    <div id="mural-modal">
+      <img src="game/assets/slice1_path2/mural_1940_inspect.png" alt="1940 Post Office Mural" />
+      <div class="caption"><b>1940 Jackson Heights Post Office Mural</b> — Painted for the neighborhood's 78-02 37th Ave branch. A quiet clue to how this block grew together.</div>
+      <button id="mural-close">Back to Lobby</button>
+    </div>
+  </div>
+
+  <div id="controls">
+    <div class="dpad">
+      <div></div>
+      <button class="btn" data-key="ArrowUp" aria-label="Up">▲</button>
+      <div></div>
+      <button class="btn" data-key="ArrowLeft" aria-label="Left">◀</button>
+      <button class="btn" data-key="ArrowDown" aria-label="Down">▼</button>
+      <button class="btn" data-key="ArrowRight" aria-label="Right">▶</button>
+    </div>
+    <div id="desktop-hint">Move: Arrow Keys / WASD · Interact: E or Space</div>
+    <button class="btn btn-action" id="interact-btn">Interact</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+
+    const locName = document.getElementById('loc-name');
+    const promptChip = document.getElementById('prompt-chip');
+    const dialogueEl = document.getElementById('dialogue');
+    const dialogueSpeaker = document.getElementById('dialogue-speaker');
+    const dialogueText = document.getElementById('dialogue-text');
+    const muralModal = document.getElementById('mural-modal');
+    const muralClose = document.getElementById('mural-close');
+
+    function loadImg(src) {
+      const img = new Image();
+      img.ready = false;
+      img.onload = () => { img.ready = true; };
+      img.src = src;
+      return img;
+    }
+
+    const assets = {
+      street: loadImg('game/assets/slice1_path2/street_block_3840x720.png'),
+      lobby: loadImg('game/assets/slice1_path2/post_office_lobby_1280x720.png'),
+      mailbox: loadImg('game/assets/slice1_path2/fg_mailbox.png'),
+      walk: loadImg('game/assets/slice1_path2/walk_atlas.png'),
+      shadow: loadImg('game/assets/slice1_path2/shadow.png')
+    };
+
+    const scenes = {
+      street: {
+        label: '37th Ave & 78th St',
+        width: 3840,
+        height: 720,
+        minY: 515,
+        maxY: 655,
+        hotspots: [
+          {
+            id: 'po_door', x: 1890, y: 530, r: 110,
+            label: 'Enter 78-02 Post Office',
+            action: () => switchScene('lobby', 640, 625)
+          },
+          {
+            id: 'mailbox', x: 1580, y: 585, r: 85,
+            label: 'Inspect USPS Mailbox',
+            action: () => showDialogue([
+              { speaker: 'Jusselia', text: 'Blue collection box right outside 78-02 37th Ave. Last pickup is 5:00 PM.' },
+              { speaker: 'Jusselia', text: 'If that letter really went out from this block, the lobby clerk inside might remember.' }
+            ])
+          }
+        ]
+      },
+      lobby: {
+        label: '78-02 Post Office Lobby',
+        width: 1280,
+        height: 720,
+        minY: 465,
+        maxY: 655,
+        hotspots: [
+          {
+            id: 'mural', x: 640, y: 485, r: 120,
+            label: 'Inspect 1940 Mural',
+            action: () => {
+              muralModal.style.display = 'flex';
+            }
+          },
+          {
+            id: 'exit_door', x: 640, y: 650, r: 95,
+            label: 'Exit to 37th Ave',
+            action: () => switchScene('street', 1890, 560)
+          }
+        ]
+      }
+    };
+
+    let currentScene = 'street';
+    const player = { x: 1720, y: 575, speed: 320, dir: 1, moving: false, step: 0 };
+    const keys = {};
+    let dialogueQueue = [];
+
+    function switchScene(name, x, y) {
+      currentScene = name;
+      player.x = x;
+      player.y = y;
+      locName.textContent = scenes[name].label;
+    }
+
+    function showDialogue(lines) {
+      dialogueQueue = lines.slice();
+      advanceDialogue();
+    }
+
+    function advanceDialogue() {
+      if (dialogueQueue.length === 0) {
+        dialogueEl.style.display = 'none';
+        return;
+      }
+      const next = dialogueQueue.shift();
+      dialogueSpeaker.textContent = next.speaker;
+      dialogueText.textContent = next.text;
+      dialogueEl.style.display = 'flex';
+    }
+
+    function nearestHotspot() {
+      const list = scenes[currentScene].hotspots;
+      let best = null, bestD = Infinity;
+      for (const h of list) {
+        const d = Math.hypot(player.x - h.x, player.y - h.y);
+        if (d < h.r && d < bestD) { best = h; bestD = d; }
+      }
+      return best;
+    }
+
+    function handleInteract() {
+      if (muralModal.style.display === 'flex') {
+        muralModal.style.display = 'none';
+        return;
+      }
+      if (dialogueEl.style.display === 'flex') {
+        advanceDialogue();
+        return;
+      }
+      const spot = nearestHotspot();
+      if (spot) spot.action();
+    }
+
+    dialogueEl.addEventListener('click', advanceDialogue);
+    muralClose.addEventListener('click', () => { muralModal.style.display = 'none'; });
+    document.getElementById('interact-btn').addEventListener('click', handleInteract);
+
+    window.addEventListener('keydown', (e) => {
+      keys[e.key] = true;
+      if (e.key === 'e' || e.key === 'E' || e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        handleInteract();
+      }
+    });
+    window.addEventListener('keyup', (e) => { keys[e.key] = false; });
+
+    document.querySelectorAll('.dpad .btn').forEach((btn) => {
+      const k = btn.dataset.key;
+      const down = (e) => { e.preventDefault(); keys[k] = true; btn.classList.add('active'); };
+      const up = (e) => { e.preventDefault(); keys[k] = false; btn.classList.remove('active'); };
+      btn.addEventListener('pointerdown', down);
+      btn.addEventListener('pointerup', up);
+      btn.addEventListener('pointerleave', up);
+      btn.addEventListener('pointercancel', up);
+    });
+
+    function update(dt) {
+      if (dialogueEl.style.display === 'flex' || muralModal.style.display === 'flex') {
+        player.moving = false;
+        promptChip.style.display = 'none';
+        return;
+      }
+      let dx = 0, dy = 0;
+      if (keys.ArrowLeft || keys.a || keys.A) dx -= 1;
+      if (keys.ArrowRight || keys.d || keys.D) dx += 1;
+      if (keys.ArrowUp || keys.w || keys.W) dy -= 1;
+      if (keys.ArrowDown || keys.s || keys.S) dy += 1;
+
+      if (dx !== 0 || dy !== 0) {
+        const len = Math.hypot(dx, dy);
+        dx /= len; dy /= len;
+        if (dx !== 0) player.dir = dx < 0 ? -1 : 1;
+        const sc = scenes[currentScene];
+        player.x = Math.max(70, Math.min(sc.width - 70, player.x + dx * player.speed * dt));
+        player.y = Math.max(sc.minY, Math.min(sc.maxY, player.y + dy * player.speed * 0.65 * dt));
+        player.moving = true;
+        player.step += dt * 8;
+      } else {
+        player.moving = false;
+        player.step = 0;
+      }
+
+      const spot = nearestHotspot();
+      if (spot) {
+        promptChip.textContent = spot.label + ' (E / Interact)';
+        promptChip.style.display = 'block';
+      } else {
+        promptChip.style.display = 'none';
+      }
+    }
+
+    function drawPlayer(camX) {
+      const sx = Math.round(player.x - camX);
+      const sy = Math.round(player.y);
+      const bob = player.moving ? Math.abs(Math.sin(player.step)) * 4 : 0;
+
+      if (assets.shadow.ready) {
+        ctx.drawImage(assets.shadow, sx - 28, sy - 10, 56, 20);
+      } else {
+        ctx.fillStyle = 'rgba(30,22,42,0.45)';
+        ctx.beginPath(); ctx.ellipse(sx, sy, 22, 8, 0, 0, Math.PI * 2); ctx.fill();
+      }
+
+      if (assets.walk.ready) {
+        const w = assets.walk.naturalWidth;
+        const h = assets.walk.naturalHeight;
+        const cols = Math.max(1, Math.round(w / Math.max(1, h)));
+        const fw = w / cols;
+        const fh = h;
+        const frame = player.moving ? Math.floor(player.step) % cols : 0;
+        const drawH = 112;
+        const drawW = Math.round(drawH * (fw / fh));
+
+        ctx.save();
+        ctx.translate(sx, sy - bob);
+        if (player.dir < 0) ctx.scale(-1, 1);
+        ctx.drawImage(assets.walk, frame * fw, 0, fw, fh, -drawW / 2, -drawH + 6, drawW, drawH);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = '#c83e4d';
+        ctx.fillRect(sx - 16, sy - 76 - bob, 32, 76);
+      }
+    }
+
+    function render() {
+      const sc = scenes[currentScene];
+      const camX = Math.max(0, Math.min(sc.width - 1280, player.x - 640));
+
+      ctx.fillStyle = '#231c2c';
+      ctx.fillRect(0, 0, 1280, 720);
+
+      const bg = currentScene === 'street' ? assets.street : assets.lobby;
+      if (bg.ready) {
+        ctx.drawImage(bg, camX, 0, 1280, 720, 0, 0, 1280, 720);
+      }
+
+      for (const h of sc.hotspots) {
+        const hx = Math.round(h.x - camX);
+        if (hx < -60 || hx > 1340) continue;
+        ctx.fillStyle = 'rgba(244, 193, 93, 0.22)';
+        ctx.beginPath(); ctx.arc(hx, h.y, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#f4c15d';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      drawPlayer(camX);
+
+      if (currentScene === 'street' && assets.mailbox.ready) {
+        const mx = Math.round(1545 - camX);
+        if (mx > -140 && mx < 1420) {
+          ctx.drawImage(assets.mailbox, mx, 505, 84, 108);
+        }
+      }
+    }
+
+    let last = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      update(dt);
+      render();
+      requestAnimationFrame(loop);
+    }
+
+    showDialogue([
+      { speaker: 'Jusselia', text: 'Golden hour on 37th Ave. Walk up to 78-02 Post Office to step inside, or check the blue mailbox.' }
+    ]);
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
