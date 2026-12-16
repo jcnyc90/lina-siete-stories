@@ -224,6 +224,122 @@
 
   const puffs = [];
 
+  // Living Queens animated pigeons (peck, strut, and flutter away if Jusselia/Spencer get close)
+  const pigeons = [
+    { x: 420, y: 618, vx: 14, dir: 1, peck: 0, fly: 0, baseY: 618 },
+    { x: 860, y: 626, vx: -12, dir: -1, peck: 1.7, fly: 0, baseY: 626 }
+  ];
+
+  function updatePigeons(dt, sc) {
+    if (!sc.ambient || !sc.ambient.pigeons) return;
+    for (const pg of pigeons) {
+      pg.peck += dt * 4.5;
+      if (pg.fly > 0) {
+        pg.fly -= dt;
+        pg.x += pg.dir * 165 * dt;
+        pg.y -= 95 * dt;
+        if (pg.fly <= 0 || pg.y < 120 || pg.x < -40 || pg.x > 1320) {
+          pg.x = pg.dir > 0 ? 180 + Math.random() * 260 : 840 + Math.random() * 280;
+          pg.y = pg.baseY;
+          pg.dir = Math.random() > 0.5 ? 1 : -1;
+          pg.fly = 0;
+        }
+      } else {
+        const dPlayer = Math.hypot(player.x - pg.x, player.y - pg.y);
+        const dSpencer = Math.hypot(spencer.x - pg.x, spencer.y - pg.y);
+        if (dPlayer < 72 || dSpencer < 68) {
+          pg.fly = 1.8;
+          pg.dir = pg.x >= player.x ? 1 : -1;
+          playBlip(760, 0.04, 0.018);
+        } else {
+          pg.x += pg.dir * 16 * dt;
+          if (pg.x < 140) pg.dir = 1;
+          if (pg.x > 1140) pg.dir = -1;
+        }
+      }
+    }
+  }
+
+  function drawPigeons(sc) {
+    if (!sc.ambient || !sc.ambient.pigeons) return;
+    for (const pg of pigeons) {
+      const px = Math.round(pg.x);
+      const py = Math.round(pg.y);
+      const isFlying = pg.fly > 0;
+      const flap = isFlying ? Math.sin(animTime * 28) * 6 : 0;
+      const nod = !isFlying && Math.sin(pg.peck) > 0.65 ? 2 : 0;
+
+      ctx.save();
+      if (!isFlying) {
+        ctx.fillStyle = 'rgba(57, 46, 64, 0.25)';
+        ctx.beginPath();
+        ctx.ellipse(px, py + 2, 9, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.translate(px, py);
+      if (pg.dir < 0) ctx.scale(-1, 1);
+
+      // Body
+      ctx.fillStyle = '#7e869c';
+      ctx.strokeStyle = '#392e40';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.ellipse(0, -5, 8, 5, -0.15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Wing (flapping when startled)
+      ctx.fillStyle = '#5e667a';
+      ctx.beginPath();
+      ctx.ellipse(-2, -6 - Math.abs(flap) * 0.5, 6, 3.2 + Math.abs(flap) * 0.35, isFlying ? -0.45 : -0.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Head & iridescent neck
+      ctx.fillStyle = '#557d72';
+      ctx.beginPath();
+      ctx.arc(6 + nod, -9 + nod, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Beak
+      ctx.fillStyle = '#e89b3c';
+      ctx.beginPath();
+      ctx.moveTo(9 + nod, -9 + nod);
+      ctx.lineTo(13 + nod, -8 + nod);
+      ctx.lineTo(9 + nod, -7 + nod);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawWindowGlow(sc) {
+    if (!sc.ambient || !sc.ambient.windowGlow) return;
+    const pulse = 0.09 + 0.045 * Math.sin(animTime * 1.4);
+    ctx.save();
+    for (const w of sc.ambient.windowGlow) {
+      const cx = w.x + w.w / 2;
+      const cy = w.y + w.h / 2;
+      const r = Math.max(w.w, w.h) * 0.85;
+      const g = ctx.createRadialGradient(cx, cy, 8, cx, cy, r);
+      g.addColorStop(0, `rgba(255, 214, 128, ${pulse.toFixed(3)})`);
+      g.addColorStop(1, 'rgba(255, 214, 128, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(w.x - 40, w.y - 40, w.w + 80, w.h + 80);
+    }
+    ctx.restore();
+  }
+
+  function drawGoldenVignette() {
+    ctx.save();
+    const g = ctx.createRadialGradient(640, 360, 320, 640, 360, 760);
+    g.addColorStop(0, 'rgba(255, 220, 150, 0)');
+    g.addColorStop(1, 'rgba(38, 26, 48, 0.24)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 1280, 720);
+    ctx.restore();
+  }
+
   // --- Game State ---
   let sceneData = null;
   let worldMap = null;
@@ -483,6 +599,8 @@
       if (p.life <= 0) puffs.splice(i, 1);
     }
 
+    updatePigeons(dt, sc);
+
     // Typewriter update
     if (activeLine && typedChars < activeLine.text.length) {
       typeTimer += dt;
@@ -693,7 +811,10 @@
       drawSpencer();
     }
 
+    drawPigeons(sc);
+
     // Living-world atmosphere overlays
+    drawWindowGlow(sc);
     if (sc.ambient && sc.ambient.sunbeams) drawSunbeams();
 
     if (sc.ambient && sc.ambient.dustMotes) {
@@ -715,6 +836,7 @@
         ctx.restore();
       }
     }
+    drawGoldenVignette();
   }
 
   let last = performance.now();
@@ -727,8 +849,8 @@
   }
 
   Promise.all([
-    fetch('world/scenes.json?v=5').then(r => r.json()),
-    fetch('world/WORLD_MAP.json?v=5').then(r => r.json())
+    fetch('world/scenes.json?v=6').then(r => r.json()),
+    fetch('world/WORLD_MAP.json?v=6').then(r => r.json())
   ]).then(([sData, mData]) => {
     sceneData = sData;
     worldMap = mData;
