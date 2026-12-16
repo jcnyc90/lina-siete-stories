@@ -5,6 +5,258 @@
     "y": 585,
     "facing": "right"
   },
+  "chapters": [
+    {
+      "num": 1,
+      "title": "The Misdirected Notice",
+      "startScene": "post_office_ext",
+      "startPos": {
+        "x": 380,
+        "y": 585,
+        "facing": "right"
+      },
+      "summary": "Trace a misrouted bundle of tenant notices along 37th Ave with Spencer.",
+      "steps": [
+        {
+          "id": "c1_mailbox",
+          "label": "Inspect the blue USPS mailbox outside 78-02 Post Office",
+          "scene": "post_office_ext",
+          "hotspot": "mailbox"
+        },
+        {
+          "id": "c1_clerk",
+          "label": "Ask the Postal Clerk inside the 78-02 Post Office Lobby",
+          "scene": "post_office_lobby",
+          "hotspot": "postal_clerk"
+        },
+        {
+          "id": "c1_folder",
+          "label": "Inspect the yellow folder beside the tree at P.S. 69Q",
+          "scene": "ps69_ext",
+          "hotspot": "yellow_folder"
+        },
+        {
+          "id": "c1_parva",
+          "label": "Meet Andrea at the Parva Cafe bistro table (79th St)",
+          "scene": "corner_79th_parva",
+          "hotspot": "parva_table"
+        }
+      ],
+      "completeText": "You and Spencer solved the 78-02 mix-up\u2014and uncovered a mysterious stamp pointing south to the 7 Train at 74th St\u2013Broadway."
+    },
+    {
+      "num": 2,
+      "title": "The 7:14 Express",
+      "startScene": "roosevelt_7train",
+      "startPos": {
+        "x": 280,
+        "y": 595,
+        "facing": "right"
+      },
+      "summary": "Investigate phantom notices under the elevated 7 Train at 74th St & Roosevelt Ave.",
+      "steps": [
+        {
+          "id": "c2_mango",
+          "label": "Ask about the notices at Mango Rico",
+          "scene": "roosevelt_7train",
+          "hotspot": "mango_rico"
+        },
+        {
+          "id": "c2_news",
+          "label": "Inspect the Roosevelt Ave Transit Newsstand",
+          "scene": "roosevelt_7train",
+          "hotspot": "newsstand"
+        },
+        {
+          "id": "c2_stairs",
+          "label": "Check the 7 Train station stairs for the courier's drop note",
+          "scene": "roosevelt_7train",
+          "hotspot": "train_stairs"
+        }
+      ],
+      "completeText": "The phantom notices weren't mailed by USPS at all\u2014they were hand-dropped off the 7:14 Express before heading north to Travers Park!"
+    },
+    {
+      "num": 3,
+      "title": "Market Day Alibi",
+      "startScene": "travers_park",
+      "startPos": {
+        "x": 260,
+        "y": 592,
+        "facing": "right"
+      },
+      "summary": "Piece together a missing morning timeline at Travers Park & the Sunday Farmers Market.",
+      "steps": [
+        {
+          "id": "c3_bench",
+          "label": "Chat with Sasha & the twins by the Travers Park bench",
+          "scene": "travers_park",
+          "hotspot": "park_bench"
+        },
+        {
+          "id": "c3_market",
+          "label": "Inspect the Sunday Farmers Market flyer by the bread tent",
+          "scene": "travers_park",
+          "hotspot": "farmers_market"
+        }
+      ],
+      "completeText": "Sasha's timeline clears the neighborhood organizer\u2014and the bread-crate flyer points straight to the historic garden apartments on 81st St!"
+    },
+    {
+      "num": 4,
+      "title": "The Quiet Courtyard",
+      "startScene": "garden_courtyard",
+      "startPos": {
+        "x": 220,
+        "y": 590,
+        "facing": "right"
+      },
+      "summary": "Search the 81st St historic garden apartments, Lety Bakery, and 2nd Story Pilates for an old deed.",
+      "steps": [
+        {
+          "id": "c4_gate",
+          "label": "Inspect the historic Garden Apartment courtyard gate",
+          "scene": "garden_courtyard",
+          "hotspot": "courtyard_gate"
+        },
+        {
+          "id": "c4_lety",
+          "label": "Check the community bulletin at Lety Bakery",
+          "scene": "garden_courtyard",
+          "hotspot": "lety_bakery"
+        },
+        {
+          "id": "c4_pilates",
+          "label": "Wave up to Lucy at 2nd Story Pilates for the archival clue",
+          "scene": "garden_courtyard",
+          "hotspot": "pilates_studio"
+        }
+      ],
+      "completeText": "Lucy spotted the original 1940s Jackson Heights protective covenant\u2014but the missing signature page was carried north toward Northern Blvd!"
+    },
+    {
+      "num": 5,
+      "title": "Crosstown Detour",
+      "startScene": "northern_blvd",
+      "startPos": {
+        "x": 240,
+        "y": 590,
+        "facing": "right"
+      },
+      "summary": "Follow the Q66 & Citi Bike trail to Northern Blvd & 82nd St with Lizzy.",
+      "steps": [
+        {
+          "id": "c5_deli",
+          "label": "Meet Lizzy outside K & L Deli",
+          "scene": "northern_blvd",
+          "hotspot": "kl_deli"
+        },
+        {
+          "id": "c5_bus",
+          "label": "Check the Q66 Bus Stop schedule board",
+          "scene": "northern_blvd",
+          "hotspot": "q66_stop"
+        },
+        {
+          "id": "c5_bike",
+          "label": "Inspect the docked Citi Bikes for the courier's tag",
+          "scene": "northern_blvd",
+          "hotspot": "citi_bike"
+        }
+      ],
+      "completeText": "Lizzy recognized the developer's courier tag immediately\u2014the missing deed page was slipped into the 1940s archive right back at 78-02 Post Office!"
+    },
+    {
+      "num": 6,
+      "title": "After Hours at 78-02",
+      "startScene": "post_office_lobby",
+      "startPos": {
+        "x": 500,
+        "y": 610,
+        "facing": "right"
+      },
+      "summary": "Uncover the 1940 Mural archive secret and rally with Joshua & Andrea at Parva Cafe.",
+      "steps": [
+        {
+          "id": "c6_mural",
+          "label": "Inspect the 1940 Jackson Heights Mural in the Post Office Lobby",
+          "scene": "post_office_lobby",
+          "hotspot": "mural"
+        },
+        {
+          "id": "c6_boxes",
+          "label": "Check the vintage Brass P.O. Boxes for Box #78",
+          "scene": "post_office_lobby",
+          "hotspot": "po_boxes"
+        },
+        {
+          "id": "c6_rally",
+          "label": "Debrief with Joshua & Andrea at Parva Cafe",
+          "scene": "corner_79th_parva",
+          "hotspot": "parva_table"
+        }
+      ],
+      "completeText": "You found the certified deed copy in Box #78! Now the whole neighborhood has until sundown to gather 3 block endorsements."
+    },
+    {
+      "num": 7,
+      "title": "The Petition Drive",
+      "startScene": "ps69_ext",
+      "startPos": {
+        "x": 320,
+        "y": 590,
+        "facing": "right"
+      },
+      "summary": "Sprint across Queens to gather 3 community endorsements before sundown.",
+      "steps": [
+        {
+          "id": "c7_ps69",
+          "label": "Collect the P.S. 69Q parents' endorsement at the main gate",
+          "scene": "ps69_ext",
+          "hotspot": "ps69_entrance"
+        },
+        {
+          "id": "c7_lety",
+          "label": "Collect Lety Bakery's endorsement on 81st St",
+          "scene": "garden_courtyard",
+          "hotspot": "lety_bakery"
+        },
+        {
+          "id": "c7_deli",
+          "label": "Collect K & L Deli's endorsement on Northern Blvd",
+          "scene": "northern_blvd",
+          "hotspot": "kl_deli"
+        }
+      ],
+      "completeText": "Every corner of Jackson Heights signed on! The twilight block hearing & celebration is starting along 34th Ave Open Street."
+    },
+    {
+      "num": 8,
+      "title": "Golden Hour on 37th Ave",
+      "startScene": "dusk_37th_finale",
+      "startPos": {
+        "x": 220,
+        "y": 595,
+        "facing": "right"
+      },
+      "summary": "Celebrate with friends along twilight 34th Ave Open Street and present the neighborhood's case at the podium.",
+      "steps": [
+        {
+          "id": "c8_tables",
+          "label": "Toast with Andrea, Joshua, Sasha, Lucy & Lizzy at the lantern tables",
+          "scene": "dusk_37th_finale",
+          "hotspot": "finale_tables"
+        },
+        {
+          "id": "c8_podium",
+          "label": "Step up to the Community Podium with Spencer to close the case",
+          "scene": "dusk_37th_finale",
+          "hotspot": "finale_podium"
+        }
+      ],
+      "completeText": "You saved the block and completed all 8 chapters of Lina Siete Stories! Free Open-Neighborhood Mode is now unlocked\u2014keep exploring Jackson Heights anytime."
+    }
+  ],
   "scenes": {
     "post_office_ext": {
       "label": "78-02 37th Ave \u00b7 Post Office",
@@ -18,6 +270,7 @@
         "sunbeams": true,
         "windLeaves": true,
         "dustMotes": true,
+        "pigeons": true,
         "canopyZones": [
           {
             "x": 960,
@@ -26,7 +279,6 @@
             "h": 170
           }
         ],
-        "pigeons": true,
         "windowGlow": [
           {
             "x": 355,
@@ -87,7 +339,7 @@
           "label": "Enter 78-02 Post Office",
           "transition": {
             "target": "post_office_lobby",
-            "x": 640,
+            "x": 500,
             "y": 620,
             "facing": "right"
           }
@@ -96,8 +348,9 @@
           "id": "mailbox",
           "x": 755,
           "y": 612,
-          "r": 80,
+          "r": 82,
           "label": "Inspect Mailbox & Pigeon",
+          "stepId": "c1_mailbox",
           "dialogue": [
             {
               "speaker": "Spencer",
@@ -105,10 +358,9 @@
             },
             {
               "speaker": "Jusselia",
-              "text": "Wait\u2014this is a certified routing receipt for a whole bundle of Jackson Heights tenant notices from 78-02. Let's step inside the Post Office lobby and ask the clerk."
+              "text": "A certified routing receipt for a bundle of Jackson Heights tenant notices from 78-02. Let's step inside the Post Office lobby and ask the clerk."
             }
-          ],
-          "clueId": "clue_receipt"
+          ]
         },
         {
           "id": "garden",
@@ -173,6 +425,19 @@
           "y": 530,
           "r": 95,
           "label": "Inspect Brass P.O. Boxes",
+          "stepId": "c6_boxes",
+          "chapterDialogue": {
+            "6": [
+              {
+                "speaker": "Spencer",
+                "text": "*Sniff-sniff!* Box #78 has a brass ribbon sticking out!"
+              },
+              {
+                "speaker": "Jusselia",
+                "text": "There it is\u2014the certified 1940s protective deed copy! Let's bring this straight to Joshua and Andrea at Parva Cafe."
+              }
+            ]
+          },
           "dialogue": [
             {
               "speaker": "Jusselia",
@@ -186,6 +451,7 @@
           "y": 480,
           "r": 120,
           "label": "Inspect 1940 Mural",
+          "stepId": "c6_mural",
           "modal": "mural"
         },
         {
@@ -194,7 +460,7 @@
           "y": 555,
           "r": 115,
           "label": "Talk to Postal Clerk",
-          "clueId": "clue_clerk",
+          "stepId": "c1_clerk",
           "dialogue": [
             {
               "speaker": "Postal Clerk",
@@ -233,6 +499,7 @@
         "sunbeams": true,
         "windLeaves": true,
         "dustMotes": true,
+        "pigeons": true,
         "canopyZones": [
           {
             "x": 700,
@@ -247,7 +514,6 @@
             "h": 220
           }
         ],
-        "pigeons": true,
         "windowGlow": [
           {
             "x": 205,
@@ -274,14 +540,14 @@
           "id": "sign_77th",
           "x": 115,
           "y": 590,
-          "r": 80,
-          "label": "37 Ave & 77 St Crosswalk",
-          "dialogue": [
-            {
-              "speaker": "Jusselia",
-              "text": "77th Street corner\u2014heading west and south from here leads straight down to the 7 train at 74th & Roosevelt."
-            }
-          ]
+          "r": 85,
+          "label": "Walk South \u2192 74th St / 7 Train El",
+          "transition": {
+            "target": "roosevelt_7train",
+            "x": 1100,
+            "y": 595,
+            "facing": "left"
+          }
         },
         {
           "id": "ps69_entrance",
@@ -289,6 +555,19 @@
           "y": 555,
           "r": 88,
           "label": "P.S. 69Q Main Entrance",
+          "stepId": "c7_ps69",
+          "chapterDialogue": {
+            "7": [
+              {
+                "speaker": "Jusselia",
+                "text": "The P.S. 69Q Parent Association just added 40 signatures to our petition! One down, two more blocks to go."
+              },
+              {
+                "speaker": "Spencer",
+                "text": "*Bark!* Next stop: Lety Bakery on 81st St!"
+              }
+            ]
+          },
           "dialogue": [
             {
               "speaker": "Jusselia",
@@ -302,6 +581,7 @@
           "y": 612,
           "r": 82,
           "label": "Inspect Yellow Folder",
+          "stepId": "c1_folder",
           "dialogue": [
             {
               "speaker": "Spencer",
@@ -309,10 +589,9 @@
             },
             {
               "speaker": "Jusselia",
-              "text": "Look at the stamp on the cover: '78-02 ANNEX \u2014 RETURN TO PARVA TABLE, 79TH ST.' That's where Andrea is waiting for us. Let's head east to 79th St & Parva Cafe!"
+              "text": "Look at the stamp on the cover: '78-02 ANNEX \u2014 RETURN TO PARVA TABLE, 79TH ST.' That's where Andrea is waiting. Let's head east to Parva Cafe!"
             }
-          ],
-          "clueId": "clue_folder"
+          ]
         },
         {
           "id": "sign_78th_east",
@@ -341,6 +620,7 @@
         "sunbeams": true,
         "windLeaves": true,
         "dustMotes": true,
+        "pigeons": true,
         "canopyZones": [
           {
             "x": 700,
@@ -355,7 +635,6 @@
             "h": 225
           }
         ],
-        "pigeons": true,
         "windowGlow": [
           {
             "x": 465,
@@ -389,31 +668,42 @@
           "id": "parva_table",
           "x": 535,
           "y": 575,
-          "r": 82,
-          "label": "Meet Andrea at Parva Table",
+          "r": 85,
+          "label": "Meet Andrea & Joshua at Parva",
+          "stepIds": [
+            "c1_parva",
+            "c6_rally"
+          ],
+          "chapterDialogue": {
+            "1": [
+              {
+                "speaker": "Andrea",
+                "text": "You actually tracked down the 78-02 Annex folder! And Spencer looks very proud of himself."
+              },
+              {
+                "speaker": "Spencer",
+                "text": "*Happy tail wag!* (Accepting payment in pandebono crumbs.)"
+              },
+              {
+                "speaker": "Jusselia",
+                "text": "Wait, Andrea\u2014flip the return slip over. There's a second stamp pointing south to the 7 Train at 74th St\u2013Broadway!"
+              }
+            ],
+            "6": [
+              {
+                "speaker": "Joshua",
+                "text": "Box #78 had the certified 1940s deed?! That's our smoking gun\u2014if we get 3 block endorsements before sundown, the hearing is ours."
+              },
+              {
+                "speaker": "Andrea",
+                "text": "Start at P.S. 69Q, swing by Lety Bakery on 81st, and grab Lizzy's team at K & L Deli. We'll set up the podium on 34th Ave!"
+              }
+            ]
+          },
           "dialogue": [
             {
-              "speaker": "Jusselia",
-              "text": "A still-warm cortado and a folded neighborhood paper\u2014and tucked underneath is the matching return slip from 78-02!"
-            },
-            {
-              "speaker": "Jusselia",
-              "text": "There's a handwritten note on the back: 'Meet north by Travers Park before sundown.' Looks like our trail leads up to 34th Ave."
-            }
-          ],
-          "caseFinale": true,
-          "solvedDialogue": [
-            {
               "speaker": "Andrea",
-              "text": "You actually tracked down the 78-02 Annex folder! And Spencer looks very proud of himself."
-            },
-            {
-              "speaker": "Spencer",
-              "text": "*Happy tail wag!* (Accepting payment in pandebono crumbs.)"
-            },
-            {
-              "speaker": "Jusselia",
-              "text": "Wait, Andrea\u2014flip the return slip over. There's a second stamp on the back: 'NORTH UP 78TH ST \u2014 TRAVERS PARK BEFORE SUNDOWN.' Someone misrouted these notices on purpose."
+              "text": "Always a warm cortado waiting for you and Spencer at Parva Cafe."
             }
           ]
         },
@@ -422,13 +712,13 @@
           "x": 690,
           "y": 550,
           "r": 80,
-          "label": "Parva Cafe Entrance",
-          "dialogue": [
-            {
-              "speaker": "Jusselia",
-              "text": "Warm pandebono and espresso drifting straight out onto 37th Ave. Easily the best debrief spot in Jackson Heights."
-            }
-          ]
+          "label": "Walk East \u2192 81st St & Lety Bakery",
+          "transition": {
+            "target": "garden_courtyard",
+            "x": 145,
+            "y": 590,
+            "facing": "right"
+          }
         },
         {
           "id": "sign_79th",
@@ -440,6 +730,94 @@
             "target": "travers_park",
             "x": 165,
             "y": 592,
+            "facing": "right"
+          }
+        }
+      ]
+    },
+    "roosevelt_7train": {
+      "label": "Roosevelt Ave & 74th St \u00b7 7 Train El",
+      "bg": "assets/bg_roosevelt_7train.jpg",
+      "exterior": true,
+      "minX": 95,
+      "maxX": 1185,
+      "minY": 555,
+      "maxY": 640,
+      "ambient": {
+        "sunbeams": true,
+        "windLeaves": true,
+        "dustMotes": true,
+        "pigeons": true,
+        "windowGlow": [
+          {
+            "x": 150,
+            "y": 420,
+            "w": 240,
+            "h": 110
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "mango_rico",
+          "x": 265,
+          "y": 575,
+          "r": 95,
+          "label": "Talk at Mango Rico",
+          "stepId": "c2_mango",
+          "dialogue": [
+            {
+              "speaker": "Jusselia",
+              "text": "Mango Rico! The counter clerk says someone in a trench coat handed out those exact stamped envelopes right as the 7:14 express pulled in."
+            },
+            {
+              "speaker": "Spencer",
+              "text": "*Sniff!* Smells like fresh mango... and cheap printer ink!"
+            }
+          ]
+        },
+        {
+          "id": "train_stairs",
+          "x": 500,
+          "y": 565,
+          "r": 88,
+          "label": "Inspect 7 Train Stairs",
+          "stepId": "c2_stairs",
+          "dialogue": [
+            {
+              "speaker": "Jusselia",
+              "text": "Taped right behind the 7 Train handrail: a delivery checklist marked 'STOP 2: TRAVERS PARK SUNDAY MARKET'."
+            },
+            {
+              "speaker": "Spencer",
+              "text": "*Arf!* The trail heads straight north to 34th Ave!"
+            }
+          ]
+        },
+        {
+          "id": "newsstand",
+          "x": 745,
+          "y": 575,
+          "r": 90,
+          "label": "Inspect Transit Newsstand",
+          "stepId": "c2_news",
+          "dialogue": [
+            {
+              "speaker": "Jusselia",
+              "text": "The newsstand vendor confirms those envelopes didn't come from USPS\u2014they're fake landlord scare notices meant to spook 37th Ave tenants."
+            }
+          ]
+        },
+        {
+          "id": "sign_74th",
+          "x": 1155,
+          "y": 595,
+          "r": 90,
+          "label": "Walk North \u2192 P.S. 69Q (37th Ave)",
+          "transition": {
+            "target": "ps69_ext",
+            "x": 165,
+            "y": 590,
             "facing": "right"
           }
         }
@@ -491,16 +869,17 @@
           "id": "park_bench",
           "x": 555,
           "y": 555,
-          "r": 82,
-          "label": "Rest on Travers Park Bench",
+          "r": 85,
+          "label": "Chat with Sasha & the Twins",
+          "stepId": "c3_bench",
           "dialogue": [
             {
-              "speaker": "Jusselia",
-              "text": "Golden hour along 34th Ave Open Street. No cars, just neighbors, trees, and the hum of Jackson Heights."
+              "speaker": "Sasha",
+              "text": "Hey Jusselia! The twins are obsessed with Spencer's ears. By the way, we saw the organizer here at 8:00 AM sharp\u2014they definitely weren't on Roosevelt Ave."
             },
             {
               "speaker": "Spencer",
-              "text": "*Happy sigh!* Best nap bench in all of Queens."
+              "text": "*Tail wag!* Alibi verified! (And yes, you may pet the ears.)"
             }
           ]
         },
@@ -510,18 +889,333 @@
           "y": 565,
           "r": 105,
           "label": "Inspect Sunday Farmers Market",
+          "stepId": "c3_market",
           "dialogue": [
             {
               "speaker": "Jusselia",
-              "text": "Fresh Hudson Valley apples, sunflowers, and warm sourdough loaves\u2014and look, someone pinned a handwritten flyer to the bread crate."
+              "text": "Pinned beside the sourdough loaves: a historic Jackson Heights zoning flyer with '81ST ST COURTYARD & LETY BAKERY' circled in red ink!"
+            }
+          ]
+        },
+        {
+          "id": "east_to_northern",
+          "x": 1165,
+          "y": 590,
+          "r": 85,
+          "label": "Walk East \u2192 Northern Blvd & K & L Deli",
+          "transition": {
+            "target": "northern_blvd",
+            "x": 165,
+            "y": 590,
+            "facing": "right"
+          }
+        }
+      ]
+    },
+    "garden_courtyard": {
+      "label": "37th Ave & 81st St \u00b7 Historic Garden & Lety Bakery",
+      "bg": "assets/bg_garden_courtyard.jpg",
+      "exterior": true,
+      "minX": 95,
+      "maxX": 1185,
+      "minY": 545,
+      "maxY": 635,
+      "ambient": {
+        "sunbeams": true,
+        "windLeaves": true,
+        "dustMotes": true,
+        "pigeons": true,
+        "windowGlow": [
+          {
+            "x": 700,
+            "y": 400,
+            "w": 280,
+            "h": 110
+          },
+          {
+            "x": 755,
+            "y": 160,
+            "w": 195,
+            "h": 95
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "west_to_parva",
+          "x": 105,
+          "y": 590,
+          "r": 85,
+          "label": "Walk West \u2192 79th St & Parva Cafe",
+          "transition": {
+            "target": "corner_79th_parva",
+            "x": 690,
+            "y": 585,
+            "facing": "left"
+          }
+        },
+        {
+          "id": "courtyard_gate",
+          "x": 345,
+          "y": 555,
+          "r": 90,
+          "label": "Inspect Garden Apartment Gate",
+          "stepId": "c4_gate",
+          "dialogue": [
+            {
+              "speaker": "Jusselia",
+              "text": "The original 1920s Jackson Heights garden courtyard! A bronze plaque notes the whole block is covered by a historic community covenant."
+            }
+          ]
+        },
+        {
+          "id": "lety_bakery",
+          "x": 835,
+          "y": 565,
+          "r": 90,
+          "label": "Visit Lety Bakery",
+          "stepIds": [
+            "c4_lety",
+            "c7_lety"
+          ],
+          "chapterDialogue": {
+            "7": [
+              {
+                "speaker": "Jusselia",
+                "text": "Lety Bakery signed the petition on the spot\u2014and handed Spencer a mini biscuit for the road! Two endorsements down, one to go at K & L Deli."
+              },
+              {
+                "speaker": "Spencer",
+                "text": "*Crunch-crunch!* Best investigation ever."
+              }
+            ]
+          },
+          "dialogue": [
+            {
+              "speaker": "Jusselia",
+              "text": "Tres leches in the window\u2014and on the community board, a note from Lucy upstairs at 2nd Story Pilates saying she found an old blueprint!"
+            }
+          ]
+        },
+        {
+          "id": "pilates_studio",
+          "x": 965,
+          "y": 565,
+          "r": 85,
+          "label": "Wave to Lucy at 2nd Story Pilates",
+          "stepId": "c4_pilates",
+          "dialogue": [
+            {
+              "speaker": "Lucy",
+              "text": "Jusselia! Catch\u2014I copied the 1940s block deed, but the notarized signature page was taken north up 82nd St toward Northern Blvd!"
+            }
+          ]
+        },
+        {
+          "id": "sign_81st",
+          "x": 1160,
+          "y": 590,
+          "r": 85,
+          "label": "Walk North \u2192 Northern Blvd & K & L Deli",
+          "transition": {
+            "target": "northern_blvd",
+            "x": 165,
+            "y": 590,
+            "facing": "right"
+          }
+        }
+      ]
+    },
+    "northern_blvd": {
+      "label": "Northern Blvd & 82nd St \u00b7 K & L Deli",
+      "bg": "assets/bg_northern_blvd.jpg",
+      "exterior": true,
+      "minX": 95,
+      "maxX": 1185,
+      "minY": 550,
+      "maxY": 635,
+      "ambient": {
+        "sunbeams": true,
+        "windLeaves": true,
+        "dustMotes": true,
+        "pigeons": true,
+        "canopyZones": [
+          {
+            "x": 1060,
+            "y": 270,
+            "w": 200,
+            "h": 210
+          }
+        ],
+        "windowGlow": [
+          {
+            "x": 470,
+            "y": 390,
+            "w": 420,
+            "h": 115
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "sign_82nd",
+          "x": 115,
+          "y": 590,
+          "r": 85,
+          "label": "Walk South \u2192 81st St & Lety Bakery",
+          "transition": {
+            "target": "garden_courtyard",
+            "x": 1110,
+            "y": 590,
+            "facing": "left"
+          }
+        },
+        {
+          "id": "q66_stop",
+          "x": 495,
+          "y": 575,
+          "r": 80,
+          "label": "Check Q66 Bus Stop",
+          "stepId": "c5_bus",
+          "dialogue": [
+            {
+              "speaker": "Jusselia",
+              "text": "The Q66 runs straight across Northern Blvd into East Elmhurst and Corona. Someone taped a courier return stub right onto the bus map."
+            }
+          ]
+        },
+        {
+          "id": "kl_deli",
+          "x": 685,
+          "y": 555,
+          "r": 90,
+          "label": "Meet Lizzy at K & L Deli",
+          "stepIds": [
+            "c5_deli",
+            "c7_deli"
+          ],
+          "chapterDialogue": {
+            "7": [
+              {
+                "speaker": "Lizzy",
+                "text": "K & L Deli is officially signed and stamped\u2014that's all 3 endorsements! Everyone's already lighting the string lights on 34th Ave!"
+              },
+              {
+                "speaker": "Spencer",
+                "text": "*Excited spin!* Let's head to the Twilight Block Celebration!"
+              }
+            ]
+          },
+          "dialogue": [
+            {
+              "speaker": "Lizzy",
+              "text": "Jusselia! Just grabbed a sandwich at K & L. I saw that courier dock a blue Citi Bike right out front five minutes ago!"
+            }
+          ]
+        },
+        {
+          "id": "citi_bike",
+          "x": 850,
+          "y": 605,
+          "r": 85,
+          "label": "Inspect Citi Bike Dock",
+          "stepId": "c5_bike",
+          "dialogue": [
+            {
+              "speaker": "Spencer",
+              "text": "*Arf!* A receipt fell right inside the Citi Bike basket!"
             },
             {
               "speaker": "Jusselia",
-              "text": "It mentions the same mysterious 78-02 Annex stamp we found in Case #1... pointing west toward the 7 Train at 74th St\u2013Broadway. Chapter 2 is officially underway!"
+              "text": "It's a certified deposit slip for P.O. Box #78 at the 78-02 Post Office! That's where the missing deed copy is hidden\u2014back to 37th Ave!"
+            }
+          ]
+        }
+      ]
+    },
+    "dusk_37th_finale": {
+      "label": "34th Ave Open Street \u00b7 Twilight Finale",
+      "bg": "assets/bg_dusk_37th_finale.jpg",
+      "exterior": true,
+      "minX": 95,
+      "maxX": 1185,
+      "minY": 555,
+      "maxY": 640,
+      "ambient": {
+        "sunbeams": false,
+        "windLeaves": true,
+        "dustMotes": true,
+        "pigeons": false,
+        "canopyZones": [
+          {
+            "x": 200,
+            "y": 0,
+            "w": 390,
+            "h": 270
+          },
+          {
+            "x": 1000,
+            "y": 0,
+            "w": 280,
+            "h": 260
+          }
+        ],
+        "windowGlow": [
+          {
+            "x": 640,
+            "y": 465,
+            "w": 220,
+            "h": 110
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "sign_dusk_exit",
+          "x": 120,
+          "y": 595,
+          "r": 85,
+          "label": "Return to 37th Ave (Daytime)",
+          "transition": {
+            "target": "post_office_ext",
+            "x": 380,
+            "y": 585,
+            "facing": "right"
+          }
+        },
+        {
+          "id": "finale_tables",
+          "x": 455,
+          "y": 580,
+          "r": 95,
+          "label": "Toast with Friends at Lantern Tables",
+          "stepId": "c8_tables",
+          "dialogue": [
+            {
+              "speaker": "Andrea",
+              "text": "The whole neighborhood showed up\u2014Sasha, Lucy, Lizzy, the Post Office clerk, Parva, Lety Bakery, K & L!"
+            },
+            {
+              "speaker": "Joshua",
+              "text": "You and Spencer really pulled the entire block together. The podium is all yours, counselor."
+            }
+          ]
+        },
+        {
+          "id": "finale_podium",
+          "x": 745,
+          "y": 575,
+          "r": 95,
+          "label": "Step Up to the Community Podium",
+          "stepId": "c8_podium",
+          "dialogue": [
+            {
+              "speaker": "Jusselia",
+              "text": "Neighbors of Jackson Heights\u2014with the certified 1940s covenant and every single block's signatures, the phantom notices are officially tossed out!"
             },
             {
               "speaker": "Spencer",
-              "text": "*Tail wagging!* Next stop: the elevated 7 train! (Right after we grab a sunflower.)"
+              "text": "*VICTORY WOOF!* (The whole 34th Ave Open Street erupts in applause under the golden string lights!)"
             }
           ]
         }
