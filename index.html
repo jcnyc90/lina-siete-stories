@@ -7,11 +7,10 @@
   <style>
     :root {
       --bg: #17131d;
-      --ink: #392e40;
       --cream: #fff7e8;
       --gold: #f4c15d;
       --rose: #ffc2d1;
-      --panel: rgba(25, 20, 34, 0.94);
+      --panel: rgba(25, 20, 34, 0.93);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -53,9 +52,9 @@
     }
     .pill span { color: var(--gold); }
     #prompt-chip {
-      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
       background: var(--panel); border: 2px solid var(--gold);
-      color: var(--cream); padding: 6px 14px; border-radius: 999px;
+      color: var(--cream); padding: 7px 14px; border-radius: 999px;
       font-size: 13px; font-weight: 700; display: none;
       box-shadow: 0 4px 16px rgba(0,0,0,0.45);
       pointer-events: none; white-space: nowrap;
@@ -100,6 +99,11 @@
       background: var(--gold); color: #1b1424; border: none;
       border-radius: 999px; padding: 8px 18px; font-weight: 800; font-size: 13px; cursor: pointer;
     }
+    #fade {
+      position: absolute; inset: 0; background: #140f1a;
+      opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
+      z-index: 4;
+    }
     #controls {
       width: 100vw; max-width: 1280px;
       display: flex; justify-content: space-between; align-items: center;
@@ -132,11 +136,11 @@
 </head>
 <body>
   <div id="stage-wrap">
-    <!-- Native 640x360 pixel-art canvas (exact 1:1 pixel ratio with Jusselia's 36x54 sprite) -->
-    <canvas id="game" width="640" height="360"></canvas>
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div id="fade"></div>
     <div id="hud">
-      <div class="pill"><span>LINA SIETE STORIES</span> · <b id="loc-name">37th Ave · 78th–79th St</b></div>
-      <div class="pill">Tilemap V2</div>
+      <div class="pill"><span>LINA SIETE STORIES</span> · <b id="loc-name">78-02 37th Ave · Post Office</b></div>
+      <div class="pill">V3 Painted</div>
     </div>
     <div id="prompt-chip">Press E / Tap Interact</div>
     <div id="dialogue">
@@ -179,6 +183,7 @@
     const dialogueText = document.getElementById('dialogue-text');
     const muralModal = document.getElementById('mural-modal');
     const muralClose = document.getElementById('mural-close');
+    const fadeEl = document.getElementById('fade');
 
     function loadImg(src) {
       const img = new Image();
@@ -189,310 +194,11 @@
     }
 
     const assets = {
+      street: loadImg('assets/bg_post_office_37th.jpg'),
       lobby: loadImg('assets/post_office_lobby_1280x720.png'),
       walk: loadImg('assets/walk_atlas.png'),
       shadow: loadImg('assets/shadow.png')
     };
-
-    // Unified Lina Siete Golden-Hour Palette (single outline weight #392E40 across all tiles)
-    const PAL = {
-      ink: '#392E40',
-      skyTop: '#F3B678',
-      skyMid: '#FAD59A',
-      skyBot: '#FCE9BE',
-      brickA: '#B8563E',
-      brickB: '#A34835',
-      brickLight: '#CE6B4E',
-      brickWarm: '#C46844',
-      brickWarmDark: '#A95236',
-      stone: '#E8D9BE',
-      stoneShade: '#CDBAA0',
-      stoneDark: '#9E8D7B',
-      roof: '#5B5066',
-      roofDark: '#443A4F',
-      glassDark: '#3E465C',
-      glassMid: '#5A6782',
-      glassShine: '#99B2C9',
-      grass: '#6C9849',
-      grassDark: '#4F7A36',
-      leaf: '#548C46',
-      leafLight: '#7CB354',
-      leafDark: '#3C6638',
-      trunk: '#6E4A3A',
-      sidewalk: '#DDD0BC',
-      sidewalkLine: '#B5A694',
-      sidewalkShade: '#C4B5A3',
-      curb: '#B9ABA0',
-      asphalt: '#595264',
-      asphaltDark: '#484252',
-      laneYellow: '#F2C15A',
-      crosswalk: '#EDE4D6',
-      uspsBlue: '#2E5998',
-      uspsBlueLight: '#4A79BA',
-      uspsRed: '#C83E3B',
-      wood: '#9A6342',
-      woodDark: '#6B422C',
-      awningRed: '#B83D3B',
-      awningCream: '#F4E8D1'
-    };
-
-    const WORLD_W = 1440;
-    const WORLD_H = 360;
-
-    // Pre-render the entire zero-seam pixel-art 37th Ave tilemap once onto an offscreen canvas
-    const streetMap = document.createElement('canvas');
-    streetMap.width = WORLD_W;
-    streetMap.height = WORLD_H;
-    const mctx = streetMap.getContext('2d');
-    mctx.imageSmoothingEnabled = false;
-
-    function rect(c, x, y, w, h, fill) {
-      c.fillStyle = fill;
-      c.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
-    }
-
-    function box(c, x, y, w, h, fill, border = PAL.ink) {
-      rect(c, x, y, w, h, border);
-      rect(c, x + 1, y + 1, w - 2, h - 2, fill);
-    }
-
-    function drawBrickPattern(c, x, y, w, h, base, alt, mortar) {
-      rect(c, x, y, w, h, base);
-      for (let row = 0; row < h; row += 6) {
-        rect(c, x, y + row, w, 1, mortar);
-        const offset = (row / 6) % 2 === 0 ? 0 : 6;
-        for (let col = offset; col < w; col += 12) {
-          rect(c, x + col, y + row, 1, 6, mortar);
-          if (((col + row) % 24) === 0 && col + 10 < w && row + 5 < h) {
-            rect(c, x + col + 2, y + row + 2, 8, 3, alt);
-          }
-        }
-      }
-    }
-
-    function drawWindow(c, x, y, w, h, panesX = 2, panesY = 3) {
-      box(c, x, y, w, h, PAL.stone);
-      box(c, x + 2, y + 2, w - 4, h - 4, PAL.glassDark);
-      rect(c, x + 3, y + 3, w - 6, Math.floor((h - 6) * 0.45), PAL.glassMid);
-      rect(c, x + 4, y + 4, 4, 4, PAL.glassShine);
-      // Mullions
-      for (let i = 1; i < panesX; i++) {
-        rect(c, x + 2 + Math.floor(((w - 4) * i) / panesX), y + 2, 2, h - 4, PAL.stone);
-      }
-      for (let j = 1; j < panesY; j++) {
-        rect(c, x + 2, y + 2 + Math.floor(((h - 4) * j) / panesY), w - 4, 2, PAL.stone);
-      }
-      // Sill
-      box(c, x - 2, y + h - 2, w + 4, 5, PAL.stoneShade);
-    }
-
-    function drawTree(c, cx, baseY) {
-      // Trunk
-      box(c, cx - 5, baseY - 34, 10, 34, PAL.trunk);
-      // Tree pit
-      box(c, cx - 14, baseY - 4, 28, 8, PAL.woodDark);
-      rect(c, cx - 12, baseY - 3, 24, 5, PAL.grassDark);
-      // Canopy (layered pixel clusters)
-      const blobs = [
-        [cx - 22, baseY - 62, 44, 28, PAL.leafDark],
-        [cx - 26, baseY - 70, 52, 26, PAL.leaf],
-        [cx - 18, baseY - 82, 36, 20, PAL.leafLight],
-        [cx - 8, baseY - 76, 18, 10, '#96C963']
-      ];
-      for (const [bx, by, bw, bh, col] of blobs) {
-        box(c, bx, by, bw, bh, col);
-      }
-    }
-
-    function drawBench(c, x, y) {
-      box(c, x, y, 32, 8, PAL.wood);
-      rect(c, x + 2, y + 4, 28, 1, PAL.woodDark);
-      box(c, x - 1, y + 8, 34, 5, PAL.wood);
-      rect(c, x + 3, y + 13, 3, 5, PAL.ink);
-      rect(c, x + 26, y + 13, 3, 5, PAL.ink);
-    }
-
-    function drawIronFence(c, x, y, w, h) {
-      rect(c, x, y, w, 2, PAL.ink);
-      rect(c, x, y + h - 3, w, 3, PAL.ink);
-      for (let fx = x; fx < x + w; fx += 7) {
-        rect(c, fx, y - 2, 2, h + 2, PAL.ink);
-      }
-    }
-
-    function buildStreetTilemap() {
-      // 1. Golden-hour sky
-      rect(mctx, 0, 0, WORLD_W, 50, PAL.skyTop);
-      rect(mctx, 0, 50, WORLD_W, 45, PAL.skyMid);
-      rect(mctx, 0, 95, WORLD_W, 45, PAL.skyBot);
-
-      // 2. Unified continuous sidewalk + curb + 37th Ave roadway (ZERO SEAMS!)
-      rect(mctx, 0, 212, WORLD_W, 74, PAL.sidewalk);
-      // Soft building shadow strip along top of sidewalk
-      rect(mctx, 0, 212, WORLD_W, 8, PAL.sidewalkShade);
-      // Consistent sidewalk tile grid lines (every 32px)
-      for (let x = 0; x < WORLD_W; x += 32) {
-        rect(mctx, x, 212, 1, 74, PAL.sidewalkLine);
-      }
-      rect(mctx, 0, 248, WORLD_W, 1, PAL.sidewalkLine);
-
-      // Curb
-      rect(mctx, 0, 286, WORLD_W, 2, PAL.ink);
-      rect(mctx, 0, 288, WORLD_W, 7, PAL.curb);
-      rect(mctx, 0, 295, WORLD_W, 2, PAL.ink);
-
-      // 37th Ave Asphalt Roadway
-      rect(mctx, 0, 297, WORLD_W, 63, PAL.asphalt);
-      rect(mctx, 0, 297, WORLD_W, 6, PAL.asphaltDark);
-      // Dashed yellow center line
-      for (let x = 16; x < WORLD_W - 120; x += 48) {
-        rect(mctx, x, 326, 26, 4, PAL.laneYellow);
-      }
-      // East corner crosswalk at 79th St
-      for (let y = 302; y < 354; y += 11) {
-        rect(mctx, WORLD_W - 96, y, 42, 6, PAL.crosswalk);
-      }
-
-      // 3. WEST BUILDING: P.S. 69Q School & Yard (x: 20 .. 430)
-      box(mctx, 20, 24, 390, 166, PAL.brickWarm);
-      drawBrickPattern(mctx, 22, 36, 386, 152, PAL.brickWarm, PAL.brickWarmDark, '#8E412A');
-      // Stone cornice & belt course
-      box(mctx, 16, 20, 398, 16, PAL.stone);
-      box(mctx, 20, 108, 390, 8, PAL.stoneShade);
-      // School nameplate
-      box(mctx, 156, 38, 118, 18, PAL.stone);
-      mctx.fillStyle = PAL.ink;
-      mctx.font = 'bold 9px monospace';
-      mctx.fillText('P.S. 69Q · 77-02', 171, 50);
-      // Tall school windows (2 rows)
-      for (let i = 0; i < 6; i++) {
-        drawWindow(mctx, 44 + i * 58, 62, 36, 40, 3, 3);
-        drawWindow(mctx, 44 + i * 58, 122, 36, 44, 3, 3);
-      }
-      // Front grass lawn & iron schoolyard fence
-      rect(mctx, 20, 186, 390, 26, PAL.grass);
-      rect(mctx, 20, 186, 390, 4, PAL.grassDark);
-      drawIronFence(mctx, 20, 182, 390, 30);
-
-      // Clean tree-lined gap between P.S. 69Q and Post Office (x: 410 .. 470)
-      rect(mctx, 410, 178, 60, 34, PAL.grassDark);
-      drawIronFence(mctx, 410, 184, 60, 28);
-
-      // 4. CENTERPIECE: 78-02 Jackson Heights Post Office (x: 470 .. 970)
-      // Left-to-right authentic frontage:
-      // [Left brick wing w/ 2 benches] -> [Main Entrance w/ USPS logo, Do Not Enter & EXIT signs] -> [Enclosed fenced garden w/ 3 windows behind]
-      // Roof
-      box(mctx, 468, 36, 504, 24, PAL.roof);
-      rect(mctx, 470, 52, 500, 6, PAL.roofDark);
-      // Classical limestone frieze & pediment
-      box(mctx, 466, 56, 508, 22, PAL.stone);
-      rect(mctx, 468, 72, 504, 4, PAL.stoneShade);
-      mctx.fillStyle = PAL.ink;
-      mctx.font = 'bold 11px monospace';
-      mctx.fillText('UNITED STATES POST OFFICE · 78-02', 598, 70);
-
-      // Main brick body
-      box(mctx, 470, 78, 500, 134, PAL.brickA);
-      drawBrickPattern(mctx, 472, 80, 496, 130, PAL.brickA, PAL.brickLight, '#8B3A29');
-      // Stone base plinth
-      box(mctx, 470, 198, 500, 14, PAL.stoneShade);
-
-      // Left wing windows (3 windows)
-      for (let i = 0; i < 3; i++) {
-        drawWindow(mctx, 492 + i * 54, 102, 34, 64, 2, 4);
-      }
-      // Two benches on left side of Post Office frontage
-      drawBench(mctx, 500, 196);
-      drawBench(mctx, 558, 196);
-
-      // Main Post Office Entrance (center, x: 668 .. 764)
-      box(mctx, 668, 92, 96, 120, PAL.stone);
-      box(mctx, 678, 126, 76, 86, PAL.roofDark);
-      // Double glass doors
-      box(mctx, 682, 130, 32, 78, PAL.glassDark);
-      box(mctx, 718, 130, 32, 78, PAL.glassDark);
-      rect(mctx, 686, 134, 8, 28, PAL.glassShine);
-      rect(mctx, 722, 134, 8, 28, PAL.glassShine);
-      // USPS blue logo plate above doors
-      box(mctx, 686, 98, 60, 14, PAL.uspsBlue);
-      mctx.fillStyle = '#FFFFFF';
-      mctx.font = 'bold 8px monospace';
-      mctx.fillText('USPS', 705, 108);
-      // Red/white "DO NOT ENTER" & "EXIT" signs underneath USPS logo
-      box(mctx, 682, 114, 34, 10, PAL.uspsRed);
-      mctx.fillStyle = '#FFFFFF';
-      mctx.font = 'bold 6px monospace';
-      mctx.fillText('NO ENT', 686, 121);
-      box(mctx, 720, 114, 30, 10, '#FFFFFF');
-      mctx.fillStyle = PAL.uspsRed;
-      mctx.fillText('EXIT', 727, 121);
-      // Entry steps
-      box(mctx, 664, 206, 104, 8, PAL.stone);
-
-      // Right side: Narrower enclosed fenced garden area with 3 windows behind it (x: 786 .. 958)
-      for (let i = 0; i < 3; i++) {
-        drawWindow(mctx, 796 + i * 52, 102, 34, 62, 2, 4);
-      }
-      // Enclosed fenced garden plot in front of the 3 windows
-      box(mctx, 786, 184, 174, 28, PAL.grass);
-      rect(mctx, 788, 186, 170, 5, PAL.grassDark);
-      // Little flowering bushes inside garden
-      for (let bx = 800; bx <= 930; bx += 42) {
-        box(mctx, bx, 182, 24, 14, PAL.leaf);
-        rect(mctx, bx + 5, 186, 3, 3, PAL.rose);
-        rect(mctx, bx + 14, 188, 3, 3, PAL.rose);
-      }
-      drawIronFence(mctx, 786, 178, 174, 34);
-
-      // Single crisp USPS Blue Mailbox on sidewalk (baked cleanly into tilemap!)
-      box(mctx, 622, 204, 22, 28, PAL.uspsBlue);
-      rect(mctx, 624, 206, 18, 6, PAL.uspsBlueLight);
-      rect(mctx, 625, 213, 16, 3, PAL.ink);
-      rect(mctx, 628, 220, 10, 6, '#FFFFFF');
-      rect(mctx, 624, 232, 3, 4, PAL.ink);
-      rect(mctx, 639, 232, 3, 4, PAL.ink);
-
-      // 5. EAST CORNER: 37th Ave & 79th St Storefront Building (x: 1020 .. 1380)
-      box(mctx, 1020, 34, 360, 178, PAL.brickWarm);
-      drawBrickPattern(mctx, 1022, 46, 356, 164, '#A95C46', '#944D39', '#7A3D2C');
-      box(mctx, 1016, 30, 368, 16, PAL.stone);
-      for (let i = 0; i < 5; i++) {
-        drawWindow(mctx, 1044 + i * 64, 64, 36, 44, 2, 3);
-      }
-      // Ground-floor neighborhood cafe / bakery storefront
-      box(mctx, 1036, 134, 152, 78, PAL.stone);
-      box(mctx, 1044, 152, 86, 50, PAL.glassDark);
-      rect(mctx, 1048, 156, 14, 24, PAL.glassShine);
-      box(mctx, 1138, 152, 42, 60, PAL.woodDark);
-      // Striped awning
-      for (let ax = 1034; ax < 1188; ax += 12) {
-        box(mctx, ax, 130, 12, 18, ((ax - 1034) / 12) % 2 === 0 ? PAL.awningRed : PAL.awningCream);
-      }
-      // Second storefront (corner bodega)
-      box(mctx, 1206, 134, 156, 78, PAL.stoneShade);
-      box(mctx, 1214, 152, 92, 50, PAL.glassDark);
-      box(mctx, 1314, 152, 40, 60, PAL.uspsBlue);
-      for (let ax = 1204; ax < 1362; ax += 12) {
-        box(mctx, ax, 130, 12, 18, ((ax - 1204) / 12) % 2 === 0 ? '#2E7D5B' : PAL.awningCream);
-      }
-
-      // 6. Street Trees along curb (consistent spacing & unified pixel style)
-      drawTree(mctx, 110, 278);
-      drawTree(mctx, 355, 278);
-      drawTree(mctx, 995, 278);
-      drawTree(mctx, 1260, 278);
-
-      // 7. Authentic NYC Green Street Sign at 37th Ave & 79th St
-      rect(mctx, 1396, 174, 4, 108, PAL.stoneDark);
-      box(mctx, 1372, 172, 52, 13, '#1F7A4C');
-      mctx.fillStyle = '#FFFFFF';
-      mctx.font = 'bold 8px monospace';
-      mctx.fillText('37 AVE', 1380, 181);
-      box(mctx, 1376, 186, 44, 12, '#1F7A4C');
-      mctx.fillText('79 ST', 1384, 195);
-    }
-
-    buildStreetTilemap();
 
     // walk_atlas.png is 180x216 -> 5 cols x 4 rows (36x54 per frame)
     const SPRITE_COLS = 5;
@@ -501,72 +207,95 @@
 
     const scenes = {
       street: {
-        label: '37th Ave · 78th–79th St',
-        width: WORLD_W,
-        minY: 226,
-        maxY: 278,
+        label: '78-02 37th Ave · Post Office',
+        minY: 540,
+        maxY: 632,
         hotspots: [
           {
-            id: 'po_door', x: 716, y: 226, r: 46,
+            id: 'po_door', x: 545, y: 542, r: 85,
             label: 'Enter 78-02 Post Office',
-            action: () => switchScene('lobby', 320, 315)
+            action: () => transitionScene('lobby', 640, 620)
           },
           {
-            id: 'mailbox', x: 633, y: 238, r: 36,
-            label: 'Inspect USPS Mailbox',
+            id: 'mailbox', x: 745, y: 612, r: 78,
+            label: 'Inspect USPS Mailbox & Pigeon',
             action: () => showDialogue([
-              { speaker: 'Jusselia', text: 'Blue collection box right outside 78-02 37th Ave. Last pickup is 5:00 PM.' },
-              { speaker: 'Jusselia', text: 'If that letter went out from this block, the lobby inside might have a lead.' }
+              { speaker: 'Jusselia', text: 'Blue collection box outside 78-02 37th Ave — and a local pigeon supervising the last 5:00 PM pickup.' },
+              { speaker: 'Jusselia', text: 'Head up the steps to check inside the Post Office lobby.' }
             ])
           },
           {
-            id: 'ps69', x: 215, y: 228, r: 48,
-            label: 'Check P.S. 69Q',
+            id: 'benches', x: 245, y: 545, r: 80,
+            label: 'Check Post Office Benches',
             action: () => showDialogue([
-              { speaker: 'Jusselia', text: 'P.S. 69Q — quiet after dismissal, just golden-hour light across the yard.' }
+              { speaker: 'Jusselia', text: 'Warm golden-hour sun on the wooden benches. Half the neighborhood catches up right here.' }
             ])
           },
           {
-            id: 'sign', x: 1385, y: 266, r: 44,
-            label: 'Read Street Sign',
+            id: 'garden', x: 875, y: 545, r: 85,
+            label: 'Look at Fenced Garden',
             action: () => showDialogue([
-              { speaker: 'Jusselia', text: '37th Ave & 79th St. The 7 train rumbles a couple blocks south on Roosevelt.' }
+              { speaker: 'Jusselia', text: 'Hydrangeas blooming behind the iron fence beneath the three Post Office windows.' }
+            ])
+          },
+          {
+            id: 'corner', x: 1215, y: 585, r: 80,
+            label: '37 Ave & 78 St Corner',
+            action: () => showDialogue([
+              { speaker: 'Jusselia', text: '37th Ave & 78th St. Next screen east will lead straight toward the corner shops and Travers Park.' }
             ])
           }
         ]
       },
       lobby: {
         label: '78-02 Post Office Lobby',
-        width: 640,
-        minY: 235,
-        maxY: 330,
+        minY: 470,
+        maxY: 645,
         hotspots: [
           {
-            id: 'mural', x: 320, y: 242, r: 58,
+            id: 'mural', x: 640, y: 485, r: 120,
             label: 'Inspect 1940 Mural',
             action: () => { muralModal.style.display = 'flex'; }
           },
           {
-            id: 'exit_door', x: 320, y: 326, r: 48,
+            id: 'exit_door', x: 640, y: 640, r: 95,
             label: 'Exit to 37th Ave',
-            action: () => switchScene('street', 716, 240)
+            action: () => transitionScene('street', 545, 565)
           }
         ]
       }
     };
 
+    // Subtle golden-hour floating dust motes / leaves
+    const motes = Array.from({ length: 18 }, (_, i) => ({
+      x: (i * 73) % 1280,
+      y: 120 + (i * 37) % 520,
+      vx: 10 + (i % 4) * 5,
+      vy: 4 + (i % 3) * 3,
+      size: i % 3 === 0 ? 4 : 3,
+      phase: i * 0.9
+    }));
+
     let currentScene = 'street';
-    const player = { x: 590, y: 252, speed: 150, facing: 'right', moving: false, step: 0 };
+    let transitioning = false;
+    const player = { x: 425, y: 585, speed: 260, facing: 'right', moving: false, step: 0 };
     const keys = {};
     let dialogueQueue = [];
     let animTime = 0;
 
-    function switchScene(name, x, y) {
-      currentScene = name;
-      player.x = x;
-      player.y = y;
-      player.facing = name === 'lobby' ? 'up' : 'down';
-      locName.textContent = scenes[name].label;
+    function transitionScene(name, x, y) {
+      if (transitioning) return;
+      transitioning = true;
+      fadeEl.style.opacity = '1';
+      setTimeout(() => {
+        currentScene = name;
+        player.x = x;
+        player.y = y;
+        player.facing = name === 'lobby' ? 'up' : 'down';
+        locName.textContent = scenes[name].label;
+        fadeEl.style.opacity = '0';
+        setTimeout(() => { transitioning = false; }, 260);
+      }, 260);
     }
 
     function showDialogue(lines) {
@@ -596,6 +325,7 @@
     }
 
     function handleInteract() {
+      if (transitioning) return;
       if (muralModal.style.display === 'flex') {
         muralModal.style.display = 'none';
         return;
@@ -633,7 +363,13 @@
 
     function update(dt) {
       animTime += dt;
-      if (dialogueEl.style.display === 'flex' || muralModal.style.display === 'flex') {
+      for (const m of motes) {
+        m.x = (m.x + m.vx * dt) % 1280;
+        m.y += (m.vy + Math.sin(animTime * 2 + m.phase) * 4) * dt;
+        if (m.y > 680) m.y = 80;
+      }
+
+      if (transitioning || dialogueEl.style.display === 'flex' || muralModal.style.display === 'flex') {
         player.moving = false;
         promptChip.style.display = 'none';
         return;
@@ -653,7 +389,7 @@
         const len = Math.hypot(dx, dy);
         dx /= len; dy /= len;
         const sc = scenes[currentScene];
-        player.x = Math.max(36, Math.min(sc.width - 36, player.x + dx * player.speed * dt));
+        player.x = Math.max(65, Math.min(1215, player.x + dx * player.speed * dt));
         player.y = Math.max(sc.minY, Math.min(sc.maxY, player.y + dy * player.speed * 0.65 * dt));
         player.moving = true;
         player.step += dt * 8;
@@ -671,73 +407,64 @@
       }
     }
 
-    function drawPigeon(camX) {
-      if (currentScene !== 'street') return;
-      const px = Math.round(660 - camX);
-      if (px < -20 || px > 660) return;
-      const peck = Math.sin(animTime * 4) > 0.7 ? 1 : 0;
-      const py = 246;
-      rect(ctx, px - 4, py + 5, 10, 2, 'rgba(57,46,64,0.35)');
-      box(ctx, px - 5, py - 2, 10, 7, '#8E99AD');
-      box(ctx, px + 3, py - 5 + peck, 5, 5, '#6A758A');
-      rect(ctx, px + 8, py - 3 + peck, 2, 2, '#F2C15A');
-      rect(ctx, px - 2, py + 5, 1, 2, '#D97B48');
-      rect(ctx, px + 1, py + 5, 1, 2, '#D97B48');
-    }
-
-    function drawPlayer(camX) {
-      const sx = Math.round(player.x - camX);
+    function drawPlayer() {
+      const sx = Math.round(player.x);
       const sy = Math.round(player.y);
 
-      if (assets.shadow.ready) {
-        ctx.drawImage(assets.shadow, sx - 14, sy - 5, 28, 10);
-      } else {
-        ctx.fillStyle = 'rgba(57,46,64,0.35)';
-        ctx.beginPath(); ctx.ellipse(sx, sy, 12, 4, 0, 0, Math.PI * 2); ctx.fill();
-      }
+      // Soft golden-hour grounded shadow
+      ctx.fillStyle = 'rgba(57, 46, 64, 0.34)';
+      ctx.beginPath();
+      ctx.ellipse(sx + 6, sy + 2, 26, 9, 0, 0, Math.PI * 2);
+      ctx.fill();
 
       if (assets.walk.ready) {
         const fw = assets.walk.naturalWidth / SPRITE_COLS;  // 36
         const fh = assets.walk.naturalHeight / SPRITE_ROWS; // 54
         const row = DIR_ROW[player.facing] ?? 0;
         const col = player.moving ? 1 + (Math.floor(player.step) % (SPRITE_COLS - 1)) : 0;
-        // Exact 1:1 native pixel scale on 640x360 canvas!
+        const drawW = 72;
+        const drawH = 108;
+
         ctx.drawImage(
           assets.walk,
           col * fw, row * fh, fw, fh,
-          Math.round(sx - fw / 2), Math.round(sy - fh + 4), fw, fh
+          Math.round(sx - drawW / 2), Math.round(sy - drawH + 8), drawW, drawH
         );
       }
     }
 
     function render() {
-      const sc = scenes[currentScene];
-      const camX = Math.max(0, Math.min(sc.width - 640, Math.round(player.x - 320)));
+      ctx.fillStyle = '#231c2c';
+      ctx.fillRect(0, 0, 1280, 720);
 
-      if (currentScene === 'street') {
-        ctx.drawImage(streetMap, camX, 0, 640, 360, 0, 0, 640, 360);
-      } else {
-        ctx.fillStyle = '#231c2c';
-        ctx.fillRect(0, 0, 640, 360);
-        if (assets.lobby.ready) {
-          ctx.drawImage(assets.lobby, 0, 0, 640, 360);
-        }
+      const bg = currentScene === 'street' ? assets.street : assets.lobby;
+      if (bg.ready) {
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(bg, 0, 0, 1280, 720);
+        ctx.imageSmoothingEnabled = false;
       }
 
-      // Subtle glowing interaction markers
-      const pulse = 0.25 + 0.15 * Math.sin(animTime * 4);
-      for (const h of sc.hotspots) {
-        const hx = Math.round(h.x - camX);
-        if (hx < -30 || hx > 670) continue;
+      // Subtle glowing hotspot indicators
+      const pulse = 0.22 + 0.14 * Math.sin(animTime * 4);
+      for (const h of scenes[currentScene].hotspots) {
         ctx.fillStyle = `rgba(244, 193, 93, ${pulse.toFixed(2)})`;
-        ctx.beginPath(); ctx.arc(hx, h.y, 9, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#f4c15d';
-        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, 13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 232, 168, 0.85)';
+        ctx.lineWidth = 2;
         ctx.stroke();
       }
 
-      drawPigeon(camX);
-      drawPlayer(camX);
+      drawPlayer();
+
+      // Golden-hour drifting dust motes on the exterior street
+      if (currentScene === 'street') {
+        ctx.fillStyle = 'rgba(255, 226, 154, 0.55)';
+        for (const m of motes) {
+          ctx.fillRect(Math.round(m.x), Math.round(m.y), m.size, m.size);
+        }
+      }
     }
 
     let last = performance.now();
@@ -750,7 +477,7 @@
     }
 
     showDialogue([
-      { speaker: 'Jusselia', text: 'Fresh start on 37th Ave — zero seams. Walk from P.S. 69Q past the 78-02 Post Office all the way to 79th St.' }
+      { speaker: 'Jusselia', text: 'Golden hour at 78-02 37th Ave. Walk up the steps to enter the Post Office, or explore the block!' }
     ]);
     requestAnimationFrame(loop);
   </script>
