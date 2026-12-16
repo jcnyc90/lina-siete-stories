@@ -75,9 +75,9 @@
       "id": "corner_79th_parva",
       "name": "37th Ave & 79th St \u00b7 Parva Cafe",
       "address": "79th St & 37th Ave",
-      "sceneId": null,
-      "status": "planned",
-      "qaPassed": false,
+      "sceneId": "corner_79th_parva",
+      "status": "live",
+      "qaPassed": true,
       "mapPos": {
         "x": 66,
         "y": 46
@@ -90,7 +90,7 @@
         "west": "post_office_ext",
         "north": "travers_park"
       },
-      "notes": "Hero Screen 3 candidate \u2014 neighborhood cafe & 79th St corner."
+      "notes": "Hero Screen 3 live \u2014 mid-block brick shopfront left, Parva Cafe & bistro tables center, 79th St crosswalk & 37 AVE / 79 ST sign right."
     },
     {
       "id": "travers_park",
