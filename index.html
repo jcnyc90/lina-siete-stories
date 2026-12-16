@@ -22,16 +22,10 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
     #stage-wrap {
-      position: relative;
-      width: 100vw;
-      max-width: 1280px;
-      aspect-ratio: 16 / 9;
-      max-height: 78vh;
-      background: #231c2c;
-      border: 2px solid #4c3e59;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+      position: relative; width: 100vw; max-width: 1280px;
+      aspect-ratio: 16 / 9; max-height: 78vh;
+      background: #231c2c; border: 2px solid #4c3e59; border-radius: 10px;
+      overflow: hidden; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
     }
     canvas { width: 100%; height: 100%; display: block; }
     #hud {
@@ -41,12 +35,9 @@
     }
     .hud-right { display: flex; gap: 6px; pointer-events: auto; flex-wrap: wrap; }
     .pill, .hud-btn {
-      background: var(--panel);
-      border: 1.5px solid rgba(255, 247, 232, 0.28);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.3px;
-      color: var(--cream); text-decoration: none;
+      background: var(--panel); border: 1.5px solid rgba(255, 247, 232, 0.28);
+      border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.3px; color: var(--cream); text-decoration: none;
       box-shadow: 0 2px 8px rgba(0,0,0,0.35);
     }
     .hud-btn { cursor: pointer; }
@@ -58,8 +49,7 @@
       background: var(--panel); border: 2px solid var(--gold);
       color: var(--cream); padding: 7px 14px; border-radius: 999px;
       font-size: 13px; font-weight: 700; display: none;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.45);
-      pointer-events: none; white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.45); pointer-events: none; white-space: nowrap;
     }
     #toast {
       position: absolute; top: 54px; left: 50%; transform: translateX(-50%);
@@ -70,13 +60,9 @@
     }
     #dialogue {
       position: absolute; left: 14px; right: 14px; bottom: 14px;
-      background: var(--panel);
-      border: 2.5px solid var(--cream);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: none; gap: 12px; align-items: center;
-      box-shadow: 0 8px 28px rgba(0,0,0,0.65);
-      cursor: pointer; z-index: 3;
+      background: var(--panel); border: 2.5px solid var(--cream); border-radius: 12px;
+      padding: 12px 14px; display: none; gap: 12px; align-items: center;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.65); cursor: pointer; z-index: 3;
     }
     #dialogue img {
       width: 64px; height: 64px; border-radius: 8px;
@@ -84,51 +70,38 @@
       image-rendering: pixelated; flex-shrink: 0; background: #2c2336;
     }
     #dialogue-body { flex: 1; min-width: 0; }
-    #dialogue-speaker {
-      font-size: 12px; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.8px; color: var(--rose); margin-bottom: 4px;
-    }
+    #dialogue-speaker { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: var(--rose); margin-bottom: 4px; }
     #dialogue-text { font-size: 14px; line-height: 1.4; color: var(--cream); min-height: 20px; }
     #dialogue-hint { font-size: 11px; color: var(--gold); margin-top: 6px; text-align: right; }
     .modal {
-      position: absolute; inset: 0;
-      background: rgba(15, 11, 20, 0.92);
+      position: absolute; inset: 0; background: rgba(15, 11, 20, 0.92);
       display: none; flex-direction: column; align-items: center; justify-content: center;
-      padding: 16px; gap: 12px; z-index: 6;
+      padding: 14px; gap: 10px; z-index: 6; overflow-y: auto;
     }
     .modal-card {
-      width: 92%; max-width: 560px;
-      background: #231c2e; border: 2px solid var(--gold);
-      border-radius: 14px; padding: 18px 20px;
-      box-shadow: 0 14px 36px rgba(0,0,0,0.65);
+      width: 94%; max-width: 600px; max-height: 92%; overflow-y: auto;
+      background: #231c2e; border: 2px solid var(--gold); border-radius: 14px;
+      padding: 16px 18px; box-shadow: 0 14px 36px rgba(0,0,0,0.65);
     }
-    .modal-card h2 { margin: 0 0 6px; font-size: 18px; color: var(--gold); }
-    .modal-card p { margin: 0 0 12px; font-size: 13px; line-height: 1.45; color: #ddd3e8; }
-    .clue-list { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-    .clue-item {
-      background: #1a1524; border: 1px solid #443757; border-radius: 9px;
-      padding: 9px 12px; font-size: 12.5px; line-height: 1.35;
+    .modal-card h2 { margin: 0 0 4px; font-size: 17px; color: var(--gold); }
+    .modal-card p { margin: 0 0 10px; font-size: 12.5px; line-height: 1.4; color: #ddd3e8; }
+    .clue-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .clue-item { background: #1a1524; border: 1px solid #443757; border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.35; }
+    .clue-item.found { border-color: var(--mint); color: var(--mint); }
+    .ch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .ch-chip {
+      background: #1a1524; border: 1.5px solid #4f4164; color: var(--cream);
+      border-radius: 8px; padding: 6px 4px; font-size: 11px; font-weight: 700; cursor: pointer; text-align: center;
     }
-    .clue-item.found { border-color: var(--mint); }
-    .clue-item b { color: var(--cream); display: block; margin-bottom: 2px; }
-    .clue-item.found b { color: var(--mint); }
-    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
-    #mural-modal img {
-      max-width: 92%; max-height: 68%;
-      border: 3px solid var(--gold); border-radius: 8px;
-      image-rendering: pixelated; box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-    }
+    .ch-chip.active { border-color: var(--gold); color: var(--gold); background: rgba(244,193,93,0.14); }
+    .ch-chip.done { border-color: var(--mint); color: var(--mint); }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+    #mural-modal img { max-width: 92%; max-height: 68%; border: 3px solid var(--gold); border-radius: 8px; image-rendering: pixelated; }
     .caption { max-width: 560px; text-align: center; font-size: 13px; line-height: 1.4; color: var(--cream); }
-    .modal-close {
-      background: var(--gold); color: #1b1424; border: none;
-      border-radius: 999px; padding: 8px 18px; font-weight: 800; font-size: 13px; cursor: pointer;
-    }
-    .modal-secondary {
-      background: transparent; color: #c7bad6; border: 1.5px solid #5c4c70;
-      border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 12px; cursor: pointer;
-    }
+    .modal-close { background: var(--gold); color: #1b1424; border: none; border-radius: 999px; padding: 8px 18px; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .modal-secondary { background: transparent; color: #c7bad6; border: 1.5px solid #5c4c70; border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 12px; cursor: pointer; }
     #map-canvas {
-      position: relative; width: 92%; max-width: 680px; height: 66%;
+      position: relative; width: 94%; max-width: 720px; height: 68%;
       background: linear-gradient(160deg, #272034, #1b1625);
       border: 2px solid #5b4b6e; border-radius: 12px; overflow: hidden;
     }
@@ -136,72 +109,38 @@
     .road-label { position: absolute; font-size: 10px; font-weight: 700; color: rgba(255,247,232,0.55); letter-spacing: 0.6px; }
     .map-pin {
       position: absolute; transform: translate(-50%, -50%);
-      display: flex; align-items: center; gap: 6px;
+      display: flex; align-items: center; gap: 5px;
       background: rgba(25,20,34,0.95); color: var(--cream);
       border: 1.5px solid #6b5a80; border-radius: 999px;
-      padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      padding: 4px 8px; font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
-    .map-pin .dot { width: 8px; height: 8px; border-radius: 50%; background: #887a99; }
+    .map-pin .dot { width: 7px; height: 7px; border-radius: 50%; background: #887a99; }
     .map-pin.live { border-color: var(--gold); }
     .map-pin.live .dot { background: var(--mint); }
     #title-screen {
       position: absolute; inset: 0; z-index: 8;
-      background: linear-gradient(165deg, rgba(22, 16, 32, 0.86), rgba(38, 26, 48, 0.78)),
-                  url('assets/bg_post_office_37th.jpg') center/cover no-repeat;
+      background: linear-gradient(165deg, rgba(22, 16, 32, 0.85), rgba(38, 26, 48, 0.78)),
+                  url('assets/bg_dusk_37th_finale.jpg') center/cover no-repeat;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 24px; gap: 12px;
-      transition: opacity 0.35s ease;
+      text-align: center; padding: 24px; gap: 10px; transition: opacity 0.35s ease;
     }
-    #title-screen h1 {
-      margin: 0; font-size: clamp(26px, 5vw, 46px); letter-spacing: 1.5px;
-      color: var(--gold); text-shadow: 0 4px 18px rgba(0,0,0,0.75);
-    }
-    #title-screen .sub {
-      font-size: clamp(13px, 2.2vw, 17px); color: var(--cream); font-weight: 600;
-      max-width: 520px; line-height: 1.4; text-shadow: 0 2px 10px rgba(0,0,0,0.7);
-    }
-    #title-screen .badge-row {
-      display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 4px 0 10px;
-    }
-    #title-screen .tbadge {
-      background: rgba(25,20,34,0.85); border: 1.5px solid rgba(244,193,93,0.45);
-      color: #f7e9d0; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
-    }
+    #title-screen h1 { margin: 0; font-size: clamp(26px, 5vw, 46px); letter-spacing: 1.5px; color: var(--gold); text-shadow: 0 4px 18px rgba(0,0,0,0.75); }
+    #title-screen .sub { font-size: clamp(13px, 2.2vw, 17px); color: var(--cream); font-weight: 600; max-width: 540px; line-height: 1.4; }
+    #title-screen .badge-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 4px 0 8px; }
+    #title-screen .tbadge { background: rgba(25,20,34,0.85); border: 1.5px solid rgba(244,193,93,0.45); color: #f7e9d0; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .title-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-    .play-primary {
-      background: var(--gold); color: #1b1424; border: 2px solid #ffe4a3;
-      border-radius: 999px; padding: 12px 28px; font-size: 16px; font-weight: 800;
-      cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.5);
-    }
-    .play-primary:active { transform: scale(0.97); }
-    #fade {
-      position: absolute; inset: 0; background: #140f1a;
-      opacity: 0; pointer-events: none; transition: opacity 0.28s ease; z-index: 4;
-    }
-    #controls {
-      width: 100vw; max-width: 1280px;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 18px; gap: 12px;
-    }
+    .play-primary { background: var(--gold); color: #1b1424; border: 2px solid #ffe4a3; border-radius: 999px; padding: 12px 28px; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+    #fade { position: absolute; inset: 0; background: #140f1a; opacity: 0; pointer-events: none; transition: opacity 0.28s ease; z-index: 4; }
+    #controls { width: 100vw; max-width: 1280px; display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; gap: 12px; }
     .dpad { display: grid; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(2, 46px); gap: 6px; }
-    .btn {
-      background: #2b2236; color: var(--cream);
-      border: 1.5px solid #5a496a; border-radius: 10px;
-      font-size: 18px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; touch-action: none;
-    }
+    .btn { background: #2b2236; color: var(--cream); border: 1.5px solid #5a496a; border-radius: 10px; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: none; }
     .btn:active, .btn.active { background: #4a3a5c; border-color: var(--gold); }
-    .btn-action {
-      padding: 0 22px; height: 54px; border-radius: 999px;
-      background: var(--gold); color: #1b1424; border: 2px solid #ffe4a3;
-      font-size: 15px; font-weight: 800; letter-spacing: 0.3px;
-    }
+    .btn-action { padding: 0 22px; height: 54px; border-radius: 999px; background: var(--gold); color: #1b1424; border: 2px solid #ffe4a3; font-size: 15px; font-weight: 800; }
     #desktop-hint { font-size: 12px; color: #b9adc8; text-align: center; }
     @media (max-width: 640px) {
       #desktop-hint { display: none; }
       #stage-wrap { border-radius: 0; border-left: none; border-right: none; }
-      .pill, .hud-btn { font-size: 11px; padding: 5px 9px; }
+      .pill, .hud-btn { font-size: 11px; padding: 5px 8px; }
     }
   </style>
 </head>
@@ -211,21 +150,22 @@
     <div id="fade"></div>
     <div id="title-screen">
       <h1>LINA SIETE STORIES</h1>
-      <div class="sub">Chapter 1 · The Misdirected Notice<br/>Jackson Heights, Queens</div>
+      <div class="sub">Complete 8-Chapter Queens RPG<br/>Jackson Heights · East Elmhurst · Corona</div>
       <div class="badge-row">
-        <span class="tbadge">5 Connected Landmarks</span>
-        <span class="tbadge">Play as Jusselia &amp; Spencer</span>
-        <span class="tbadge">Auto-Save Ready</span>
+        <span class="tbadge">All 8 Chapters Playable</span>
+        <span class="tbadge">9 Queens Landmarks</span>
+        <span class="tbadge">Jusselia &amp; Spencer</span>
       </div>
       <div class="title-actions">
         <button id="title-play-btn" class="play-primary">Play Chapter 1 ▸</button>
         <button id="title-new-btn" class="modal-secondary" style="display:none;">Start Fresh</button>
       </div>
     </div>
+
     <div id="hud">
       <div class="pill"><span>LINA SIETE STORIES</span> · <b id="loc-name">Loading…</b></div>
       <div class="hud-right">
-        <button class="hud-btn" id="case-btn">Case: 0/3</button>
+        <button class="hud-btn" id="case-btn">Ch. 1 · 0/4</button>
         <button class="hud-btn" id="map-btn">Map</button>
         <button class="hud-btn" id="sound-btn">Sound: Off</button>
         <a class="hud-btn" href="board.html">Board</a>
@@ -250,36 +190,38 @@
 
     <div id="case-modal" class="modal">
       <div class="modal-card">
-        <h2>Case #1 · The Misdirected Notice</h2>
-        <p id="case-objective">Follow the trail of misrouted tenant notices along 37th Ave with Spencer.</p>
+        <h2 id="case-title">Chapter 1 · The Misdirected Notice</h2>
+        <p id="case-objective"></p>
         <ul class="clue-list" id="clue-list"></ul>
+        <p style="font-size:11px; color:#b9adc8; margin-bottom:6px;"><b>Chapter Select (Jump to any chapter anytime):</b></p>
+        <div class="ch-grid" id="ch-grid"></div>
         <div class="modal-actions">
-          <button id="case-reset" class="modal-secondary">Reset Case</button>
-          <button id="case-close" class="modal-close">Back to 37th Ave</button>
+          <button id="case-reset" class="modal-secondary">Reset Campaign</button>
+          <button id="case-close" class="modal-close">Back to Queens</button>
         </div>
       </div>
     </div>
 
     <div id="finale-modal" class="modal">
       <div class="modal-card" style="border-color: #5ee389;">
-        <h2 style="color: #5ee389;">Chapter 1 Complete · Case Solved!</h2>
-        <p><b>The Misdirected Notice</b> is closed—you and Spencer traced the misrouted 78-02 tenant bundle from the Post Office mailbox past P.S. 69Q right to Andrea's table at Parva Cafe.</p>
-        <p style="color: #f4c15d;"><b>Next Thread (Chapter 2):</b> The return slip bears a hand-stamped mark pointing north up 78th St toward <b>Travers Park & the Sunday Farmers Market</b>.</p>
+        <h2 id="finale-title" style="color: #5ee389;">Chapter Complete!</h2>
+        <p id="finale-text"></p>
         <div class="modal-actions">
-          <button id="finale-close" class="modal-close">Keep Exploring Jackson Heights</button>
+          <button id="finale-next" class="modal-close">Start Next Chapter ▸</button>
+          <button id="finale-close" class="modal-secondary">Keep Exploring</button>
         </div>
       </div>
     </div>
 
     <div id="map-modal" class="modal">
-      <div class="caption"><b>Jackson Heights Hub Map</b> — Green pins are live playable screens; gray pins are upcoming Hero Landmarks.</div>
+      <div class="caption"><b>Jackson Heights Hub Map</b> — Tap any green landmark to travel there directly.</div>
       <div id="map-canvas">
-        <div class="road-h" style="top: 20%;"></div>
-        <div class="road-label" style="top: 14%; left: 12px;">34TH AVE OPEN STREET</div>
+        <div class="road-h" style="top: 19%;"></div>
+        <div class="road-label" style="top: 12%; left: 12px;">34TH AVE OPEN STREET &amp; NORTHERN BLVD</div>
         <div class="road-h" style="top: 46%;"></div>
-        <div class="road-label" style="top: 40%; left: 12px;">37TH AVE</div>
+        <div class="road-label" style="top: 39%; left: 12px;">37TH AVE</div>
         <div class="road-h" style="top: 76%;"></div>
-        <div class="road-label" style="top: 70%; left: 12px;">ROOSEVELT AVE / 7 TRAIN</div>
+        <div class="road-label" style="top: 69%; left: 12px;">ROOSEVELT AVE / 7 TRAIN &amp; TWILIGHT FINALE</div>
         <div id="map-pins"></div>
       </div>
       <button id="map-close" class="modal-close">Close Map</button>
@@ -295,10 +237,10 @@
       <button class="btn" data-key="ArrowDown" aria-label="Down">▼</button>
       <button class="btn" data-key="ArrowRight" aria-label="Right">▶</button>
     </div>
-    <div id="desktop-hint">Move: Arrow Keys / WASD · Interact: E / Space · Case: C · Map: M</div>
+    <div id="desktop-hint">Move: Arrow Keys / WASD · Interact: E / Space · Chapters: C · Map: M</div>
     <button class="btn btn-action" id="interact-btn">Interact</button>
   </div>
 
-  <script src="js/engine.js?v=7"></script>
+  <script src="js/engine.js?v=8"></script>
 </body>
 </html>
