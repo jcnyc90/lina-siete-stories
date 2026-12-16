@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Lina Siete Stories — 37th Ave 2.5D Vertical Slice</title>
+  <style>
+    :root {
+      --bg: #1d1624;
+      --cream: #fff7e8;
+      --gold: #f4c15d;
+      --rose: #ffc2d1;
+      --mint: #5ee389;
+      --panel: rgba(28, 21, 38, 0.86);
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      touch-action: none;
+    }
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    /* Top HUD */
+    #hud {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: max(10px, env(safe-area-inset-left));
+      right: max(10px, env(safe-area-inset-right));
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .pill {
+      background: var(--panel);
+      border: 1.5px solid rgba(255, 247, 232, 0.28);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cream);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+    }
+    .pill span { color: var(--gold); }
+    .hud-right {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .hud-btn {
+      background: var(--panel);
+      border: 1.5px solid rgba(244, 193, 93, 0.55);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .hud-btn:active { transform: scale(0.96); }
+    #qa-stats {
+      font-size: 11px;
+      font-weight: 600;
+      color: #d6c8e8;
+      padding: 7px 11px;
+    }
+
+    /* Landmark discovery toast */
+    #landmark-banner {
+      position: fixed;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 90vw;
+      background: var(--panel);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px 16px;
+      text-align: center;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 12;
+    }
+    #landmark-banner.visible { opacity: 1; }
+    #landmark-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    #landmark-sub {
+      font-size: 11.5px;
+      color: #e6dcf2;
+      margin-top: 2px;
+    }
+
+    /* Floating Virtual Thumbstick */
+    #stick-zone {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 55vw;
+      height: 55vh;
+      z-index: 8;
+      touch-action: none;
+    }
+    #stick-base {
+      position: fixed;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: rgba(28, 21, 38, 0.42);
+      border: 2px solid rgba(255, 247, 232, 0.42);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      display: none;
+      z-index: 9;
+    }
+    #stick-knob {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffe6b8, #f4c15d);
+      border: 2px solid #392e40;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Quick Jump Menu */
+    #jump-menu {
+      position: fixed;
+      top: max(54px, calc(env(safe-area-inset-top) + 44px));
+      right: max(10px, env(safe-area-inset-right));
+      background: var(--panel);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+    #jump-menu.open { display: flex; }
+    .jump-item {
+      background: rgba(255, 247, 232, 0.08);
+      border: 1px solid rgba(255, 247, 232, 0.16);
+      border-radius: 9px;
+      padding: 8px 12px;
+      color: var(--cream);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .jump-item:hover, .jump-item:active {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Loading Overlay */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, #2b1f38 0%, #1d1624 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      z-index: 30;
+      transition: opacity 0.35s ease;
+    }
+    #loader.hidden { opacity: 0; pointer-events: none; }
+    #loader h1 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+    }
+    #loader p {
+      margin: 0;
+      font-size: 13px;
+      color: #d6c8e8;
+    }
+
+    /* Controls hint (desktop) */
+    #hint {
+      position: fixed;
+      right: max(12px, env(safe-area-inset-right));
+      bottom: max(14px, env(safe-area-inset-bottom));
+      background: var(--panel);
+      border: 1px solid rgba(255, 247, 232, 0.22);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: #cfc1e0;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <div id="hud">
+    <div class="pill" id="loc-pill">📍 <span>37th Ave</span> · 78th St</div>
+    <div class="hud-right">
+      <div class="pill" id="qa-stats">-- FPS · -- draws</div>
+      <button class="hud-btn" id="jump-btn">Landmarks ▾</button>
+    </div>
+  </div>
+
+  <div id="jump-menu">
+    <button class="jump-item" data-target="post_office_ext">📮 78-02 Post Office</button>
+    <button class="jump-item" data-target="ps69_ext">🏫 P.S. 69Q (77-02 37th Ave)</button>
+    <button class="jump-item" data-target="lety_bakery">🥐 Lety's Bakery (77-07 37th Ave)</button>
+    <button class="jump-item" data-target="parva_corner">☕ Parva Cafe (79th St Corner)</button>
+  </div>
+
+  <div id="landmark-banner">
+    <div id="landmark-title">78-02 Post Office</div>
+    <div id="landmark-sub">78-02 37th Ave · Jackson Heights Historic District</div>
+  </div>
+
+  <div id="stick-zone"></div>
+  <div id="stick-base"><div id="stick-knob"></div></div>
+
+  <div id="hint">Touch left to walk · WASD / Arrows</div>
+
+  <div id="loader">
+    <h1>Lina Siete Stories</h1>
+    <p id="loader-msg">Loading real 37th Ave Jackson Heights…</p>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    // -----------------------------------------------------------------------
+    // 1. Renderer & Golden-Hour Scene Setup (iPhone Safari 60fps tuned)
+    // -----------------------------------------------------------------------
+    const wrap = document.getElementById('canvas-wrap');
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      powerPreference: 'high-performance',
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.0));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    wrap.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xebd0b3); // Warm golden-hour sky mist
+    scene.fog = new THREE.FogExp2(0xe8c7a6, 0.0042);
+
+    // Diorama Camera Rig: 34° narrow FOV + ~40° pitch (Octopath / Animal Crossing feel)
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.5, 420);
+    const CAM_OFFSET = new THREE.Vector3(0, 17.5, 21.5); // ~39° pitch looking North along 37th Ave
+
+    // Golden-Hour Sunlight + Soft Lavender-Slate Shadow Bounce (No muddy black shadows!)
+    const hemiLight = new THREE.HemisphereLight(0xffe9c2, 0x6c5e85, 0.92);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(0xffcb82, 1.38);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.width = 1024;
+    sunLight.shadow.mapSize.height = 1024;
+    sunLight.shadow.camera.near = 4;
+    sunLight.shadow.camera.far = 140;
+    const S_FRUSTUM = 36;
+    sunLight.shadow.camera.left = -S_FRUSTUM;
+    sunLight.shadow.camera.right = S_FRUSTUM;
+    sunLight.shadow.camera.top = S_FRUSTUM;
+    sunLight.shadow.camera.bottom = -S_FRUSTUM;
+    sunLight.shadow.bias = -0.0006;
+    scene.add(sunLight);
+    scene.add(sunLight.target);
+
+    // -----------------------------------------------------------------------
+    // 2. Procedural Painterly Sidewalk & Asphalt Textures (Zero Flat Gray)
+    // -----------------------------------------------------------------------
+    function makeSidewalkTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ddd2c2';
+      ctx.fillRect(0, 0, 256, 256);
+      // Warm painterly stone grain
+      for (let i = 0; i < 900; i++) {
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(182,162,140,0.22)' : 'rgba(255,248,236,0.24)';
+        ctx.fillRect(Math.random() * 256, Math.random() * 256, 3 + Math.random() * 4, 2 + Math.random() * 3);
+      }
+      // Subtle NYC concrete sidewalk slab joints
+      ctx.strokeStyle = 'rgba(92, 78, 96, 0.34)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(1, 1, 126, 126);
+      ctx.strokeRect(129, 1, 126, 126);
+      ctx.strokeRect(1, 129, 126, 126);
+      ctx.strokeRect(129, 129, 126, 126);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    function makeAsphaltTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#524b5d'; // Warm lavender-slate Queens asphalt
+      ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 1200; i++) {
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(60,52,70,0.35)' : 'rgba(128,118,136,0.22)';
+        ctx.fillRect(Math.random() * 256, Math.random() * 256, 2 + Math.random() * 3, 2 + Math.random() * 3);
+      }
+      // Subtle warm center double-yellow street line hint
+      ctx.fillStyle = 'rgba(244, 193, 93, 0.55)';
+      ctx.fillRect(123, 0, 3, 256);
+      ctx.fillRect(130, 0, 3, 256);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    function makeContactShadowTexture() {
+      const c = document.createElement('canvas');
+      c.width = 64; c.height = 64;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(32, 32, 4, 32, 32, 28);
+      g.addColorStop(0, 'rgba(57, 46, 64, 0.52)');
+      g.addColorStop(1, 'rgba(57, 46, 64, 0.0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 64, 64);
+      const tex = new THREE.CanvasTexture(c);
+      return tex;
+    }
+
+    function makeTreeSpriteTexture() {
+      const c = document.createElement('canvas');
+      c.width = 160; c.height = 192;
+      const ctx = c.getContext('2d');
+      // Trunk
+      ctx.fillStyle = '#6c4d3e';
+      ctx.strokeStyle = '#392e40';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(69, 112, 22, 74, 5);
+      ctx.fill(); ctx.stroke();
+      // Painterly Ghibli golden-autumn / sunlit green foliage puffs
+      const puffs = [
+        { x: 52, y: 88, r: 34, col: '#4a7a52' },
+        { x: 108, y: 90, r: 32, col: '#5a8a58' },
+        { x: 80, y: 60, r: 42, col: '#6fa05d' },
+        { x: 64, y: 52, r: 26, col: '#9bc068' },
+        { x: 98, y: 66, r: 24, col: '#d9a44e' }, // Golden hour warm leaf highlight
+      ];
+      for (const p of puffs) {
+        ctx.fillStyle = p.col;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#392e40';
+        ctx.lineWidth = 3.5;
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. Load Phase 0 Real-World Chunk + Hand-Painted Facade Atlases
+    // -----------------------------------------------------------------------
+    const texLoader = new THREE.TextureLoader();
+    const gltfLoader = new GLTFLoader();
+
+    function loadTex(url, repeat = true) {
+      return new Promise((resolve, reject) => {
+        texLoader.load(
+          url,
+          (t) => {
+            t.colorSpace = THREE.SRGBColorSpace;
+            if (repeat) {
+              t.wrapS = t.wrapT = THREE.RepeatWrapping;
+              t.anisotropy = 4;
+            }
+            resolve(t);
+          },
+          undefined,
+          reject
+        );
+      });
+    }
+
+    let worldMeta = null;
+    let collisionPolys = [];
+    const trees = [];
+
+    async function initWorld() {
+      const loaderMsg = document.getElementById('loader-msg');
+      try {
+        loaderMsg.textContent = 'Loading hand-painted Queens textures…';
+        const [texBrick, texComm, texJusselia, texSpencer, metaResp] = await Promise.all([
+          loadTex('assets/tex_prewar_brick.jpg', true),
+          loadTex('assets/tex_commercial_strip.jpg', true),
+          loadTex('assets/jusselia_4dir_sheet.png', false),
+          loadTex('assets/spencer_4dir_sheet.png', false),
+          fetch('world/slice1_37th_ave_meta.json').then((r) => r.json()),
+        ]);
+
+        // Configure 2x2 brick texture to span 2 bays cleanly (divide UV scale by 0.5)
+        texBrick.repeat.set(0.5, 0.5);
+        texComm.repeat.set(0.35, 0.45);
+
+        worldMeta = metaResp;
+        collisionPolys = worldMeta.collisionPolygons || [];
+
+        const sidewalkTex = makeSidewalkTexture();
+        const asphaltTex = makeAsphaltTexture();
+
+        // Build Painterly Lambert Materials (Zero Plastic Specular!)
+        const matMap = {
+          hero_ps69q:           new THREE.MeshLambertMaterial({ map: texBrick, color: 0xf2b5a8 }),
+          hero_post_office:     new THREE.MeshLambertMaterial({ map: texBrick, color: 0xffe4c2 }),
+          hero_lety_bakery:     new THREE.MeshLambertMaterial({ map: texComm,  color: 0xfff5e0 }),
+          hero_parva_corner:    new THREE.MeshLambertMaterial({ map: texComm,  color: 0xffebd6 }),
+          mod_commercial_strip: new THREE.MeshLambertMaterial({ map: texComm,  color: 0xfff0dc }),
+          mod_prewar_brick:     new THREE.MeshLambertMaterial({ map: texBrick, color: 0xf7d7c8 }),
+          mod_garden_apt:       new THREE.MeshLambertMaterial({ map: texBrick, color: 0xf0c9bc }),
+          mod_art_deco:         new THREE.MeshLambertMaterial({ map: texBrick, color: 0xfff4e2 }),
+          mod_civic_brick:      new THREE.MeshLambertMaterial({ map: texBrick, color: 0xeac0b5 }),
+          mod_rowhouse:         new THREE.MeshLambertMaterial({ map: texBrick, color: 0xfce6d2 }),
+          roof_trim:            new THREE.MeshLambertMaterial({ color: 0x5c4d63 }),
+          roof_cap:             new THREE.MeshLambertMaterial({ color: 0x6f6075 }),
+          awning_fabric:        new THREE.MeshLambertMaterial({ color: 0x3b7358 }),
+          sidewalk_concrete:    new THREE.MeshLambertMaterial({ map: sidewalkTex }),
+          street_asphalt:       new THREE.MeshLambertMaterial({ map: asphaltTex }),
+        };
+
+        loaderMsg.textContent = 'Streaming real 37th Ave building footprints…';
+        const gltf = await gltfLoader.loadAsync('world/slice1_37th_ave.glb');
+        gltf.scene.traverse((obj) => {
+          if (obj.isMesh) {
+            const mName = obj.material?.name || '';
+            if (matMap[mName]) {
+              obj.material = matMap[mName];
+            }
+            const isGround = (mName === 'sidewalk_concrete' || mName === 'street_asphalt');
+            obj.castShadow = !isGround;
+            obj.receiveShadow = true;
+          }
+        });
+        scene.add(gltf.scene);
+
+        // Add crisp painted NYC zebra crosswalks at real 77th, 78th, 79th St intersections
+        addCrosswalks(worldMeta.crosswalks || []);
+
+        // Add painterly street trees along 37th Ave sidewalks (verified clear of buildings)
+        addStreetTrees();
+
+        // Setup 4-direction Jusselia & Spencer sprites
+        setupCharacters(texJusselia, texSpencer);
+
+        // Setup drifting golden-hour autumn leaves
+        setupLeaves();
+
+        // Spawn Jusselia on the 37th Ave sidewalk right in front of 78-02 Post Office!
+        snapToLandmark('post_office_ext');
+
+        document.getElementById('loader').classList.add('hidden');
+        requestAnimationFrame(animate);
+      } catch (err) {
+        console.error(err);
+        loaderMsg.textContent = 'Load error: ' + err.message;
+      }
+    }
+
+    function addCrosswalks(crosswalks) {
+      const stripeMat = new THREE.MeshLambertMaterial({ color: 0xf7eedc });
+      const stripeGeo = new THREE.PlaneGeometry(0.55, 2.6);
+      stripeGeo.rotateX(-Math.PI / 2);
+
+      // Queens 37th Ave tilts ~7° counterclockwise
+      const aveAngle = 0.12;
+      for (const cw of crosswalks) {
+        const grp = new THREE.Group();
+        grp.position.set(cw.x, 0.055, cw.z);
+        grp.rotation.y = aveAngle;
+        // 4 crosswalk bars around the intersection box
+        for (const offset of [-6.8, 6.8]) {
+          for (let s = -4; s <= 4; s += 1.35) {
+            const m1 = new THREE.Mesh(stripeGeo, stripeMat);
+            m1.position.set(offset, 0, s);
+            m1.receiveShadow = true;
+            grp.add(m1);
+
+            const m2 = new THREE.Mesh(stripeGeo, stripeMat);
+            m2.rotation.y = Math.PI / 2;
+            m2.position.set(s, 0, offset);
+            m2.receiveShadow = true;
+            grp.add(m2);
+          }
+        }
+        scene.add(grp);
+      }
+    }
+
+    function addStreetTrees() {
+      const treeTex = makeTreeSpriteTexture();
+      const treeMat = new THREE.MeshLambertMaterial({
+        map: treeTex,
+        transparent: true,
+        alphaTest: 0.45,
+        side: THREE.DoubleSide,
+      });
+      const treeGeo = new THREE.PlaneGeometry(3.4, 4.1);
+      treeGeo.translate(0, 2.05, 0);
+
+      // Place painterly trees along both sidewalks of 37th Ave (77th–79th St)
+      // 37th Ave line approx: z ≈ -0.118 * x - 4.0
+      const xPositions = [-82, -62, -44, -26, 2, 22, 42, 74, 92];
+      for (const tx of xPositions) {
+        const aveZ = -0.118 * tx - 4.5;
+        for (const sideOffset of [-7.4, 7.6]) {
+          const tz = aveZ + sideOffset;
+          if (pointInsideAnyBuilding(tx, tz, 1.4)) continue;
+          const m = new THREE.Mesh(treeGeo, treeMat);
+          m.position.set(tx, 0.02, tz);
+          m.castShadow = true;
+          scene.add(m);
+          trees.push({ mesh: m, phase: Math.random() * Math.PI * 2 });
+        }
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. Jusselia & Spencer 4-Direction Sprite System + Breadcrumb Follow AI
+    // -----------------------------------------------------------------------
+    const player = {
+      pos: new THREE.Vector3(24, 0, 4),
+      vel: new THREE.Vector3(),
+      dir: 0, // 0=South, 1=North, 2=East, 3=West
+      animTime: 0,
+      mesh: null,
+      shadow: null,
+      tex: null,
+    };
+
+    const spencer = {
+      pos: new THREE.Vector3(22.6, 0, 4.4),
+      dir: 0,
+      animTime: 0,
+      mesh: null,
+      shadow: null,
+      tex: null,
+      trail: [],
+    };
+
+    function setupCharacters(texJ, texS) {
+      const shadowTex = makeContactShadowTexture();
+      const shadowMat = new THREE.MeshBasicMaterial({
+        map: shadowTex,
+        transparent: true,
+        depthWrite: false,
+      });
+
+      // Jusselia (1.72m tall)
+      texJ.magFilter = THREE.NearestFilter;
+      texJ.minFilter = THREE.LinearMipmapLinearFilter;
+      texJ.repeat.set(0.25, 0.25);
+      player.tex = texJ;
+      const jMat = new THREE.MeshLambertMaterial({
+        map: texJ,
+        transparent: true,
+        alphaTest: 0.45,
+        side: THREE.DoubleSide,
+      });
+      const jGeo = new THREE.PlaneGeometry(1.72, 1.72);
+      jGeo.translate(0, 0.86, 0);
+      player.mesh = new THREE.Mesh(jGeo, jMat);
+      player.mesh.castShadow = true;
+      scene.add(player.mesh);
+
+      const pShad = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.72), shadowMat);
+      pShad.rotation.x = -Math.PI / 2;
+      pShad.position.y = 0.05;
+      scene.add(pShad);
+      player.shadow = pShad;
+
+      // Spencer (0.78m tall)
+      texS.magFilter = THREE.NearestFilter;
+      texS.minFilter = THREE.LinearMipmapLinearFilter;
+      texS.repeat.set(0.25, 0.25);
+      spencer.tex = texS;
+      const sMat = new THREE.MeshLambertMaterial({
+        map: texS,
+        transparent: true,
+        alphaTest: 0.45,
+        side: THREE.DoubleSide,
+      });
+      const sGeo = new THREE.PlaneGeometry(0.84, 0.84);
+      sGeo.translate(0, 0.42, 0);
+      spencer.mesh = new THREE.Mesh(sGeo, sMat);
+      spencer.mesh.castShadow = true;
+      scene.add(spencer.mesh);
+
+      const sShad = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.48), shadowMat);
+      sShad.rotation.x = -Math.PI / 2;
+      sShad.position.y = 0.05;
+      scene.add(sShad);
+      spencer.shadow = sShad;
+
+      setSpriteFrame(player.tex, 0, 0);
+      setSpriteFrame(spencer.tex, 0, 0);
+    }
+
+    function setSpriteFrame(tex, row, col) {
+      // UV Y=0 is bottom in WebGL; Row 0 (South) is TOP of PNG -> offset.y = 0.75
+      tex.offset.x = col * 0.25;
+      tex.offset.y = (3 - row) * 0.25;
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. Drifting Golden-Hour Leaves (InstancedMesh = 1 Draw Call)
+    // -----------------------------------------------------------------------
+    let leafMesh = null;
+    const LEAF_COUNT = 65;
+    const leafData = [];
+    const dummy = new THREE.Object3D();
+
+    function setupLeaves() {
+      const geo = new THREE.PlaneGeometry(0.24, 0.16);
+      const mat = new THREE.MeshBasicMaterial({ color: 0xf4b653, side: THREE.DoubleSide });
+      leafMesh = new THREE.InstancedMesh(geo, mat, LEAF_COUNT);
+      for (let i = 0; i < LEAF_COUNT; i++) {
+        leafData.push({
+          ox: (Math.random() - 0.5) * 34,
+          oy: 0.5 + Math.random() * 6.5,
+          oz: (Math.random() - 0.5) * 34,
+          spd: 0.4 + Math.random() * 0.7,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+      scene.add(leafMesh);
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. Fast 2D Circle-vs-Polygon Sliding Collision (198 Real Buildings)
+    // -----------------------------------------------------------------------
+    function pointInPoly(px, pz, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i][0], zi = poly[i][1];
+        const xj = poly[j][0], zj = poly[j][1];
+        const intersect = ((zi > pz) !== (zj > pz)) && (px < (xj - xi) * (pz - zi) / (zj - zi + 1e-9) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    function pointInsideAnyBuilding(x, z, pad = 0.5) {
+      for (const b of collisionPolys) {
+        const [minx, minz, maxx, maxz] = b.aabb;
+        if (x < minx - pad || x > maxx + pad || z < minz - pad || z > maxz + pad) continue;
+        if (pointInPoly(x, z, b.poly)) return true;
+      }
+      return false;
+    }
+
+    function resolveBuildingCollisions(pos, radius = 0.48) {
+      for (const b of collisionPolys) {
+        const [minx, minz, maxx, maxz] = b.aabb;
+        if (pos.x < minx - radius || pos.x > maxx + radius || pos.z < minz - radius || pos.z > maxz + radius) {
+          continue;
+        }
+        const poly = b.poly;
+        for (let i = 0; i < poly.length; i++) {
+          const a = poly[i];
+          const c = poly[(i + 1) % poly.length];
+          const abx = c[0] - a[0], abz = c[1] - a[1];
+          const lenSq = abx * abx + abz * abz;
+          if (lenSq < 1e-6) continue;
+          const t = Math.max(0, Math.min(1, ((pos.x - a[0]) * abx + (pos.z - a[1]) * abz) / lenSq));
+          const cx = a[0] + t * abx;
+          const cz = a[1] + t * abz;
+          const dx = pos.x - cx;
+          const dz = pos.z - cz;
+          const distSq = dx * dx + dz * dz;
+          if (distSq < radius * radius && distSq > 1e-8) {
+            const dist = Math.sqrt(distSq);
+            const push = radius - dist;
+            pos.x += (dx / dist) * push;
+            pos.z += (dz / dist) * push;
+          }
+        }
+      }
+      // Keep inside walkable Phase 1 corridor bounds
+      pos.x = Math.max(-145, Math.min(145, pos.x));
+      pos.z = Math.max(-105, Math.min(105, pos.z));
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. Landmark Snap & Proximity Banner
+    // -----------------------------------------------------------------------
+    const SPAWN_SPOTS = {
+      post_office_ext: { x: 24, z: 3.5,  title: '78-02 Post Office', sub: '78-02 37th Ave · 1937 New Deal WPA Landmark' },
+      ps69_ext:        { x: -58, z: 12.5, title: 'P.S. 69Q Schoolyard', sub: '77-02 37th Ave · Historic Red-Brick School' },
+      lety_bakery:     { x: -58, z: -2.0, title: "Lety's Bakery & Cafe", sub: '77-07 37th Ave · Pan Dulce & Tres Leches' },
+      parva_corner:    { x: 64, z: -16.0, title: 'Parva Cafe (79th St Corner)', sub: '37th Ave & 79th St · Golden-Hour Coffee Stop' },
+    };
+
+    function snapToLandmark(id) {
+      const sp = SPAWN_SPOTS[id] || SPAWN_SPOTS.post_office_ext;
+      player.pos.set(sp.x, 0, sp.z);
+      resolveBuildingCollisions(player.pos, 0.8);
+      spencer.pos.set(player.pos.x - 1.3, 0, player.pos.z + 0.5);
+      spencer.trail = [];
+      camera.position.copy(player.pos).add(CAM_OFFSET);
+      camera.lookAt(player.pos.x, 1.0, player.pos.z);
+    }
+
+    const jumpBtn = document.getElementById('jump-btn');
+    const jumpMenu = document.getElementById('jump-menu');
+    jumpBtn.addEventListener('click', () => jumpMenu.classList.toggle('open'));
+    jumpMenu.querySelectorAll('.jump-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        snapToLandmark(btn.dataset.target);
+        jumpMenu.classList.remove('open');
+      });
+    });
+
+    // -----------------------------------------------------------------------
+    // 8. Controls: Floating iPhone Virtual Thumbstick + Desktop WASD/Arrows
+    // -----------------------------------------------------------------------
+    const keys = {};
+    window.addEventListener('keydown', (e) => { keys[e.code] = true; });
+    window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+    const stickZone = document.getElementById('stick-zone');
+    const stickBase = document.getElementById('stick-base');
+    const stickKnob = document.getElementById('stick-knob');
+    const stick = { active: false, id: null, ox: 0, oy: 0, dx: 0, dy: 0 };
+    const MAX_R = 46;
+    const DEAD = 8;
+
+    stickZone.addEventListener('pointerdown', (e) => {
+      if (stick.active) return;
+      stick.active = true;
+      stick.id = e.pointerId;
+      stick.ox = e.clientX;
+      stick.oy = e.clientY;
+      stick.dx = 0; stick.dy = 0;
+      stickBase.style.left = `${e.clientX}px`;
+      stickBase.style.top = `${e.clientY}px`;
+      stickBase.style.display = 'block';
+      stickKnob.style.transform = 'translate(-50%, -50%)';
+      stickZone.setPointerCapture(e.pointerId);
+    });
+
+    stickZone.addEventListener('pointermove', (e) => {
+      if (!stick.active || e.pointerId !== stick.id) return;
+      const vx = e.clientX - stick.ox;
+      const vy = e.clientY - stick.oy;
+      const dist = Math.hypot(vx, vy);
+      if (dist < DEAD) {
+        stick.dx = 0; stick.dy = 0;
+        stickKnob.style.transform = 'translate(-50%, -50%)';
+        return;
+      }
+      const clamped = Math.min(dist, MAX_R);
+      const nx = (vx / dist) * clamped;
+      const ny = (vy / dist) * clamped;
+      stick.dx = nx / MAX_R;
+      stick.dy = ny / MAX_R;
+      stickKnob.style.transform = `translate(calc(-50% + ${nx}px), calc(-50% + ${ny}px))`;
+    });
+
+    function endStick(e) {
+      if (!stick.active || e.pointerId !== stick.id) return;
+      stick.active = false;
+      stick.id = null;
+      stick.dx = 0; stick.dy = 0;
+      stickBase.style.display = 'none';
+    }
+    stickZone.addEventListener('pointerup', endStick);
+    stickZone.addEventListener('pointercancel', endStick);
+
+    function getInputVector() {
+      let ix = 0, iz = 0;
+      if (keys.KeyA || keys.ArrowLeft)  ix -= 1;
+      if (keys.KeyD || keys.ArrowRight) ix += 1;
+      if (keys.KeyW || keys.ArrowUp)    iz -= 1;
+      if (keys.KeyS || keys.ArrowDown)  iz += 1;
+      if (stick.active) {
+        ix += stick.dx;
+        iz += stick.dy;
+      }
+      const mag = Math.hypot(ix, iz);
+      if (mag > 1) { ix /= mag; iz /= mag; }
+      return { ix, iz, mag: Math.min(1, mag) };
+    }
+
+    // Directional hysteresis so walking on 45° diagonals never flickers sprites
+    function pickDirection(vx, vz, currentDir) {
+      const ax = Math.abs(vx), az = Math.abs(vz);
+      if (ax < 0.08 && az < 0.08) return currentDir;
+      const bias = 1.18; // ~10–15° hysteresis lock
+      const isHoriz = (currentDir === 2 || currentDir === 3);
+      if (isHoriz) {
+        if (az > ax * bias) return vz > 0 ? 0 : 1;
+        return vx > 0 ? 2 : 3;
+      } else {
+        if (ax > az * bias) return vx > 0 ? 2 : 3;
+        return vz > 0 ? 0 : 1;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. Main Loop (60fps Fixed-Feel Movement, Camera, QA Telemetry)
+    // -----------------------------------------------------------------------
+    const clock = new THREE.Clock();
+    const bannerEl = document.getElementById('landmark-banner');
+    const bannerTitle = document.getElementById('landmark-title');
+    const bannerSub = document.getElementById('landmark-sub');
+    const locPill = document.getElementById('loc-pill');
+    const qaStats = document.getElementById('qa-stats');
+
+    let fpsFrames = 0;
+    let fpsAccum = 0;
+    const MAX_SPEED = 4.6; // Brisk cozy Queens walk speed (m/s)
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.elapsedTime;
+
+      // 1. Player movement with smooth Stardew acceleration/deceleration
+      const { ix, iz } = getInputVector();
+      const targetVx = ix * MAX_SPEED;
+      const targetVz = iz * MAX_SPEED;
+      const accel = (ix !== 0 || iz !== 0) ? 14.0 : 16.0;
+      const blend = 1 - Math.exp(-accel * dt);
+      player.vel.x += (targetVx - player.vel.x) * blend;
+      player.vel.z += (targetVz - player.vel.z) * blend;
+
+      player.pos.x += player.vel.x * dt;
+      player.pos.z += player.vel.z * dt;
+      resolveBuildingCollisions(player.pos, 0.48);
+
+      const speed = Math.hypot(player.vel.x, player.vel.z);
+      if (speed > 0.18) {
+        player.dir = pickDirection(player.vel.x, player.vel.z, player.dir);
+        player.animTime += dt * (2.6 + speed * 1.45);
+        const col = Math.floor(player.animTime) % 4;
+        setSpriteFrame(player.tex, player.dir, col);
+      } else {
+        player.animTime = 0;
+        setSpriteFrame(player.tex, player.dir, 0);
+      }
+
+      player.mesh.position.set(player.pos.x, 0.03, player.pos.z);
+      player.shadow.position.set(player.pos.x, 0.05, player.pos.z);
+
+      // 2. Spencer breadcrumb follow AI
+      const lastPt = spencer.trail[spencer.trail.length - 1];
+      if (!lastPt || Math.hypot(player.pos.x - lastPt.x, player.pos.z - lastPt.z) > 0.25) {
+        spencer.trail.push({ x: player.pos.x, z: player.pos.z });
+        if (spencer.trail.length > 40) spencer.trail.shift();
+      }
+      const distToPlayer = Math.hypot(player.pos.x - spencer.pos.x, player.pos.z - spencer.pos.z);
+      if (distToPlayer > 1.25 && spencer.trail.length > 3) {
+        const target = spencer.trail[Math.max(0, spencer.trail.length - 5)];
+        const dx = target.x - spencer.pos.x;
+        const dz = target.z - spencer.pos.z;
+        const d = Math.hypot(dx, dz) + 1e-6;
+        const step = Math.min(d, (MAX_SPEED * 1.05) * dt);
+        spencer.pos.x += (dx / d) * step;
+        spencer.pos.z += (dz / d) * step;
+        resolveBuildingCollisions(spencer.pos, 0.35);
+        spencer.dir = pickDirection(dx, dz, spencer.dir);
+        spencer.animTime += dt * 9.5;
+        setSpriteFrame(spencer.tex, spencer.dir, Math.floor(spencer.animTime) % 4);
+      } else {
+        setSpriteFrame(spencer.tex, spencer.dir, 0);
+      }
+      spencer.mesh.position.set(spencer.pos.x, 0.03, spencer.pos.z);
+      spencer.shadow.position.set(spencer.pos.x, 0.05, spencer.pos.z);
+
+      // 3. Smooth critically damped Diorama Camera follow + subtle look-ahead
+      const desiredCam = new THREE.Vector3(
+        player.pos.x + player.vel.x * 0.45,
+        0,
+        player.pos.z + player.vel.z * 0.45
+      ).add(CAM_OFFSET);
+      camera.position.lerp(desiredCam, 1 - Math.exp(-5.5 * dt));
+      camera.lookAt(
+        camera.position.x - CAM_OFFSET.x,
+        1.1,
+        camera.position.z - CAM_OFFSET.z
+      );
+
+      // Keep golden-hour shadow map centered tightly on Jusselia
+      sunLight.position.set(player.pos.x - 24, 34, player.pos.z + 18);
+      sunLight.target.position.set(player.pos.x, 0, player.pos.z);
+
+      // Gentle street tree breeze sway
+      for (const t of trees) {
+        t.mesh.rotation.z = Math.sin(elapsed * 1.4 + t.phase) * 0.03;
+      }
+
+      // Drifting golden leaves
+      if (leafMesh) {
+        for (let i = 0; i < LEAF_COUNT; i++) {
+          const l = leafData[i];
+          const ly = ((l.oy - elapsed * l.spd) % 6.5 + 6.5) % 6.5 + 0.15;
+          const lx = player.pos.x + l.ox + Math.sin(elapsed * 1.2 + l.phase) * 1.6;
+          const lz = player.pos.z + l.oz + Math.cos(elapsed * 0.9 + l.phase) * 1.2;
+          dummy.position.set(lx, ly, lz);
+          dummy.rotation.set(elapsed + l.phase, elapsed * 1.3, l.phase);
+          dummy.updateMatrix();
+          leafMesh.setMatrixAt(i, dummy.matrix);
+        }
+        leafMesh.instanceMatrix.needsUpdate = true;
+      }
+
+      // 4. Landmark proximity banner & street indicator
+      let nearest = null;
+      let minDist = 18.0;
+      for (const sp of Object.values(SPAWN_SPOTS)) {
+        const d = Math.hypot(player.pos.x - sp.x, player.pos.z - sp.z);
+        if (d < minDist) { minDist = d; nearest = sp; }
+      }
+      if (nearest) {
+        bannerTitle.textContent = nearest.title;
+        bannerSub.textContent = nearest.sub;
+        bannerEl.classList.add('visible');
+      } else {
+        bannerEl.classList.remove('visible');
+      }
+
+      const stLabel = player.pos.x < -30 ? '77th–78th St' : (player.pos.x < 45 ? '78th–79th St' : '79th St');
+      locPill.innerHTML = `📍 <span>37th Ave</span> · ${stLabel}`;
+
+      renderer.render(scene, camera);
+
+      // QA Telemetry (FPS + Draw Calls)
+      fpsFrames++;
+      fpsAccum += dt;
+      if (fpsAccum >= 0.5) {
+        const fps = Math.round(fpsFrames / fpsAccum);
+        qaStats.textContent = `${fps} FPS · ${renderer.info.render.calls} draws`;
+        fpsFrames = 0;
+        fpsAccum = 0;
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    initWorld();
+  </script>
+</body>
+</html>
