@@ -4,11 +4,21 @@
 
   const locName = document.getElementById('loc-name');
   const promptChip = document.getElementById('prompt-chip');
+  const toastEl = document.getElementById('toast');
   const dialogueEl = document.getElementById('dialogue');
+  const dialoguePortrait = document.getElementById('dialogue-portrait');
   const dialogueSpeaker = document.getElementById('dialogue-speaker');
   const dialogueText = document.getElementById('dialogue-text');
   const muralModal = document.getElementById('mural-modal');
   const muralClose = document.getElementById('mural-close');
+  const caseModal = document.getElementById('case-modal');
+  const caseBtn = document.getElementById('case-btn');
+  const caseClose = document.getElementById('case-close');
+  const caseReset = document.getElementById('case-reset');
+  const caseObjective = document.getElementById('case-objective');
+  const clueList = document.getElementById('clue-list');
+  const finaleModal = document.getElementById('finale-modal');
+  const finaleClose = document.getElementById('finale-close');
   const mapModal = document.getElementById('map-modal');
   const mapGrid = document.getElementById('map-pins');
   const mapBtn = document.getElementById('map-btn');
@@ -16,7 +26,7 @@
   const soundBtn = document.getElementById('sound-btn');
   const fadeEl = document.getElementById('fade');
 
-  // --- Procedural Web Audio (100% free, zero audio file downloads) ---
+  // --- Procedural Web Audio ---
   let audioCtx = null;
   let soundOn = false;
   let windGain = null;
@@ -27,7 +37,6 @@
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     audioCtx = new AC();
-    // Soft breeze noise buffer
     const bufLen = audioCtx.sampleRate * 2;
     const buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
     const data = buf.getChannelData(0);
@@ -79,6 +88,12 @@
     osc.stop(audioCtx.currentTime + dur);
   }
 
+  function playClueChime() {
+    if (!soundOn || !audioCtx) return;
+    playBlip(587, 0.09, 0.05);
+    setTimeout(() => playBlip(880, 0.14, 0.05), 90);
+  }
+
   function playStep() {
     if (!soundOn || !audioCtx) return;
     playBlip(135 + Math.random() * 25, 0.035, 0.025);
@@ -98,8 +113,91 @@
     return img;
   }
 
-  // Matched painterly 4-frame walk sheet (336x122 -> 4 frames of 84x122)
   const paintedWalk = loadImg('assets/jusselia_painted_walk.png');
+  const spencerWalk = loadImg('assets/spencer_painted_walk.png');
+
+  // --- Case #1 State (persisted in localStorage) ---
+  const CASE_STORAGE_KEY = 'lina_siete_case1_v1';
+  const CLUE_DEFS = [
+    {
+      id: 'clue_receipt',
+      title: '1. Crumpled Routing Receipt (78-02 Mailbox)',
+      hint: 'Check the blue USPS mailbox outside the 78-02 Post Office.',
+      detail: 'Spencer sniffed out a stamped routing receipt for a misrouted bundle of tenant notices.'
+    },
+    {
+      id: 'clue_clerk',
+      title: '2. Postal Clerk Tip (78-02 Lobby)',
+      hint: 'Step inside the 78-02 Post Office lobby and ask the clerk at the service counter.',
+      detail: 'The carrier dropped a yellow 78-02 Annex folder heading west past 78th St toward P.S. 69Q.'
+    },
+    {
+      id: 'clue_folder',
+      title: '3. Yellow 78-02 Annex Folder (P.S. 69Q)',
+      hint: 'Cross 78th St west to P.S. 69Q and inspect the yellow folder beside the street tree.',
+      detail: 'Stamped "DELIVER TO PARVA TABLE, 79TH ST." Head east to 79th St & Parva Cafe to close the case.'
+    }
+  ];
+
+  let caseState = { clues: {}, solved: false };
+  try {
+    const saved = JSON.parse(localStorage.getItem(CASE_STORAGE_KEY));
+    if (saved && typeof saved === 'object') {
+      caseState = { clues: saved.clues || {}, solved: Boolean(saved.solved) };
+    }
+  } catch (_) {}
+
+  function saveCaseState() {
+    try { localStorage.setItem(CASE_STORAGE_KEY, JSON.stringify(caseState)); } catch (_) {}
+  }
+
+  function clueCount() {
+    return CLUE_DEFS.filter(c => caseState.clues[c.id]).length;
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 3200);
+  }
+
+  function updateCaseUI() {
+    const count = clueCount();
+    if (caseState.solved) {
+      caseBtn.textContent = 'Case #1 ✓';
+      caseBtn.classList.add('case-ready');
+      caseObjective.textContent = 'Case #1 Solved! Next lead: Travers Park (Chapter 2).';
+    } else if (count === CLUE_DEFS.length) {
+      caseBtn.textContent = `Case: ${count}/3 ★`;
+      caseBtn.classList.add('case-ready');
+      caseObjective.textContent = 'All 3 clues found! Head east to 79th St & Parva Cafe and inspect the bistro table.';
+    } else {
+      caseBtn.textContent = `Case: ${count}/3`;
+      caseBtn.classList.remove('case-ready');
+      caseObjective.textContent = 'Collect all 3 clues along 37th Ave with Spencer, then bring them to Parva Cafe on 79th St.';
+    }
+
+    clueList.innerHTML = '';
+    for (const c of CLUE_DEFS) {
+      const found = Boolean(caseState.clues[c.id]);
+      const li = document.createElement('li');
+      li.className = 'clue-item' + (found ? ' found' : '');
+      li.innerHTML = `<b>${found ? '✓ ' : '○ '}${c.title}</b><span>${found ? c.detail : c.hint}</span>`;
+      clueList.appendChild(li);
+    }
+  }
+
+  function collectClue(clueId) {
+    if (!clueId || caseState.clues[clueId]) return;
+    caseState.clues[clueId] = true;
+    saveCaseState();
+    updateCaseUI();
+    playClueChime();
+    const def = CLUE_DEFS.find(c => c.id === clueId);
+    showToast(`Clue Logged (${clueCount()}/3): ${def ? def.title.replace(/^\d+\.\s*/, '') : clueId}`);
+  }
 
   // --- Living-World Particles ---
   const leaves = Array.from({ length: 14 }, (_, i) => ({
@@ -133,6 +231,7 @@
   let transitioning = false;
   let animTime = 0;
   const player = { x: 380, y: 585, speed: 255, facing: 'right', moving: false, step: 0 };
+  const spencer = { x: 312, y: 592, speed: 238, facing: 'right', moving: false, step: 0, alert: false };
   const keys = {};
 
   // Typewriter dialogue state
@@ -140,9 +239,28 @@
   let activeLine = null;
   let typedChars = 0;
   let typeTimer = 0;
+  let onDialogueEnd = null;
 
-  function showDialogue(lines) {
+  function applySpeakerStyle(speaker) {
+    const s = (speaker || '').toLowerCase();
+    if (s === 'spencer') {
+      dialoguePortrait.src = 'assets/spencer_portrait.png';
+      dialoguePortrait.style.borderColor = '#f4c15d';
+      dialogueSpeaker.style.color = '#f4c15d';
+    } else if (s === 'andrea' || s === 'postal clerk') {
+      dialoguePortrait.src = 'assets/jusselia_v3_portrait.png';
+      dialoguePortrait.style.borderColor = '#5ee389';
+      dialogueSpeaker.style.color = '#5ee389';
+    } else {
+      dialoguePortrait.src = 'assets/jusselia_v3_portrait.png';
+      dialoguePortrait.style.borderColor = '#ffc2d1';
+      dialogueSpeaker.style.color = '#ffc2d1';
+    }
+  }
+
+  function showDialogue(lines, afterFn) {
     dialogueQueue = lines.slice();
+    onDialogueEnd = afterFn || null;
     nextDialogueLine();
   }
 
@@ -150,12 +268,18 @@
     if (dialogueQueue.length === 0) {
       dialogueEl.style.display = 'none';
       activeLine = null;
+      if (onDialogueEnd) {
+        const fn = onDialogueEnd;
+        onDialogueEnd = null;
+        fn();
+      }
       return;
     }
     activeLine = dialogueQueue.shift();
     typedChars = 0;
     typeTimer = 0;
     dialogueSpeaker.textContent = activeLine.speaker;
+    applySpeakerStyle(activeLine.speaker);
     dialogueText.textContent = '';
     dialogueEl.style.display = 'flex';
   }
@@ -171,6 +295,15 @@
     nextDialogueLine();
   }
 
+  function snapSpencerBehindPlayer(sc) {
+    const offset = player.facing === 'right' ? -66 : 66;
+    spencer.x = Math.max(sc.minX, Math.min(sc.maxX, player.x + offset));
+    spencer.y = Math.max(sc.minY, Math.min(sc.maxY, player.y + 6));
+    spencer.facing = player.facing;
+    spencer.moving = false;
+    spencer.step = 0;
+  }
+
   function transitionScene(target, x, y, facing) {
     if (transitioning || !sceneData.scenes[target]) return;
     transitioning = true;
@@ -181,6 +314,7 @@
       player.x = x;
       player.y = y;
       player.facing = facing || 'right';
+      snapSpencerBehindPlayer(sc);
       locName.textContent = sc.label;
       loadImg(sc.bg);
       updateWindVolume();
@@ -199,20 +333,57 @@
     return best;
   }
 
+  function anyModalOpen() {
+    return (
+      mapModal.style.display === 'flex' ||
+      muralModal.style.display === 'flex' ||
+      caseModal.style.display === 'flex' ||
+      finaleModal.style.display === 'flex'
+    );
+  }
+
   function handleInteract() {
     if (transitioning) return;
+    if (finaleModal.style.display === 'flex') { finaleModal.style.display = 'none'; return; }
+    if (caseModal.style.display === 'flex') { caseModal.style.display = 'none'; return; }
     if (mapModal.style.display === 'flex') { mapModal.style.display = 'none'; return; }
     if (muralModal.style.display === 'flex') { muralModal.style.display = 'none'; return; }
     if (dialogueEl.style.display === 'flex') { advanceDialogue(); return; }
     const spot = nearestHotspot();
     if (!spot) return;
     playBlip(560, 0.05, 0.035);
+
     if (spot.transition) {
       transitionScene(spot.transition.target, spot.transition.x, spot.transition.y, spot.transition.facing);
-    } else if (spot.modal === 'mural') {
+      return;
+    }
+    if (spot.modal === 'mural') {
       muralModal.style.display = 'flex';
-    } else if (spot.dialogue) {
-      showDialogue(spot.dialogue);
+      return;
+    }
+    if (spot.caseFinale) {
+      if (clueCount() >= CLUE_DEFS.length) {
+        const lines = spot.solvedDialogue || spot.dialogue;
+        showDialogue(lines, () => {
+          caseState.solved = true;
+          saveCaseState();
+          updateCaseUI();
+          playClueChime();
+          finaleModal.style.display = 'flex';
+        });
+      } else {
+        const remaining = CLUE_DEFS.length - clueCount();
+        showDialogue([
+          { speaker: 'Andrea', text: `Hey Jusselia! Saving you a cortado at Parva. Sounds like you're still missing ${remaining} clue${remaining > 1 ? 's' : ''} from 37th Ave.` },
+          { speaker: 'Spencer', text: '*Ruff!* Check the Case Notebook in the top bar—my nose says the Post Office and P.S. 69Q still have leads!' }
+        ]);
+      }
+      return;
+    }
+    if (spot.dialogue) {
+      showDialogue(spot.dialogue, () => {
+        if (spot.clueId) collectClue(spot.clueId);
+      });
     }
   }
 
@@ -240,6 +411,18 @@
     }
   }
 
+  caseBtn.addEventListener('click', () => {
+    updateCaseUI();
+    caseModal.style.display = caseModal.style.display === 'flex' ? 'none' : 'flex';
+  });
+  caseClose.addEventListener('click', () => { caseModal.style.display = 'none'; });
+  caseReset.addEventListener('click', () => {
+    caseState = { clues: {}, solved: false };
+    saveCaseState();
+    updateCaseUI();
+    showToast('Case #1 reset — ready to replay!');
+  });
+  finaleClose.addEventListener('click', () => { finaleModal.style.display = 'none'; });
   mapBtn.addEventListener('click', () => {
     mapModal.style.display = mapModal.style.display === 'flex' ? 'none' : 'flex';
   });
@@ -252,6 +435,10 @@
     keys[e.key] = true;
     if (e.key === 'm' || e.key === 'M') {
       mapModal.style.display = mapModal.style.display === 'flex' ? 'none' : 'flex';
+    }
+    if (e.key === 'c' || e.key === 'C') {
+      updateCaseUI();
+      caseModal.style.display = caseModal.style.display === 'flex' ? 'none' : 'flex';
     }
     if (e.key === 'e' || e.key === 'E' || e.key === ' ' || e.key === 'Enter') {
       e.preventDefault();
@@ -274,7 +461,7 @@
     animTime += dt;
     const sc = sceneData.scenes[currentScene];
 
-    // Update wind-blown leaves & golden-hour motes
+    // Living-world leaves & motes
     const gust = 1 + 0.45 * Math.sin(animTime * 0.7);
     for (const lf of leaves) {
       lf.x += lf.vx * gust * dt;
@@ -307,8 +494,9 @@
       dialogueText.textContent = activeLine.text.slice(0, typedChars);
     }
 
-    if (transitioning || dialogueEl.style.display === 'flex' || muralModal.style.display === 'flex' || mapModal.style.display === 'flex') {
+    if (transitioning || dialogueEl.style.display === 'flex' || anyModalOpen()) {
       player.moving = false;
+      spencer.moving = false;
       promptChip.style.display = 'none';
       return;
     }
@@ -340,7 +528,31 @@
       stepSoundTimer = 0.08;
     }
 
+    // Spencer companion follow AI
+    const targetX = player.x + (player.facing === 'right' ? -64 : 64);
+    const targetY = player.y + 6;
+    const sdx = targetX - spencer.x;
+    const sdy = targetY - spencer.y;
+    const sdist = Math.hypot(sdx, sdy);
+    if (sdist > 14) {
+      const move = Math.min(sdist, spencer.speed * dt);
+      spencer.x = Math.max(sc.minX, Math.min(sc.maxX, spencer.x + (sdx / sdist) * move));
+      spencer.y = Math.max(sc.minY, Math.min(sc.maxY, spencer.y + (sdy / sdist) * move));
+      if (Math.abs(sdx) > 4) spencer.facing = sdx < 0 ? 'left' : 'right';
+      spencer.moving = true;
+      spencer.step += dt * 9.5;
+    } else {
+      spencer.moving = false;
+      spencer.step = 0;
+      spencer.facing = player.facing;
+    }
+
+    // Check if near an uncollected clue hotspot so Spencer alerts!
     const spot = nearestHotspot();
+    spencer.alert = Boolean(
+      spot && ((spot.clueId && !caseState.clues[spot.clueId]) || (spot.caseFinale && clueCount() >= CLUE_DEFS.length && !caseState.solved))
+    );
+
     if (spot) {
       promptChip.textContent = spot.label + ' (E / Interact)';
       promptChip.style.display = 'block';
@@ -368,20 +580,10 @@
     const sy = Math.round(player.y);
     const bob = player.moving ? Math.abs(Math.sin(player.step * Math.PI * 0.5)) * 2 : 0;
 
-    // Grounded golden-hour shadow
     ctx.fillStyle = 'rgba(57, 46, 64, 0.32)';
     ctx.beginPath();
     ctx.ellipse(sx + 8, sy + 2, 26, 8, 0, 0, Math.PI * 2);
     ctx.fill();
-
-    // Footstep dust puffs
-    for (const p of puffs) {
-      const a = Math.max(0, p.life / p.max) * 0.4;
-      ctx.fillStyle = `rgba(235, 220, 198, ${a.toFixed(2)})`;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 4 + (1 - p.life / p.max) * 5, 0, Math.PI * 2);
-      ctx.fill();
-    }
 
     if (paintedWalk.ready) {
       const fw = paintedWalk.naturalWidth / 4; // 84
@@ -396,6 +598,48 @@
     }
   }
 
+  function drawSpencer() {
+    const sx = Math.round(spencer.x);
+    const sy = Math.round(spencer.y);
+    const bob = spencer.moving ? Math.abs(Math.sin(spencer.step * Math.PI * 0.5)) * 2.5 : Math.sin(animTime * 3.5) * 0.8;
+
+    ctx.fillStyle = 'rgba(57, 46, 64, 0.28)';
+    ctx.beginPath();
+    ctx.ellipse(sx + 4, sy + 1, 20, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (spencerWalk.ready) {
+      const fw = spencerWalk.naturalWidth / 4; // 64
+      const fh = spencerWalk.naturalHeight;    // 60
+      const col = spencer.moving ? (Math.floor(spencer.step) % 4) : 0;
+      ctx.save();
+      ctx.translate(sx, Math.round(sy - bob));
+      if (spencer.facing === 'left') ctx.scale(-1, 1);
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(spencerWalk, col * fw, 0, fw, fh, Math.round(-fw / 2), Math.round(-fh + 5), fw, fh);
+      ctx.restore();
+    }
+
+    // Golden clue alert bubble above Spencer when sniffing a fresh lead
+    if (spencer.alert) {
+      const ay = Math.round(sy - 66 + Math.sin(animTime * 7) * 3);
+      ctx.save();
+      ctx.fillStyle = '#f4c15d';
+      ctx.strokeStyle = '#392e40';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(sx, ay, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#1b1424';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('!', sx, ay + 1);
+      ctx.restore();
+    }
+  }
+
   function render() {
     const sc = sceneData.scenes[currentScene];
     ctx.fillStyle = '#231c2c';
@@ -405,7 +649,6 @@
     if (bg.ready) {
       ctx.imageSmoothingEnabled = true;
       ctx.drawImage(bg, 0, 0, 1280, 720);
-      // Subtle wind sway ripple on exterior tree canopies
       if (sc.ambient && sc.ambient.canopyZones) {
         for (const z of sc.ambient.canopyZones) {
           const sway = Math.sin(animTime * 1.9) * 3.5;
@@ -414,19 +657,41 @@
       }
     }
 
-    // Subtle hotspot markers
-    const pulse = 0.22 + 0.14 * Math.sin(animTime * 4);
-    for (const h of sc.hotspots) {
-      ctx.fillStyle = `rgba(244, 193, 93, ${pulse.toFixed(2)})`;
+    // Footstep dust puffs
+    for (const p of puffs) {
+      const a = Math.max(0, p.life / p.max) * 0.4;
+      ctx.fillStyle = `rgba(235, 220, 198, ${a.toFixed(2)})`;
       ctx.beginPath();
-      ctx.arc(h.x, h.y, 12, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, 4 + (1 - p.life / p.max) * 5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(255, 232, 168, 0.85)';
+    }
+
+    // Subtle hotspot markers (mint glow for uncollected clues, gold for general spots)
+    const pulse = 0.24 + 0.16 * Math.sin(animTime * 4);
+    for (const h of sc.hotspots) {
+      const isFreshClue = Boolean(
+        (h.clueId && !caseState.clues[h.clueId]) ||
+        (h.caseFinale && clueCount() >= CLUE_DEFS.length && !caseState.solved)
+      );
+      ctx.fillStyle = isFreshClue
+        ? `rgba(94, 227, 137, ${(pulse + 0.12).toFixed(2)})`
+        : `rgba(244, 193, 93, ${pulse.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(h.x, h.y, isFreshClue ? 14 : 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = isFreshClue ? 'rgba(180, 255, 205, 0.95)' : 'rgba(255, 232, 168, 0.85)';
       ctx.lineWidth = 2;
       ctx.stroke();
     }
 
-    drawPlayer();
+    // Depth-sort Jusselia & Spencer naturally by Y coordinate
+    if (spencer.y < player.y) {
+      drawSpencer();
+      drawPlayer();
+    } else {
+      drawPlayer();
+      drawSpencer();
+    }
 
     // Living-world atmosphere overlays
     if (sc.ambient && sc.ambient.sunbeams) drawSunbeams();
@@ -462,8 +727,8 @@
   }
 
   Promise.all([
-    fetch('world/scenes.json').then(r => r.json()),
-    fetch('world/WORLD_MAP.json').then(r => r.json())
+    fetch('world/scenes.json?v=5').then(r => r.json()),
+    fetch('world/WORLD_MAP.json?v=5').then(r => r.json())
   ]).then(([sData, mData]) => {
     sceneData = sData;
     worldMap = mData;
@@ -472,9 +737,11 @@
     player.y = sData.playerStart.y;
     player.facing = sData.playerStart.facing;
     const sc = sceneData.scenes[currentScene];
+    snapSpencerBehindPlayer(sc);
     locName.textContent = sc.label;
     loadImg(sc.bg);
     renderMapPins();
+    updateCaseUI();
     if (sc.introDialogue) showDialogue(sc.introDialogue);
     requestAnimationFrame(loop);
   });
