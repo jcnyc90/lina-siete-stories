@@ -10,7 +10,8 @@
       --cream: #fff7e8;
       --gold: #f4c15d;
       --rose: #ffc2d1;
-      --panel: rgba(25, 20, 34, 0.93);
+      --mint: #5ee389;
+      --panel: rgba(25, 20, 34, 0.94);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -36,20 +37,21 @@
     #hud {
       position: absolute; top: 10px; left: 10px; right: 10px;
       display: flex; justify-content: space-between; align-items: center;
-      pointer-events: none; gap: 8px; flex-wrap: wrap;
+      pointer-events: none; gap: 6px; flex-wrap: wrap;
     }
-    .hud-right { display: flex; gap: 6px; pointer-events: auto; }
+    .hud-right { display: flex; gap: 6px; pointer-events: auto; flex-wrap: wrap; }
     .pill, .hud-btn {
       background: var(--panel);
       border: 1.5px solid rgba(255, 247, 232, 0.28);
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 6px 11px;
       font-size: 12px; font-weight: 600; letter-spacing: 0.3px;
       color: var(--cream); text-decoration: none;
       box-shadow: 0 2px 8px rgba(0,0,0,0.35);
     }
     .hud-btn { cursor: pointer; }
     .hud-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .hud-btn.case-ready { border-color: var(--mint); color: var(--mint); }
     .pill span { color: var(--gold); }
     #prompt-chip {
       position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
@@ -58,6 +60,13 @@
       font-size: 13px; font-weight: 700; display: none;
       box-shadow: 0 4px 16px rgba(0,0,0,0.45);
       pointer-events: none; white-space: nowrap;
+    }
+    #toast {
+      position: absolute; top: 54px; left: 50%; transform: translateX(-50%);
+      background: rgba(26, 20, 36, 0.96); border: 2px solid var(--mint);
+      color: var(--cream); padding: 7px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; display: none; z-index: 5;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5); white-space: nowrap;
     }
     #dialogue {
       position: absolute; left: 14px; right: 14px; bottom: 14px;
@@ -83,10 +92,27 @@
     #dialogue-hint { font-size: 11px; color: var(--gold); margin-top: 6px; text-align: right; }
     .modal {
       position: absolute; inset: 0;
-      background: rgba(15, 11, 20, 0.90);
+      background: rgba(15, 11, 20, 0.92);
       display: none; flex-direction: column; align-items: center; justify-content: center;
       padding: 16px; gap: 12px; z-index: 6;
     }
+    .modal-card {
+      width: 92%; max-width: 560px;
+      background: #231c2e; border: 2px solid var(--gold);
+      border-radius: 14px; padding: 18px 20px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.65);
+    }
+    .modal-card h2 { margin: 0 0 6px; font-size: 18px; color: var(--gold); }
+    .modal-card p { margin: 0 0 12px; font-size: 13px; line-height: 1.45; color: #ddd3e8; }
+    .clue-list { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .clue-item {
+      background: #1a1524; border: 1px solid #443757; border-radius: 9px;
+      padding: 9px 12px; font-size: 12.5px; line-height: 1.35;
+    }
+    .clue-item.found { border-color: var(--mint); }
+    .clue-item b { color: var(--cream); display: block; margin-bottom: 2px; }
+    .clue-item.found b { color: var(--mint); }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
     #mural-modal img {
       max-width: 92%; max-height: 68%;
       border: 3px solid var(--gold); border-radius: 8px;
@@ -96,6 +122,10 @@
     .modal-close {
       background: var(--gold); color: #1b1424; border: none;
       border-radius: 999px; padding: 8px 18px; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .modal-secondary {
+      background: transparent; color: #c7bad6; border: 1.5px solid #5c4c70;
+      border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 12px; cursor: pointer;
     }
     #map-canvas {
       position: relative; width: 92%; max-width: 680px; height: 66%;
@@ -113,7 +143,7 @@
     }
     .map-pin .dot { width: 8px; height: 8px; border-radius: 50%; background: #887a99; }
     .map-pin.live { border-color: var(--gold); }
-    .map-pin.live .dot { background: #5ee389; }
+    .map-pin.live .dot { background: var(--mint); }
     #fade {
       position: absolute; inset: 0; background: #140f1a;
       opacity: 0; pointer-events: none; transition: opacity 0.28s ease; z-index: 4;
@@ -141,6 +171,7 @@
     @media (max-width: 640px) {
       #desktop-hint { display: none; }
       #stage-wrap { border-radius: 0; border-left: none; border-right: none; }
+      .pill, .hud-btn { font-size: 11px; padding: 5px 9px; }
     }
   </style>
 </head>
@@ -151,26 +182,52 @@
     <div id="hud">
       <div class="pill"><span>LINA SIETE STORIES</span> · <b id="loc-name">Loading…</b></div>
       <div class="hud-right">
+        <button class="hud-btn" id="case-btn">Case: 0/3</button>
         <button class="hud-btn" id="map-btn">Map</button>
         <button class="hud-btn" id="sound-btn">Sound: Off</button>
         <a class="hud-btn" href="board.html">Board</a>
-        <div class="pill">V4 Living</div>
       </div>
     </div>
+    <div id="toast"></div>
     <div id="prompt-chip">Press E / Tap Interact</div>
     <div id="dialogue">
-      <img id="dialogue-portrait" src="assets/jusselia_v3_portrait.png" alt="Jusselia" />
+      <img id="dialogue-portrait" src="assets/jusselia_v3_portrait.png" alt="Portrait" />
       <div id="dialogue-body">
         <div id="dialogue-speaker">Jusselia</div>
         <div id="dialogue-text"></div>
         <div id="dialogue-hint">Tap or press Space / E to continue ▸</div>
       </div>
     </div>
+
     <div id="mural-modal" class="modal">
       <img src="assets/mural_1940_inspect.png" alt="1940 Post Office Mural" />
       <div class="caption"><b>1940 Jackson Heights Post Office Mural</b> — Painted for the 78-02 37th Ave branch.</div>
       <button id="mural-close" class="modal-close">Back to Lobby</button>
     </div>
+
+    <div id="case-modal" class="modal">
+      <div class="modal-card">
+        <h2>Case #1 · The Misdirected Notice</h2>
+        <p id="case-objective">Follow the trail of misrouted tenant notices along 37th Ave with Spencer.</p>
+        <ul class="clue-list" id="clue-list"></ul>
+        <div class="modal-actions">
+          <button id="case-reset" class="modal-secondary">Reset Case</button>
+          <button id="case-close" class="modal-close">Back to 37th Ave</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="finale-modal" class="modal">
+      <div class="modal-card" style="border-color: #5ee389;">
+        <h2 style="color: #5ee389;">Chapter 1 Complete · Case Solved!</h2>
+        <p><b>The Misdirected Notice</b> is closed—you and Spencer traced the misrouted 78-02 tenant bundle from the Post Office mailbox past P.S. 69Q right to Andrea's table at Parva Cafe.</p>
+        <p style="color: #f4c15d;"><b>Next Thread (Chapter 2):</b> The return slip bears a hand-stamped mark pointing north up 78th St toward <b>Travers Park & the Sunday Farmers Market</b>.</p>
+        <div class="modal-actions">
+          <button id="finale-close" class="modal-close">Keep Exploring Jackson Heights</button>
+        </div>
+      </div>
+    </div>
+
     <div id="map-modal" class="modal">
       <div class="caption"><b>Jackson Heights Hub Map</b> — Green pins are live playable screens; gray pins are upcoming Hero Landmarks.</div>
       <div id="map-canvas">
@@ -195,10 +252,10 @@
       <button class="btn" data-key="ArrowDown" aria-label="Down">▼</button>
       <button class="btn" data-key="ArrowRight" aria-label="Right">▶</button>
     </div>
-    <div id="desktop-hint">Move: Arrow Keys / WASD · Interact: E / Space · Map: M</div>
+    <div id="desktop-hint">Move: Arrow Keys / WASD · Interact: E / Space · Case: C · Map: M</div>
     <button class="btn btn-action" id="interact-btn">Interact</button>
   </div>
 
-  <script src="js/engine.js?v=4"></script>
+  <script src="js/engine.js?v=5"></script>
 </body>
 </html>
