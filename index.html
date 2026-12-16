@@ -37,12 +37,12 @@
     #hud {
       position: absolute; top: 10px; left: 10px; right: 10px;
       display: flex; justify-content: space-between; align-items: center;
-      pointer-events: none; gap: 6px; flex-wrap: nowrap; z-index: 2;
+      pointer-events: none; gap: 8px; flex-wrap: nowrap; z-index: 2;
     }
-    .hud-right { display: flex; gap: 5px; pointer-events: auto; flex-wrap: nowrap; flex-shrink: 0; }
+    .hud-right { display: flex; gap: 6px; pointer-events: auto; flex-wrap: nowrap; flex-shrink: 0; }
     .pill, .hud-btn {
       background: var(--panel); border: 1.5px solid rgba(255, 247, 232, 0.28);
-      border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 600;
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600;
       letter-spacing: 0.2px; color: var(--cream); text-decoration: none;
       box-shadow: 0 2px 8px rgba(0,0,0,0.35); white-space: nowrap;
     }
@@ -109,37 +109,18 @@
     .caption { max-width: 560px; text-align: center; font-size: 13px; line-height: 1.4; color: var(--cream); }
     .modal-close { background: var(--gold); color: #1b1424; border: none; border-radius: 999px; padding: 8px 18px; font-weight: 800; font-size: 13px; cursor: pointer; }
     .modal-secondary { background: transparent; color: #c7bad6; border: 1.5px solid #5c4c70; border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 12px; cursor: pointer; text-decoration: none; }
-    #map-canvas {
-      position: relative; width: 94%; max-width: 720px; height: 68%;
-      background: linear-gradient(160deg, #272034, #1b1625);
-      border: 2px solid #5b4b6e; border-radius: 12px; overflow: hidden;
-    }
-    .road-h { position: absolute; left: 0; right: 0; height: 14px; background: rgba(244,193,93,0.16); border-top: 1px dashed rgba(244,193,93,0.4); }
-    .road-label { position: absolute; font-size: 10px; font-weight: 700; color: rgba(255,247,232,0.55); letter-spacing: 0.6px; }
-    .map-pin {
-      position: absolute; transform: translate(-50%, -50%);
-      display: flex; align-items: center; gap: 5px;
-      background: rgba(25,20,34,0.95); color: var(--cream);
-      border: 1.5px solid #6b5a80; border-radius: 999px;
-      padding: 4px 8px; font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .map-pin .dot { width: 7px; height: 7px; border-radius: 50%; background: #887a99; }
-    .map-pin.live { border-color: var(--gold); }
-    .map-pin.live .dot { background: var(--mint); }
     #title-screen {
       position: absolute; inset: 0; z-index: 8;
-      background: linear-gradient(165deg, rgba(22, 16, 32, 0.85), rgba(38, 26, 48, 0.78)),
+      background: linear-gradient(165deg, rgba(22, 16, 32, 0.80), rgba(38, 26, 48, 0.72)),
                   url('assets/bg_dusk_37th_finale.jpg') center/cover no-repeat;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 24px; gap: 12px; transition: opacity 0.35s ease;
     }
     #title-screen h1 { margin: 0; font-size: clamp(26px, 6vw, 46px); letter-spacing: 1.5px; color: var(--gold); text-shadow: 0 4px 18px rgba(0,0,0,0.75); }
     #title-screen .sub { font-size: clamp(13px, 2.5vw, 17px); color: var(--cream); font-weight: 600; max-width: 540px; line-height: 1.4; }
-    #title-screen .badge-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 2px 0 6px; }
-    #title-screen .tbadge { background: rgba(25,20,34,0.85); border: 1.5px solid rgba(244,193,93,0.45); color: #f7e9d0; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .title-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-    .play-primary { background: var(--gold); color: #1b1424; border: 2px solid #ffe4a3; border-radius: 999px; padding: 12px 28px; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
-    #fade { position: absolute; inset: 0; background: #140f1a; opacity: 0; pointer-events: none; transition: opacity 0.28s ease; z-index: 4; }
+    .title-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+    .play-primary { background: var(--gold); color: #1b1424; border: 2px solid #ffe4a3; border-radius: 999px; padding: 13px 30px; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+    #fade { position: absolute; inset: 0; background: #140f1a; opacity: 0; pointer-events: none; transition: opacity 0.24s ease; z-index: 4; }
     #controls {
       width: 100vw; max-width: 1280px;
       display: flex; justify-content: space-between; align-items: center;
@@ -164,12 +145,12 @@
         aspect-ratio: auto; max-height: none;
         border: none; border-radius: 0; box-shadow: none;
       }
-      #hud { top: max(8px, env(safe-area-inset-top)); left: 8px; right: 8px; gap: 5px; }
+      #hud { top: max(8px, env(safe-area-inset-top)); left: 8px; right: 8px; gap: 6px; }
       .brand-prefix { display: none; }
       .hide-mobile { display: none !important; }
-      .pill { font-size: 11px; padding: 5px 9px; max-width: 38vw; }
-      .hud-btn { font-size: 11px; padding: 5px 9px; }
-      #prompt-chip { font-size: 11.5px; padding: 6px 12px; bottom: 10px; }
+      .pill { font-size: 11.5px; padding: 6px 11px; max-width: 68vw; }
+      .hud-btn { font-size: 11.5px; padding: 6px 11px; }
+      #prompt-chip { font-size: 12px; padding: 6px 12px; bottom: 10px; }
       #desktop-hint { display: none; }
       #controls {
         background: #14101b; border-top: 1px solid rgba(255, 247, 232, 0.1);
@@ -186,32 +167,22 @@
     <div id="fade"></div>
     <div id="title-screen">
       <h1>LINA SIETE STORIES</h1>
-      <div class="sub">Open-World Jackson Heights · East Elmhurst · Corona<br/>Walk Up &amp; Down Real Jackson Heights Streets<br/>18,182 Real NYC Buildings · Seamless 3/4 Street World</div>
-      <div class="badge-row">
-        <span class="tbadge">Drag Screen or D-Pad to Walk</span>
-        <span class="tbadge">18,182 Real NYC Buildings</span>
-        <span class="tbadge">Jusselia &amp; Spencer</span>
-      </div>
+      <div class="sub">Jackson Heights · Golden-Hour 3/4 Street World<br/>Walk freely block to block with Jusselia &amp; Spencer</div>
       <div class="title-actions">
-        <button id="title-play-btn" class="play-primary">Explore Queens ▸</button>
-        <button id="title-twin-btn" class="modal-secondary" style="border-color:#f4c15d;color:#f4c15d;">Start Inside 78-02</button>
-        <button id="title-new-btn" class="modal-secondary" style="display:none;">Start Fresh</button>
+        <button id="title-play-btn" class="play-primary">Explore Jackson Heights ▸</button>
       </div>
     </div>
 
     <div id="hud">
       <div class="pill"><span class="brand-prefix">LINA SIETE · </span><b id="loc-name">Loading…</b></div>
       <div class="hud-right">
-        <button class="hud-btn" id="bike-btn">Walk</button>
-        <button class="hud-btn" id="twin-btn" style="border-color:#5ee389;color:#5ee389;">Close-Up</button>
-        <button class="hud-btn" id="map-btn">Map</button>
         <button class="hud-btn" id="case-btn">Stories</button>
         <button class="hud-btn hide-mobile" id="sound-btn">Sound: Off</button>
         <a class="hud-btn hide-mobile" href="board.html">Board</a>
       </div>
     </div>
     <div id="toast"></div>
-    <div id="prompt-chip">Press E / Tap Interact</div>
+    <div id="prompt-chip">Tap Interact</div>
     <div id="dialogue">
       <img id="dialogue-portrait" src="assets/jusselia_v3_portrait.png" alt="Portrait" />
       <div id="dialogue-body">
@@ -232,13 +203,13 @@
         <h2 id="case-title">Optional Stories · Chapter 1</h2>
         <p id="case-objective"></p>
         <ul class="clue-list" id="clue-list"></ul>
-        <p style="font-size:11px; color:#b9adc8; margin-bottom:6px;"><b>Optional Chapter Select (Play anytime):</b></p>
+        <p style="font-size:11px; color:#b9adc8; margin-bottom:6px;"><b>Optional Chapter Select:</b></p>
         <div class="ch-grid" id="ch-grid"></div>
         <div class="modal-actions">
           <button id="sound-btn-modal" class="modal-secondary">Sound: Off</button>
           <a class="modal-secondary" href="board.html">Board</a>
           <button id="case-reset" class="modal-secondary">Reset</button>
-          <button id="case-close" class="modal-close">Back to Queens</button>
+          <button id="case-close" class="modal-close">Back to Streets</button>
         </div>
       </div>
     </div>
@@ -249,23 +220,9 @@
         <p id="finale-text"></p>
         <div class="modal-actions">
           <button id="finale-next" class="modal-close">Start Next Chapter ▸</button>
-          <button id="finale-close" class="modal-secondary">Keep Exploring</button>
+          <button id="finale-close" class="modal-secondary">Keep Walking</button>
         </div>
       </div>
-    </div>
-
-    <div id="map-modal" class="modal">
-      <div class="caption"><b>Jackson Heights Map</b> — Tap any spot to jump there on the seamless world.</div>
-      <div id="map-canvas">
-        <div class="road-h" style="top: 19%;"></div>
-        <div class="road-label" style="top: 12%; left: 12px;">34TH AVE OPEN STREET &amp; NORTHERN BLVD</div>
-        <div class="road-h" style="top: 46%;"></div>
-        <div class="road-label" style="top: 39%; left: 12px;">37TH AVE</div>
-        <div class="road-h" style="top: 76%;"></div>
-        <div class="road-label" style="top: 69%; left: 12px;">ROOSEVELT AVE / 7 TRAIN</div>
-        <div id="map-pins"></div>
-      </div>
-      <button id="map-close" class="modal-close">Close Map</button>
     </div>
   </div>
 
@@ -278,10 +235,10 @@
       <button class="btn" data-key="ArrowDown" aria-label="Down"><svg viewBox="0 0 24 24"><path d="M12 19L4 7h16z"/></svg></button>
       <button class="btn" data-key="ArrowRight" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M19 12L7 20V4z"/></svg></button>
     </div>
-    <div id="desktop-hint">Move: Arrow Keys / WASD or Drag Screen · Interact: E / Space · Map: M</div>
+    <div id="desktop-hint">Walk: Arrow Keys / WASD or Drag Screen · Interact: E / Space</div>
     <button class="btn btn-action" id="interact-btn">Interact</button>
   </div>
 
-  <script src="js/engine.js?v=14"></script>
+  <script src="js/engine.js?v=15"></script>
 </body>
 </html>
