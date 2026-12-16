@@ -1,9 +1,13 @@
 {
   "initialScene": "post_office_ext",
-  "playerStart": { "x": 380, "y": 585, "facing": "right" },
+  "playerStart": {
+    "x": 380,
+    "y": 585,
+    "facing": "right"
+  },
   "scenes": {
     "post_office_ext": {
-      "label": "78-02 37th Ave · Post Office",
+      "label": "78-02 37th Ave \u00b7 Post Office",
       "bg": "assets/bg_post_office_37th.jpg",
       "exterior": true,
       "minX": 90,
@@ -15,13 +19,18 @@
         "windLeaves": true,
         "dustMotes": true,
         "canopyZones": [
-          { "x": 960, "y": 0, "w": 320, "h": 170 }
+          {
+            "x": 960,
+            "y": 0,
+            "w": 320,
+            "h": 170
+          }
         ]
       },
       "introDialogue": [
         {
           "speaker": "Jusselia",
-          "text": "Golden hour at 37th Ave & 78th St. The breeze is picking up—walk up the steps to check the Post Office, or open the Map anytime."
+          "text": "Golden hour at 37th Ave & 78th St. Check the Post Office, or cross west on 78th St to visit P.S. 69Q."
         }
       ],
       "hotspots": [
@@ -29,11 +38,14 @@
           "id": "sign_78th",
           "x": 115,
           "y": 595,
-          "r": 78,
-          "label": "37 Ave & 78 St Crosswalk",
-          "dialogue": [
-            { "speaker": "Jusselia", "text": "78th Street intersection right beside the Post Office. Crossing west heads straight toward P.S. 69Q." }
-          ]
+          "r": 82,
+          "label": "Cross 78th St \u2192 P.S. 69Q",
+          "transition": {
+            "target": "ps69_ext",
+            "x": 1110,
+            "y": 588,
+            "facing": "left"
+          }
         },
         {
           "id": "benches",
@@ -42,7 +54,10 @@
           "r": 78,
           "label": "Post Office Benches",
           "dialogue": [
-            { "speaker": "Jusselia", "text": "Two wooden benches catching the late-afternoon sun. Half the block stops here to trade neighborhood news." }
+            {
+              "speaker": "Jusselia",
+              "text": "Two wooden benches catching the late-afternoon sun. Half the block stops here to trade neighborhood news."
+            }
           ]
         },
         {
@@ -51,7 +66,12 @@
           "y": 542,
           "r": 85,
           "label": "Enter 78-02 Post Office",
-          "transition": { "target": "post_office_lobby", "x": 640, "y": 620, "facing": "right" }
+          "transition": {
+            "target": "post_office_lobby",
+            "x": 640,
+            "y": 620,
+            "facing": "right"
+          }
         },
         {
           "id": "mailbox",
@@ -60,7 +80,10 @@
           "r": 80,
           "label": "Inspect Mailbox & Pigeon",
           "dialogue": [
-            { "speaker": "Jusselia", "text": "Blue USPS box outside 78-02 37th Ave—and a Jackson Heights pigeon keeping watch over the 5:00 PM pickup." }
+            {
+              "speaker": "Jusselia",
+              "text": "Blue USPS box outside 78-02 37th Ave\u2014and a Jackson Heights pigeon keeping watch over the 5:00 PM pickup. Wait... there's a crumpled routing receipt tucked under the leg."
+            }
           ]
         },
         {
@@ -70,7 +93,10 @@
           "r": 82,
           "label": "Fenced Hydrangea Garden",
           "dialogue": [
-            { "speaker": "Jusselia", "text": "Hydrangeas swaying behind the iron fence right under the three east windows." }
+            {
+              "speaker": "Jusselia",
+              "text": "Hydrangeas swaying behind the iron fence right under the three east windows."
+            }
           ]
         },
         {
@@ -80,7 +106,10 @@
           "r": 78,
           "label": "Continue East toward 79th St",
           "dialogue": [
-            { "speaker": "Jusselia", "text": "Mid-block shops heading east toward 79th St and Parva Cafe. That next Hero Screen is queued on the Production Board!" }
+            {
+              "speaker": "Jusselia",
+              "text": "Mid-block shops heading east toward 79th St and Parva Cafe. That next Hero Screen is queued on the Production Board!"
+            }
           ]
         }
       ]
@@ -113,7 +142,98 @@
           "y": 640,
           "r": 95,
           "label": "Exit to 37th Ave",
-          "transition": { "target": "post_office_ext", "x": 545, "y": 565, "facing": "right" }
+          "transition": {
+            "target": "post_office_ext",
+            "x": 545,
+            "y": 565,
+            "facing": "right"
+          }
+        }
+      ]
+    },
+    "ps69_ext": {
+      "label": "77-02 37th Ave \u00b7 P.S. 69Q",
+      "bg": "assets/bg_ps69_37th.jpg",
+      "exterior": true,
+      "minX": 95,
+      "maxX": 1185,
+      "minY": 545,
+      "maxY": 635,
+      "ambient": {
+        "sunbeams": true,
+        "windLeaves": true,
+        "dustMotes": true,
+        "canopyZones": [
+          {
+            "x": 700,
+            "y": 210,
+            "w": 290,
+            "h": 240
+          },
+          {
+            "x": 1150,
+            "y": 200,
+            "w": 130,
+            "h": 220
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "sign_77th",
+          "x": 115,
+          "y": 590,
+          "r": 80,
+          "label": "37 Ave & 77 St Crosswalk",
+          "dialogue": [
+            {
+              "speaker": "Jusselia",
+              "text": "77th Street corner\u2014heading west and south from here leads straight down to the 7 train at 74th & Roosevelt."
+            }
+          ]
+        },
+        {
+          "id": "ps69_entrance",
+          "x": 615,
+          "y": 555,
+          "r": 88,
+          "label": "P.S. 69Q Main Entrance",
+          "dialogue": [
+            {
+              "speaker": "Jusselia",
+              "text": "P.S. 69Q\u2014after-school pickup just wrapped up, and the courtyard is finally quiet in the late sun."
+            }
+          ]
+        },
+        {
+          "id": "yellow_folder",
+          "x": 775,
+          "y": 612,
+          "r": 82,
+          "label": "Inspect Yellow Folder",
+          "dialogue": [
+            {
+              "speaker": "Jusselia",
+              "text": "Wait\u2014someone dropped a yellow folder right beside the tree! The cover stamp reads: '78-02 ANNEX \u2014 DELIVER TO PARVA TABLE, 79TH ST.'"
+            },
+            {
+              "speaker": "Jusselia",
+              "text": "That matches the misrouted tenant notices from the Post Office. We need to head east to 79th St & Parva Cafe."
+            }
+          ]
+        },
+        {
+          "id": "sign_78th_east",
+          "x": 1165,
+          "y": 590,
+          "r": 85,
+          "label": "Cross 78th St \u2192 Post Office",
+          "transition": {
+            "target": "post_office_ext",
+            "x": 175,
+            "y": 588,
+            "facing": "right"
+          }
         }
       ]
     }
