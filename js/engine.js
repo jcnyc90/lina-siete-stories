@@ -37,7 +37,7 @@
   const twinBtn = document.getElementById('twin-btn');
   const bikeBtn = document.getElementById('bike-btn');
   let titleActive = true;
-  let mode = 'scene'; // 'scene' or 'overworld'
+  let mode = 'overworld'; // One seamless free-roam Queens world!
   let twinData = null;
   let onBike = false;
   const twinPlayer = { x: 1450, y: 2815, facing: 'right', moving: false, step: 0 };
@@ -170,7 +170,7 @@
     const doneSteps = ch.steps.filter(s => campaign.completedSteps[s.id]).length;
     const isDone = Boolean(campaign.completedChapters[ch.num]);
 
-    caseBtn.textContent = isDone ? `Ch. ${ch.num} ✓` : `Ch. ${ch.num} · ${doneSteps}/${ch.steps.length}`;
+    caseBtn.textContent = 'Stories';
     if (isDone) caseBtn.classList.add('case-ready');
     else caseBtn.classList.remove('case-ready');
 
@@ -504,7 +504,7 @@
 
   function exitOverworldToScene(sceneId) {
     mode = 'scene';
-    twinBtn.textContent = 'Queens Twin';
+    twinBtn.textContent = 'Back to World';
     bikeBtn.style.display = 'none';
     const sc = sceneData.scenes[sceneId] || sceneData.scenes[currentScene];
     transitionScene(sceneId || currentScene, (sc.minX + sc.maxX) / 2, (sc.minY + sc.maxY) / 2, 'right');
@@ -566,8 +566,20 @@
       const verb = near.scene ? 'Enter Street View:' : (near.cat === 'historic' ? 'Historic Plaque:' : 'Inspect:');
       promptChip.textContent = `${verb} ${near.name} (${near.address}) — E / Interact`;
       promptChip.style.display = 'block';
+      locName.textContent = `${near.name} · ${near.address}`;
     } else {
       promptChip.style.display = 'none';
+      if (Math.floor(animTime * 2) !== (window._lastStTick || -1)) {
+        window._lastStTick = Math.floor(animTime * 2);
+        let bestSt = null, bestD = 120;
+        for (const st of twinData.streets) {
+          if (!st.n) continue;
+          const m = st.p[Math.floor(st.p.length / 2)];
+          const d = Math.hypot(twinPlayer.x - m[0], twinPlayer.y - m[1]);
+          if (d < bestD) { bestD = d; bestSt = st.n; }
+        }
+        locName.textContent = bestSt ? `Jackson Heights · ${bestSt}` : 'Jackson Heights · Free Roam';
+      }
     }
   }
 
@@ -753,6 +765,12 @@
     }
 
     ctx.restore();
+    drawSunbeams();
+    for (const lf of leaves) {
+      ctx.save(); ctx.translate(lf.x, lf.y); ctx.rotate(lf.rot);
+      ctx.fillStyle = lf.color; ctx.fillRect(-lf.w / 2, -lf.h / 2, lf.w, lf.h);
+      ctx.restore();
+    }
     drawGoldenVignette();
   }
 
@@ -815,8 +833,17 @@
       btn.style.top = lm.mapPos.y + '%';
       btn.innerHTML = `<span class="dot"></span><span>${lm.name}</span>`;
       btn.onclick = () => {
+        mapModal.style.display = 'none';
+        if (mode === 'overworld' && twinData) {
+          const match = twinData.places.find(p => p.id === lm.id || p.scene === lm.sceneId);
+          if (match) {
+            twinPlayer.x = match.x; twinPlayer.y = match.y + 22;
+            twinSpencer.x = match.x - 28; twinSpencer.y = match.y + 26;
+            showToast(`Traveled to ${match.name} (${match.address})`);
+            return;
+          }
+        }
         if (lm.sceneId && sceneData.scenes[lm.sceneId]) {
-          mapModal.style.display = 'none';
           const sc = sceneData.scenes[lm.sceneId];
           transitionScene(lm.sceneId, (sc.minX + sc.maxX) / 2, (sc.minY + sc.maxY) / 2, 'right');
         }
@@ -1082,8 +1109,8 @@
   }
 
   Promise.all([
-    fetch('world/scenes.json?v=9').then(r => r.json()),
-    fetch('world/WORLD_MAP.json?v=9').then(r => r.json())
+    fetch('world/scenes.json?v=11').then(r => r.json()),
+    fetch('world/WORLD_MAP.json?v=11').then(r => r.json())
   ]).then(([sData, mData]) => {
     sceneData = sData;
     worldMap = mData;
@@ -1101,11 +1128,20 @@
 
     const hasProgress = Object.keys(campaign.completedSteps).length > 0 || campaign.activeChapter > 1;
     if (hasProgress) {
-      titlePlayBtn.textContent = `Continue Chapter ${campaign.activeChapter} ▸`;
+      titlePlayBtn.textContent = 'Explore Queens ▸';
       titleNewBtn.style.display = 'inline-block';
     }
 
-    function startFromTitle(reset) {
+    function startFromTitle(reset, goTwin) {
+      if (!titleActive) return;
+      titleActive = false;
+      titleScreen.style.opacity = '0';
+      titleScreen.style.pointerEvents = 'none';
+      setTimeout(() => { titleScreen.style.display = 'none'; }, 280);
+      try {
+        initAudio();
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (_) {}
       if (reset) {
         campaign = { activeChapter: 1, completedSteps: {}, completedChapters: {} };
         saveCampaign();
@@ -1117,21 +1153,58 @@
         locName.textContent = sceneData.scenes[currentScene].label;
         loadImg(sceneData.scenes[currentScene].bg);
       }
-      initAudio();
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-      titleActive = false;
-      titleScreen.style.opacity = '0';
-      setTimeout(() => { titleScreen.style.display = 'none'; }, 350);
+      if (!goTwin) { mode = 'scene'; twinBtn.textContent = 'Back to World'; bikeBtn.style.display = 'none'; }
+      if (goTwin) {
+        if (twinData) {
+          enterOverworld('post_office_ext');
+        } else {
+          window._pendingTwin = true;
+          showToast('Loading 16,000 real Queens buildings…');
+        }
+        return;
+      }
       const activeSc = sceneData.scenes[currentScene];
       if (campaign.activeChapter === 1 && Object.keys(campaign.completedSteps).length === 0 && activeSc.introDialogue) {
         showDialogue(activeSc.introDialogue);
       }
     }
 
-    titlePlayBtn.addEventListener('click', () => startFromTitle(false));
-    titleNewBtn.addEventListener('click', () => startFromTitle(true));
-    if (titleTwinBtn) titleTwinBtn.addEventListener('click', () => { startFromTitle(false); enterOverworld('post_office_ext'); });
-    fetch('world/queens_twin.json?v=10').then(r => r.json()).then(d => { twinData = d; const po = d.places.find(p => p.id === 'post_office_ext'); if (po) { twinPlayer.x = po.x; twinPlayer.y = po.y + 22; twinSpencer.x = po.x - 28; twinSpencer.y = po.y + 26; } });
+    function bindTap(el, fn) {
+      if (!el) return;
+      let fired = false;
+      const run = (e) => {
+        if (fired) return;
+        fired = true;
+        setTimeout(() => { fired = false; }, 350);
+        if (e) e.preventDefault();
+        fn();
+      };
+      el.addEventListener('click', run);
+      el.addEventListener('touchend', run, { passive: false });
+    }
+
+    bindTap(titlePlayBtn, () => startFromTitle(false, true));
+    bindTap(titleNewBtn, () => startFromTitle(true, true));
+    bindTap(titleTwinBtn, () => startFromTitle(false, false));
+
+    fetch('world/queens_twin.json?v=12')
+      .then(r => r.json())
+      .then(d => {
+        twinData = d;
+        const po = d.places.find(p => p.id === 'post_office_ext');
+        if (po) {
+          twinPlayer.x = po.x; twinPlayer.y = po.y + 22;
+          twinSpencer.x = po.x - 28; twinSpencer.y = po.y + 26;
+        }
+        if (window._pendingTwin) {
+          window._pendingTwin = false;
+          enterOverworld('post_office_ext');
+        }
+      })
+      .catch(() => { showToast('Queens Twin still syncing — tap Queens Twin in a moment'); });
     requestAnimationFrame(loop);
+  }).catch((err) => {
+    locName.textContent = 'Syncing files… refresh in 15s';
+    console.error(err);
   });
 })();
