@@ -137,10 +137,17 @@
     .btn:active, .btn.active { background: #4a3a5c; border-color: var(--gold); }
     .btn-action { padding: 0 22px; height: 54px; border-radius: 999px; background: var(--gold); color: #1b1424; border: 2px solid #ffe4a3; font-size: 15px; font-weight: 800; }
     #desktop-hint { font-size: 12px; color: #b9adc8; text-align: center; }
+    #title-screen button, .modal button, .hud-btn { touch-action: manipulation; }
     @media (max-width: 640px) {
       #desktop-hint { display: none; }
       #stage-wrap { border-radius: 0; border-left: none; border-right: none; }
-      .pill, .hud-btn { font-size: 11px; padding: 5px 8px; }
+      .pill, .hud-btn { font-size: 10.5px; padding: 4px 8px; }
+      #title-screen { padding: 10px 14px; gap: 6px; }
+      #title-screen h1 { font-size: 22px; }
+      #title-screen .sub { font-size: 12px; line-height: 1.25; }
+      #title-screen .badge-row { display: none; }
+      .play-primary { padding: 8px 18px; font-size: 13.5px; }
+      .modal-secondary { padding: 7px 12px; font-size: 12px; }
     }
   </style>
 </head>
@@ -150,15 +157,15 @@
     <div id="fade"></div>
     <div id="title-screen">
       <h1>LINA SIETE STORIES</h1>
-      <div class="sub">Complete 8-Chapter Queens RPG<br/>Jackson Heights · East Elmhurst · Corona</div>
+      <div class="sub">Open-World Jackson Heights · East Elmhurst · Corona<br/>16,000 Real NYC Buildings · Walk Anywhere Freely</div>
       <div class="badge-row">
         <span class="tbadge">All 8 Chapters Playable</span>
         <span class="tbadge">16,000 Real NYC Buildings</span>
         <span class="tbadge">Jusselia &amp; Spencer</span>
       </div>
       <div class="title-actions">
-        <button id="title-play-btn" class="play-primary">Play Chapter 1 ▸</button>
-        <button id="title-twin-btn" class="modal-secondary" style="border-color:#5ee389;color:#5ee389;">Explore Real Queens Twin</button>
+        <button id="title-play-btn" class="play-primary">Explore Queens ▸</button>
+        <button id="title-twin-btn" class="modal-secondary" style="border-color:#f4c15d;color:#f4c15d;">Start at 78-02 Street View</button>
         <button id="title-new-btn" class="modal-secondary" style="display:none;">Start Fresh</button>
       </div>
     </div>
@@ -166,9 +173,9 @@
     <div id="hud">
       <div class="pill"><span>LINA SIETE STORIES</span> · <b id="loc-name">Loading…</b></div>
       <div class="hud-right">
-        <button class="hud-btn" id="case-btn">Ch. 1 · 0/4</button>
-        <button class="hud-btn" id="twin-btn" style="border-color:#5ee389;color:#5ee389;">Queens Twin</button>
-        <button class="hud-btn" id="bike-btn" style="display:none;">Walk</button>
+        <button class="hud-btn" id="case-btn">Stories</button>
+        <button class="hud-btn" id="twin-btn" style="border-color:#5ee389;color:#5ee389;">Street View</button>
+        <button class="hud-btn" id="bike-btn">Walk</button>
         <button class="hud-btn" id="map-btn">Map</button>
         <button class="hud-btn" id="sound-btn">Sound: Off</button>
         <a class="hud-btn" href="board.html">Board</a>
@@ -244,6 +251,6 @@
     <button class="btn btn-action" id="interact-btn">Interact</button>
   </div>
 
-  <script src="js/engine.js?v=10"></script>
+  <script src="js/engine.js?v=12"></script>
 </body>
 </html>
