@@ -563,7 +563,8 @@
 
     const near = nearestTwinPlace();
     if (near) {
-      promptChip.textContent = `Enter ${near.name} (${near.address}) — E / Interact`;
+      const verb = near.scene ? 'Enter Street View:' : (near.cat === 'historic' ? 'Historic Plaque:' : 'Inspect:');
+      promptChip.textContent = `${verb} ${near.name} (${near.address}) — E / Interact`;
       promptChip.style.display = 'block';
     } else {
       promptChip.style.display = 'none';
@@ -585,6 +586,24 @@
     ctx.save();
     ctx.scale(zoom, zoom);
     ctx.translate(-camX, -camY);
+
+    // 0. Official Jackson Heights Historic District golden zone
+    if (twinData.historicDistricts) {
+      for (const hd of twinData.historicDistricts) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(244, 193, 93, 0.14)';
+        ctx.strokeStyle = 'rgba(214, 148, 42, 0.78)';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([12, 7]);
+        ctx.beginPath();
+        hd.p.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]));
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+    }
 
     // 1. Real NYC Parks (26 parks in box)
     ctx.fillStyle = '#7ea364';
@@ -682,25 +701,35 @@
       ctx.fillText(st.n, mid[0], mid[1] + 3);
     }
 
-    // 5. Verified IRL Landmark Pins (Exact GPS positions!)
+    // 5. Verified IRL Landmark, Historic Building & Shop Pins (40+ Exact GPS locations!)
     const pulse = 0.5 + 0.5 * Math.sin(animTime * 4.5);
     for (const pl of twinData.places) {
       if (pl.x < minVX - 80 || pl.x > maxVX + 80 || pl.y < minVY - 80 || pl.y > maxVY + 80) continue;
-      ctx.fillStyle = `rgba(94, 227, 137, ${(0.25 + 0.25 * pulse).toFixed(2)})`;
-      ctx.beginPath(); ctx.arc(pl.x, pl.y, 18 + pulse * 5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#f4c15d'; ctx.strokeStyle = '#392e40'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(pl.x, pl.y, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      const dist = Math.hypot(twinPlayer.x - pl.x, twinPlayer.y - pl.y);
+      const isHero = Boolean(pl.scene);
+      const color = isHero ? '#f4c15d' : (pl.cat === 'historic' ? '#e89b3c' : (pl.cat === 'transit' ? '#7ec8f8' : '#5ee389'));
 
-      // Label tag
-      const tag = `${pl.name} · ${pl.address}`;
-      ctx.font = 'bold 10.5px sans-serif';
-      const w = ctx.measureText(tag).width + 12;
-      ctx.fillStyle = 'rgba(25, 20, 34, 0.92)';
-      ctx.strokeStyle = '#f4c15d'; ctx.lineWidth = 1.2;
-      ctx.fillRect(pl.x - w / 2, pl.y - 30, w, 17);
-      ctx.strokeRect(pl.x - w / 2, pl.y - 30, w, 17);
-      ctx.fillStyle = '#fff7e8';
-      ctx.fillText(tag, pl.x, pl.y - 18);
+      if (isHero || dist < 160) {
+        ctx.fillStyle = isHero
+          ? `rgba(244, 193, 93, ${(0.22 + 0.22 * pulse).toFixed(2)})`
+          : `rgba(94, 227, 137, ${(0.18 + 0.16 * pulse).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(pl.x, pl.y, (isHero ? 16 : 12) + pulse * 4, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = color; ctx.strokeStyle = '#392e40'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(pl.x, pl.y, isHero ? 7 : 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Show crisp label for hero pins or any pin within 260px of Jusselia (keeps map super readable!)
+      if (isHero || dist < 260) {
+        const tag = dist < 150 ? `${pl.name} · ${pl.address}` : pl.name;
+        ctx.font = 'bold 10px sans-serif';
+        const w = ctx.measureText(tag).width + 10;
+        ctx.fillStyle = 'rgba(25, 20, 34, 0.90)';
+        ctx.strokeStyle = color; ctx.lineWidth = 1.1;
+        ctx.fillRect(pl.x - w / 2, pl.y - 26, w, 15);
+        ctx.strokeRect(pl.x - w / 2, pl.y - 26, w, 15);
+        ctx.fillStyle = '#fff7e8';
+        ctx.fillText(tag, pl.x, pl.y - 15);
+      }
     }
 
     // 6. Draw Spencer & Jusselia scaled cleanly on the real Queens Digital Twin
@@ -736,7 +765,18 @@
     if (dialogueEl.style.display === 'flex') { advanceDialogue(); return; }
     if (mode === 'overworld') {
       const near = nearestTwinPlace();
-      if (near) { playBlip(640, 0.06, 0.04); exitOverworldToScene(near.scene); }
+      if (near) {
+        playBlip(640, 0.06, 0.04);
+        if (near.scene) {
+          exitOverworldToScene(near.scene);
+        } else {
+          const spk = near.cat === 'historic' ? 'Historic Plaque' : 'Jusselia';
+          showDialogue([
+            { speaker: spk, text: `${near.name} (${near.address}) — ${near.blurb}` },
+            { speaker: 'Spencer', text: near.cat === 'shop' ? '*Sniff-sniff!* Good smells coming from this block!' : '*Tail wag!* Real Jackson Heights history right beneath our paws!' }
+          ]);
+        }
+      }
       return;
     }
     const spot = nearestHotspot();
@@ -1091,7 +1131,7 @@
     titlePlayBtn.addEventListener('click', () => startFromTitle(false));
     titleNewBtn.addEventListener('click', () => startFromTitle(true));
     if (titleTwinBtn) titleTwinBtn.addEventListener('click', () => { startFromTitle(false); enterOverworld('post_office_ext'); });
-    fetch('world/queens_twin.json?v=9').then(r => r.json()).then(d => { twinData = d; const po = d.places.find(p => p.id === 'post_office_ext'); if (po) { twinPlayer.x = po.x; twinPlayer.y = po.y + 22; twinSpencer.x = po.x - 28; twinSpencer.y = po.y + 26; } });
+    fetch('world/queens_twin.json?v=10').then(r => r.json()).then(d => { twinData = d; const po = d.places.find(p => p.id === 'post_office_ext'); if (po) { twinPlayer.x = po.x; twinPlayer.y = po.y + 22; twinSpencer.x = po.x - 28; twinSpencer.y = po.y + 26; } });
     requestAnimationFrame(loop);
   });
 })();
