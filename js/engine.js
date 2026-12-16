@@ -33,7 +33,15 @@
   const titleScreen = document.getElementById('title-screen');
   const titlePlayBtn = document.getElementById('title-play-btn');
   const titleNewBtn = document.getElementById('title-new-btn');
+  const titleTwinBtn = document.getElementById('title-twin-btn');
+  const twinBtn = document.getElementById('twin-btn');
+  const bikeBtn = document.getElementById('bike-btn');
   let titleActive = true;
+  let mode = 'scene'; // 'scene' or 'overworld'
+  let twinData = null;
+  let onBike = false;
+  const twinPlayer = { x: 1450, y: 2815, facing: 'right', moving: false, step: 0 };
+  const twinSpencer = { x: 1410, y: 2822, facing: 'right', moving: false, step: 0 };
 
   // --- Procedural Web Audio ---
   let audioCtx = null;
@@ -463,6 +471,262 @@
     );
   }
 
+  function nearestTwinPlace() {
+    if (!twinData) return null;
+    let best = null, bestD = Infinity;
+    for (const pl of twinData.places) {
+      const d = Math.hypot(twinPlayer.x - pl.x, twinPlayer.y - pl.y);
+      if (d < 52 && d < bestD) { best = pl; bestD = d; }
+    }
+    return best;
+  }
+
+  function enterOverworld(anchorSceneId) {
+    if (!twinData) {
+      showToast('Loading 16,000 real Queens buildings…');
+      return;
+    }
+    mode = 'overworld';
+    twinBtn.textContent = 'Street View';
+    bikeBtn.style.display = 'inline-block';
+    if (anchorSceneId) {
+      const match = twinData.places.find(p => p.scene === anchorSceneId);
+      if (match) {
+        twinPlayer.x = match.x;
+        twinPlayer.y = match.y + 22;
+        twinSpencer.x = match.x - 28;
+        twinSpencer.y = match.y + 26;
+      }
+    }
+    locName.textContent = `Queens Digital Twin · ${twinData.meta.buildingCount.toLocaleString()} Real Buildings`;
+    updateWindVolume();
+  }
+
+  function exitOverworldToScene(sceneId) {
+    mode = 'scene';
+    twinBtn.textContent = 'Queens Twin';
+    bikeBtn.style.display = 'none';
+    const sc = sceneData.scenes[sceneId] || sceneData.scenes[currentScene];
+    transitionScene(sceneId || currentScene, (sc.minX + sc.maxX) / 2, (sc.minY + sc.maxY) / 2, 'right');
+  }
+
+  twinBtn.addEventListener('click', () => {
+    if (mode === 'scene') enterOverworld(currentScene);
+    else exitOverworldToScene(currentScene);
+  });
+
+  bikeBtn.addEventListener('click', () => {
+    onBike = !onBike;
+    bikeBtn.textContent = onBike ? 'Citi Bike' : 'Walk';
+    showToast(onBike ? 'Citi Bike mode — fast cruise across Queens!' : 'Walking mode');
+  });
+
+  function updateOverworld(dt) {
+    if (!twinData) return;
+    let dx = 0, dy = 0;
+    if (keys.ArrowLeft || keys.a || keys.A) dx -= 1;
+    if (keys.ArrowRight || keys.d || keys.D) dx += 1;
+    if (keys.ArrowUp || keys.w || keys.W) dy -= 1;
+    if (keys.ArrowDown || keys.s || keys.S) dy += 1;
+
+    const spd = onBike ? 480 : 195;
+    if (dx !== 0 || dy !== 0) {
+      if (dx < 0) twinPlayer.facing = 'left';
+      else if (dx > 0) twinPlayer.facing = 'right';
+      const len = Math.hypot(dx, dy);
+      dx /= len; dy /= len;
+      twinPlayer.x = Math.max(40, Math.min(twinData.meta.worldW - 40, twinPlayer.x + dx * spd * dt));
+      twinPlayer.y = Math.max(40, Math.min(twinData.meta.worldH - 40, twinPlayer.y + dy * spd * dt));
+      twinPlayer.moving = true;
+      twinPlayer.step += dt * (onBike ? 11 : 7.5);
+    } else {
+      twinPlayer.moving = false;
+      twinPlayer.step = 0;
+    }
+
+    const tx = twinPlayer.x + (twinPlayer.facing === 'right' ? -28 : 28);
+    const ty = twinPlayer.y + 4;
+    const sdx = tx - twinSpencer.x, sdy = ty - twinSpencer.y;
+    const sdist = Math.hypot(sdx, sdy);
+    if (sdist > 8) {
+      const m = Math.min(sdist, (spd * 0.96) * dt);
+      twinSpencer.x += (sdx / sdist) * m;
+      twinSpencer.y += (sdy / sdist) * m;
+      if (Math.abs(sdx) > 2) twinSpencer.facing = sdx < 0 ? 'left' : 'right';
+      twinSpencer.moving = true;
+      twinSpencer.step += dt * 10;
+    } else {
+      twinSpencer.moving = false;
+      twinSpencer.step = 0;
+      twinSpencer.facing = twinPlayer.facing;
+    }
+
+    const near = nearestTwinPlace();
+    if (near) {
+      promptChip.textContent = `Enter ${near.name} (${near.address}) — E / Interact`;
+      promptChip.style.display = 'block';
+    } else {
+      promptChip.style.display = 'none';
+    }
+  }
+
+  function renderOverworld() {
+    if (!twinData) return;
+    // Warm sunlit concrete ground base
+    ctx.fillStyle = '#e4d5bc';
+    ctx.fillRect(0, 0, 1280, 720);
+
+    const zoom = onBike ? 1.0 : 1.35;
+    const viewW = 1280 / zoom;
+    const viewH = 720 / zoom;
+    const camX = Math.max(0, Math.min(twinData.meta.worldW - viewW, twinPlayer.x - viewW / 2));
+    const camY = Math.max(0, Math.min(twinData.meta.worldH - viewH, twinPlayer.y - viewH / 2));
+
+    ctx.save();
+    ctx.scale(zoom, zoom);
+    ctx.translate(-camX, -camY);
+
+    // 1. Real NYC Parks (26 parks in box)
+    ctx.fillStyle = '#7ea364';
+    ctx.strokeStyle = '#4e6b40';
+    ctx.lineWidth = 2;
+    for (const pk of twinData.parks) {
+      ctx.beginPath();
+      pk.p.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]));
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // 2. Real NYC Streets (1,275 street centerlines)
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    const labeled = new Set();
+    for (const st of twinData.streets) {
+      const p0 = st.p[0];
+      if (p0[0] < camX - 240 || p0[0] > camX + viewW + 240 || p0[1] < camY - 240 || p0[1] > camY + viewH + 240) continue;
+      const isMajor = /BOULEVARD|AVENUE|BROADWAY|ROOSEVELT|EXPRESSWAY|PARKWAY/i.test(st.n);
+      ctx.strokeStyle = '#4b4356';
+      ctx.lineWidth = isMajor ? 18 : 11;
+      ctx.beginPath();
+      st.p.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]));
+      ctx.stroke();
+
+      if (isMajor) {
+        ctx.strokeStyle = 'rgba(244, 193, 93, 0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([7, 7]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    // 3. Real NYC Building Footprints (16,000 buildings, viewport-culled 2.5D painterly extrusion!)
+    const pad = 40;
+    const minVX = camX - pad, maxVX = camX + viewW + pad;
+    const minVY = camY - pad, maxVY = camY + viewH + pad;
+    const palette = ['#c46c52', '#b8624b', '#d18460', '#a95c50', '#c97856'];
+
+    for (let i = 0; i < twinData.buildings.length; i++) {
+      const b = twinData.buildings[i];
+      if (b[2] < minVX || b[0] > maxVX || b[3] < minVY || b[1] > maxVY) continue;
+      const h = Math.min(22, Math.max(4, Math.round(b[4] * 0.22)));
+      const coords = b[5];
+
+      // Ground shadow
+      ctx.fillStyle = 'rgba(57, 46, 64, 0.26)';
+      ctx.beginPath();
+      for (let j = 0; j < coords.length; j += 2) {
+        if (j === 0) ctx.moveTo(coords[j] + 4, coords[j + 1] + 4);
+        else ctx.lineTo(coords[j] + 4, coords[j + 1] + 4);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      // Extruded wall base
+      ctx.fillStyle = '#7e4848';
+      ctx.beginPath();
+      for (let j = 0; j < coords.length; j += 2) {
+        if (j === 0) ctx.moveTo(coords[j], coords[j + 1]);
+        else ctx.lineTo(coords[j], coords[j + 1]);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      // Sunlit roof offset upward by height h
+      ctx.fillStyle = palette[i % palette.length];
+      ctx.strokeStyle = '#392e40';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      for (let j = 0; j < coords.length; j += 2) {
+        if (j === 0) ctx.moveTo(coords[j], coords[j + 1] - h);
+        else ctx.lineTo(coords[j], coords[j + 1] - h);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // 4. Clean Street Name Labels
+    ctx.font = 'bold 10px sans-serif';
+    ctx.textAlign = 'center';
+    for (const st of twinData.streets) {
+      if (!st.n || labeled.has(st.n)) continue;
+      const mid = st.p[Math.floor(st.p.length / 2)];
+      if (mid[0] < camX + 60 || mid[0] > camX + viewW - 60 || mid[1] < camY + 40 || mid[1] > camY + viewH - 40) continue;
+      labeled.add(st.n);
+      ctx.fillStyle = 'rgba(25, 20, 34, 0.78)';
+      const tw = ctx.measureText(st.n).width + 10;
+      ctx.fillRect(mid[0] - tw / 2, mid[1] - 7, tw, 14);
+      ctx.fillStyle = '#fff3d6';
+      ctx.fillText(st.n, mid[0], mid[1] + 3);
+    }
+
+    // 5. Verified IRL Landmark Pins (Exact GPS positions!)
+    const pulse = 0.5 + 0.5 * Math.sin(animTime * 4.5);
+    for (const pl of twinData.places) {
+      if (pl.x < minVX - 80 || pl.x > maxVX + 80 || pl.y < minVY - 80 || pl.y > maxVY + 80) continue;
+      ctx.fillStyle = `rgba(94, 227, 137, ${(0.25 + 0.25 * pulse).toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(pl.x, pl.y, 18 + pulse * 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f4c15d'; ctx.strokeStyle = '#392e40'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(pl.x, pl.y, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Label tag
+      const tag = `${pl.name} · ${pl.address}`;
+      ctx.font = 'bold 10.5px sans-serif';
+      const w = ctx.measureText(tag).width + 12;
+      ctx.fillStyle = 'rgba(25, 20, 34, 0.92)';
+      ctx.strokeStyle = '#f4c15d'; ctx.lineWidth = 1.2;
+      ctx.fillRect(pl.x - w / 2, pl.y - 30, w, 17);
+      ctx.strokeRect(pl.x - w / 2, pl.y - 30, w, 17);
+      ctx.fillStyle = '#fff7e8';
+      ctx.fillText(tag, pl.x, pl.y - 18);
+    }
+
+    // 6. Draw Spencer & Jusselia scaled cleanly on the real Queens Digital Twin
+    if (spencerWalk.ready) {
+      const fw = spencerWalk.naturalWidth / 4, fh = spencerWalk.naturalHeight;
+      const col = twinSpencer.moving ? (Math.floor(twinSpencer.step) % 4) : 0;
+      ctx.save();
+      ctx.translate(Math.round(twinSpencer.x), Math.round(twinSpencer.y));
+      if (twinSpencer.facing === 'left') ctx.scale(-1, 1);
+      ctx.drawImage(spencerWalk, col * fw, 0, fw, fh, -16, -26, 32, 30);
+      ctx.restore();
+    }
+    if (paintedWalk.ready) {
+      const fw = paintedWalk.naturalWidth / 4, fh = paintedWalk.naturalHeight;
+      const col = twinPlayer.moving ? 1 + (Math.floor(twinPlayer.step) % 3) : 0;
+      ctx.save();
+      ctx.translate(Math.round(twinPlayer.x), Math.round(twinPlayer.y));
+      if (twinPlayer.facing === 'left') ctx.scale(-1, 1);
+      ctx.drawImage(paintedWalk, col * fw, 0, fw, fh, -21, -54, 42, 61);
+      ctx.restore();
+    }
+
+    ctx.restore();
+    drawGoldenVignette();
+  }
+
   function handleInteract() {
     if (titleActive || transitioning) return;
     if (finaleModal.style.display === 'flex') { finaleModal.style.display = 'none'; return; }
@@ -470,6 +734,11 @@
     if (mapModal.style.display === 'flex') { mapModal.style.display = 'none'; return; }
     if (muralModal.style.display === 'flex') { muralModal.style.display = 'none'; return; }
     if (dialogueEl.style.display === 'flex') { advanceDialogue(); return; }
+    if (mode === 'overworld') {
+      const near = nearestTwinPlace();
+      if (near) { playBlip(640, 0.06, 0.04); exitOverworldToScene(near.scene); }
+      return;
+    }
     const spot = nearestHotspot();
     if (!spot) return;
     playBlip(560, 0.05, 0.035);
@@ -589,6 +858,10 @@
     }
 
     if (titleActive || transitioning || dialogueEl.style.display === 'flex' || anyModalOpen()) {
+      player.moving = false; spencer.moving = false; promptChip.style.display = 'none'; return;
+    }
+    if (mode === 'overworld') { updateOverworld(dt); return; }
+    if (false) {
       player.moving = false;
       spencer.moving = false;
       promptChip.style.display = 'none';
@@ -705,6 +978,7 @@
   }
 
   function render() {
+    if (mode === 'overworld') { renderOverworld(); return; }
     const sc = sceneData.scenes[currentScene];
     ctx.fillStyle = '#231c2c';
     ctx.fillRect(0, 0, 1280, 720);
@@ -768,8 +1042,8 @@
   }
 
   Promise.all([
-    fetch('world/scenes.json?v=8').then(r => r.json()),
-    fetch('world/WORLD_MAP.json?v=8').then(r => r.json())
+    fetch('world/scenes.json?v=9').then(r => r.json()),
+    fetch('world/WORLD_MAP.json?v=9').then(r => r.json())
   ]).then(([sData, mData]) => {
     sceneData = sData;
     worldMap = mData;
@@ -816,6 +1090,8 @@
 
     titlePlayBtn.addEventListener('click', () => startFromTitle(false));
     titleNewBtn.addEventListener('click', () => startFromTitle(true));
+    if (titleTwinBtn) titleTwinBtn.addEventListener('click', () => { startFromTitle(false); enterOverworld('post_office_ext'); });
+    fetch('world/queens_twin.json?v=9').then(r => r.json()).then(d => { twinData = d; const po = d.places.find(p => p.id === 'post_office_ext'); if (po) { twinPlayer.x = po.x; twinPlayer.y = po.y + 22; twinSpencer.x = po.x - 28; twinSpencer.y = po.y + 26; } });
     requestAnimationFrame(loop);
   });
 })();
