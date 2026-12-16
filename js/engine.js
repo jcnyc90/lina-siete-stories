@@ -13,11 +13,16 @@
   const muralClose = document.getElementById('mural-close');
   const caseModal = document.getElementById('case-modal');
   const caseBtn = document.getElementById('case-btn');
-  const caseClose = document.getElementById('case-close');
-  const caseReset = document.getElementById('case-reset');
+  const caseTitle = document.getElementById('case-title');
   const caseObjective = document.getElementById('case-objective');
   const clueList = document.getElementById('clue-list');
+  const chGrid = document.getElementById('ch-grid');
+  const caseClose = document.getElementById('case-close');
+  const caseReset = document.getElementById('case-reset');
   const finaleModal = document.getElementById('finale-modal');
+  const finaleTitle = document.getElementById('finale-title');
+  const finaleText = document.getElementById('finale-text');
+  const finaleNext = document.getElementById('finale-next');
   const finaleClose = document.getElementById('finale-close');
   const mapModal = document.getElementById('map-modal');
   const mapGrid = document.getElementById('map-pins');
@@ -120,43 +125,27 @@
   const paintedWalk = loadImg('assets/jusselia_painted_walk.png');
   const spencerWalk = loadImg('assets/spencer_painted_walk.png');
 
-  // --- Case #1 State (persisted in localStorage) ---
-  const CASE_STORAGE_KEY = 'lina_siete_case1_v1';
-  const CLUE_DEFS = [
-    {
-      id: 'clue_receipt',
-      title: '1. Crumpled Routing Receipt (78-02 Mailbox)',
-      hint: 'Check the blue USPS mailbox outside the 78-02 Post Office.',
-      detail: 'Spencer sniffed out a stamped routing receipt for a misrouted bundle of tenant notices.'
-    },
-    {
-      id: 'clue_clerk',
-      title: '2. Postal Clerk Tip (78-02 Lobby)',
-      hint: 'Step inside the 78-02 Post Office lobby and ask the clerk at the service counter.',
-      detail: 'The carrier dropped a yellow 78-02 Annex folder heading west past 78th St toward P.S. 69Q.'
-    },
-    {
-      id: 'clue_folder',
-      title: '3. Yellow 78-02 Annex Folder (P.S. 69Q)',
-      hint: 'Cross 78th St west to P.S. 69Q and inspect the yellow folder beside the street tree.',
-      detail: 'Stamped "DELIVER TO PARVA TABLE, 79TH ST." Head east to 79th St & Parva Cafe to close the case.'
-    }
-  ];
-
-  let caseState = { clues: {}, solved: false };
+  // --- 8-Chapter Campaign State (persisted in localStorage) ---
+  const STORAGE_KEY = 'lina_siete_campaign_v1';
+  let campaign = { activeChapter: 1, completedSteps: {}, completedChapters: {} };
   try {
-    const saved = JSON.parse(localStorage.getItem(CASE_STORAGE_KEY));
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (saved && typeof saved === 'object') {
-      caseState = { clues: saved.clues || {}, solved: Boolean(saved.solved) };
+      campaign = {
+        activeChapter: saved.activeChapter || 1,
+        completedSteps: saved.completedSteps || {},
+        completedChapters: saved.completedChapters || {}
+      };
     }
   } catch (_) {}
 
-  function saveCaseState() {
-    try { localStorage.setItem(CASE_STORAGE_KEY, JSON.stringify(caseState)); } catch (_) {}
+  function saveCampaign() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(campaign)); } catch (_) {}
   }
 
-  function clueCount() {
-    return CLUE_DEFS.filter(c => caseState.clues[c.id]).length;
+  function currentChapterObj() {
+    if (!sceneData || !sceneData.chapters) return null;
+    return sceneData.chapters.find(c => c.num === campaign.activeChapter) || sceneData.chapters[0];
   }
 
   let toastTimer = null;
@@ -167,71 +156,112 @@
     toastTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 3200);
   }
 
-  function updateCaseUI() {
-    const count = clueCount();
-    if (caseState.solved) {
-      caseBtn.textContent = 'Case #1 ✓';
-      caseBtn.classList.add('case-ready');
-      caseObjective.textContent = 'Case #1 Solved! Next lead: Travers Park (Chapter 2).';
-    } else if (count === CLUE_DEFS.length) {
-      caseBtn.textContent = `Case: ${count}/3 ★`;
-      caseBtn.classList.add('case-ready');
-      caseObjective.textContent = 'All 3 clues found! Head east to 79th St & Parva Cafe and inspect the bistro table.';
-    } else {
-      caseBtn.textContent = `Case: ${count}/3`;
-      caseBtn.classList.remove('case-ready');
-      caseObjective.textContent = 'Collect all 3 clues along 37th Ave with Spencer, then bring them to Parva Cafe on 79th St.';
-    }
+  function updateCampaignUI() {
+    const ch = currentChapterObj();
+    if (!ch) return;
+    const doneSteps = ch.steps.filter(s => campaign.completedSteps[s.id]).length;
+    const isDone = Boolean(campaign.completedChapters[ch.num]);
+
+    caseBtn.textContent = isDone ? `Ch. ${ch.num} ✓` : `Ch. ${ch.num} · ${doneSteps}/${ch.steps.length}`;
+    if (isDone) caseBtn.classList.add('case-ready');
+    else caseBtn.classList.remove('case-ready');
+
+    caseTitle.textContent = `Chapter ${ch.num} · ${ch.title}`;
+    caseObjective.textContent = ch.summary;
 
     clueList.innerHTML = '';
-    for (const c of CLUE_DEFS) {
-      const found = Boolean(caseState.clues[c.id]);
+    for (const s of ch.steps) {
+      const found = Boolean(campaign.completedSteps[s.id]);
       const li = document.createElement('li');
       li.className = 'clue-item' + (found ? ' found' : '');
-      li.innerHTML = `<b>${found ? '✓ ' : '○ '}${c.title}</b><span>${found ? c.detail : c.hint}</span>`;
+      li.textContent = `${found ? '✓ ' : '○ '}${s.label}`;
       clueList.appendChild(li);
+    }
+
+    chGrid.innerHTML = '';
+    for (const c of sceneData.chapters) {
+      const btn = document.createElement('button');
+      const done = Boolean(campaign.completedChapters[c.num]);
+      btn.className = 'ch-chip' + (c.num === ch.num ? ' active' : '') + (done ? ' done' : '');
+      btn.textContent = `Ch. ${c.num}${done ? ' ✓' : ''}`;
+      btn.onclick = () => jumpToChapter(c.num);
+      chGrid.appendChild(btn);
     }
   }
 
-  function collectClue(clueId) {
-    if (!clueId || caseState.clues[clueId]) return;
-    caseState.clues[clueId] = true;
-    saveCaseState();
-    updateCaseUI();
-    playClueChime();
-    const def = CLUE_DEFS.find(c => c.id === clueId);
-    showToast(`Clue Logged (${clueCount()}/3): ${def ? def.title.replace(/^\d+\.\s*/, '') : clueId}`);
+  function jumpToChapter(num) {
+    const ch = sceneData.chapters.find(c => c.num === num);
+    if (!ch) return;
+    campaign.activeChapter = num;
+    saveCampaign();
+    updateCampaignUI();
+    caseModal.style.display = 'none';
+    finaleModal.style.display = 'none';
+    transitionScene(ch.startScene, ch.startPos.x, ch.startPos.y, ch.startPos.facing);
+    showToast(`Chapter ${ch.num}: ${ch.title}`);
   }
 
-  // --- Living-World Particles ---
+  function hotspotActiveStepId(h) {
+    const ch = currentChapterObj();
+    if (!ch) return null;
+    const candidates = h.stepIds ? h.stepIds : (h.stepId ? [h.stepId] : []);
+    for (const sid of candidates) {
+      if (ch.steps.some(s => s.id === sid) && !campaign.completedSteps[sid]) return sid;
+    }
+    return null;
+  }
+
+  function completeStep(stepId) {
+    const ch = currentChapterObj();
+    if (!ch || !stepId || campaign.completedSteps[stepId]) return;
+    campaign.completedSteps[stepId] = true;
+    saveCampaign();
+    playClueChime();
+
+    const allDone = ch.steps.every(s => campaign.completedSteps[s.id]);
+    if (allDone) {
+      campaign.completedChapters[ch.num] = true;
+      saveCampaign();
+      updateCampaignUI();
+      finaleTitle.textContent = ch.num === 8
+        ? 'Lina Siete Stories Complete!'
+        : `Chapter ${ch.num} Complete · ${ch.title}`;
+      finaleText.textContent = ch.completeText;
+      if (ch.num < 8) {
+        const nextCh = sceneData.chapters.find(c => c.num === ch.num + 1);
+        finaleNext.style.display = 'inline-block';
+        finaleNext.textContent = `Start Ch. ${nextCh.num}: ${nextCh.title} ▸`;
+        finaleNext.onclick = () => jumpToChapter(nextCh.num);
+      } else {
+        finaleNext.style.display = 'none';
+      }
+      finaleModal.style.display = 'flex';
+    } else {
+      updateCampaignUI();
+      const doneCount = ch.steps.filter(s => campaign.completedSteps[s.id]).length;
+      showToast(`Ch. ${ch.num} Progress (${doneCount}/${ch.steps.length}) logged!`);
+    }
+  }
+
+  // --- Living-World Particles & Pigeons ---
   const leaves = Array.from({ length: 14 }, (_, i) => ({
-    x: (i * 97) % 1280,
-    y: (i * 53) % 680,
-    vx: 26 + (i % 4) * 9,
-    vy: 14 + (i % 3) * 6,
-    rot: i * 0.7,
-    vrot: 1.4 + (i % 3) * 0.6,
-    phase: i * 1.1,
+    x: (i * 97) % 1280, y: (i * 53) % 680,
+    vx: 26 + (i % 4) * 9, vy: 14 + (i % 3) * 6,
+    rot: i * 0.7, vrot: 1.4 + (i % 3) * 0.6, phase: i * 1.1,
     color: i % 3 === 0 ? '#E89B3C' : (i % 3 === 1 ? '#D46B34' : '#F2C96B'),
-    w: 7 + (i % 3) * 2,
-    h: 4 + (i % 2)
+    w: 7 + (i % 3) * 2, h: 4 + (i % 2)
   }));
 
   const motes = Array.from({ length: 22 }, (_, i) => ({
-    x: (i * 61) % 1280,
-    y: 90 + (i * 41) % 560,
-    vx: 8 + (i % 4) * 4,
-    vy: 3 + (i % 3) * 2,
-    size: i % 3 === 0 ? 4 : 2.5,
-    phase: i * 0.85
+    x: (i * 61) % 1280, y: 90 + (i * 41) % 560,
+    vx: 8 + (i % 4) * 4, vy: 3 + (i % 3) * 2,
+    size: i % 3 === 0 ? 4 : 2.5, phase: i * 0.85
   }));
 
   const puffs = [];
-
-  // Living Queens animated pigeons (peck, strut, and flutter away if Jusselia/Spencer get close)
   const pigeons = [
-    { x: 420, y: 618, vx: 14, dir: 1, peck: 0, fly: 0, baseY: 618 },
-    { x: 860, y: 626, vx: -12, dir: -1, peck: 1.7, fly: 0, baseY: 626 }
+    { x: 420, y: 618, dir: 1, peck: 0, fly: 0, baseY: 618 },
+    { x: 860, y: 626, dir: -1, peck: 1.7, fly: 0, baseY: 626 }
   ];
 
   function updatePigeons(dt, sc) {
@@ -267,52 +297,25 @@
   function drawPigeons(sc) {
     if (!sc.ambient || !sc.ambient.pigeons) return;
     for (const pg of pigeons) {
-      const px = Math.round(pg.x);
-      const py = Math.round(pg.y);
+      const px = Math.round(pg.x), py = Math.round(pg.y);
       const isFlying = pg.fly > 0;
       const flap = isFlying ? Math.sin(animTime * 28) * 6 : 0;
       const nod = !isFlying && Math.sin(pg.peck) > 0.65 ? 2 : 0;
-
       ctx.save();
       if (!isFlying) {
         ctx.fillStyle = 'rgba(57, 46, 64, 0.25)';
-        ctx.beginPath();
-        ctx.ellipse(px, py + 2, 9, 3, 0, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.ellipse(px, py + 2, 9, 3, 0, 0, Math.PI * 2); ctx.fill();
       }
       ctx.translate(px, py);
       if (pg.dir < 0) ctx.scale(-1, 1);
-
-      // Body
-      ctx.fillStyle = '#7e869c';
-      ctx.strokeStyle = '#392e40';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.ellipse(0, -5, 8, 5, -0.15, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      // Wing (flapping when startled)
+      ctx.fillStyle = '#7e869c'; ctx.strokeStyle = '#392e40'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(0, -5, 8, 5, -0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#5e667a';
-      ctx.beginPath();
-      ctx.ellipse(-2, -6 - Math.abs(flap) * 0.5, 6, 3.2 + Math.abs(flap) * 0.35, isFlying ? -0.45 : -0.1, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Head & iridescent neck
+      ctx.beginPath(); ctx.ellipse(-2, -6 - Math.abs(flap) * 0.5, 6, 3.2 + Math.abs(flap) * 0.35, isFlying ? -0.45 : -0.1, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#557d72';
-      ctx.beginPath();
-      ctx.arc(6 + nod, -9 + nod, 3.8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      // Beak
+      ctx.beginPath(); ctx.arc(6 + nod, -9 + nod, 3.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#e89b3c';
-      ctx.beginPath();
-      ctx.moveTo(9 + nod, -9 + nod);
-      ctx.lineTo(13 + nod, -8 + nod);
-      ctx.lineTo(9 + nod, -7 + nod);
-      ctx.closePath();
-      ctx.fill();
+      ctx.beginPath(); ctx.moveTo(9 + nod, -9 + nod); ctx.lineTo(13 + nod, -8 + nod); ctx.lineTo(9 + nod, -7 + nod); ctx.closePath(); ctx.fill();
       ctx.restore();
     }
   }
@@ -322,8 +325,7 @@
     const pulse = 0.09 + 0.045 * Math.sin(animTime * 1.4);
     ctx.save();
     for (const w of sc.ambient.windowGlow) {
-      const cx = w.x + w.w / 2;
-      const cy = w.y + w.h / 2;
+      const cx = w.x + w.w / 2, cy = w.y + w.h / 2;
       const r = Math.max(w.w, w.h) * 0.85;
       const g = ctx.createRadialGradient(cx, cy, 8, cx, cy, r);
       g.addColorStop(0, `rgba(255, 214, 128, ${pulse.toFixed(3)})`);
@@ -354,7 +356,6 @@
   const spencer = { x: 312, y: 592, speed: 238, facing: 'right', moving: false, step: 0, alert: false };
   const keys = {};
 
-  // Typewriter dialogue state
   let dialogueQueue = [];
   let activeLine = null;
   let typedChars = 0;
@@ -367,14 +368,14 @@
       dialoguePortrait.src = 'assets/spencer_portrait.png';
       dialoguePortrait.style.borderColor = '#f4c15d';
       dialogueSpeaker.style.color = '#f4c15d';
-    } else if (s === 'andrea' || s === 'postal clerk') {
-      dialoguePortrait.src = 'assets/jusselia_v3_portrait.png';
-      dialoguePortrait.style.borderColor = '#5ee389';
-      dialogueSpeaker.style.color = '#5ee389';
-    } else {
+    } else if (s === 'jusselia') {
       dialoguePortrait.src = 'assets/jusselia_v3_portrait.png';
       dialoguePortrait.style.borderColor = '#ffc2d1';
       dialogueSpeaker.style.color = '#ffc2d1';
+    } else {
+      dialoguePortrait.src = 'assets/jusselia_v3_portrait.png';
+      dialoguePortrait.style.borderColor = '#5ee389';
+      dialogueSpeaker.style.color = '#5ee389';
     }
   }
 
@@ -463,7 +464,7 @@
   }
 
   function handleInteract() {
-    if (transitioning) return;
+    if (titleActive || transitioning) return;
     if (finaleModal.style.display === 'flex') { finaleModal.style.display = 'none'; return; }
     if (caseModal.style.display === 'flex') { caseModal.style.display = 'none'; return; }
     if (mapModal.style.display === 'flex') { mapModal.style.display = 'none'; return; }
@@ -477,37 +478,24 @@
       transitionScene(spot.transition.target, spot.transition.x, spot.transition.y, spot.transition.facing);
       return;
     }
+
+    const activeStep = hotspotActiveStepId(spot);
+
     if (spot.modal === 'mural') {
       muralModal.style.display = 'flex';
+      if (activeStep) completeStep(activeStep);
       return;
     }
-    if (spot.caseFinale) {
-      if (clueCount() >= CLUE_DEFS.length) {
-        const lines = spot.solvedDialogue || spot.dialogue;
-        showDialogue(lines, () => {
-          caseState.solved = true;
-          saveCaseState();
-          updateCaseUI();
-          playClueChime();
-          finaleModal.style.display = 'flex';
-        });
-      } else {
-        const remaining = CLUE_DEFS.length - clueCount();
-        showDialogue([
-          { speaker: 'Andrea', text: `Hey Jusselia! Saving you a cortado at Parva. Sounds like you're still missing ${remaining} clue${remaining > 1 ? 's' : ''} from 37th Ave.` },
-          { speaker: 'Spencer', text: '*Ruff!* Check the Case Notebook in the top bar—my nose says the Post Office and P.S. 69Q still have leads!' }
-        ]);
-      }
-      return;
-    }
-    if (spot.dialogue) {
-      showDialogue(spot.dialogue, () => {
-        if (spot.clueId) collectClue(spot.clueId);
+
+    const chNum = String(campaign.activeChapter);
+    const lines = (spot.chapterDialogue && spot.chapterDialogue[chNum]) || spot.dialogue;
+    if (lines) {
+      showDialogue(lines, () => {
+        if (activeStep) completeStep(activeStep);
       });
     }
   }
 
-  // --- Interactive Neighborhood Map ---
   function renderMapPins() {
     if (!worldMap || !mapGrid) return;
     mapGrid.innerHTML = '';
@@ -516,15 +504,12 @@
       btn.className = 'map-pin ' + (lm.status === 'live' ? 'live' : 'planned');
       btn.style.left = lm.mapPos.x + '%';
       btn.style.top = lm.mapPos.y + '%';
-      btn.innerHTML = `<span class="dot"></span><span>${lm.name.split(' (')[0]}</span>`;
+      btn.innerHTML = `<span class="dot"></span><span>${lm.name}</span>`;
       btn.onclick = () => {
         if (lm.sceneId && sceneData.scenes[lm.sceneId]) {
           mapModal.style.display = 'none';
           const sc = sceneData.scenes[lm.sceneId];
           transitionScene(lm.sceneId, (sc.minX + sc.maxX) / 2, (sc.minY + sc.maxY) / 2, 'right');
-        } else {
-          mapModal.style.display = 'none';
-          showDialogue([{ speaker: 'Jusselia', text: `${lm.name} (${lm.address}) — ${lm.notes}` }]);
         }
       };
       mapGrid.appendChild(btn);
@@ -532,20 +517,18 @@
   }
 
   caseBtn.addEventListener('click', () => {
-    updateCaseUI();
+    updateCampaignUI();
     caseModal.style.display = caseModal.style.display === 'flex' ? 'none' : 'flex';
   });
   caseClose.addEventListener('click', () => { caseModal.style.display = 'none'; });
   caseReset.addEventListener('click', () => {
-    caseState = { clues: {}, solved: false };
-    saveCaseState();
-    updateCaseUI();
-    showToast('Case #1 reset — ready to replay!');
+    campaign = { activeChapter: 1, completedSteps: {}, completedChapters: {} };
+    saveCampaign();
+    updateCampaignUI();
+    jumpToChapter(1);
   });
   finaleClose.addEventListener('click', () => { finaleModal.style.display = 'none'; });
-  mapBtn.addEventListener('click', () => {
-    mapModal.style.display = mapModal.style.display === 'flex' ? 'none' : 'flex';
-  });
+  mapBtn.addEventListener('click', () => { mapModal.style.display = mapModal.style.display === 'flex' ? 'none' : 'flex'; });
   mapClose.addEventListener('click', () => { mapModal.style.display = 'none'; });
   dialogueEl.addEventListener('click', advanceDialogue);
   muralClose.addEventListener('click', () => { muralModal.style.display = 'none'; });
@@ -553,17 +536,10 @@
 
   window.addEventListener('keydown', (e) => {
     keys[e.key] = true;
-    if (e.key === 'm' || e.key === 'M') {
-      mapModal.style.display = mapModal.style.display === 'flex' ? 'none' : 'flex';
-    }
-    if (e.key === 'c' || e.key === 'C') {
-      updateCaseUI();
-      caseModal.style.display = caseModal.style.display === 'flex' ? 'none' : 'flex';
-    }
-    if (e.key === 'e' || e.key === 'E' || e.key === ' ' || e.key === 'Enter') {
-      e.preventDefault();
-      handleInteract();
-    }
+    if (titleActive) return;
+    if (e.key === 'm' || e.key === 'M') mapModal.style.display = mapModal.style.display === 'flex' ? 'none' : 'flex';
+    if (e.key === 'c' || e.key === 'C') { updateCampaignUI(); caseModal.style.display = caseModal.style.display === 'flex' ? 'none' : 'flex'; }
+    if (e.key === 'e' || e.key === 'E' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); handleInteract(); }
   });
   window.addEventListener('keyup', (e) => { keys[e.key] = false; });
 
@@ -581,7 +557,6 @@
     animTime += dt;
     const sc = sceneData.scenes[currentScene];
 
-    // Living-world leaves & motes
     const gust = 1 + 0.45 * Math.sin(animTime * 0.7);
     for (const lf of leaves) {
       lf.x += lf.vx * gust * dt;
@@ -597,15 +572,12 @@
     }
     for (let i = puffs.length - 1; i >= 0; i--) {
       const p = puffs[i];
-      p.life -= dt;
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
+      p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt;
       if (p.life <= 0) puffs.splice(i, 1);
     }
 
     updatePigeons(dt, sc);
 
-    // Typewriter update
     if (activeLine && typedChars < activeLine.text.length) {
       typeTimer += dt;
       while (typeTimer >= 0.022 && typedChars < activeLine.text.length) {
@@ -650,11 +622,9 @@
       stepSoundTimer = 0.08;
     }
 
-    // Spencer companion follow AI
     const targetX = player.x + (player.facing === 'right' ? -64 : 64);
     const targetY = player.y + 6;
-    const sdx = targetX - spencer.x;
-    const sdy = targetY - spencer.y;
+    const sdx = targetX - spencer.x, sdy = targetY - spencer.y;
     const sdist = Math.hypot(sdx, sdy);
     if (sdist > 14) {
       const move = Math.min(sdist, spencer.speed * dt);
@@ -669,12 +639,8 @@
       spencer.facing = player.facing;
     }
 
-    // Check if near an uncollected clue hotspot so Spencer alerts!
     const spot = nearestHotspot();
-    spencer.alert = Boolean(
-      spot && ((spot.clueId && !caseState.clues[spot.clueId]) || (spot.caseFinale && clueCount() >= CLUE_DEFS.length && !caseState.solved))
-    );
-
+    spencer.alert = Boolean(spot && hotspotActiveStepId(spot));
     if (spot) {
       promptChip.textContent = spot.label + ' (E / Interact)';
       promptChip.style.display = 'block';
@@ -690,26 +656,17 @@
     grad.addColorStop(0, `rgba(255, 224, 150, ${alpha.toFixed(3)})`);
     grad.addColorStop(1, 'rgba(255, 224, 150, 0)');
     ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.moveTo(0, 0); ctx.lineTo(540, 0); ctx.lineTo(1060, 720); ctx.lineTo(280, 720);
-    ctx.closePath();
-    ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(540, 0); ctx.lineTo(1060, 720); ctx.lineTo(280, 720); ctx.closePath(); ctx.fill();
     ctx.restore();
   }
 
   function drawPlayer() {
-    const sx = Math.round(player.x);
-    const sy = Math.round(player.y);
+    const sx = Math.round(player.x), sy = Math.round(player.y);
     const bob = player.moving ? Math.abs(Math.sin(player.step * Math.PI * 0.5)) * 2 : 0;
-
     ctx.fillStyle = 'rgba(57, 46, 64, 0.32)';
-    ctx.beginPath();
-    ctx.ellipse(sx + 8, sy + 2, 26, 8, 0, 0, Math.PI * 2);
-    ctx.fill();
-
+    ctx.beginPath(); ctx.ellipse(sx + 8, sy + 2, 26, 8, 0, 0, Math.PI * 2); ctx.fill();
     if (paintedWalk.ready) {
-      const fw = paintedWalk.naturalWidth / 4; // 84
-      const fh = paintedWalk.naturalHeight;    // 122
+      const fw = paintedWalk.naturalWidth / 4, fh = paintedWalk.naturalHeight;
       const col = player.moving ? 1 + (Math.floor(player.step) % 3) : 0;
       ctx.save();
       ctx.translate(sx, Math.round(sy - bob));
@@ -721,18 +678,12 @@
   }
 
   function drawSpencer() {
-    const sx = Math.round(spencer.x);
-    const sy = Math.round(spencer.y);
+    const sx = Math.round(spencer.x), sy = Math.round(spencer.y);
     const bob = spencer.moving ? Math.abs(Math.sin(spencer.step * Math.PI * 0.5)) * 2.5 : Math.sin(animTime * 3.5) * 0.8;
-
     ctx.fillStyle = 'rgba(57, 46, 64, 0.28)';
-    ctx.beginPath();
-    ctx.ellipse(sx + 4, sy + 1, 20, 6, 0, 0, Math.PI * 2);
-    ctx.fill();
-
+    ctx.beginPath(); ctx.ellipse(sx + 4, sy + 1, 20, 6, 0, 0, Math.PI * 2); ctx.fill();
     if (spencerWalk.ready) {
-      const fw = spencerWalk.naturalWidth / 4; // 64
-      const fh = spencerWalk.naturalHeight;    // 60
+      const fw = spencerWalk.naturalWidth / 4, fh = spencerWalk.naturalHeight;
       const col = spencer.moving ? (Math.floor(spencer.step) % 4) : 0;
       ctx.save();
       ctx.translate(sx, Math.round(sy - bob));
@@ -741,22 +692,13 @@
       ctx.drawImage(spencerWalk, col * fw, 0, fw, fh, Math.round(-fw / 2), Math.round(-fh + 5), fw, fh);
       ctx.restore();
     }
-
-    // Golden clue alert bubble above Spencer when sniffing a fresh lead
     if (spencer.alert) {
       const ay = Math.round(sy - 66 + Math.sin(animTime * 7) * 3);
       ctx.save();
-      ctx.fillStyle = '#f4c15d';
-      ctx.strokeStyle = '#392e40';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(sx, ay, 11, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = '#1b1424';
-      ctx.font = 'bold 14px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#f4c15d'; ctx.strokeStyle = '#392e40'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(sx, ay, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1b1424'; ctx.font = 'bold 14px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('!', sx, ay + 1);
       ctx.restore();
     }
@@ -779,64 +721,37 @@
       }
     }
 
-    // Footstep dust puffs
     for (const p of puffs) {
       const a = Math.max(0, p.life / p.max) * 0.4;
       ctx.fillStyle = `rgba(235, 220, 198, ${a.toFixed(2)})`;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 4 + (1 - p.life / p.max) * 5, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(p.x, p.y, 4 + (1 - p.life / p.max) * 5, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Subtle hotspot markers (mint glow for uncollected clues, gold for general spots)
     const pulse = 0.24 + 0.16 * Math.sin(animTime * 4);
     for (const h of sc.hotspots) {
-      const isFreshClue = Boolean(
-        (h.clueId && !caseState.clues[h.clueId]) ||
-        (h.caseFinale && clueCount() >= CLUE_DEFS.length && !caseState.solved)
-      );
-      ctx.fillStyle = isFreshClue
-        ? `rgba(94, 227, 137, ${(pulse + 0.12).toFixed(2)})`
-        : `rgba(244, 193, 93, ${pulse.toFixed(2)})`;
-      ctx.beginPath();
-      ctx.arc(h.x, h.y, isFreshClue ? 14 : 12, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = isFreshClue ? 'rgba(180, 255, 205, 0.95)' : 'rgba(255, 232, 168, 0.85)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
+      const isFresh = Boolean(hotspotActiveStepId(h));
+      ctx.fillStyle = isFresh ? `rgba(94, 227, 137, ${(pulse + 0.12).toFixed(2)})` : `rgba(244, 193, 93, ${pulse.toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(h.x, h.y, isFresh ? 14 : 12, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = isFresh ? 'rgba(180, 255, 205, 0.95)' : 'rgba(255, 232, 168, 0.85)';
+      ctx.lineWidth = 2; ctx.stroke();
     }
 
-    // Depth-sort Jusselia & Spencer naturally by Y coordinate
-    if (spencer.y < player.y) {
-      drawSpencer();
-      drawPlayer();
-    } else {
-      drawPlayer();
-      drawSpencer();
-    }
+    if (spencer.y < player.y) { drawSpencer(); drawPlayer(); }
+    else { drawPlayer(); drawSpencer(); }
 
     drawPigeons(sc);
-
-    // Living-world atmosphere overlays
     drawWindowGlow(sc);
     if (sc.ambient && sc.ambient.sunbeams) drawSunbeams();
 
     if (sc.ambient && sc.ambient.dustMotes) {
       ctx.fillStyle = 'rgba(255, 228, 162, 0.55)';
-      for (const m of motes) {
-        ctx.beginPath();
-        ctx.arc(m.x, m.y, m.size * 0.55, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      for (const m of motes) { ctx.beginPath(); ctx.arc(m.x, m.y, m.size * 0.55, 0, Math.PI * 2); ctx.fill(); }
     }
 
     if (sc.ambient && sc.ambient.windLeaves) {
       for (const lf of leaves) {
-        ctx.save();
-        ctx.translate(lf.x, lf.y);
-        ctx.rotate(lf.rot);
-        ctx.fillStyle = lf.color;
-        ctx.fillRect(-lf.w / 2, -lf.h / 2, lf.w, lf.h);
+        ctx.save(); ctx.translate(lf.x, lf.y); ctx.rotate(lf.rot);
+        ctx.fillStyle = lf.color; ctx.fillRect(-lf.w / 2, -lf.h / 2, lf.w, lf.h);
         ctx.restore();
       }
     }
@@ -853,40 +768,52 @@
   }
 
   Promise.all([
-    fetch('world/scenes.json?v=7').then(r => r.json()),
-    fetch('world/WORLD_MAP.json?v=7').then(r => r.json())
+    fetch('world/scenes.json?v=8').then(r => r.json()),
+    fetch('world/WORLD_MAP.json?v=8').then(r => r.json())
   ]).then(([sData, mData]) => {
     sceneData = sData;
     worldMap = mData;
-    currentScene = sData.initialScene;
-    player.x = sData.playerStart.x;
-    player.y = sData.playerStart.y;
-    player.facing = sData.playerStart.facing;
+    const ch = currentChapterObj();
+    currentScene = ch ? ch.startScene : sData.initialScene;
+    player.x = ch ? ch.startPos.x : sData.playerStart.x;
+    player.y = ch ? ch.startPos.y : sData.playerStart.y;
+    player.facing = ch ? ch.startPos.facing : sData.playerStart.facing;
     const sc = sceneData.scenes[currentScene];
     snapSpencerBehindPlayer(sc);
     locName.textContent = sc.label;
     loadImg(sc.bg);
     renderMapPins();
-    updateCaseUI();
-    if (clueCount() > 0 || caseState.solved) {
-      titlePlayBtn.textContent = caseState.solved ? 'Continue Exploring ▸' : `Continue Case #1 (${clueCount()}/3) ▸`;
+    updateCampaignUI();
+
+    const hasProgress = Object.keys(campaign.completedSteps).length > 0 || campaign.activeChapter > 1;
+    if (hasProgress) {
+      titlePlayBtn.textContent = `Continue Chapter ${campaign.activeChapter} ▸`;
       titleNewBtn.style.display = 'inline-block';
     }
+
     function startFromTitle(reset) {
       if (reset) {
-        caseState = { clues: {}, solved: false };
-        saveCaseState();
-        updateCaseUI();
+        campaign = { activeChapter: 1, completedSteps: {}, completedChapters: {} };
+        saveCampaign();
+        updateCampaignUI();
+        const ch1 = sceneData.chapters[0];
+        currentScene = ch1.startScene;
+        player.x = ch1.startPos.x; player.y = ch1.startPos.y; player.facing = ch1.startPos.facing;
+        snapSpencerBehindPlayer(sceneData.scenes[currentScene]);
+        locName.textContent = sceneData.scenes[currentScene].label;
+        loadImg(sceneData.scenes[currentScene].bg);
       }
       initAudio();
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
       titleActive = false;
       titleScreen.style.opacity = '0';
       setTimeout(() => { titleScreen.style.display = 'none'; }, 350);
-      if (sc.introDialogue && clueCount() === 0 && !caseState.solved) {
-        showDialogue(sc.introDialogue);
+      const activeSc = sceneData.scenes[currentScene];
+      if (campaign.activeChapter === 1 && Object.keys(campaign.completedSteps).length === 0 && activeSc.introDialogue) {
+        showDialogue(activeSc.introDialogue);
       }
     }
+
     titlePlayBtn.addEventListener('click', () => startFromTitle(false));
     titleNewBtn.addEventListener('click', () => startFromTitle(true));
     requestAnimationFrame(loop);
