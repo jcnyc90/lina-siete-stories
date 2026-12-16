@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-11T00:14:35.030521+00:00",
+  "source_file": "data_reference/digital_twin/street_furniture.json",
+  "world_width_px": 3840,
+  "world_height_px": 720,
+  "counts": {
+    "street_tree": 12,
+    "fire_hydrant": 1,
+    "waste_basket": 2
+  },
+  "props": [
+    {
+      "id": "tree_nyc_tree_188511",
+      "category": "street_tree",
+      "species_common": "Norway maple",
+      "species_latin": "Acer platanoides",
+      "trunk_diameter_in": 14,
+      "size_tier": "large",
+      "health": "Good",
+      "nearest_address": "77-002 37 AVENUE",
+      "screen_index": 0,
+      "block_name": "77-02 P.S. 69Q",
+      "world_x": 359,
+      "curb_base_y": 654,
+      "ysort_enabled": true,
+      "gps": {
+        "lat": 40.74922,
+        "lon": -73.888651
+      },
+      "source": "NYC 2015 Street Tree Census (uvpi-gqnh)"
+    },
+    {
+      "id": "tree_nyc_tree_188512",
+      "category": "street_tree",
+      "species_common": "green ash",
+      "species_latin": "Fraxinus pennsylvanica",
+      "trunk_diameter_in": 9,
+      "size_tier": "medium",
+      "health": "Fair",
+      "nearest_address": "77-002 37 AVENUE",
+      "screen_index": 0,
+      "block_name": "77-02 P.S. 69Q",
+      "world_x": 749,
+      "curb_base_y": 654,
+      "ysort_enabled": true,
+      "gps": {
+        "lat": 40.749248,
+        "lon": -73.888372
+      },
+      "source": "NYC 2015 Street Tree Census (uvpi-gqnh)"
+    },
+    {
+      "id": "tree_nyc_tree_554510",
+      "category": "street_tree",
+      "species_common": "Callery pear",
+      "species_latin": "Pyrus calleryana",
+      "trunk_diameter_in": 10,
+      "size_tier": "medium",
+      "health": "Fair",
+      "nearest_address": "37-001 78 STREET",
+      "screen_index": 0,
+      "block_name": "77-02 P.S. 69Q",
+      "world_x": 1193,
+      "curb_base_y": 654,
+      "ysort_enabled": true,
+      "gps": {
+        "lat": 40.749167,
+        "lon": -73.888055
+      },
+      "source": "NYC 2015 Street Tree Census (uvpi-gqnh)"
+    },
+    {
+      "id": "tree_nyc_tree_193436",
+      "category": "street_tree",
+      "species_common": "Japanese zelkova",
+      "species_latin": "Zelkova serrata",
+      "trunk_diameter_in": 4,
+      "size_tier": "small",
+      "health": "Good",
+      "nearest_address": "37-001 78 STREET",
+      "screen_index": 1,
+      "block_name": "78-02 US Post Office",
+      "world_x": 1372,
+      "curb_base_y": 654,
+      "ysort_enabled": true,
+      "gps": {
+        "lat": 40.749313,
+        "lon": -73.887779
+      },
+      "source": "NYC 2015 Street Tree Census (uvpi-gqnh)",
+      "raw_world_x": 1465
+    },
+    {
+      "id": "tree_nyc_tree_193435",
+      "category": "street_tree",
+      "species_common": "Callery pear",
+      "species_latin": "Pyrus calleryana",
+      "trunk_diameter_in": 9,
+      "size_tier": "medium",
+      "health": "Poor",
+      "nearest_address": "37-001 78 STREET",
+      "screen_index": 1,
+      "block_name": "78-02 US Post Office",
+      "world_x": 1969,
+      "curb_base_y": 654,
+      "ysort_enabled": true,
+      "gps": {
+        "lat": 40.749328,
+        "lon": -73.887628
+      },
+      "source": "NYC 2015 Street Tree Census (uvpi-gqnh)",
+      "raw_world_x": 1729
+    },
+    {
+      "id": "hydrant_nyc_hydrant_H434752",
+      "category": "fire_hydrant",
+      "screen_index": 1,
+      "block_name": "78-02 US Post Office",
+      "world_x": 2053,
+      "curb_base_y": 656,
+      "ysort_enabled": true,
+      "gps": {
+        "lat": 40.749462,
+        "lon": -73.887596
+      },
+      "source": "NYCDEP Citywide Hydrants (5bgh-vtsn)",
+      "raw_world_x": 1785
+    },
+    {
+      "id": "tree_nyc_tree_193434",
+      "category": "street_tree",
+      "species_common": "Callery pear",
+      "species_latin": "Pyrus calleryana",
+      "trunk_diameter_in": 5,
+      "size_tier": "small",
+      "health": "Poor",
+      "nearest_address": "78-002 37 AVENUE",
+      "screen_index": 1,
+      "block_name": "78-02 US Post Office",
+      "world_x": 2137,
+      "curb_base_y": 654,
+      "ysort_enabled": true,
+      "gps": {
+        "lat": 40.749347,
+        "lon": -73.887447
+      },
+      "source": "NYC 2015 Street Tree Census (uvpi-gqnh)",
+      "raw_world_x": 2047
+    },
+    {
+      "id": "tree_nyc_tree_193433",
+      "category": "street_tree",
+      "species_common": "Callery pear",
+      "species_latin": "Pyrus calleryana",
+      "trunk_diameter_in": 5,
+      "size_tier": "small",
+      "health": "Poor",
+      "nearest_address": "78-002 37 AVENUE",
+      "screen_index": 1,
+      "block_name": "78-02 US Post Office",
+      "world_x": 2254,
+      "curb_base_y": 654,
+      "ysort_enabled": true,
+      "gps": {
+        "lat": 40.749359,
+        "lon": -73.887329
+      },
+      "source": "NYC 2015 Street Tree Census (uvpi-gqnh)"
+    },
+    {
+      "id": "fixture_osm_fixture_4927685755",
+      "category": "waste_basket",
+      "screen_index": 1,
+      "block_name": "78-02 US Post Office",
+      "world_x": 2469,
+      "curb_base_y": 654,
+      "ysort_enabled": true,
+      "gps": {
+        "lat": 40.749378,
+        "lon": -73.887206
+      },
+      "source": "OpenStreetMap (waste_basket)"
+    },
+    {
+      "id": "tree_nyc_tree_193412",
+      "category": "street_tree",
+      "species_common": "Japanese zelkova",
+      "species_latin": "Zelkova serrata",
+      "trunk_diameter_in": 4,
+      "size_tier": "small",
+      "health": "Fair",
+      "nearest_address": "79-002 37 AVENUE",
+      "screen_index": 2,
+      "block_name": "79-02\u201379-28 Robert Morris",
+      "world_x": 2791,
+      "curb_base_y": 654,
+      "ysort_enabled": true,
+      "gps": {
+        "lat": 40.749309,
+        "lon": -73.887008
+      },
+      "source": "NYC 2015 Street Tree Census (uvpi-gqnh)"
+    },
+    {
+      "id": "fixture_osm_fixture_4927685756",
+      "category": "waste_basket",
+      "screen_index": 2,
+      "block_name": "79-02\u201379-28 Robert Morris",
+      "world_x": 2875,
+      "curb_base_y": 654,
+      "ysort_enabled": true,
+      "gps": {
+        "lat": 40.749407,
+        "lon": -73.886999
+      },
+      "source": "OpenStreetMap (waste_basket)",
+      "raw_world_x": 2812
+    },
+    {
+      "id": "tree_nyc_tree_193413",
+      "category": "street_tree",
+      "species_common": "American linden",
+      "species_latin": "Tilia americana",
+      "trunk_diameter_in": 8,
+      "size_tier": "medium",
+      "health": "Fair",
+      "nearest_address": "79-002 37 AVENUE",
+      "screen_index": 2,
+      "block_name": "79-02\u201379-28 Robert Morris",
+      "world_x": 2959,
+      "curb_base_y": 654,
+      "ysort_enabled": true,
+      "gps": {
+        "lat": 40.749255,
+        "lon": -73.886998
+      },
+      "source": "NYC 2015 Street Tree Census (uvpi-gqnh)",
+      "raw_world_x": 2815
+    },
+    {
+      "id": "tree_nyc_tree_193411",
+      "category": "street_tree",
+      "species_common": "Callery pear",
+      "species_latin": "Pyrus calleryana",
+      "trunk_diameter_in": 7,
+      "size_tier": "small",
+      "health": "Fair",
+      "nearest_address": "79-006 37 AVENUE",
+      "screen_index": 2,
+      "block_name": "79-02\u201379-28 Robert Morris",
+      "world_x": 3140,
+      "curb_base_y": 654,
+      "ysort_enabled": true,
+      "gps": {
+        "lat": 40.749411,
+        "lon": -73.886861
+      },
+      "source": "NYC 2015 Street Tree Census (uvpi-gqnh)"
+    },
+    {
+      "id": "tree_nyc_tree_193410",
+      "category": "street_tree",
+      "species_common": "American linden",
+      "species_latin": "Tilia americana",
+      "trunk_diameter_in": 3,
+      "size_tier": "small",
+      "health": "Good",
+      "nearest_address": "79-008 37 AVENUE",
+      "screen_index": 2,
+      "block_name": "79-02\u201379-28 Robert Morris",
+      "world_x": 3302,
+      "curb_base_y": 654,
+      "ysort_enabled": true,
+      "gps": {
+        "lat": 40.749418,
+        "lon": -73.886793
+      },
+      "source": "NYC 2015 Street Tree Census (uvpi-gqnh)"
+    },
+    {
+      "id": "tree_nyc_tree_193409",
+      "category": "street_tree",
+      "species_common": "American linden",
+      "species_latin": "Tilia americana",
+      "trunk_diameter_in": 3,
+      "size_tier": "small",
+      "health": "Good",
+      "nearest_address": "79-014 37 AVENUE",
+      "screen_index": 2,
+      "block_name": "79-02\u201379-28 Robert Morris",
+      "world_x": 3473,
+      "curb_base_y": 654,
+      "ysort_enabled": true,
+      "gps": {
+        "lat": 40.749426,
+        "lon": -73.886721
+      },
+      "source": "NYC 2015 Street Tree Census (uvpi-gqnh)"
+    }
+  ]
+}

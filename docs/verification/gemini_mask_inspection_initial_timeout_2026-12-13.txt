@@ -1,0 +1,4 @@
+[agy] print timeout after 5m0s with turn in progress; returning partial output
+error: print timeout after 5m0s with the turn still in progress; the response is partial
+AGY_ERROR: {"short_error":"print timeout after 5m0s with the turn still in progress; the response is partial","status":"DEADLINE_EXCEEDED","retryable":false,"reason":"print_timeout"}
+{"conversation_id":"dbb2e428-0907-480d-8a5b-9cdb7122b8b6","status":"ERROR","response":"","error":"print timeout after 5m0s with the turn still in progress; the response is partial","duration_seconds":171.494834,"num_turns":1,"usage":{"input_tokens":170386,"output_tokens":13809,"thinking_tokens":11047,"cache_read_tokens":958148,"total_tokens":184195},"finished_reason":"print_timeout"}

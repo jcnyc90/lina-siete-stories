@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "locked_date": "2026-12-06",
+  "description": "Material measurement reference for Track A at 1280x720, anchored to proofs/slice1/mother3_oblique_style_slice/street_source.png. Compare authored and generated material fields visually in the actual assembled candidate.",
+  "source_plate": "proofs/slice1/mother3_oblique_style_slice/street_source.png",
+  "source_plate_native_px": [
+    1672,
+    941
+  ],
+  "screen_px": [
+    1280,
+    720
+  ],
+  "grid": {
+    "brick_course_px": 8,
+    "brick_bond_repeat_px": 16,
+    "brick_length_px": 16,
+    "brick_mortar_px": 2,
+    "brick_note": "Reconciled 2026-12-11 directly against po_1280x720.png (street_source.png at 1280x720): ~8 px single brick course (measured mean 7.8 px), 16 px 2-course running-bond repeat, ~16 px brick length; replaces legacy 5/10 px procedural values.",
+    "ink_outline_px": [
+      1,
+      2
+    ],
+    "sidewalk_slab_px": 96,
+    "sidewalk_slab_rise_px": 48,
+    "curb_y_px": [
+      658,
+      664,
+      671
+    ],
+    "sidewalk_top_y_px": 576,
+    "sidewalk_bottom_y_px": 657,
+    "asphalt_top_y_px": 672
+  },
+  "ink": {
+    "primary": "#352630",
+    "soft": "#4a373b",
+    "rule": "Stepped plum-brown ink. At 1280x720, compare 3-4 px primary silhouettes and 1-2 px fine trim/opening details with the Post Office anchor. grid.ink_outline_px records the fine-detail range. Zero pure #000000 architectural outlines."
+  },
+  "palette": {
+    "brick_front": {
+      "mortar": "#522f2c",
+      "highlight": "#d66b49",
+      "body": [
+        "#963c2c",
+        "#9b4030",
+        "#8f3a2b"
+      ],
+      "light": "#c85f42",
+      "dark": "#7c2f24",
+      "clinker": "#6f2a22"
+    },
+    "brick_side": {
+      "mortar": "#74302a",
+      "highlight": "#8b3a2d",
+      "body": [
+        "#85382e",
+        "#7d342b",
+        "#8d3c31"
+      ],
+      "light": "#9c4636",
+      "dark": "#6f2a22",
+      "clinker": "#5f231d"
+    },
+    "stone": {
+      "hi": "#f4dfc4",
+      "mid": "#dcc09e",
+      "shade": "#b4947a",
+      "deep": "#a2806a",
+      "joint": "#a8876c"
+    },
+    "concrete": {
+      "base": "#ccaf9b",
+      "hi": "#e6cbb7",
+      "shade": "#c2a48f",
+      "seam": "#9d8174",
+      "seam_hi": "#dcc4b4",
+      "speck_dark": "#b3947f",
+      "speck_light": "#dcc4b4"
+    },
+    "curb": {
+      "top": "#dec4b0",
+      "face": "#957c85",
+      "face_dark": "#846d78"
+    },
+    "asphalt": {
+      "base": "#4d4a57",
+      "band": "#4a4754",
+      "dark": "#3d3a46",
+      "stripe": "#efe1cb"
+    },
+    "glass": {
+      "deep": "#2f3645",
+      "dark": "#3a4559",
+      "mid": "#5d718d",
+      "hi": "#cbd7e6"
+    },
+    "wood": {
+      "dark": "#522f2c",
+      "mid": "#76453c",
+      "light": "#8d5a46",
+      "brass": "#c9a24a"
+    },
+    "awning": {
+      "green": "#2f6b47",
+      "green_dark": "#214b32",
+      "burgundy": "#7b2d39",
+      "burgundy_dark": "#581e28"
+    },
+    "foliage": {
+      "deep": "#27433d",
+      "dark": "#31543a",
+      "mid": "#486e37",
+      "bright": "#7c9b33",
+      "hi": "#9fc148",
+      "shade": "#3a5540"
+    },
+    "flower": {
+      "pink": "#e288a4",
+      "deep": "#c2506f",
+      "pale": "#f0b8c8"
+    },
+    "sky": "#8b7999",
+    "roof": {
+      "light": "#7a7385",
+      "base": "#686172",
+      "dark": "#504a59",
+      "ridge": "#3f3a47"
+    },
+    "sign": {
+      "green": "#2d6d47",
+      "brown": "#6d4529",
+      "yellow_box": "#e5bd36",
+      "pole": "#b9aeba"
+    },
+    "usps": {
+      "blue": "#1c4f9b",
+      "blue_hi": "#2f6cbf",
+      "blue_dark": "#123771"
+    }
+  },
+  "parity_proof": {
+    "path": "proofs/slice1/earthbound_3q_block/eb_material_parity_4x.png",
+    "manifest": "proofs/slice1/earthbound_3q_block/eb_material_parity_manifest.json",
+    "scale": 4,
+    "panel_px": [
+      88,
+      88
+    ],
+    "panels": [
+      "ps69_brick",
+      "po_brick",
+      "robert_morris_brick",
+      "pixel_foliage"
+    ],
+    "rule": "Compare three brick fields and real foliage in source previews, then sample the final assembled block and its actor/prop comparison at 4x. Include the school portal-right wall and apartment side below windows. The manifest records actual crop sizes, source coordinates and source hashes."
+  },
+  "guardrails": {
+    "ban_polygon_organic_art": true,
+    "ban_smooth_ai_environment_plates": true,
+    "require_material_parity_proof_before_stitch": true,
+    "body_ink_y_px": 566,
+    "sidewalk_expansion_joint_y_px": 576
+  }
+}

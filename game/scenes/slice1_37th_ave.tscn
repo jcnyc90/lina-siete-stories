@@ -1,0 +1,248 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/slice1_37th_ave.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/ground_tiles.gd" id="2_ground"]
+[ext_resource type="PackedScene" path="res://scenes/jusselia_player.tscn" id="3_player"]
+[ext_resource type="Texture2D" path="res://assets/buildings/ps69_77_02.png" id="4_ps69"]
+[ext_resource type="Texture2D" path="res://assets/buildings/post_office_78_02_loading.png" id="5_loading"]
+[ext_resource type="Texture2D" path="res://assets/buildings/post_office_78_02_main.png" id="6_po"]
+[ext_resource type="Texture2D" path="res://assets/buildings/robert_morris_79_06.png" id="7_rm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/tree_street.png" id="8_tree"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/sign_julio_rivera.png" id="9_sign"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/box_el_especialito.png" id="10_box"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/trash_bin.png" id="11_trash"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/bench_park.png" id="12_bench"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_west"]
+size = Vector2(608, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_east"]
+size = Vector2(496, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_curb"]
+size = Vector2(1152, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edge"]
+size = Vector2(16, 216)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(44, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop_small"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bench"]
+size = Vector2(32, 6)
+
+[node name="Slice1_37thAve" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="GroundTiles" type="Node2D" parent="."]
+z_index = 0
+script = ExtResource("2_ground")
+
+[node name="WorldBounds" type="StaticBody2D" parent="."]
+
+[node name="NorthWallWest" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(304, 108)
+shape = SubResource("RectangleShape2D_wall_west")
+
+[node name="NorthWallEast" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(904, 108)
+shape = SubResource("RectangleShape2D_wall_east")
+
+[node name="DoorRecessBack" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(632, 102)
+shape = SubResource("RectangleShape2D_door")
+
+[node name="SouthCurb" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(576, 174)
+shape = SubResource("RectangleShape2D_curb")
+
+[node name="WestEdge" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(8, 108)
+shape = SubResource("RectangleShape2D_edge")
+
+[node name="EastEdge" type="CollisionShape2D" parent="WorldBounds"]
+position = Vector2(1144, 108)
+shape = SubResource("RectangleShape2D_edge")
+
+[node name="DoorTrigger" type="Area2D" parent="."]
+position = Vector2(632, 118)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorTrigger"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="YSortWorld" type="Node2D" parent="."]
+z_index = 2
+y_sort_enabled = true
+
+[node name="PS69_77_02" type="Sprite2D" parent="YSortWorld"]
+position = Vector2(16, 118)
+texture = ExtResource("4_ps69")
+centered = false
+offset = Vector2(0, -112)
+
+[node name="PO_78_02_Loading" type="Sprite2D" parent="YSortWorld"]
+position = Vector2(280, 118)
+texture = ExtResource("5_loading")
+centered = false
+offset = Vector2(0, -96)
+
+[node name="PO_78_02_Main" type="Sprite2D" parent="YSortWorld"]
+position = Vector2(440, 118)
+texture = ExtResource("6_po")
+centered = false
+offset = Vector2(0, -116)
+
+[node name="RobertMorris_79_06" type="Sprite2D" parent="YSortWorld"]
+position = Vector2(888, 118)
+texture = ExtResource("7_rm")
+centered = false
+offset = Vector2(0, -116)
+
+[node name="SignJulioRivera" type="Sprite2D" parent="YSortWorld"]
+position = Vector2(232, 160)
+texture = ExtResource("9_sign")
+centered = false
+offset = Vector2(-16, -48)
+
+[node name="BoxElEspecialito" type="StaticBody2D" parent="YSortWorld"]
+position = Vector2(216, 160)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortWorld/BoxElEspecialito"]
+texture = ExtResource("10_box")
+centered = false
+offset = Vector2(-6, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortWorld/BoxElEspecialito"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_prop_small")
+
+[node name="TrashBin" type="StaticBody2D" parent="YSortWorld"]
+position = Vector2(248, 160)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortWorld/TrashBin"]
+texture = ExtResource("11_trash")
+centered = false
+offset = Vector2(-6, -14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortWorld/TrashBin"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_prop_small")
+
+[node name="Tree1" type="StaticBody2D" parent="YSortWorld"]
+position = Vector2(264, 158)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortWorld/Tree1"]
+texture = ExtResource("8_tree")
+centered = false
+offset = Vector2(-20, -52)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortWorld/Tree1"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_prop_small")
+
+[node name="Tree2" type="StaticBody2D" parent="YSortWorld"]
+position = Vector2(428, 158)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortWorld/Tree2"]
+texture = ExtResource("8_tree")
+centered = false
+offset = Vector2(-20, -52)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortWorld/Tree2"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_prop_small")
+
+[node name="Bench1" type="StaticBody2D" parent="YSortWorld"]
+position = Vector2(540, 158)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortWorld/Bench1"]
+texture = ExtResource("12_bench")
+centered = false
+offset = Vector2(-18, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortWorld/Bench1"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_bench")
+
+[node name="Bench2" type="StaticBody2D" parent="YSortWorld"]
+position = Vector2(724, 158)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortWorld/Bench2"]
+texture = ExtResource("12_bench")
+centered = false
+offset = Vector2(-18, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortWorld/Bench2"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_bench")
+
+[node name="Tree3" type="StaticBody2D" parent="YSortWorld"]
+position = Vector2(812, 158)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortWorld/Tree3"]
+texture = ExtResource("8_tree")
+centered = false
+offset = Vector2(-20, -52)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortWorld/Tree3"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_prop_small")
+
+[node name="Tree4" type="StaticBody2D" parent="YSortWorld"]
+position = Vector2(944, 158)
+
+[node name="Sprite2D" type="Sprite2D" parent="YSortWorld/Tree4"]
+texture = ExtResource("8_tree")
+centered = false
+offset = Vector2(-20, -52)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSortWorld/Tree4"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_prop_small")
+
+[node name="JusseliaPlayer" parent="YSortWorld" instance=ExtResource("3_player")]
+position = Vector2(176, 144)
+
+[node name="DevHUD" type="CanvasLayer" parent="."]
+
+[node name="OutfitBadge" type="Label" parent="DevHUD"]
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 680.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.98, 0.96, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "[DEV] V1: Crewneck+Osprey (Tab)"
+
+[node name="LocationBadge" type="Label" parent="DevHUD"]
+offset_left = 720.0
+offset_top = 8.0
+offset_right = 1264.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.98, 0.96, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 2
+text = "37th Ave (78th-79th St)"
+
+[node name="DoorPrompt" type="Label" parent="DevHUD"]
+visible = false
+offset_left = 140.0
+offset_top = 660.0
+offset_right = 1140.0
+offset_bottom = 704.0
+theme_override_colors/font_color = Color(1, 0.95, 0.65, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+text = "Press [E / Enter / Space] to enter 78-02 US Post Office"
+
+[connection signal="body_entered" from="DoorTrigger" to="." method="_on_door_trigger_body_entered"]
+[connection signal="body_exited" from="DoorTrigger" to="." method="_on_door_trigger_body_exited"]

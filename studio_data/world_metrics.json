@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "locked_date": "2026-12-06",
+  "description": "Current runtime pixel settings are compatibility values. Physical world truth lives in data_reference/digital_twin metric outputs. No camera/world-to-sprite scale selected; use one uniform transform in a separately authorized measured study.",
+  "viewport": {
+    "mode": "path2_hd_oblique_2x_pixel",
+    "projection": "earthbound_3q_sidewall_oblique",
+    "track_b_isometric_checkpoint": "docs/TRACK_B_ISOMETRIC_CHECKPOINT.md",
+    "width_px": 1280,
+    "height_px": 720,
+    "sprite_integer_scale": 2,
+    "stretch_mode": "canvas_items",
+    "aspect": "keep",
+    "world_texture_filter": "linear",
+    "actor_texture_filter": "nearest",
+    "legacy_native_grid_px": [
+      384,
+      216
+    ]
+  },
+  "hero_actor": {
+    "name": "Jusselia (Mother 3 Option A V1 + Chili Red V3)",
+    "height_px": 53,
+    "displayed_height_px": 106,
+    "front_width_px": 32,
+    "side_width_px": 28,
+    "head_height_px": 27,
+    "head_to_body_ratio": 0.509,
+    "screen_height_fraction": 0.147,
+    "walk_cell_px": [
+      36,
+      54
+    ],
+    "walk_atlas_cols": 5,
+    "walk_atlas_rows": 4,
+    "canonical_sprites_dir": "proofs/slice1/native_walk_test_mother3"
+  },
+  "human_npc": {
+    "full_standing_height_px_range": [
+      46,
+      56
+    ],
+    "full_head_height_px_range": [
+      22,
+      29
+    ],
+    "counter_bust_visible_height_px_range": [
+      22,
+      30
+    ],
+    "counter_bust_width_px_range": [
+      20,
+      28
+    ],
+    "require_hand_pixelated_sprite": true
+  },
+  "architecture": {
+    "door_height_px_range": [
+      137.8,
+      174.9
+    ],
+    "door_to_hero_ratio_range": [
+      1.3,
+      1.65
+    ],
+    "waist_counter_height_px_range": [
+      22,
+      76
+    ],
+    "stanchion_height_px_range": [
+      14,
+      20
+    ],
+    "sidewalk_y_band": [
+      566,
+      657
+    ],
+    "curb_y_band": [
+      658,
+      671
+    ],
+    "door_scale_status": "Readability diagnostic derived exactly from displayed hero 106 px times [1.30,1.65]; never a physical door measurement or permission to resize real openings.",
+    "ground_bands_status": "Legacy art registration only; not world elevations or verified curb geometry."
+  },
+  "craft_guardrails": {
+    "binary_alpha_only": true,
+    "ban_primitive_ellipses_for_organic_art": true,
+    "require_actor_ruler_in_scene_previews": true,
+    "require_360_archive_check_for_hero_buildings": true
+  },
+  "metric_world": {
+    "units": "meters",
+    "source": "data_reference/digital_twin/metric_world.json",
+    "camera_transform": null,
+    "actor_height_m": null,
+    "door_height_m": null,
+    "building_compression": "prohibited unless an explicit Director exception is documented",
+    "style_anchor": "Pixel craft and lighting only, never a metric geometry source."
+  },
+  "last_updated": "2026-12-12"
+}

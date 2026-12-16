@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "viewport": [1280, 720],
+  "sprite_scale": 2.0,
+  "world_layer": "present_queens",
+  "slice": "slice_1_37th_ave",
+  "areas": {
+    "street": {
+      "texture": "res://assets/slice1_path2/street_block_3840x720.png",
+      "width": 3840,
+      "height": 720,
+      "start_pos": [1680, 624],
+      "walk_bounds": [48, 566, 3744, 88],
+      "step_notches": [
+        [380, 526, 194, 42],
+        [1760, 502, 158, 66],
+        [3148, 540, 106, 28]
+      ],
+      "colliders": [
+        [1014, 554, 62, 16],
+        [1429, 600, 80, 54],
+        [1526, 610, 42, 32],
+        [2738, 554, 22, 16]
+      ],
+      "fg_props": [
+        {
+          "texture": "res://assets/slice1_path2/fg_mailbox.png",
+          "pos": [1427, 538],
+          "base_y": 650
+        }
+      ],
+      "hud_zones": [
+        {"max_x": 1240, "label": "37th Ave · 77-02 P.S. 69Q  [Shift: Dash]"},
+        {"max_x": 2590, "label": "37th Ave · 78-02 US Post Office  [Shift: Dash]"},
+        {"max_x": 9999, "label": "37th Ave · 79-02 Robert Morris  [Shift: Dash]"}
+      ],
+      "spots": [
+        {
+          "id": "po_door",
+          "rect": [1756, 498, 166, 46],
+          "prompt": "[E] Enter 78-02 Post Office",
+          "action": "enter_lobby"
+        },
+        {
+          "id": "ps69",
+          "rect": [376, 524, 202, 48],
+          "prompt": "[E] P.S. 69Q Entrance",
+          "speaker": "77-02 37th Ave · P.S. 69Q",
+          "text": "The carved limestone portal reads PUBLIC SCHOOL 69. Morning bell echoes down 37th Ave."
+        },
+        {
+          "id": "julio_rivera",
+          "rect": [996, 560, 114, 46],
+          "prompt": "[E] Julio Rivera Corner",
+          "speaker": "78th St & 37th Ave · Julio Rivera Corner",
+          "text": "Below the brown Jackson Heights Historic District blade sits the green Julio Rivera Corner sign — beside a sunlit yellow El Especialito box.",
+          "lines": [
+            "Below the brown Jackson Heights Historic District blade sits the green Julio Rivera Corner sign — beside a sunlit yellow El Especialito box.",
+            "Every block on 37th Ave remembers who stood up for this neighborhood before it made any headlines."
+          ]
+        },
+        {
+          "id": "mailbox",
+          "rect": [1414, 578, 110, 76],
+          "prompt": "[E] USPS Collection Box",
+          "speaker": "USPS Collection Box · 78-02 37th Ave",
+          "text": "Pickup times are faded from sun and tape. No money order leaves this corner if we intercept it first.",
+          "lines": [
+            "Pickup times are faded from sun and tape. No money order leaves this corner if we intercept it first.",
+            "Half the flyers tucked along these street poles promise fast papers for cash only — and zero receipts."
+          ]
+        },
+        {
+          "id": "pigeon",
+          "rect": [1510, 594, 74, 58],
+          "prompt": "[E] Neighborhood Pigeon",
+          "speaker": "Jackson Heights Pigeon",
+          "text": "Unimpressed by both federal architecture and CUNY Law 2Ls."
+        },
+        {
+          "id": "ada_ramp",
+          "rect": [1960, 562, 380, 38],
+          "prompt": "[E] 2025 Right-Garden ADA Ramp",
+          "speaker": "78-02 Accessibility Upgrade (2025)",
+          "text": "The right-hand garden ADA ramp winds past the Jackson Heights Beautification Group plantings up to the automatic left entrance door."
+        },
+        {
+          "id": "robert_morris",
+          "rect": [3140, 536, 122, 46],
+          "prompt": "[E] Robert Morris Arch",
+          "speaker": "79-02–79-28 37th Ave · Robert Morris Apartments",
+          "text": "1929 tapestry brick with vertical soldier-course banding and pointed Tudor storefront bays along 79th St.",
+          "lines": [
+            "1929 tapestry brick with vertical soldier-course banding and pointed Tudor storefront bays along 79th St.",
+            "On quiet mornings you can trace five decades of storefront handbills layered inside those recessed brick arches."
+          ]
+        }
+      ]
+    },
+    "lobby": {
+      "texture": "res://assets/slice1_path2/post_office_lobby_1680x720.png",
+      "width": 1680,
+      "height": 720,
+      "start_pos": [1144, 558],
+      "walk_bounds": [72, 492, 1536, 176],
+      "step_notches": [],
+      "colliders": [
+        [174, 492, 578, 56],
+        [126, 594, 724, 16],
+        [1018, 574, 252, 146],
+        [112, 632, 370, 88],
+        [1392, 628, 288, 92]
+      ],
+      "fg_props": [
+        {
+          "texture": "res://assets/slice1_path2/fg_lobby_stanchions.png",
+          "pos": [124, 498],
+          "base_y": 598
+        },
+        {
+          "texture": "res://assets/slice1_path2/fg_lobby_vestibule.png",
+          "pos": [1012, 534],
+          "base_y": 718
+        }
+      ],
+      "hud_zones": [
+        {"max_x": 880, "label": "78-02 Lobby · Stamps, Parcels & Passport"},
+        {"max_x": 1290, "label": "78-02 Lobby · Exit Vestibule & 1940 Mural"},
+        {"max_x": 9999, "label": "78-02 Lobby · P.O. Boxes & Packing Table"}
+      ],
+      "spots": [
+        {
+          "id": "lobby_exit",
+          "rect": [1030, 544, 228, 30],
+          "prompt": "[E] Exit to 37th Ave",
+          "action": "exit_street"
+        },
+        {
+          "id": "notice_board",
+          "rect": [72, 492, 128, 62],
+          "prompt": "[E] 11372 Postal Notices & Stamps",
+          "speaker": "Postal Bulletin Board · 11372",
+          "text": "Priority flat-rate sheets hang beside a bilingual community notice: a notary public stamp never makes someone your lawyer.",
+          "lines": [
+            "Priority flat-rate sheets hang beside a bilingual community notice: a notary public stamp never makes someone your lawyer.",
+            "Underneath, someone pinned a tear-off strip for free clinic intake hours — half the tabs are already gone."
+          ]
+        },
+        {
+          "id": "mural_counter",
+          "rect": [204, 548, 396, 46],
+          "prompt": "[E] Stamps & Parcels Counter",
+          "speaker": "USPS Clerk · 78-02 Jackson Heights",
+          "text": "Morning! If you're mailing certified legal papers, keep that green return receipt stub somewhere safe.",
+          "lines": [
+            "Morning! If you're mailing certified legal papers, keep that green return receipt stub somewhere safe.",
+            "Folks walk in with blank money orders all week — once a certified envelope drops, it's a race to track the paper trail."
+          ]
+        },
+        {
+          "id": "queue_neighbor",
+          "rect": [600, 548, 244, 46],
+          "prompt": "[E] Parcel Pickup & Passport Window",
+          "speaker": "Window #1 · Passport & Identity Services",
+          "text": "The bullet-resistant acrylic package passer reads OPEN SLOWLY beside Window #1 — Passport / Pasaporte appointments only.",
+          "lines": [
+            "The bullet-resistant acrylic package passer reads OPEN SLOWLY beside Window #1 — Passport / Pasaporte appointments only.",
+            "On the wall next to the P.O. Box rental fees, a clerk reminds folks: bring original documents and black ink — never hand your passport to a storefront fixer."
+          ]
+        },
+        {
+          "id": "po_boxes",
+          "rect": [910, 492, 470, 50],
+          "prompt": "[E] Inspect 1940 Mural & P.O. Boxes",
+          "speaker": "Development of Jackson Heights (1940) · Peppino Mangravite",
+          "text": "Painted under the 1940 Treasury Section of Fine Arts: workers clearing logs beneath the 7-train trestle while neighbors rest on a bench.",
+          "lines": [
+            "Painted under the 1940 Treasury Section of Fine Arts: workers clearing logs beneath the 7-train trestle while neighbors rest on a bench.",
+            "Below the mural, rows of brass 11372 P.O. boxes catch the lobby sun — half the storefront 'consultants' on 37th Ave only exist as a box number."
+          ],
+          "mural": true
+        },
+        {
+          "id": "writing_desk_forms",
+          "rect": [112, 608, 370, 32],
+          "prompt": "[E] Postal Forms & Money-Order Desk",
+          "speaker": "Writing Desk · Certified Mail & Money Orders",
+          "text": "Chained ballpoint pens scratch beside stacked green PS Form 3811 return-receipt cards and a crumpled $1,500 money-order stub.",
+          "lines": [
+            "Chained ballpoint pens scratch beside stacked green PS Form 3811 return-receipt cards and a crumpled $1,500 money-order stub.",
+            "No firm letterhead, just a rubber-stamped P.O. Box in 11372. Worth remembering before anyone else pays cash at a back table."
+          ]
+        },
+        {
+          "id": "writing_desk_right",
+          "rect": [1388, 604, 220, 34],
+          "prompt": "[E] Parcel Packing Table",
+          "speaker": "Lobby Packing Table · East Wing",
+          "text": "Customs declaration slips to Bogotá, Lima, and Dhaka sit neatly beside a half-used roll of clear packing tape someone left for neighbors.",
+          "lines": [
+            "Customs declaration slips to Bogotá, Lima, and Dhaka sit neatly beside a half-used roll of clear packing tape someone left for neighbors.",
+            "The glass lobby doors rattle every time a Q32 brakes outside on 37th Ave."
+          ]
+        }
+      ]
+    }
+  }
+}

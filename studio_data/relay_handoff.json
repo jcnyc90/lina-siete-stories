@@ -1,0 +1,1701 @@
+{
+  "schema_version": 1,
+  "last_agent": "Gemini (gemini_hourly_continuation)",
+  "role": "Slice 1 modular v1 scale normalization, baked-sidewalk trimming, and 2D foreground prop slicing",
+  "active_phase": "Slice 1",
+  "status": "slice1_modular_godot_visual_fail_awaiting_seam_fix_and_independent_review",
+  "timestamp": "2026-12-15T07:04:00-05:00",
+  "files_touched": [
+    "AGENTS.md",
+    "GEMINI.md",
+    "proofs/worldbuilding/slice1_full_block_v1_2026-12-14/SLICE1_COMPLETE_STREET_ASSET_CHECKLIST.json",
+    "proofs/worldbuilding/slice1_full_block_v1_2026-12-14/build_corner_assets.py",
+    "proofs/worldbuilding/slice1_full_block_v1_2026-12-14/runtime/scene.gd",
+    "proofs/worldbuilding/slice1_full_block_v1_2026-12-14/run_capture.sh",
+    "proofs/worldbuilding/slice1_full_block_v1_2026-12-14/runtime/assets/",
+    "docs/DIRECTOR_COLLABORATION_LOG.md",
+    "docs/AUDIT_STATUS.md",
+    "studio_data/relay_handoff.json",
+    "studio_data/readable_code_mirror/"
+  ],
+  "scope1_files_touched": [
+    "scripts/digital_twin/common.py",
+    "scripts/digital_twin/extract_corridor_dossiers.py",
+    "scripts/digital_twin/extract_queens_geography.py",
+    "scripts/digital_twin/extract_street_furniture.py",
+    "scripts/digital_twin/map_street_props_to_world.py",
+    "scripts/digital_twin/generate_art_briefs.py",
+    "scripts/digital_twin/run_pipeline.py",
+    "data_reference/digital_twin/",
+    "studio_data/world_metrics.json",
+    "tests/test_digital_twin.py",
+    "docs/VISUAL_STYLE_ETHOS.md",
+    "docs/SLICE1_FLANKING_PLATES_CHECKLIST.md",
+    "docs_active/VISUAL_STYLE_ETHOS.md",
+    "docs_active/SLICE1_FLANKING_PLATES_CHECKLIST.md",
+    "docs/DECISION_PROVENANCE_REVIEW_2026-12-12.md",
+    "docs/SCOPE_1_SOURCE_METRIC_REPAIRS_2026-12-12.md",
+    "docs/DIRECTOR_COLLABORATION_LOG.md",
+    "docs/AUDIT_STATUS.md",
+    "studio_data/relay_handoff.json",
+    "studio_data/readable_code_mirror/",
+    "proofs/opening/the_letter_v1_2026-12-13/evidence/whole_neighborhood_places_2026-12-13/SOURCE_COVERAGE_REVIEW.md",
+    "proofs/opening/the_letter_v1_2026-12-13/evidence/whole_neighborhood_places_2026-12-13/official_plaza_segments.csv",
+    "proofs/opening/the_letter_v1_2026-12-13/evidence/whole_neighborhood_places_2026-12-13/nys_retail_food_store_candidates_2026-12-13.csv",
+    "proofs/opening/the_letter_v1_2026-12-13/evidence/whole_neighborhood_places_2026-12-13/nys_retail_food_store_candidates_summary.json",
+    "proofs/opening/the_letter_v1_2026-12-13/evidence/whole_neighborhood_places_2026-12-13/nyc_dof_storefront_registrations_2026-12-13.csv",
+    "proofs/opening/the_letter_v1_2026-12-13/evidence/whole_neighborhood_places_2026-12-13/nyc_dof_storefront_registrations_summary.json"
+  ],
+  "exact_next_step": "Fix the 4 vertical intersection/sky/asphalt seams in slice1_modular_v1_2026-12-14/godot_build/ so sky and 37th Ave ground are continuous and corner walls do not collide, then run a fresh independent read-only review (VISUAL PASS required) before showing Director Josh.",
+  "next_work_order_3": {
+    "brief": "proofs/slice1/earthbound_3q_block/WORK_ORDER_3.md",
+    "brief_status": "planning_draft_boundary_review_passed",
+    "scope": "planning only",
+    "status": "candidate_06_proof_direction_approved",
+    "art_creation_authorized": "one Post Office frontage proof candidate only, authorized by Josh 2026-12-12",
+    "boundary_review": "pass",
+    "live_game_changes": false,
+    "promotion": false,
+    "candidate": "proofs/slice1/earthbound_3q_block/wo3/post_office_frontage_candidate_06.png",
+    "notes": "proofs/slice1/earthbound_3q_block/wo3/CANDIDATE_NOTES.md",
+    "review": "pass_on_candidate_06",
+    "fit_review": "docs/POST_OFFICE_CANDIDATE_06_FIT_REVIEW_2026-12-12.md",
+    "layout_draft": "proofs/slice1/earthbound_3q_block/wo3/full_frontage_layout_study_01.html",
+    "layout_visual_review": "Josh confirmed page displays; independent agent visual/content review pending because local browser preview was blocked",
+    "production_fit": "visual/playable fit still to assess; exact doorway coordinate is not a gate after Josh accepted the proof placement",
+    "director_proof_direction": "approved_2026-12-12; Josh said 'It\u2019s beautiful I approve' after viewing Candidate 06 at normal size",
+    "production_promotion_authorized": false,
+    "director_preference": "restore previous detailed pixel-art style and building/door text",
+    "review_findings": "Text exact. Entrance and ramp read. Fits style, slightly smoother than existing strip.",
+    "model_guidance": "Codex Luna 6 High confirmed. Do not name unavailable Gemini models.",
+    "frontage_evidence_register": "docs/POST_OFFICE_FRONTAGE_EVIDENCE_REGISTER_2026-12-12.md",
+    "entrance_evidence": "LPC 1993: main pavilion in original western section; 1964 east addition has secondary entrance. Local OSM polygon has no entrance node. Exact doorway coordinate remains unmeasured.",
+    "door_placement_director_feedback": "2026-12-12: Josh says visible position looks great; a reasonable nonconspicuous approximation should not stall game work. Accepted for proof; exact coordinate unknown.",
+    "actor_scale_qa": "proofs/slice1/earthbound_3q_block/wo3/candidate_06_actor_scale_qa.png",
+    "actor_scale_qa_result": "Option A V3 atlas first frame, 72x108 at trial 2x, composited beside Candidate 06; normal-size readability passed. Illustrative sidewalk position; no shared metric or production camera fit."
+  },
+  "scope2": {
+    "trial": "A only, continuous oblique at 79th Street and 37th Avenue",
+    "video": "proofs/slice1/option_a_79th/Walk.mp4",
+    "play": "proofs/slice1/option_a_79th/Play.command",
+    "notes": "proofs/slice1/option_a_79th/README.md",
+    "builder_checks": "55 prototype checks passed including mapped tree inspection, card close and route at 30, 60 and 144 Hz. Prior architecture guard, art lint and 24 studio tests passed.",
+    "review_findings": "Tree foliage softens around Jusselia and remains visible. Trash cans stay opaque. The tree card uses a historical 2015 record. Fresh independent visual review passed for this prototype.",
+    "limitations": "Temporary doorway, ramp and street dimensions. Interior marker only. Scripted walk.",
+    "independent_review": "pass_for_prototype",
+    "director_feedback": "Josh selected A (I like this distance), accepted the softened tree treatment and inspection card, and said to continue on 2026-12-12.",
+    "camera_distance": "keep_as_shown_in_walkthrough",
+    "director_acceptance": "accepted_current_prototype_visuals_on_2026-12-12",
+    "production_camera_approved": false
+  },
+  "open_blockers": [
+    "Scope 1 fresh independent review complete: PASS WITH LIMITS; source/date, doorway, curb, tenant, tree-canopy and camera gaps remain.",
+    "Reference date, real doorway/curb measurements, production camera transform pending review/integration; proof-only 1.63 m actor convention now authorized.",
+    "Overpass current corridor coverage unavailable; historical cached OSM observations labeled; tree height/canopy, tenant dates and facade bays remain unknown.",
+    "WO2 VISUAL FAIL and current-art FOUNDATION FAIL unchanged; art generation/promotion and Slice 1 approval paused.",
+    "Current-2D checkpoint/recovery, case validation, delivery, Spencer, production cost and DG-03 remain open."
+  ],
+  "note_dj_028": "2026-12-06: Decision I1-C & Master Visual Style Ethos logged (DJ-028). Archived street_ethos_target.png (384x216, sha256=de6d337e300b41c03df2131a45cb610a4f6d2bb5c1fff34f01942ffa0dd2e768, 37/37 manifest parity), created docs/VISUAL_STYLE_ETHOS.md & studio_data/DECISIONS.md, appended DJ-028 to docs/DECISION_JOURNAL.md, and synced docs/charter.txt, GEMINI.md, AGENTS.md, and STATUS_BOARD.md. Zero game/ or existing proof image edits.",
+  "note_colab": "2026-12-03: Added AGENTS.md/GEMINI.md Section 6 (proactive Colab use for environment art; not for characters). Test images were kept outside the project.",
+  "note_dj_021": "2026-12-04: DJ-021 recorded \u2014 Slice 1 is set AFTER the 2025 Post Office ramp. The 78-02 entrance needs the ADA ramp in the garden to the RIGHT of the main doors plus an automatic left door. The current sprite's diagonal element sits to the LEFT and is NOT confirmed as a ramp. No sprite edits made. Evidence and the Manford/Julio Rivera naming questions are in data_reference/photos/GROUNDING_ADDENDUM_2026-12-04.md.",
+  "note_dj_022": "2026-12-05: DJ-022 recorded \u2014 Director Josh retired 'cozy' framing and DJ-013 Cozy Grove watercolor direction. Replacement tone is Grounded Queens + EarthBound / Mother 3 Quirky Edge (lived-in, sharp, satirical Jackson Heights civic-law vibe; real-world grit + humor, never precious or 'cozy'). Final art medium remains OPEN under DJ-014. Historical docs/archives remain intact; stop referencing 'cozy' or Cozy Grove as active targets going forward. The 2026-12-05 12:15:53 AM EST (05:15:53Z) image quota reset has passed.",
+  "note_verifier_restore": "2026-12-09: Ported .agents/verifier.md into the writable tree (ROOT=/Users/computer/Desktop/Paseo Studio, PROJECT=$ROOT/game, concept image path corrected to references/ref_paseo_post_office_concept.jpg); restored scripts/audit_paseo_adversarial.gd (output_dir default updated), scripts/run_standard_qa_headless.gd (comment paths updated), scripts/review_visual_goal_checkpoint.gd (as-is), scripts/run_visual_goal_checks.py ('paseo_godot' project path -> 'game'); restored references/ref_paseo_post_office_concept.jpg, references/ref_paseo_four_cameras.jpg, prototypes/paseo_post_office_walk_storyboard.jpg; created LESSONS.md; updated AGENTS.md/GEMINI.md (byte-identical) to reference HANDOFF.md, STATUS_BOARD.md, LESSONS.md.",
+  "verification": {
+    "godot_headless": "Slice 1 verifier passed with 0.000 px doorway return drift.",
+    "python_unittest": "15 tests passed.",
+    "rig_pose_inspection": "Inspected both outfits using scratch composites of 80 poses exported from the live headless Skeleton2D. Checks covered upright cutouts, leftward mirroring, wardrobe visibility, and sole grounding.",
+    "post_office_capture": "Inspected both existing Post Office proofs as baselines. The requested graphical invocation stalled with macOS launch/XPC errors, and a timed retry confirmed it could not reach the verifier. Existing proofs predate this rig pass."
+  },
+  "street_study_verification": "Static Godot image composite. All 7,432 opaque V3 pixels matched. Inspected 1\u00d7 and 4\u00d7. All 15 Python tests passed.",
+  "playable_street_verification": {
+    "integration": "Passed actual CharacterBody2D cardinal/diagonal distance, mailbox blocking, door proximity, entry, exact return, dialogue pause and dismissal checks.",
+    "visual": "Reviewed native captures and 4x crops. Graphical Godot 4.7.2 Apple M4 tour rendered 681 frames at 60 fps. Review MP4 encoded at 30 fps and decoded at 2s and 8s.",
+    "python_unittest": "15 tests passed on December 4, 2026.",
+    "limitations": "Provisional single front/left walk cycle. Older lobby layout asset. Desktop automation could not attach to the live window. Live input feel, performance and the full investigation/battle loop await review."
+  },
+  "directional_motion_verification": {
+    "integration": "Passed movement normalization, mailbox collision, door entry/return, dialogue pause/dismissal, back-facing movement and idle, right-facing side animation.",
+    "visual": "Inspected final native captures and 4x crops for side and back views. Recorded 681-frame Godot tour.",
+    "real_time_tour": {
+      "engine": "4.7.2-stable (official)",
+      "frames": 1155,
+      "mean_fps": 111.741774254824,
+      "method": "real-time scripted Godot tour, first 60 physics ticks excluded",
+      "p95_frame_ms": 8.33333333333333,
+      "shipping_target": "Awaiting Director review under DG-02",
+      "street_camera_zoom": 0.688629117959617,
+      "viewport": [
+        1152,
+        648
+      ]
+    },
+    "python_unittest": "15 tests passed.",
+    "limitations": "Draft generated sheet changes likeness and embroidery, has repeated poses and incomplete back-collar embroidery. Wide view rescales pixel clusters. Matching lobby art and hands-on control review remain pending. Art and slice approval remain open."
+  },
+  "eight_pose_side_walk_verification": {
+    "contact_reference": {
+      "key_pose_registration_error_world_pixels": 1.4210854715202e-14,
+      "max_horizontal_shoe_reference_drift_world_pixels": 0.669677734375,
+      "method": "Read the actual deformed mesh at the selected shoe-reference row, across all poses in both horizontal directions, including drawing position rounding.",
+      "samples": 80,
+      "scope": "Selected shoe reference only. Whole-sole contact, anatomical appeal, likeness and hands-on feel require visual review."
+    },
+    "real_time_tour": {
+      "engine": "4.7.2-stable (official)",
+      "frames": 1154,
+      "mean_fps": 111.644308141304,
+      "method": "real-time scripted Godot tour, first 60 physics ticks excluded",
+      "p95_frame_ms": 8.41333333333334,
+      "shipping_target": "Awaiting Director review under DG-02",
+      "street_camera_zoom": 0.688629117959617,
+      "viewport": [
+        1152,
+        648
+      ]
+    },
+    "godot_integration": "Passed movement normalization, collision, exact doorway return, dialogue pause/dismissal, facing and new side-walk registration.",
+    "python_unittest": "15 tests passed.",
+    "visual": "Inspected the rendered comparison sheet beside the approved portrait, native street frames and 4x actual leg-deformation crops. MP4 decoded successfully at two and eight seconds.",
+    "method": "Authored eight-pose plan, image-tool-rendered artwork, measured phase registration and a textured leg mesh for held-pose shoe contact.",
+    "limitations": "Horizontal walking only. Likeness, whole-sole anatomy, near/far leg continuity and idle/stop transitions remain review work. Other directions and lobby use earlier prototypes. Art and slice approval remain open."
+  },
+  "chat_handoff": {
+    "implementation_commit": "c4356fb",
+    "entry_document": "HANDOFF_ANY_LLM.md",
+    "user_request": "Continue improving in a new chat because the context window is closing.",
+    "checkout": "Josh authorized preserving the existing dirty checkout and committing only scoped task changes. Recheck the active writer lock before edits.",
+    "next_focus": [
+      "Inspect the current fixed-camera old/new comparison.",
+      "Improve cadence, leg deformation and walk-to-idle transition while preserving likeness.",
+      "Judge playing-size control feel before broader art commitments."
+    ],
+    "art_direction": "Open. Earlier locks are historical decisions under DJ-014."
+  },
+  "side_walk_refinement_verification": {
+    "contact_and_cadence": {
+      "previous": {
+        "max_horizontal_correction_world_pixels": 26.2638888888889,
+        "max_pose_hold_world_pixels": 26.2638888888889,
+        "max_shoe_reference_drift_world_pixels": 0.669677734375,
+        "min_pose_hold_world_pixels": 3.44444444444446,
+        "shoe_samples": 80
+      },
+      "refined": {
+        "max_horizontal_correction_world_pixels": 13.1319444444444,
+        "max_pose_hold_world_pixels": 24.21875,
+        "max_shoe_reference_drift_world_pixels": 0.85888671875,
+        "min_pose_hold_world_pixels": 10.5486111111111,
+        "shoe_samples": 80
+      }
+    },
+    "godot_integration": "Passed existing movement, collision, door return and dialogue checks plus stationary release, short-pause resumption, reversal and idle in both directions.",
+    "python_unittest": "15 tests passed.",
+    "visual": "Reviewed release and side idle at playing size and 4\u00d7, including a mirrored settle. Encoded the 481-frame capture as 241 frames at 30 FPS. Decoded the MP4 at 1.7, 5.7 and 6.8 seconds.",
+    "real_time_tour": {
+      "engine": "4.7.2-stable (official)",
+      "frames": 1240,
+      "mean_fps": 119.950762146827,
+      "method": "real-time scripted Godot tour, first 60 physics ticks excluded",
+      "p95_frame_ms": 12.4863333333333,
+      "shipping_target": "Awaiting Director review under DG-02",
+      "street_camera_zoom": 0.688629117959617,
+      "viewport": [
+        1152,
+        648
+      ]
+    },
+    "limitations": "Horizontal movement study. Whole-sole continuity, the visible handoff to a draft side idle, hands-on control feel, art direction and viewport/performance targets remain open."
+  },
+  "side_idle_registration_verification": {
+    "release_measurements": {
+      "method": "Sample the last moving shoe reference and the two idle shoe references through the actual node transforms and UV triangles at start, middle and near end of all eight poses in both directions.",
+      "previous_max_nearest_reference_2d_jump_world_pixels": 28.2725791931152,
+      "registered_max_idle_toe_heel_segment_change_world_pixels": 0.000127838837215677,
+      "registered_max_nearest_reference_2d_jump_world_pixels": 6.103515625e-05,
+      "release_samples_per_version": 48
+    },
+    "godot_integration": "Passed movement, collision, exact doorway return, dialogue, direction, pause resumption, reversal and idle. The 48 matched release checks also tested stationary body position, mesh orientation and toe-to-heel segments.",
+    "python_unittest": "15 tests passed.",
+    "visual": "Godot captured 481 frames at 60 FPS on Apple M4. Native and 4\u00d7 stills were reviewed for quick left, sustained left and rightward stops. Encoded 241 frames at 30 FPS. Decoded the MP4 at 0.7, 4.7, 6.75 and 7.7 seconds.",
+    "limitations": "Selected shoe landmarks at horizontal release. Extreme stops can leave a wide or visibly leaning stance, and the arms and dress still change at the idle switch. Hands-on feel, art direction and DG-02 remain open."
+  },
+  "next_agent": "Sequential representative-scene builder; no active worker after this handoff",
+  "silhouette_scale_study": {
+    "script": "proofs/slice1/silhouette_scale_study/build.py",
+    "verification": "Script ran; outputs inspected at playing size and 4x. C is a mechanical band-resample probe, not production art. Python unittest not rerun (no station code changed)."
+  },
+  "research_pass_2026_12_04": {
+    "agent": "opencode-deepseek-v4.1-flash-free",
+    "role": "read_only_research",
+    "scope": "data_reference/research/ only; no game/ or docs/ edits; no gate changes",
+    "outputs": [
+      "data_reference/research/earthbound/README.md",
+      "data_reference/research/post_office_2025/README.md",
+      "data_reference/research/legal/DG-06_draft_brief.md",
+      "data_reference/research/coverage_matrix.md"
+    ],
+    "headline_findings": [
+      "Measured: EarthBound (Ness 26px/224 = 11.6%) and Mother 3 (32-38px/160 = 20-24%) are different size targets; Jusselia at ~130px/648 = 20.1% matches Mother 3, and is ~1.8x Ness.",
+      "Project door/character ratio 0.78-0.85 vs Mother 3 1.10: she is 20-30% too tall for the doorway, or the doorway is too short. Either knob is a Director art call.",
+      "QNS 2025 article images are 404; post-2025 facade still unphotographed. Cheapest fix is one phone photo by Josh.",
+      "GBL 460-d only reaches immigration-related services (460-a). Case #1's underlying matter should be pinned to an immigration matter for the citation to hold.",
+      "Coverage gap ranking: Slice 7 geography (80th St, Northern Blvd/Q66, Citi Bike) is the largest ungrounded area; Post Office lobby interior has no real photo."
+    ],
+    "gate_status": "unchanged; DG-03 PENDING, no approvals"
+  },
+  "jusselia_style_study": {
+    "commit": "92745ea",
+    "sheet": "proofs/slice1/jusselia_style_study/review_playing_size.png",
+    "readme": "proofs/slice1/jusselia_style_study/README.md",
+    "result": "Eight individually art-directed ImageGen character mockups plus V3 control. All 14 source PNGs and prompts, including drafts, are preserved. Independent visual review found all eight distinct at playing size.",
+    "placement": "All nine figures occupy world y=622 through 806 inclusive with nominal sole anchor (620,808). Full-street exports use 648/941 zoom. Each sheet crop matches the corresponding full view, and all detail exports use exact 4x nearest-neighbor enlargement.",
+    "checks": "Master and plate equal original Git blobs. All 15 Python unit tests passed.",
+    "scope": "Standing art comparison only. No new runtime or walk cycle; Director review is open."
+  },
+  "jusselia_20_lens_plan": {
+    "plan_doc": "docs/JUSSELIA_20_LENS_VARIATION_PLAN.md",
+    "status": "all_19_active_standing_lenses_built_awaiting_director_review",
+    "images_generated": 19,
+    "completed_lenses": [
+      "18_earthbound_pastel",
+      "19_ink_mother_3",
+      "20_pigeon_top_heavy",
+      "01_gbc_4tone",
+      "02_ps1_32bit",
+      "03_indie_micro_pixel",
+      "04_pc98_dither",
+      "05_tactics_faceted",
+      "06_ligne_claire",
+      "07_editorial_pen_wash",
+      "08_riso_three_ink",
+      "15_thick_line_tv",
+      "16_90s_hand_cel",
+      "09_upa_geometric",
+      "11_polymer_clay",
+      "12_wooden_peg",
+      "13_embroidery_patch",
+      "14_low_poly_origami",
+      "17_linocut"
+    ],
+    "pending_batch_1": [],
+    "retired_lenses_dj_022": [
+      "10_cozy_grove_watercolor"
+    ],
+    "batch_1_readme": "proofs/slice1/jusselia_20_lens_study/README.md",
+    "batches": "6 active + 7 + 6 (#10 retired under DJ-022)",
+    "plate": "proofs/slice1/78th_street_study/street.png (foot anchor 620,808; 185 world px height)",
+    "tooling": "Built-in image tools only. #18 and #20 from Antigravity, four remaining lenses from Codex ImageGen.",
+    "previous_generator_status": "Built-in gemini-3.1-flash-image produced 2 images (#18 v1 and #18 v2) on 2026-12-05 and then returned 'no image generated in response' on 7 consecutive calls (#18 chunky, #19 x4, #01, #02) \u2014 matching the 2-image window behavior observed on 2026-12-04.",
+    "batch_1_sheet": "proofs/slice1/jusselia_20_lens_study/batch_1_review_playing_size.png",
+    "codex_imagegen_pass": {
+      "completed": [
+        "19_ink_mother_3",
+        "01_gbc_4tone",
+        "02_ps1_32bit",
+        "03_indie_micro_pixel"
+      ],
+      "attempts": 4,
+      "failures": 0,
+      "reference": "proofs/slice1/v3_astra_idle/portrait_continuation.png"
+    },
+    "verification": "V3 checksum passed. Each panel matches the playing-size export and each 4\u00d7 export uses exact 4\u00d74 blocks. All six mockups share the nominal (620,808) sole anchor and 185 visible rows. Pigeon crop matches the plate in all seven panels. Left and right arm-gap samples match the street on all four new figures. All 15 Python unit tests passed.",
+    "independent_visual_review": "Shuffled playing-size crops grouped #02, #03 and #19 together. At 4\u00d7 the PS1 folds, indie rim light and Mother 3 ink contours distinguish them. #01 recalls the earlier Mother 3 and EarthBound figures. #20 has the most recognizable silhouette.",
+    "batch_1_status": "complete_6_of_6_active",
+    "pending_batch_2": [],
+    "batch_2": {
+      "completed": [
+        "04_pc98_dither",
+        "05_tactics_faceted",
+        "06_ligne_claire",
+        "07_editorial_pen_wash",
+        "08_riso_three_ink",
+        "15_thick_line_tv",
+        "16_90s_hand_cel"
+      ],
+      "attempts": 7,
+      "failures": 0,
+      "tool": "Codex built-in ImageGen",
+      "playing_sheet": "proofs/slice1/jusselia_20_lens_study/batch_2_review_playing_size.png",
+      "detail_sheet": "proofs/slice1/jusselia_20_lens_study/batch_2_review_detail_4x.png",
+      "measurements": "proofs/slice1/jusselia_20_lens_study/batch_2_measurements.json",
+      "verification": "Seven 185-world-pixel figures. Both arm-gap samples match the plate on every figure. Pigeon crops match the street. All detail blocks and playing-size panel matches passed. All 15 Python unit tests passed.",
+      "independent_review": "At street size #08 stands out by color and #15 by silhouette. #06, #07 and #16 are the closest group. Dither reduces facial and embroidery clarity on #04."
+    },
+    "pending_batch_3": [],
+    "master_sheet": "proofs/slice1/jusselia_20_lens_study/all_lenses_review_playing_size.png",
+    "batch_3": {
+      "completed": [
+        "09_upa_geometric",
+        "11_polymer_clay",
+        "12_wooden_peg",
+        "13_embroidery_patch",
+        "14_low_poly_origami",
+        "17_linocut"
+      ],
+      "attempts": 6,
+      "failures": 0,
+      "tool": "Codex built-in ImageGen",
+      "playing_sheet": "proofs/slice1/jusselia_20_lens_study/batch_3_review_playing_size.png",
+      "detail_sheet": "proofs/slice1/jusselia_20_lens_study/batch_3_review_detail_4x.png",
+      "measurements": "proofs/slice1/jusselia_20_lens_study/batch_3_measurements.json",
+      "verification": "All six share 185 visible rows and the nominal (620, 808) foot anchor. All 12 arm gap samples match the original plate and the pigeon clears every panel. All 15 Python unit tests passed.",
+      "independent_review": "In the independent blind comparison, #12\u2019s straight arms and touching feet and #09\u2019s flat shapes were easiest to distinguish at playing size. #11, #12 and #14 initially read as related doll figures. #13\u2019s stitch texture and #17\u2019s carved hatching were harder to identify at street size. #17 also resembled Batch 2\u2019s #04 PC-98 until enlarged."
+    }
+  },
+  "note_dj_023": "Option A unified standing frame with confirmed #19 character anchor, lighter warm complexion and true-black curls. Measured 88 px doorway and 74 px actor on the 576\u00d7324 base grid.",
+  "unified_vertical_style_slice": {
+    "proof": "proofs/slice1/unified_vertical_style_slice/README.md",
+    "playing_size": "proofs/slice1/unified_vertical_style_slice/vertical_style_slice_playing_size.png",
+    "detail": "proofs/slice1/unified_vertical_style_slice/vertical_style_slice_detail_4x.png",
+    "generation_attempts": 1,
+    "verification": "Exact 2\u00d7 and 4\u00d7 nearest-neighbor expansions and 15 passing unit tests. Post-2025 rail geometry is interpreted."
+  },
+  "note_dj_024": "Josh chose Option A Mother 3 Oblique-Angle Reset with exact #19 palette-only source lock.",
+  "mother3_oblique_style_slice": {
+    "proof": "proofs/slice1/mother3_oblique_style_slice/README.md",
+    "playing_size": "proofs/slice1/mother3_oblique_style_slice/mother3_oblique_playing_size.png",
+    "detail": "proofs/slice1/mother3_oblique_style_slice/mother3_oblique_detail_4x.png",
+    "palette_check": "proofs/slice1/mother3_oblique_style_slice/sprite_palette_swap_check_4x.png",
+    "verification": "Source SHA and alpha matched. Native opaque actor pixels were checked against the swap. Playing and detail exports checked pixel-for-pixel. All 15 Python tests passed."
+  },
+  "note_dj_025": "Two matched street mockups with hand-drawn 40-pixel Jusselia and one warm background edit.",
+  "mother3_ab_background_test": {
+    "proof": "proofs/slice1/mother3_ab_background_test/README.md",
+    "comparison": "proofs/slice1/mother3_ab_background_test/ab_comparison_playing_size.png",
+    "detail": "proofs/slice1/mother3_ab_background_test/ab_character_detail_4x.png",
+    "verified": "Native binary-alpha sprite, same silhouette, exact 3\u00d7 frames and 4\u00d7 sprite crops, 15 passing Python tests."
+  },
+  "note_dj_026": "The previous #19 source was incorrect. Josh designated the attached flat-shaded Jusselia as the favorite for this proof. The corrected frame uses a 35 \u00d7 69 reconstruction on a 384 \u00d7 216 pixel street.",
+  "native_ruler_street_slice": {
+    "readme": "proofs/slice1/native_ruler_street_slice/README.md",
+    "locked_source": "proofs/slice1/native_ruler_street_slice/director_favorite_locked.png",
+    "source_sha256": "e85790a412ec017f3406cb892bc07eb456789ceefa627d927214235fccc538ca",
+    "base": "proofs/slice1/native_ruler_street_slice/native_ruler_base.png",
+    "playing_size": "proofs/slice1/native_ruler_street_slice/native_ruler_playing_size.png",
+    "detail": "proofs/slice1/native_ruler_street_slice/native_ruler_detail_4x.png",
+    "comparison": "proofs/slice1/native_ruler_street_slice/sprite_native_1x_check_4x.png",
+    "verification": "DJ-027 sprite file SHA-256 matched before and after. All 1,578 opaque sprite pixels matched the decoded base. Verified every pixel of both integer exports, both comparison panels, playing-size and 4\u00d7 visual inspection, and 15 passing unit tests.",
+    "limitations": "Irregular JPEG steps required a reconstructed grid. Right-garden rail geometry is interpreted.",
+    "before_frame": "proofs/slice1/native_ruler_street_slice/native_ruler_playing_size_before.png",
+    "polish_comparison": "proofs/slice1/native_ruler_street_slice/polish_before_after_playing_size.png",
+    "locked_native": "proofs/slice1/native_ruler_street_slice/palette_swapped_native.png",
+    "locked_native_sha256": "de80c05a97fcf4c614fed3b4a8a762ded8c41d8ecb88e3e7ddfa3e32d520d0f3"
+  },
+  "note_dj_027": "Director Josh selected Option A, approved the warm-oblique DJ-027 style and closed DJ-014 on December 5, 2026.",
+  "four_direction_native_walk": {
+    "launch": "proofs/slice1/native_walk_test/Play.command",
+    "preview": "proofs/slice1/native_walk_test/walk_preview.gif",
+    "poses": "proofs/slice1/native_walk_test/poses_4x.png",
+    "readme": "proofs/slice1/native_walk_test/README.md",
+    "scope": "Standalone Slice 1 Godot motion test, 384 \u00d7 216. Eight moving cels and one idle per direction (36 poses total). All 4 directions (Down, Left, Right, Up) are now earring-free; Back row 2 \u00d7 2 yellow earring cleanly removed into #000000 hair while keeping Down, Left, and Right rows pixel-identical. Hands-on movement feel and step timing await Director review.",
+    "checks": "Locked DJ-027 master SHA-256 unchanged; Down/Left/Right row RGBA checksums pixel-identical to prior build; 0 yellow head pixels across all 36 cells (y=0..27). Graphical and headless Godot 4.7.2 verification passed for 384\u00d7216 viewport, all eight keys, 32 moving cells, four release idles, mailbox, and curb. 181-frame 30 fps tour recorded; 3\u00d7 (1152\u00d7648) 6,000 ms walk_preview.gif and 4\u00d7 poses_4x.png rebuilt and inspected."
+  },
+  "side_idle_candidates": {
+    "script": "proofs/slice1/native_walk_test/side_idle_candidates/build_candidates.py",
+    "sheet_4x": "proofs/slice1/native_walk_test/side_idle_candidates/side_idle_candidates_4x.png",
+    "sheet_playing_size": "proofs/slice1/native_walk_test/side_idle_candidates/side_idle_on_street_playing_size.png",
+    "hybrid_sheet_4x": "proofs/slice1/native_walk_test/side_idle_candidates/side_idle_hybrid_4x.png",
+    "hybrid_sheet_playing_size": "proofs/slice1/native_walk_test/side_idle_candidates/side_idle_hybrid_on_street_playing_size.png",
+    "candidates": [
+      "proofs/slice1/native_walk_test/side_idle_candidates/candidate_1_soft_3q.png",
+      "proofs/slice1/native_walk_test/side_idle_candidates/candidate_2_clean_profile.png",
+      "proofs/slice1/native_walk_test/side_idle_candidates/candidate_3_compact_m3.png",
+      "proofs/slice1/native_walk_test/side_idle_candidates/candidate_hybrid_best_of_3.png"
+    ],
+    "scope": "Three static 35 \u00d7 69 Left-facing idle likeness candidates plus Director-requested Hybrid (Best of 3) idle (with Right mirror hiding anatomical-left earring on the playing-size street sheet). Approved Down/Up sprites, walk_atlas.png, walk_preview.gif, Play.command, and game/ scenes untouched.",
+    "checks": "Master sprite SHA-256 matched; all candidates and Hybrid Left/Right verified against the exact locked 8-color palette, 35 \u00d7 69 canvas, y=0..68 vertical bounds, exact 4\u00d7 nearest-neighbor comparison sheets, and exact 3\u00d7 (1152 \u00d7 648) playing-size DJ-027 street sheets. Visually inspected at 4\u00d7 and playing size."
+  },
+  "side_idle_v2": {
+    "status": "awaiting_director_review",
+    "folder": "proofs/slice1/native_walk_test/side_idle_v2/",
+    "builder": "proofs/slice1/native_walk_test/side_idle_v2/build_side_v2.py",
+    "concepts": {
+      "1_clean_90_profile": "side_v2_1_clean_profile.png",
+      "2_soft_3q_tucked_far_lens": "side_v2_2_soft_3q_tucked.png",
+      "3_compact_mother_3": "side_v2_3_compact_m3.png",
+      "4_curl_framed_profile": "side_v2_4_curl_framed.png"
+    },
+    "review_sheets": {
+      "compare_4x": "side_v2_compare_4x.png",
+      "street_3x_1152x648": "side_v2_on_street_playing_size.png"
+    },
+    "scope": "Four static Left-facing side-idle likeness concepts on the approved side control chassis (rows 28-68), with exact horizontal Right mirrors. Front and Back sprites, walk_atlas.png, walk_preview.gif, Play.command and game/ scenes untouched.",
+    "checks": "Front control SHA-256 c1e8c6ce36b1482db6310ae2dcd60bc485f4762c950c3fb3de041969b13147c2 matched before and after. Each candidate is 35\u00d769 RGBA, palette-only (8 locked colors), alpha 0 or 255, feet touch y=68, zero yellow pixels above y=28, and Right is a byte-exact horizontal mirror. Compare sheet is exact 4\u00d7 nearest-neighbor; street sheet is exact 3\u00d7 at 1152\u00d7648. All four concepts differ."
+  },
+  "side_idle_v3": {
+    "status": "awaiting_director_review",
+    "folder": "proofs/slice1/native_walk_test/side_idle_v3/",
+    "builder": "proofs/slice1/native_walk_test/side_idle_v3/build_side_v3.py",
+    "private_reference_photos_manifest": "data_reference/manifest_checksums.json (36/36 files; private refs git-ignored)",
+    "concepts": {
+      "v3_1_true_profile_subtle_frame": "side_v3_1_true_profile_subtle_frame.png",
+      "v3_1_right": "side_v3_1_true_profile_subtle_frame_right.png",
+      "v3_2_true_profile_curl_lock": "side_v3_2_true_profile_curl_lock.png",
+      "v3_2_right": "side_v3_2_true_profile_curl_lock_right.png"
+    },
+    "review_sheets": {
+      "compare_4x": "side_v3_compare_4x.png",
+      "street_3x_1152x648": "side_v3_on_street_playing_size.png"
+    },
+    "scope": "Two True 90-degree Left-facing side-idle concepts (+ exact Right mirrors) on the approved side control chassis (rows 28-68), eliminating side_idle_v2 bug-eyed rings with a single calm eye + subtle 1-px translucent frame/glint hint + thin temple arm grounded in Director Josh's 3 real reference photos (2248, 2225, 1973). Front (front_no_earring.png), Back (Up), walk_atlas.png, walk_preview.gif, Play.command, and game/ scenes untouched.",
+    "checks": "Front control SHA-256 c1e8c6ce36b1482db6310ae2dcd60bc485f4762c950c3fb3de041969b13147c2 matched before and after; walk_atlas.png SHA-256 unchanged; all 4 sprites verified 35x69 RGBA, 8 locked DJ-027 colors, alpha in {0, 255} (zero mixels), feet at y=68, zero #facb18 yellow pixels above y=28, rows 28-68 identical to approved side control, Right byte-exact mirror of Left, front-of-face band (x=0..14, y=9..27) identical across V3 #1 and V3 #2, 4x4 and 3x3 integer nearest-neighbor block checks passed, and both sheets inspected visually."
+  },
+  "side_idle_v4_3q": {
+    "status": "awaiting_director_review",
+    "folder": "proofs/slice1/native_walk_test/side_idle_v4_3q/",
+    "builder": "proofs/slice1/native_walk_test/side_idle_v4_3q/build_side_v4.py",
+    "concepts": {
+      "v4_1_soft_3q_front_matched": "side_v4_1_soft_3q_front_matched.png",
+      "v4_1_right": "side_v4_1_soft_3q_front_matched_right.png",
+      "v4_2_soft_3q_round_curls": "side_v4_2_soft_3q_round_curls.png",
+      "v4_2_right": "side_v4_2_soft_3q_round_curls_right.png"
+    },
+    "review_sheets": {
+      "compare_4x": "side_v4_compare_4x.png",
+      "street_3x_1152x648": "side_v4_on_street_playing_size.png"
+    },
+    "checks": "Front control SHA-256 c1e8c6ce36b1482db6310ae2dcd60bc485f4762c950c3fb3de041969b13147c2 unchanged; walk_atlas.png unchanged; all 4 sprites 35x69 RGBA, 8 DJ-027 colors, alpha in {0, 255}, feet on y=68, zero yellow in y<28, exact 4x and 3x nearest-neighbor blocks, visually inspected."
+  },
+  "turnaround_fresh_v1_option_b_exact": {
+    "status": "awaiting_director_review",
+    "folder": "proofs/slice1/native_walk_test/turnaround_fresh_v1/",
+    "builder": "proofs/slice1/native_walk_test/turnaround_fresh_v1/build_option_b_exact.py",
+    "source_grid_pitch": 6.783,
+    "poses": {
+      "front": "option_b_exact_front.png (44x81)",
+      "left": "option_b_exact_left.png (38x81)",
+      "right": "option_b_exact_right.png (38x81)",
+      "back": "option_b_exact_back.png (44x81)"
+    },
+    "review_sheets": {
+      "native_4x": "option_b_exact_native_4x.png",
+      "mother3_25pct_street_1152x648": "option_b_mother3_scale_25pct_on_street.png",
+      "pixel_match_1to1_street_1152x648": "option_b_1to1_pixel_match_on_384x216_street.png"
+    },
+    "image_quota_note": "gemini-3.1-flash-image hit QUOTA_EXHAUSTED (429), resetting ~2026-12-06T07:07:39Z.",
+    "checks": "Front control SHA-256 c1e8c6ce36b1482db6310ae2dcd60bc485f4762c950c3fb3de041969b13147c2 unchanged; walk_atlas.png SHA-256 unchanged; all 4 extracted sprites verified RGBA with binary alpha {0, 255}, exact 81 px height, bottom shoe baseline y=80, Right byte-exact mirror of Left, exact 4x and 3x integer block checks passed, and all 3 sheets inspected visually."
+  },
+  "turnaround_fresh_v1_option_b_slim_light": {
+    "status": "awaiting_director_review",
+    "folder": "proofs/slice1/native_walk_test/turnaround_fresh_v1/",
+    "builder": "proofs/slice1/native_walk_test/turnaround_fresh_v1/build_option_b_slim_light.py",
+    "poses": {
+      "front": "option_b_slim_light_front.png (38x81)",
+      "left": "option_b_slim_light_left.png (35x81)",
+      "right": "option_b_slim_light_right.png (35x81)",
+      "back": "option_b_slim_light_back.png (38x81)"
+    },
+    "review_sheets": {
+      "before_after_4x": "option_b_slim_light_before_after_4x.png",
+      "standalone_4x": "option_b_slim_light_4x.png",
+      "mother3_25pct_street_1152x648": "option_b_slim_light_mother3_on_street.png"
+    },
+    "checks": "Front control SHA-256 c1e8c6ce36b1482db6310ae2dcd60bc485f4762c950c3fb3de041969b13147c2 unchanged; walk_atlas.png SHA-256 unchanged; all 4 sprites verified RGBA with binary alpha {0, 255}, exact dimensions (38x81 Front/Back, 35x81 Left/Right), bottom shoe baseline y=80, Right byte-exact mirror of Left, exact 4x4 block assertions passed on both 4x sheets, and all 3 sheets inspected visually."
+  },
+  "turnaround_fresh_v1_option_b_lavender_fluffy": {
+    "status": "director_approved_character_base_pending_walk_cycle",
+    "folder": "proofs/slice1/native_walk_test/turnaround_fresh_v1/",
+    "builder": "proofs/slice1/native_walk_test/turnaround_fresh_v1/build_option_b_lavender_fluffy.py",
+    "poses": {
+      "front": "option_b_v2_lavender_front.png (40x81)",
+      "left": "option_b_v2_lavender_left.png (36x81)",
+      "right": "option_b_v2_lavender_right.png (36x81)",
+      "back": "option_b_v2_lavender_back.png (40x81)"
+    },
+    "review_sheets": {
+      "before_after_4x": "option_b_v2_lavender_before_after_4x.png",
+      "standalone_4x": "option_b_v2_lavender_4x.png",
+      "mother3_25pct_street_1152x648": "option_b_v2_lavender_mother3_on_street.png",
+      "mother3_cast_comparison": "option_b_v2_vs_mother3_compare.png"
+    },
+    "checks": "Front control SHA-256 c1e8c6ce36b1482db6310ae2dcd60bc485f4762c950c3fb3de041969b13147c2 unchanged; walk_atlas.png SHA-256 unchanged; recolored 54 front + 28 left lighter pastel lavender rims (~196,170,232); all 4 sprites verified RGBA with binary alpha {0, 255}, exact dimensions (40x81 Front/Back, 36x81 Left/Right), feet touching y=80, Right byte-exact mirror of Left, exact 4x4 block checks passed, and all 4 review sheets (including side-by-side Kumatora & Lucas Mother 3 comparison) inspected visually."
+  },
+  "native_walk_test_576": {
+    "status": "awaiting_director_review",
+    "folder": "proofs/slice1/native_walk_test_576/",
+    "launch": "proofs/slice1/native_walk_test_576/Play.command",
+    "street_576": "proofs/slice1/native_walk_test_576/street.png (576x324)",
+    "walk_atlas": "proofs/slice1/native_walk_test_576/walk_atlas.png (432x324, 48x81 cells)",
+    "poses_4x": "proofs/slice1/native_walk_test_576/poses_4x.png",
+    "preview_gif": "proofs/slice1/native_walk_test_576/walk_preview.gif (1152x648, 143 coalesced frames, 6000 ms)",
+    "revisitable_character_base": "proofs/slice1/native_walk_test/turnaround_fresh_v1/option_b_v2_lavender_{front,left,right,back}.png",
+    "checks": "Front control SHA-256 c1e8c6ce36b1482db6310ae2dcd60bc485f4762c950c3fb3de041969b13147c2 unchanged; prior native_walk_test/walk_atlas.png SHA-256 unchanged; all 36 walk cells verified 48x81 binary-alpha RGBA, exact idle parity, 8 distinct walk frames per direction, Right byte-exact mirror of Left. Godot 4.7.2-stable passed both --headless -- --verify and graphical -- --verify (576x324 viewport, 1152x648 2x window, all 8 keys, 32 moving cels, 4 release idles, mailbox, curb). 181-frame 30fps tour captured cleanly and walk_preview.gif + poses_4x.png + street.png + live Godot frames inspected visually."
+  },
+  "turnaround_mother3_v1": {
+    "status": "awaiting_director_review",
+    "folder": "proofs/slice1/native_walk_test/turnaround_mother3_v1/",
+    "builder": "proofs/slice1/native_walk_test/turnaround_mother3_v1/build_mother3_turnaround.py",
+    "poses": {
+      "front": "jusselia_m3_front.png (32x53)",
+      "left": "jusselia_m3_left.png (28x53)",
+      "right": "jusselia_m3_right.png (28x53)",
+      "back": "jusselia_m3_back.png (32x53)"
+    },
+    "review_sheets": {
+      "turnaround_4x": "mother3_turnaround_4x.png",
+      "street_3x_1152x648": "mother3_on_street_playing_size.png",
+      "cast_compare": "mother3_vs_cast_compare.png"
+    },
+    "checks": "Front control SHA-256 c1e8c6ce36b1482db6310ae2dcd60bc485f4762c950c3fb3de041969b13147c2 unchanged; prior walk_atlas.png and turnaround_fresh_v1/ untouched. All 4 Mother 3 sprites verified binary-alpha RGBA {0, 255}, exact 53 px height with feet touching y=52, zero yellow head pixels, byte-exact Right mirror of Left, exact 3x (1152x648) zero-mixel street composite on locked DJ-027 384x216 plate, and all 3 review sheets inspected visually."
+  },
+  "turnaround_mother3_v2": {
+    "status": "awaiting_director_review",
+    "folder": "proofs/slice1/native_walk_test/turnaround_mother3_v2/",
+    "builder": "proofs/slice1/native_walk_test/turnaround_mother3_v2/build_mother3_v2.py",
+    "poses": {
+      "front": "jusselia_m3_v2_front.png (32x53)",
+      "left": "jusselia_m3_v2_left.png (28x53)",
+      "right": "jusselia_m3_v2_right.png (28x53)",
+      "back": "jusselia_m3_v2_back.png (32x53)",
+      "bonus_front_chunkier": "jusselia_m3_v2_front_chunkier.png (34x45)"
+    },
+    "review_sheets": {
+      "turnaround_4x": "mother3_v2_turnaround_4x.png",
+      "street_3x_1152x648": "mother3_v2_on_street_playing_size.png"
+    },
+    "checks": "Front control SHA-256 unchanged; V1 untouched. All 5 sprites verified binary-alpha RGBA {0, 255}, baseline contact (y=52 for 4 turnaround poses, y=44 for 34x45 chunkier front), zero yellow head pixels, byte-exact Right mirror of Left, exact 3x (1152x648) zero-mixel street composite, and both sheets inspected visually."
+  },
+  "native_walk_test_mother3": {
+    "status": "awaiting_director_review",
+    "folder": "proofs/slice1/native_walk_test_mother3/",
+    "launch": "proofs/slice1/native_walk_test_mother3/Play.command",
+    "locked_palette": {
+      "dress": "#2 Chili Red (194,24,7 / 146,16,6 / 108,12,5)",
+      "glasses": "#10 Sheer Lavender (224,186,212 / 232,182,188)",
+      "hair": "Jet Black (0,0,0) + subtle charcoal curls (28,28,34)"
+    },
+    "walk_atlas": "proofs/slice1/native_walk_test_mother3/walk_atlas.png (180x216, 5x4 of 36x54 cells)",
+    "poses_4x": "proofs/slice1/native_walk_test_mother3/poses_4x.png",
+    "preview_gif": "proofs/slice1/native_walk_test_mother3/walk_preview.gif (1152x648, 115 coalesced frames, 4785 ms)",
+    "movement": "Mother 3 4-beat snappy walk cycle (72 px/s walk, 124 px/s Shift/Z/X dash, 0.70 oblique vertical scale, zero-inertia stop, 1px upbeat bob on Pass frames).",
+    "checks": "Front control SHA-256 unchanged; all 20 cells verified 36x54 binary-alpha RGBA, distinct steps, byte-exact Right mirror of Left. Godot 4.7.2-stable passed both --headless -- --verify and graphical -- --verify (384x216 viewport, 1152x648 3x window, 180x216 atlas, 8 keys, Shift dash boost, 16 moving cels, 4 release idles, mailbox, curb). 145-frame 30fps tour recorded and decoded GIF frames + poses_4x.png inspected visually."
+  },
+  "projection_and_history_review": {
+    "status": "awaiting_director_review",
+    "folder": "proofs/slice1/projection_and_history_review/",
+    "zoom_root_cause": "Director Josh never asked to abandon oblique projection. DJ-024 (768x432) and DJ-025 (40px sprite on 384x216) kept the full roof/pediment visible. Locking the 35x69 native-ruler sprite at 1:1 on 384x216 (31.9% height) with a 1.174x doorway ratio (81px doorway) in DJ-026/DJ-027 consumed all 216 vertical pixels and cropped off the roof and side wall.",
+    "sheets": {
+      "oblique_vs_isometric": "proofs/slice1/projection_and_history_review/oblique_vs_isometric_comparison.png (1600x2092)",
+      "history_sheet_1": "proofs/slice1/projection_and_history_review/history_sheet_1_early_concepts_and_nbp.png (2412x2298, Panels 01-12)",
+      "history_sheet_2": "proofs/slice1/projection_and_history_review/history_sheet_2_paseo_studio_slice1.png (2412x2298, Panels 13-24)"
+    },
+    "image_quota_note": "gemini-3.1-flash-image generated Scene B (2:1 Isometric) cleanly, then hit 429 RESOURCE_EXHAUSTED (quotaResetTimeStamp: 2026-12-10T20:59:27Z) on Scene A and Scene B polish; Scene A uses the verified DJ-024 wide oblique plate + locked Mother 3 Jusselia at 3x nearest-neighbor (16.9% height)."
+  },
+  "resolution_640_vs_576_compare": {
+    "status": "awaiting_director_review",
+    "folder": "proofs/slice1/resolution_640_vs_576_compare/",
+    "plate_source": "proofs/slice1/mother3_ab_background_test/version_b_street_source.png (1672x941)",
+    "sprite_source": "proofs/slice1/native_walk_test_mother3/jusselia_chili_front.png (32x53)",
+    "options": {
+      "640x360": "14.7% height, 72px doorway (1.36x), exact 2x 720p / 3x 1080p / 6x 4K",
+      "576x324": "16.4% height, 65px doorway (1.23x), exact 2x 1152x648"
+    },
+    "sheets": {
+      "playing_size": "proofs/slice1/resolution_640_vs_576_compare/comparison_playing_size.png (1344x1726)",
+      "detail_4x": "proofs/slice1/resolution_640_vs_576_compare/comparison_detail_4x.png (1972x1020)"
+    },
+    "checks": "Zero image-gen calls; binary alpha verified {0,255}; every opaque sprite pixel verified 1:1 on both grids; 2x and 4x nearest-neighbor round-trip byte checks passed; both sheets inspected visually."
+  },
+  "three_path_crispness_compare": {
+    "status": "awaiting_director_review",
+    "folder": "proofs/slice1/three_path_crispness_compare/",
+    "paths": {
+      "path_1": "HD 1280x720 + HD linework Jusselia (stand-in 15_thick_line_tv.png at 42x118, zero mixels)",
+      "path_2": "HD 1280x720 + 32x53 Mother 3 Jusselia at 2x (mixed pixel sizes)",
+      "path_3": "1:1 zero-mixel 640x360 (2x=1280x720) with hand-authored Python/Pillow bitmap signs ('78 St', 'UNITED STATES POST OFFICE', 'JACKSON HEIGHTS 11372') & mailbox eagle"
+    },
+    "sheets": {
+      "comparison": "proofs/slice1/three_path_crispness_compare/three_paths_comparison.png (1340x2534)",
+      "closeup_strip": "proofs/slice1/three_path_crispness_compare/three_paths_closeup_strip.png (1348x1388)"
+    },
+    "checks": "Zero image-gen calls; Path 3 opaque sprite pixels verified 1:1 on 640x360 and 2x round-trip verified; both sheets visually inspected."
+  },
+  "note_dj_029": "2026-12-06: Director Josh locked Path 2 (DJ-029) \u2014 1280x720 crisp HD wide 2.5D oblique world (Panel #19 + DJ-021 ADA ramp + DJ-028 visual ethos) paired with 2x nearest-neighbor 32x53 Mother 3 pixel characters (64x106 px, 14.7% height, 1.36x doorway clearance). Supersedes strict 1:1 background-to-character pixel lock and retires 384x216 doorway crop; formal slice approvals remain 0 of 8.",
+  "path2_hd_oblique_walk": {
+    "status": "awaiting_director_review",
+    "folder": "proofs/slice1/path2_hd_oblique_walk/",
+    "launch": "proofs/slice1/path2_hd_oblique_walk/Play.command",
+    "preview_gif": "proofs/slice1/path2_hd_oblique_walk/walk_preview.gif (960x540, 99 coalesced frames, 4851 ms)",
+    "live_frame": "proofs/slice1/path2_hd_oblique_walk/live_godot_frame.png (1280x720)",
+    "checks": "Godot 4.7.2-stable passed both --headless -- --verify and graphical Apple M4 Metal -- --verify (1280x720 viewport & window, linear HD backdrop + TEXTURE_FILTER_NEAREST 2x pixel actor, 180x216 atlas, 8 keys, Shift dash boost, 16 moving cels, 4 idles, mailbox/pigeon/steps/curb). Recorded 117+ frame 30fps tour; inspected live_godot_frame.png and decoded GIF frame visually."
+  },
+  "note_dj_030": "2026-12-06: DJ-030 synced studio canon to the promoted 384x216 @ 3x (1152x648) zero-mixel Slice 1 runtime in game/Play_Paseo.command (superseding DJ-029 Path 2 draft), promoted Director-chosen Option A Mother 3 V1 (Classic Black-Yoke Lavender Nuptse + Drenched Gray Beats Solo 4, glasses off, no backpack, plumb-aligned joggers & trail boots) + Tab/F2 toggle, updated manifest_checksums.json to 42/42 entries, and completed the Pre-Slice 2 DG-06 legal brief. Slice approvals remain 0 of 8.",
+  "v1_wardrobe_mother3": {
+    "status": "implemented_and_verified",
+    "option_locked": "Option A \u2014 Classic Black-Yoke Lavender Nuptse + Drenched Gray Beats Solo 4, glasses off, no backpack, plumb-aligned joggers & trail boots",
+    "builder": "proofs/slice1/native_walk_test_mother3/build_v1_wardrobe.py",
+    "atlas": "game/assets/slice1_m3/walk_atlas_v1.png (180x216, 5x4 of 36x54)",
+    "review_sheets": [
+      "proofs/slice1/native_walk_test_mother3/poses_v1_4x.png",
+      "proofs/slice1/native_walk_test_mother3/wardrobe_v1_vs_v3_4x.png",
+      "proofs/slice1/native_walk_test_mother3/wardrobe_v1_on_street_3x.png"
+    ],
+    "toggle_keys": "Tab / F2 in game/scripts/slice1_m3_world.gd with GameState.equipped_wardrobe persistence"
+  },
+  "dg06_pre_slice2_legal": {
+    "status": "pre_slice2_brief_complete_awaiting_dg03_clinic_review",
+    "brief": "data_reference/research/legal/DG-06_pre_slice2_legal_brief.md",
+    "authorities": "NY Jud. Law \u00a7\u00a7 478/484/485/485-a, NY GBL \u00a7\u00a7 460-a..i, NY Exec. Law \u00a7 135-b, NY GBL \u00a7 349(h), NYC Admin Code \u00a7\u00a7 20-771..778, ONA/AG/DCWP hotlines"
+  },
+  "iso_corner_walk": {
+    "status": "awaiting_director_review",
+    "folder": "proofs/slice1/iso_corner_walk/",
+    "launch": "proofs/slice1/iso_corner_walk/Play.command",
+    "preview_gif": "proofs/slice1/iso_corner_walk/iso_walk_preview.gif (960x540, 98 keyframes, 6864 ms)",
+    "live_frames": [
+      "proofs/slice1/iso_corner_walk/live_iso_v1_37th.png",
+      "proofs/slice1/iso_corner_walk/live_iso_v1_behind_lamp.png",
+      "proofs/slice1/iso_corner_walk/live_iso_v1_78th_tree.png",
+      "proofs/slice1/iso_corner_walk/live_iso_v3_steps.png"
+    ],
+    "controls": "WASD/Arrows + 2:1 wall-sliding, Left-Click Disco-style corner-wrapping walk, M toggles ISO-8+Click <-> ISO-4 MarioRPG axis keys, Tab/F2 toggles Option A V1 <-> V3, Shift/Z/X dash, E/Enter/Space inspect",
+    "checks": "Isolated sandbox preserved & frozen as Track B Critical Decision Point under DJ-032. Baked AI girl cleanly removed along grout lines; RUTO->AUTO and upper-right 78 ST->79 ST fixed; 3 Y-sort overlays verified. Godot 4.7.2 passed both --headless and Apple M4 graphical --verify plus 104-frame corner tour."
+  },
+  "track_b_isometric_checkpoint": {
+    "status": "frozen_alternate_split_track",
+    "doc": "docs/TRACK_B_ISOMETRIC_CHECKPOINT.md",
+    "archive_zip": "archive/track-b-isometric-checkpoint-2026-12-06.zip (21 files, 39918362 bytes, sha256=b28b832cb611e726eb00918102432c8adb3aa1bbebd7b0d070621dc746b87d93)",
+    "manifest": "studio_data/track_b_isometric_manifest.json",
+    "launch": "proofs/slice1/iso_corner_walk/Play.command"
+  },
+  "track_a_earthbound_3q": {
+    "status": "promoted_to_game_awaiting_director_playtest",
+    "decision": "DJ-032 (Number 1 from three_angles_v1_comparison.png)",
+    "colab_run": "Tesla T4, 254.2s total, 6 plates (eb_ps69 & eb_robert_morris at strengths 0.36/0.44/0.52), VM terminated & colab sessions confirmed empty",
+    "folder": "proofs/slice1/earthbound_3q_block/",
+    "world_asset": "game/assets/slice1_path2/street_block_3840x720.png",
+    "mailbox_overlay": "game/assets/slice1_path2/fg_mailbox.png",
+    "live_captures": [
+      "proofs/slice1/earthbound_3q_block/live_eb_ps69.png",
+      "proofs/slice1/earthbound_3q_block/live_eb_po_v1.png",
+      "proofs/slice1/earthbound_3q_block/live_eb_po_v3.png",
+      "proofs/slice1/earthbound_3q_block/live_eb_robert_morris.png",
+      "proofs/slice1/earthbound_3q_block/live_eb_lobby.png"
+    ],
+    "apple_m4_bench": "DG02_BENCH frames=360 viewport=1280x720 mean_fps=60.00 mean_ms=16.667 p95_ms=16.880 return_drift_px=0.000"
+  },
+  "track_a_unified_pixel_rebuild": {
+    "status": "zero_exception_rules_locked_awaiting_consistent_imagegen_plates",
+    "base_checkpoint": "f543b03",
+    "tilekit_and_spec": [
+      "scripts/eb_tilekit.py",
+      "studio_data/eb_materials.json",
+      "proofs/slice1/earthbound_3q_block/build_earthbound_world.py"
+    ],
+    "parity_proof": {
+      "path": "proofs/slice1/earthbound_3q_block/eb_material_parity_4x.png",
+      "size_px": [
+        1568,
+        472
+      ],
+      "manifest": "proofs/slice1/earthbound_3q_block/eb_material_parity_manifest.json",
+      "open_visual_consistency_gap": "ps69_1280x720.png and robert_morris_1280x720.png still reflect thin 5px-course Python rectangles + mismatched flat roofs/sidewalk vs street_source.png's chunky ~3-4 px pixel art (~16 px brick courses, 45-degree roof meeting side wall, real sidewalk/curb). Antigravity image-generator calls hit 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image (resets 2026-12-10T20:59:27Z); Director chose to wrap up rules/linter and release lock until quota reset or Codex ImageGen."
+    },
+    "synced_asset_sha256": {
+      "street_block_3840x720.png": "4d3545bcd5a70c42e958ea660aed6162f4e4e0c8f566e0c8f57944512ad5ca0b",
+      "fg_mailbox.png": "cb1bb5ad6f446e56989b6aeef30192bd6d1e78c66e1f7539895943875a6f4f4f"
+    },
+    "permanent_governance_and_lint": {
+      "rules_files": [
+        "GEMINI.md",
+        "AGENTS.md"
+      ],
+      "rules_byte_identical": true,
+      "linter": "scripts/art_lint.py",
+      "pixel_kit_polygon_calls": 0,
+      "retired_historical_scripts_marked": [
+        "proofs/slice1/slice1_block_mother3/build_world.py",
+        "proofs/slice1/path2_slice1_block/build_path2_world.py",
+        "proofs/slice1/path2_slice1_block/make_colab_guides.py",
+        "proofs/slice1/earthbound_3q_block/make_eb_guides.py"
+      ],
+      "enforced_gates": [
+        "Zero-exception static AST ban on .polygon() across ALL scripts/*.py and non-retired active builders (NO '# lint-ok:' escape hatch allowed)",
+        "Permanent ban on code-drawn Python/Pillow buildings or scenes as final game art",
+        "Static AST ban on raw .ellipse() without explicit non-organic '# lint-ok:'",
+        "Ban on mixing unquantized SDXL/ImageGen plates alongside crisp pixel-art plates (street_source.png); requires unified chunky pixel-art parity (~3-4 px pixel blocks, ~16 px brick courses, 45-degree roof/side-wall alignment, authentic street_source.png sidewalk/curb)",
+        "Mandatory non-empty 4x Material Parity Proof (eb_material_parity_4x.png)"
+      ]
+    },
+    "verification": {
+      "art_lint": "ART LINT PASSED: hero scale/alpha, anti-ellipse & zero-exception polygon AST gates, Jusselia-in-scene previews, 4x material parity proof, and 360 archive refs verified.",
+      "python_unittest": "Ran 20 tests - OK (asserts # lint-ok: architectural-perspective is also rejected)",
+      "godot_headless": "Godot Engine v4.7.2.stable.official.ed1daf0bf: PASS data-driven game/ Slice 1 Track A (EarthBound 3/4 1280x720 + 2x sprites): 3840x720 3-block street, 1280x720 lobby, V1/V3 Tab toggle, Y-Sort props, GameState save/flags, 0.000 px doorway return drift."
+    }
+  },
+  "dj_033_art_playbook_and_godot_skills": {
+    "status": "locked_and_locally_verified",
+    "decision": "DJ-033 (2026-12-07)",
+    "art_playbook": {
+      "raw_base_sdxl_banned": [
+        "Jusselia/Spencer characters (2026-12-03 consistency failure)",
+        "Track A pixel-art buildings & environments (DJ-033)"
+      ],
+      "primary_hero_pipeline": "Nano Banana (gemini-3.1-flash-image) across quota windows (next reset 2026-12-10T20:59:27Z) or active Codex ImageGen anchored 1:1 to street_source.png + data_reference/photos/",
+      "seam_workflow": "rcdexta/pixelchennai (MIT) 2-pass overlapping neighbor-edge seam workflow",
+      "post_codex_scaling": "Remote Colab open-model Style-LoRA (e.g., Qwen-Image-Edit trained from 4-6+ approved Nano Banana plates; zero local weights on 16 GB M4 Mac) gated by eb_material_parity_4x.png"
+    },
+    "installed_skills": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "license": "Apache-2.0",
+      "commit": "523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10",
+      "lockfile": "skills-lock.json",
+      "install_dir": ".agents/skills/",
+      "count": 29,
+      "names": [
+        "audio-design",
+        "camera-systems",
+        "create-game-assets",
+        "dialogue-systems",
+        "game-ai",
+        "game-docs",
+        "game-feel",
+        "game-ui-ux",
+        "godot-2d-movement",
+        "godot-animation",
+        "godot-audio",
+        "godot-export",
+        "godot-gdscript",
+        "godot-gdscript-headless-testing",
+        "godot-nodes-scenes",
+        "godot-physics",
+        "godot-resources",
+        "godot-shaders",
+        "godot-signals-groups",
+        "godot-tilemap",
+        "godot-ui-control",
+        "input-systems",
+        "level-design",
+        "performance-optimization",
+        "physics-tuning",
+        "router",
+        "rpg",
+        "save-systems",
+        "shader-programming"
+      ],
+      "remaining_uninstalled_dg04": [
+        "godot-ai",
+        "Phantom Camera 2D",
+        "Universal LPC",
+        "OpenPixel Mode 3",
+        "Sprite-stacking",
+        "Animation Principles"
+      ],
+      "local_checks": {
+        "skill_md_validation": "29/29 SKILL.md YAML frontmatter + content valid (297417 bytes, 0 errors)",
+        "check_godot_project": "Summary: 0 errors, 0 warnings in 59 files checked",
+        "asset_report": "game/assets/slice1_path2/walk_atlas_v1.png: ok=true, problems=[]"
+      }
+    }
+  },
+  "slice1_gameplay_lobby_polish": {
+    "status": "implemented_and_verified",
+    "timestamp": "2026-12-07T05:29:26-05:00",
+    "changes": [
+      "tests/test_art_architecture.py: added test_godot_project_checker_passes_cleanly running .agents/skills/godot-nodes-scenes/scripts/check_godot_project.py game --strict",
+      "game/project.godot: added [input] InputMap actions (move_left, move_right, move_up, move_down, dash, interact, wardrobe_swap) with keyboard physical_keycode and gamepad bindings (deadzone 0.2)",
+      "game/data/slice1_world.json: added 2-line arrays on julio_rivera, mailbox, robert_morris, mural_counter, queue_neighbor, po_boxes plus 3 pixel-grounded 78-02 lobby spots (notice_board, writing_desk_forms, writing_desk_right)",
+      "game/scripts/slice1_m3_world.gd: replaced raw key polling with InputMap actions (0 is_key_pressed/KEY_ reads), added device-aware prompts ([E]/[A]), multi-page typewriter dialogue, top-right discovery status badge, centered bottom prompt pulse, interact/wardrobe squash-hop tween, and expanded verify() assertions"
+    ],
+    "verification": {
+      "check_godot_project_strict": "Summary: 0 errors, 0 warnings in 59 files checked",
+      "check_scripts_compile": "scripts checked: 9, broken: 0",
+      "godot_headless_verify": "PASS data-driven game/ Slice 1 Track A (EarthBound 3/4 1280x720 + 2x sprites): 3840x720 3-block street, 1280x720 lobby, V1/V3 Tab toggle, Y-Sort props, GameState save/flags, 0.000 px doorway return drift.",
+      "godot_graphical_metal_verify": "Godot 4.7.2 OpenGL 4.1 Metal Apple M4: PASS 1280x720 window & viewport, 0.000 px doorway return drift; refreshed all 5 live_eb_*.png captures and inspected visually.",
+      "art_lint": "ART LINT PASSED",
+      "python_unittest": "Ran 21 tests in 0.133s - OK"
+    }
+  },
+  "qwen_image_edit_colab_test": {
+    "status": "completed_awaiting_director_review_not_promoted",
+    "timestamp": "2026-12-07T09:01:18-05:00",
+    "gpu": "NVIDIA L4 (23.66 GB VRAM, 55.53 GB SysRAM)",
+    "model": "seochan99/Qwen-Image-Edit-2511-bnb-nf4",
+    "quantization": "prequantized_bnb_nf4_4bit",
+    "dtype": "bfloat16",
+    "lightning_8steps": true,
+    "steps": 8,
+    "true_cfg_scale": 1.0,
+    "total_sec": 429.34,
+    "session_cleaned_up": true,
+    "outputs": [
+      "proofs/slice1/earthbound_3q_block/qwen_edit_test/ps69_v1_s101.png",
+      "proofs/slice1/earthbound_3q_block/qwen_edit_test/ps69_v2_s202.png",
+      "proofs/slice1/earthbound_3q_block/qwen_edit_test/robert_morris_v1_s303.png",
+      "proofs/slice1/earthbound_3q_block/qwen_edit_test/robert_morris_v2_s404.png",
+      "proofs/slice1/earthbound_3q_block/qwen_edit_test/run_meta.json"
+    ],
+    "comparison_sheets": [
+      "proofs/slice1/earthbound_3q_block/qwen_edit_test/qwen_playing_size_compare.png",
+      "proofs/slice1/earthbound_3q_block/qwen_edit_test/qwen_material_parity_4x.png"
+    ],
+    "candid_visual_parity_notes": [
+      "Architecture & layout: ps69_v1_s101 captures real P.S. 69Q silhouette (limestone portal, 4 arched second-floor portal windows, flanking brick wings, iron yard fence, 45-degree receding right wall, horizontal sidewalk/curb); robert_morris_v1_s303 captures real 1929 tapestry brick upper floors, soldier-course band, green/burgundy Tudor storefront awnings, centered arched entry, 45-degree right brick wall, and sidewalk. ps69_v2_s202 rotated into 2:1 isometric; robert_morris_v2_s404 retained Post Office pediment/eagle.",
+      "4x material parity FAIL against locked po_1280x720.png: zero-shot 4-bit NF4 + Lightning 8-step without a trained pixel-art Style-LoRA shows soft painterly/JPEG-like texture blur at 4x instead of crisp ~3-4 px flat-shaded pixel clusters and crisp signage (PUBLIC SCHOOL 69 / 37 AV illegible). Live game/assets/ untouched pending Director Josh review."
+    ]
+  },
+  "lean_rules_cleanup_2026_12_07": {
+    "status": "completed_docs_only",
+    "timestamp": "2026-12-07T10:23:15-05:00",
+    "rules_files": [
+      "GEMINI.md",
+      "AGENTS.md"
+    ],
+    "rules_byte_identical": true,
+    "rules_line_count": 41,
+    "slice_approvals": "0 of 8",
+    "scope": "Pruned GEMINI.md and AGENTS.md into concise What to Build / What Not to Touch / Lock & Verification rules while keeping all non-negotiable guardrails intact (read-only archives, 0/8 gate authority, writer lock, 16 GB M4 / zero paid API / zero heavy local weight limits, DJ-022, DJ-028/I1-C, DJ-032 Track A, DJ-033, DG-03 PENDING, and inline Markdown decision cards). Zero edits to game/, data_reference/, scripts/, or state/studio-state.json.",
+    "checks": "cmp -s byte-identical check, python3 -m json.tool validation, python3 -m unittest discover -s tests -v, and single export_readable_audit_mirror.py refresh."
+  },
+  "dec10_flanking_plates_checklist_2026_12_07": {
+    "status": "completed_docs_only",
+    "timestamp": "2026-12-07T10:36:30-05:00",
+    "checklist_doc": "docs/SLICE1_FLANKING_PLATES_CHECKLIST.md",
+    "slice_approvals": "0 of 8",
+    "dg03_clinic_review": "PENDING",
+    "guardrails": [
+      "1:1 chunky pixel-craft & geometry anchor to street_source.png / po_1280x720.png (1280x720 EarthBound 3/4 oblique, ~3-4 px pixel blocks, ~16 px brick courses, stepped #392E40 outlines, 45-degree roof/side wall, matching sidewalk/curb)",
+      "Qwen outputs (ps69_v1_s101.png, robert_morris_v1_s303.png) restricted strictly to architectural layout/massing guides alongside DG-01 photos; never promote smudged 4x Qwen outputs directly",
+      "DJ-033 pipeline: Nano Banana (gemini-3.1-flash-image after 2026-12-10T20:59:27Z) or Codex ImageGen + 2-pass neighbor-edge seam workflow + eb_material_parity_4x.png + Jusselia scale preview before touching game/ (0 .polygon(), zero code-drawn final buildings, zero raw/base SDXL)",
+      "GEMINI.md and AGENTS.md untouched and byte-identical; zero edits to game/ or data_reference/"
+    ]
+  },
+  "historical_record_fields": [
+    "note_dj_028",
+    "note_colab",
+    "note_dj_021",
+    "note_dj_022",
+    "note_verifier_restore",
+    "verification",
+    "street_study_verification",
+    "playable_street_verification",
+    "directional_motion_verification",
+    "eight_pose_side_walk_verification",
+    "chat_handoff",
+    "side_walk_refinement_verification",
+    "side_idle_registration_verification",
+    "next_agent",
+    "silhouette_scale_study",
+    "research_pass_2026_12_04",
+    "jusselia_style_study",
+    "jusselia_20_lens_plan",
+    "note_dj_023",
+    "unified_vertical_style_slice",
+    "note_dj_024",
+    "mother3_oblique_style_slice",
+    "note_dj_025",
+    "mother3_ab_background_test",
+    "note_dj_026",
+    "native_ruler_street_slice",
+    "note_dj_027",
+    "four_direction_native_walk",
+    "side_idle_candidates",
+    "side_idle_v2",
+    "side_idle_v3",
+    "side_idle_v4_3q",
+    "turnaround_fresh_v1_option_b_exact",
+    "turnaround_fresh_v1_option_b_slim_light",
+    "turnaround_fresh_v1_option_b_lavender_fluffy",
+    "native_walk_test_576",
+    "turnaround_mother3_v1",
+    "turnaround_mother3_v2",
+    "native_walk_test_mother3",
+    "projection_and_history_review",
+    "resolution_640_vs_576_compare",
+    "three_path_crispness_compare",
+    "note_dj_029",
+    "path2_hd_oblique_walk",
+    "note_dj_030",
+    "v1_wardrobe_mother3",
+    "dg06_pre_slice2_legal",
+    "iso_corner_walk",
+    "track_b_isometric_checkpoint",
+    "track_a_earthbound_3q",
+    "track_a_unified_pixel_rebuild",
+    "dj_033_art_playbook_and_godot_skills",
+    "slice1_gameplay_lobby_polish",
+    "qwen_image_edit_colab_test",
+    "lean_rules_cleanup_2026_12_07",
+    "dec10_flanking_plates_checklist_2026_12_07"
+  ],
+  "historical_record_note": "Fields named in historical_record_fields preserve earlier observations. Current candidate and workflow are in audit_reconciliation and docs/AUDIT_STATUS.md.",
+  "audit_reconciliation": {
+    "record": "docs/AUDIT_STATUS.md",
+    "status": "documentation_verified",
+    "candidate": "proofs/slice1/earthbound_3q_block/street_block_eb_3840x720.png",
+    "candidate_sha256": "904bd17d92e5db4ffef2bc3cef0a7540aec6e6da29be93f8c867fb3765d25b62",
+    "playable": "game/assets/slice1_path2/street_block_3840x720.png",
+    "playable_sha256": "881114334130c7ec5c9bfbee7e5f4f1b17a9f6eff20c2812599b86b468026b0f",
+    "builder_record": "proofs/slice1/earthbound_3q_block/WORK_ORDER_2.md",
+    "candidate_captures": "proofs/slice1/earthbound_3q_block/candidate_captures",
+    "visual_verdict": "VISUAL FAIL",
+    "review_thread_id": "01a2671f-c17d-7ea2-b755-399a42f0c1b4",
+    "reviewed_git_status_entries": 122,
+    "readable_mirror_missing_historical_paths": [
+      "studio/roadmap.json"
+    ]
+  },
+  "pre_foundation_handoff_summary": {
+    "last_agent": "Codex",
+    "role": "documentation_builder",
+    "status": "documentation_complete_independent_visual_fail",
+    "timestamp": "2026-12-11",
+    "files_touched": [
+      ".agents/skills/visual-director-qa/SKILL.md",
+      ".agents/verifier.md",
+      "AGENTS.md",
+      "GEMINI.md",
+      "HANDOFF.md",
+      "HANDOFF_ANY_LLM.md",
+      "STATUS_BOARD.md",
+      "docs/ARCHITECTURE_OWNERSHIP.md",
+      "docs/AUDIT_STATUS.md",
+      "docs/DECISION_JOURNAL.md",
+      "docs/SLICE1_FLANKING_PLATES_CHECKLIST.md",
+      "docs/TRACK_B_ISOMETRIC_CHECKPOINT.md",
+      "docs/VISUAL_STYLE_ETHOS.md",
+      "docs/charter.txt",
+      "docs_active/SLICE1_FLANKING_PLATES_CHECKLIST.md",
+      "docs_active/VISUAL_STYLE_ETHOS.md",
+      "studio_data/DECISIONS.md",
+      "studio_data/eb_materials.json",
+      "studio_data/relay_handoff.json"
+    ],
+    "exact_next_step": "Read the completed independent VISUAL FAIL and the broader original audit dispositions in docs/AUDIT_STATUS.md. Select a separately scoped corrective or audit task with Josh. Feature work, promotion and Slice 1 approval retain their existing pause gates.",
+    "open_blockers": [
+      "The Work Order 2 independent visual verdict is FAIL. Front-wall masonry, foliage parity, transom fidelity, school-door evidence and provenance limitations remain open.",
+      "Josh's direct visual review, promotion decision and Slice 1/DG-02 approval remain pending.",
+      "The dirty working tree requires a separately scoped reviewed checkpoint.",
+      "The recovered original audit retains open current-2D recovery, case-validation, delivery and production-cost findings. See docs/AUDIT_STATUS.md.",
+      "DG-03 clinic review remains PENDING. Existing deferred gates retain their recorded status."
+    ]
+  },
+  "foundation_check": {
+    "report": "docs/FOUNDATION_CHECK_2026-12-11.md",
+    "evidence": "proofs/slice1/foundation_check_2026-12-11/",
+    "scope": "research and documentation only",
+    "camera_status": "alternatives evaluated; no implementation selected",
+    "work_order_3": "narrow draft held; not rewritten",
+    "protected_runtime_and_approval": "unchanged"
+  },
+  "pre_scope1_handoff_summary": {
+    "last_agent": "Codex",
+    "role": "foundation_research_and_documentation",
+    "status": "foundation_check_complete_fail_requires_data_and_camera_scope",
+    "timestamp": "2026-12-11",
+    "exact_next_step": "Read docs/FOUNDATION_CHECK_2026-12-11.md and docs/DIRECTOR_COLLABORATION_LOG.md. Scope source-schema/identity and shared-metric-world repairs, then one isolated measured camera/layout study. Do not execute or rewrite the narrow Work Order 3 art draft until that foundation is reconciled. Preserve playable art, candidate and approval state.",
+    "open_blockers": [
+      "FOUNDATION FAIL: inconsistent source schema/fallback truth, per-screen scales, moved props, incomplete architectural identity and camera-to-world contract. See foundation report.",
+      "The Work Order 2 independent visual verdict is FAIL. Front-wall masonry, foliage parity, transom fidelity, school-door evidence and provenance limitations remain open.",
+      "Josh's direct visual review, promotion decision and Slice 1/DG-02 approval remain pending.",
+      "The dirty working tree requires a separately scoped reviewed checkpoint.",
+      "The recovered original audit retains open current-2D recovery, case-validation, delivery and production-cost findings. See docs/AUDIT_STATUS.md.",
+      "DG-03 clinic review remains PENDING. Existing deferred gates retain their recorded status."
+    ],
+    "files_touched": [
+      "docs/FOUNDATION_CHECK_2026-12-11.md",
+      "docs/DIRECTOR_COLLABORATION_LOG.md",
+      "docs/AUDIT_STATUS.md",
+      "studio_data/relay_handoff.json",
+      "proofs/slice1/foundation_check_2026-12-11/",
+      "studio_data/readable_code_mirror/"
+    ]
+  },
+  "scope1": {
+    "status": "independent_review_pass_with_limits",
+    "review": "docs/SCOPE_1_INDEPENDENT_REVIEW_2026-12-12.md",
+    "report": "docs/SCOPE_1_SOURCE_METRIC_REPAIRS_2026-12-12.md",
+    "data": "data_reference/digital_twin/",
+    "verification": "data_reference/digital_twin/scope1_verification/",
+    "tests": "24 passed",
+    "protected_state": "unchanged; final_integrity.json contains comparison",
+    "next_scope2_location": "79th Street & 37th Avenue",
+    "scope2_execution": "option_a_isolated_trial_only",
+    "work_order_3": "held_not_rewritten"
+  },
+  "decision_provenance_review": {
+    "report": "docs/DECISION_PROVENANCE_REVIEW_2026-12-12.md",
+    "status": "bounded_investigation_complete_with_explicit_history_gaps",
+    "psychological_profile": false
+  },
+  "director_board": {
+    "current_work": "Slice 1 modular facades normalized to one shared Jusselia ruler (106 px), baked sidewalks trimmed flush onto the continuous 37th Ave sidewalk strip, and foreground props sliced into transparent RGBA cutouts in slice1_modular_v1_2026-12-14/normalized/.",
+    "last_finished": "Normalized all 3 building facades (Robert Morris 2121x1080, Post Office 1564x560, P.S. 69Q 1686x820), trimmed uneven baked sidewalks, scaled continuous 37th Ave sidewalk+curb+asphalt strip (560x240), sliced foreground props via 2D connected components (+ flipped Citi Bike dock), visually inspected normalized/scale_and_trim_check.png, and passed architecture_guard, art_lint (--build-dir), and all 25 unit tests.",
+    "up_next": "Generate the 2 narrow street-gap intersection plates (79th St with Robert Morris on left, 78th St at Post Office scale) and fix the EL ESPECIALITO newspaper box spelling via image edit, then assemble the layered Slice 1 walkthrough in Godot 4.7.2.",
+    "needs_josh": "None right now; 3 image fixes are queued before Godot assembly.",
+    "stop_condition": "Do not assemble glued 16:9 plates in Godot; require true south-facing order (Robert Morris -> 79th St -> Post Office -> 78th St -> P.S. 69Q) and modular Y-sort layers verified at 1:1 first.",
+    "recent_deliverables": [
+      "Slice 1 modular v1 normalized: trimmed baked sidewalks and matched Robert Morris (2121x1080), Post Office (1564x560), and P.S. 69Q (1686x820) onto one continuous 37th Ave sidewalk strip beside 106 px Jusselia (normalized/scale_and_trim_check.png), sliced 5 foreground props + flipped Citi Bike dock, and passed architecture_guard, art_lint (--build-dir), and 25/25 unit tests.",
+      "Corrected Slice 1 compass order to true south-facing, generated all 7 photo-verified modular art layers (Robert Morris, Post Office, P.S. 69Q, undivided 79th/78th intersections, tileable ground strip, isolated fg_props sheet), received Josh's approval ('theyre ready'), and packaged HANDOFF_FOR_GODOT_ASSEMBLY.md.",
+      "Trimmed AGENTS.md/GEMINI.md to 1 lean page + added automated --build-dir modular layer, left-to-right map-order, and seam gates to scripts/art_lint.py (unit-tested).",
+      "Stitched 4-plate matched_art_build marked FAILED (reversed East-West order + knife-cut intersection seams + flat unlayered props); root-cause lesson logged and Compass Order & Modular Layer Gate added to AGENTS.md/GEMINI.md.",
+      "All 4 matched-art flat plates (Robert Morris, Post Office Left, Post Office Right, P.S. 69Q) ingested from Drive, curb-aligned (+19 px on Post Office Right), verified on stitched 3-block strip, and wired into matched_art_build/ ready for Termius Godot capture.",
+      "Josh rated the full-block matched pixel-art Post Office preview 10/10; Gemini generated flat straight-on left/right game-camera plates (fixing single stacked-sign EXIT door + ADA ramp) and updated Slice 1 Y-sort asset specs for Godot assembly.",
+      "Director rejected Gemini's code-drawn 79th St corner proof (VISUAL FAIL \u2014 flat programmer-art props inconsistent with Post Office art); visual art routed back to Codex/Antigravity while keeping the photo-verified Slice 1 asset checklists.",
+      "Slice 1 Stage 1 built: 6 crisp 2x 79th St corner props (US+POW flagpole, Citi Bike dock+solar kiosk, '79 ST'/'ONE WAY' walk signal, benches, parking sign, zebra crosswalk) + extended Godot scene & one-line Termius capture script; AGENTS.md/GEMINI.md updated with 4-tier fallback chain.",
+      "Slice 1 full block v1 work order & 79th St corner asset checklist saved (6 side windows, grey door, Citi Bike dock, corner benches, US/POW flagpole, far-left tree, corner signal/signs) using accepted 3.5 m Post Office entrance baseline.",
+      "Entrance approach v2: steps meet sidewalk; estimated distance 46% shorter, unchanged actor/zoom/art scale; scoped independent PASS; 18s clip and before/after delivered.",
+      "Representative Post Office section v1 delivered: 5 native 1280x720 stills, 4x crops, comparison sheet, and 18s MP4 uploaded to private Drive folder (zero Godot errors, 7/7 integrity checks PASS); fresh independent review queued.",
+      "Representative Post Office section v1: ALL 7 pre-capture QA checks PASS (28/28 inputs, 421/421 protected hashes, 26 assets verified, art lint/guard/tests PASS); packaging script and independent review brief ready for final Godot capture.",
+      "Representative Post Office section v1 Godot scene built by Antigravity (26 imported assets) and line-431 scene.gd parse error fixed by Gemini; ready for Codex Godot capture and fresh independent review.",
+      "Representative Post Office section v1 Steps 1-3 prep complete (28/28 inputs verified, approved assets inventoried, 6.49 m front-garden/steps/ramp setback documented); queued for Godot build/render (Steps 4-5).",
+      "Recorded Josh\u2019s correction: future reviews need actual intended assets. Withdrew the current review request and assigned representative-scene preparation to agents.",
+      "First connected 77th\u201380th preview delivered: 57 seconds, native 1280\u00d7720, selected view B, provisional-preview QA PASS and verified Drive copy.",
+      "Fresh ruler review ACCEPT; D-WB-04 work order, 28 pinned inputs and exact source seed prepared. Native-size Drive MP4 required at corridor completion.",
+      "Josh authorized an editable 1.63 m / 106 px actor convention for a proof-only ruler. Candidate s=65.0306748466 px/m uses one fixed oblique matrix; held-out 80th Street and the 78th Street off-axis point pass builder consistency checks without refitting. This is not empirical calibration or independent acceptance. Production metrics/camera remain unchanged and null where previously null. Tall buildings and the ~15,815 px 77th\u201380th span require crops/scrolling, never per-screen shrinking. Whole-block visual FAIL and 0/8 slice approvals remain unchanged.",
+      "Persistent Mode/workflow proposal: distinguishes Codex long-running single-task mode from Antigravity recurring Automation; recommends routine proof-note/estimate work continue without step-by-step Josh review while preserving creative, safety, paid, data, and promotion gates.",
+      "DWB24 anchor follow-up: no new Track A render or measured ground point appeared; no same-location pair found, no paid request, and D-WB-02 remains open.",
+      "DWB23 Roosevelt crossing screen: DOT records 90th Street signal/crosswalk work in 2017 and later 2019 pedestrian/signal/crossing changes; Baxter 82nd/83rd actions remain a 2021 proposal with no later after record found; current signals/ramps/access remain unknown.",
+      "DWB22 current access/crossing screen: Junction Boulevard live elevator status and step-free path remain unverified; Astoria Boulevard / 100th Street signal-crosswalk work is documented by May 2022; 2026 DOT project locations are elsewhere.",
+      "Civic and route feature index (DWB21): 17 source-backed cues across 419/419 area feature notes, with current/proposed/historic/archived status labels and three material access/crossing checks queued.",
+      "Final 90 in-bound areas (DWB20): 19 northeast edge + 71 southern/eastern pockets, 2,068 footprints; note names 419/419 total areas and separates dated DOT facts from estimates.",
+      "Northern Boulevard interior arterial spine (69th\u201399th, 90 areas): enforced strict Q66/78th St placement on Northern Blvd, separated 2016 vs. 2021 DOT work, anchored Travers Park north edge, 80th St home turn toward Apt 4B, FDNY E307/L154, 115th Precinct, I.S. 227Q, Playground Ninety, Junction Blvd Post Office, and 2,769 footprints with dated shell ranges.",
+      "34th Avenue Open Street / Paseo Park spine (69th\u201399th, 92 areas): separated operating Open Street (9 DOT plaza segments + 78th St Plaza + 30 center islands) from proposed capital phases, anchored Travers Park / Greenmarket / I.S. 145Q / I.S. 230Q / St. Mark's / P.S. 212Q / P.S. 149Q / P.S. 280Q / Junction Playground / P.S. 92Q, and 3 provisional manhole photo sightings with dated shell ranges.",
+      "37th Avenue interior spine (69th\u201377th and 80th\u201394th): linked BQE/Pigeon Paradise, Diversity Plaza, historic-district edge, and Junction Boulevard; all 48 corridor area IDs listed with dated shell estimates; no canonical geometry or runtime changes.",
+      "Opening-route interior connector (37th Ave 77th\u201380th & 77th\u201380th St to Roosevelt): links Post Office, P.S. 69Q, and Robert Morris estimates down tree-lined 77th\u201380th Streets (59 Scope 1 height envelopes, 123 mapped props, LP-01831 garden-apartment ranges) into the Roosevelt under-el walk.",
+      "Southern edge 69th\u201379th Roosevelt/Broadway feature note: closes the 4-side neighborhood perimeter loop across BQE underpass, Diversity Plaza, 74th St\u2013Broadway 5-line transit hub & bus terminal, Broadway divergence, and 77th\u201379th opening-route under-el link.",
+      "Western edge Boody/70th/69th/BQE feature note: 71st\u201369th St border step-down, Northern Blvd, 34th Ave Open Street gateway, BQE trench & Pigeon Paradise triangle at Broadway/37th Ave, 69 St 7-train southwest anchor and residential/arterial shell estimates.",
+      "Northern edge 82nd\u201369th/BQE feature note: 25th Ave corridor, 77th\u201381st boundary stubs, Bulova Park (Louis C. Moser Playground), Saint Michael's Park, Boody St / BQE northwest corner and low-confidence residential/park-block shell estimates.",
+      "Astoria Boulevard / northern edge 94th\u201382nd feature note: 94th\u201392nd Astoria Blvd segment, diagonal clip transition onto 30th/25th Ave northern edge blocks, One Room Schoolhouse Park, Gorman Playground, 82nd St/GCP Exit 5 gateway cue and East Elmhurst shell estimates.",
+      "Roosevelt Avenue 90th\u201394th feature note: Answer Triangle, 91st/92nd crossings, Junction Blvd/94th station node and date-limited elevator cue; approximate shop shell estimates.",
+      "Roosevelt Avenue 82nd\u201390th feature note: overhead 7, commercial frontage, repeated crossings, 90th Street multi-leg station node, 2017 installed crossings distinguished from later proposals.",
+      "Roosevelt Avenue 79th\u201382nd feature note: generic 2-story shell ranges, four crossings, overhead 7, LPC corner features, dated storefront context and an approximate station marker; no canonical geometry changed.",
+      "79-17 Roosevelt: proof-only shell estimate from 2005 NYC DOF sale row/current listing; fictional spa and exact door remain authored placeholders.",
+      "Robert Morris: proof-only end-block estimate with duplicate-like BIN source conflict explicit.",
+      "P.S. 69Q and Post Office proof-only estimates recorded.",
+      "Track A anchor search found no metric-linked pixel coordinate; transform remains null.",
+      "Robert Morris Apartments proof-only estimate records six-story end-block form and source conflict across two near-duplicate BIN footprints.",
+      "P.S. 69Q estimate recorded from city geometry, LPC description and inspected photos.",
+      "Track A local reference screen found no metric-linked pixel coordinate; D-WB-02 remains open.",
+      "P.S. 69Q (77-02 37th Ave) proof-only building estimate created from city geometry, LPC text and visually inspected photos.",
+      "Track A anchor screen found no metric-linked pixel coordinate; D-WB-02 remains open.",
+      "Track A style contract v1 documented from DJ-027/DJ-032.",
+      "Post Office proof-only estimate and reusable missing-measurement fallback recorded; no DOB request filed.",
+      "Track A style contract v1 documented from DJ-027/DJ-032 and canonical palette/material sources.",
+      "Proof-only 78-02 37th Avenue estimates use the city footprint/roof field, LPC history and visually inspected photo; no DOB request filed. Transform and actor height remain open.",
+      "Proof-only 78-02 37th Avenue estimate and reusable missing-measurements fallback recorded; no DOB request submitted. Transform and actor height remain unresolved.",
+      "Graph v2 passed fresh independent review; D-WB-02 evidence readiness report records metric anchors, missing Track A correspondence, and proof-only limits.",
+      "Derived graph candidate v2 adds all 419 explicit area IDs after independent review found the no-frontage ID absent; fresh re-review pending.",
+      "Codex read-only structural second pass of derived graph completed; not independent; graph remains candidate-only pending separate review.",
+      "Art-direction lineage reconciled locally: DJ-027 final verdict closes DJ-014; DJ-032 selects Track A 1280\u00d7720 + 2\u00d7 sprites. Stale medium-open summaries are superseded. Metric transform remains null. Full report: docs/WORLD_ART_DIRECTION_RECONCILIATION_2026-12-13.md.",
+      "Josh authorized a shared world-building process; docs/WORLD_BUILDING_SYSTEM.md now defines accountable art/world roles, metric/source/style separation, asset connectors, stage gates, failure prevention, and a truthful phone/desktop production-board flow. No art or game files changed.",
+      "Source-locked West/East full-intersection underlay proof: exact source pixels preserved (137,877 West; 186,649 East; zero mismatches); both joins fail visual geometry/style at 1\u00d7 and 4\u00d7. Proof-only, no runtime integration.",
+      "Full-intersection image-generation concepts clarify the road-mouth layout but fail source fidelity: protected facades change and East adds unsupported retail. Saved as layout references only; no runtime integration.",
+      "The corrected source-preserving masks independently confirm both current authored-overlap joins infeasible; the visual FAIL is retained and new art awaits a distinct method decision.",
+      "Option A playable walk and tree interaction passed independent visual review."
+    ],
+    "latest_proof": "proofs/worldbuilding/post_office_approach_v2_2026-12-14/captures/01_sidewalk_and_curb_1280x720.png",
+    "latest_proof_note": "Shorter entrance approach v2; scoped independent PASS; full scene not approved.",
+    "approved_proof": "proofs/slice1/earthbound_3q_block/wo3/candidate06_door_edit_2026-12-13/localized_glazing_proof.png",
+    "approved_proof_label": "Approved Post Office look and current door",
+    "latest_video_url": "https://drive.google.com/file/d/1HK8qpZ6P_nYMFvLN4TvwisoLE9wwXVWT/view?usp=drivesdk"
+  },
+  "five_step_delivery": {
+    "package": "proofs/slice1/block_walk_v1_2026-12-13",
+    "behavior": "PASS38/0",
+    "visual": "FAIL",
+    "all_five_complete": false,
+    "independent_review": "proofs/slice1/block_walk_v1_2026-12-13/FINAL_INDEPENDENT_REVIEW.md",
+    "play": "proofs/slice1/block_walk_v1_2026-12-13/runtime/Play.command",
+    "video": "proofs/slice1/block_walk_v1_2026-12-13/evidence/Walk.mp4",
+    "attempts_used": 3,
+    "connector_self_heal_closed": true,
+    "protected_original_files_unchanged": 141,
+    "next_authorized_scope": "East painting staged and paused while the shared production priority moves to the digital twin coverage and opening route; prior proof verdict retained."
+  },
+  "schedule_rollover_2026_12_13": {
+    "status": "verified_PAUSED_for_DWB02_independent_review",
+    "automation_id": "eb4a1e47-2e85-4d7a-93d6-9b8c1c387f65",
+    "name": "Paseo Studio worldbuilding",
+    "cadence": "every 8 minutes, paused",
+    "target_thread_id": "01a2744d-1ef1-79a1-8b64-b1e52e2138a3",
+    "verified_at_local": "2026-12-14T10:34:35-05:00",
+    "verification": "Existing automation updated in place using Codex automation tool; automation.toml verifies PAUSED with same ID, name, 8-minute cadence and target. No duplicate created. Prompt stops records checks and quota-based watcher restart.",
+    "historical_ids": [
+      "7c29133e-92a3-443c-94c0-9d2fa064ee7c",
+      "fa8fdf9f-9d7d-40a1-97d1-bba8d7d1acc9"
+    ],
+    "source_boundary": "This chat started with a generated output-workspace cwd; /Users/computer/Desktop/Paseo Studio remains the sole project source.",
+    "context_meter": "Unavailable; rollover instruction is conservative and does not claim an exact percentage.",
+    "previous_target_thread_id": "01a27130-6aab-7861-91ca-bf3ee52d2c1b",
+    "last_prompt_update_2026_12_14": "Director working-ruler authorization and STOP for independent review replace prior quota-recovery and unresolved-height instructions."
+  },
+  "authored_intersection_feasibility_2026_12_13": {
+    "brief": "docs/AUTHORED_INTERSECTION_FEASIBILITY_2026-12-13.md",
+    "independent_review": "docs/AUTHORED_INTERSECTION_FEASIBILITY_REVIEW_2026-12-13.md",
+    "verdict": "PASS WITH LIMITS",
+    "review_scope": "Read-only source, coordinates, mask bounds, prior method and visual-feasibility review; no builder/tests/image generation/runtime changes.",
+    "exact_bridge_canvases_px": {
+      "west_world_x": [
+        1100,
+        1780
+      ],
+      "east_world_x": [
+        4529,
+        5209
+      ],
+      "size": [
+        680,
+        720
+      ],
+      "neighbor_overlap_each_px": 180,
+      "gap_px": 320
+    },
+    "mask_limit": "Maximum write bands canvas x [64,616); preserve all visible architecture and garden within those bands too. Check actual masks before any generation; if less than a workable width remains, stop rather than widen into protected details.",
+    "prior_retry_count": 3,
+    "crop_based_self_heal": "closed",
+    "art_generated": false,
+    "runtime_changed": false,
+    "five_steps_complete": false
+  },
+  "usage_routing": {
+    "updated_at": "2026-12-14T15:16:29+00:00",
+    "explicit_user_direction": "ChatGPT for thinking and Gemini/Antigravity for actions to preserve OpenAI allowance",
+    "implementation": "concise ChatGPT checkpoints; external complete action batches including local detailed reasoning; one compact evidence handoff",
+    "quota_at_start": {
+      "codex_five_hour_used_percent": 28,
+      "codex_weekly_used_percent": 58,
+      "antigravity_gemini_five_hour_remaining_percent": 100,
+      "antigravity_gemini_weekly_remaining_percent": 89
+    },
+    "shared_allowance_guidance": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+    "next_external_conversation": "b327e89b-ef4f-4161-92b3-425c6f1efe02",
+    "managed_chat_note": "Registered Antigravity conversation b327e89b-ef4f-4161-92b3-425c6f1efe02 (Orchestrator Carbon) on /Users/computer/Desktop/Paseo Studio as the active Antigravity helper (superseding 7afeed8a-a50d-4169-b38a-b9653bc0e5d5).",
+    "antigravity_watcher": {
+      "status": "paused_until_quota_refresh",
+      "paused_at_local": "2026-12-14",
+      "resume_after_local": "2026-12-14 12:49:30 America/New_York",
+      "conversation_id": "b327e89b-ef4f-4161-92b3-425c6f1efe02",
+      "action": "Existing five-minute background cron canceled in the Antigravity UI to stop quota-failure retries. The existing Codex heartbeat resumes one five-minute watcher only after the app visibly shows restored baseline quota. No paid overages."
+    }
+  },
+  "mask_source_inspection": {
+    "receipt": "docs/verification/gemini_mask_inspection_2026-12-13.json",
+    "west": "externally reported feasible; exact mask unverified",
+    "east": "externally reported feasible with tight PO side-wall contour; exact mask unverified",
+    "source_writes": false,
+    "mask_images_created": false
+  },
+  "mask_feasibility_targeted_review_2026_12_13": {
+    "artifact_folder": "proofs/slice1/block_walk_v1_2026-12-13/authored_intersections_v1/mask_feasibility",
+    "external_geometry_status": "PASS_FEASIBLE as reported by Gemini; two 680x720 masks, 180px overlaps and 320px gaps.",
+    "targeted_source_protection_status": "FAIL_NEEDS_REVISION",
+    "review": "proofs/slice1/block_walk_v1_2026-12-13/authored_intersections_v1/mask_feasibility/TARGETED_SOURCE_PROTECTION_REVIEW.md",
+    "findings": {
+      "west_ps69_foliage_colored_write_pixels": 13291,
+      "west_canvas_bbox": [
+        84,
+        106,
+        179,
+        367
+      ],
+      "east_robert_morris_foliage_colored_write_pixels": 21675,
+      "east_canvas_bbox": [
+        500,
+        0,
+        611,
+        262
+      ],
+      "po_non_exterior_write_pixels": 0
+    },
+    "method": "Read-only manifest/script inspection, direct mask/source pixel counts, and 1x/4x image inspection. Builder was not rerun.",
+    "art_generated": false,
+    "connector_composited": false,
+    "runtime_changed": false,
+    "retry_count": 3,
+    "next": "Gemini revises masks to KEEP full canopy/garden silhouettes and returns remaining usable width; no image generation before targeted review."
+  },
+  "mask_feasibility_verification_2026_12_13": {
+    "artifact": "proofs/slice1/block_walk_v1_2026-12-13/authored_intersections_v1/mask_feasibility",
+    "builder_report": "proofs/slice1/block_walk_v1_2026-12-13/authored_intersections_v1/mask_feasibility/README.md",
+    "independent_review": "proofs/slice1/block_walk_v1_2026-12-13/authored_intersections_v1/mask_feasibility/CORRECTED_MASK_INDEPENDENT_REVIEW.md",
+    "verdict": "PASS_PRESERVATION_BOTH_JOINS_INFEASIBLE_FOR_CURRENT_OVERLAP_METHOD",
+    "west": {
+      "foliage_pixels_in_write": 0,
+      "zero_left_overlap_rows": 358,
+      "longest_zero_overlap_run": [
+        141,
+        445
+      ]
+    },
+    "east": {
+      "foliage_pixels_in_write": 0,
+      "zero_right_overlap_rows": 414,
+      "longest_zero_overlap_run": [
+        0,
+        345
+      ]
+    },
+    "art_generated": false,
+    "runtime_or_game_changed": false,
+    "live_camera_promotion_or_slice_state_changed": false,
+    "crop_based_connector_attempts_used": 3,
+    "crop_based_connector_loop_closed": true,
+    "canonical_lesson": "docs/DIRECTOR_COLLABORATION_LOG.md \u2014 First reflection on overlap-foliage clipping"
+  },
+  "gap_only_seam_proposal_2026_12_13": {
+    "document": "docs/CENTRAL_GAP_ONLY_SEAM_FEASIBILITY_2026-12-13.md",
+    "independent_verdict": "PASS WITH LIMITS",
+    "reviewer": "Fresh-context read-only reviewer /root/review_gap_only_proposal",
+    "scope": "One proof-only 320x720 candidate per join, confined to the exact gap after Gemini five-hour reset; all neighbor pixels locked.",
+    "quota_gate": "Wait for Gemini five-hour allowance reset before generating the two one-shot candidates.",
+    "art_generated": false,
+    "game_or_runtime_changed": false,
+    "stop": "Reject any visible fixed-edge seam at normal size or style-damaging resizing; no repair loop."
+  },
+  "agent_failover_protocol": {
+    "authority": "This object\u2019s next_action is the single canonical next task; chat prompts and stale historical next-step strings do not override it.",
+    "quota_trigger": "A confirmed model or service quota limit for the preferred owner.",
+    "behavior": "Immediately continue the same authorized next_action with its fallback owner. Do not wait for a reset, duplicate completed work, broaden scope, or relax gates.",
+    "owner_pairing": {
+      "preferred": "Gemini/Antigravity or Codex when available",
+      "fallback": "4-tier chain when Codex/Antigravity are unavailable: (1) Gemini Mac Task -> (2) Termius SSH for sandboxed Mac apps (Godot/Blender) -> (3) Prepaid Google Colab -> (4) OpenCode/local Qwen"
+    },
+    "blocked_step_policy": "A missing required capability, permission, or Josh creative decision blocks only the dependent step; record the exact blocker and continue independent authorized work.",
+    "handoff_record": "Record bounded evidence, update matching audit/handoff, export mirror once, release lock and STOP. Do not resume a scheduler.",
+    "next_action": {
+      "id": "slice1_modular_v1_three_image_fixes_then_godot_assembly_2026_12_15",
+      "status": "FACADES_NORMALIZED_AND_PROPS_SLICED_AWAITING_3_IMAGE_FIXES",
+      "task": "Using the normalized facades, continuous ground strip, and sliced transparent foreground props in proofs/worldbuilding/slice1_modular_v1_2026-12-14/normalized/ (verified in scale_and_trim_check.png and normalization_manifest.json), complete the remaining 3 image-gen fixes before Godot 4.7.2 assembly: (1) regenerate 79th St intersection as a narrow street-gap plate at Post Office facade scale with Robert Morris on the left, (2) regenerate 78th St intersection as a narrow street-gap plate at Post Office facade scale, and (3) fix the newspaper box typo 'EL ESPECI ILITO' -> 'EL ESPECIALITO' via image edit (never code-drawn text per DJ-033). Then assemble the layered south-facing Slice 1 3-block stretch in Godot 4.7.2 per HANDOFF_FOR_GODOT_ASSEMBLY.md.",
+      "preferred_owner": "Codex or Antigravity (Godot 4.7.2 modular assembly & render verification)",
+      "fallback_owner": "Gemini for file sorting/validation and non-Godot prep",
+      "scope": "Isolated modular proof under proofs/worldbuilding/slice1_modular_v1_2026-12-14/",
+      "packet": "proofs/worldbuilding/slice1_modular_v1_2026-12-14/HANDOFF_FOR_GODOT_ASSEMBLY.md",
+      "corner_asset_spec": "proofs/worldbuilding/slice1_full_block_v1_2026-12-14/79th_st_corner_asset_spec.json",
+      "baseline_entrance_proof": "proofs/worldbuilding/post_office_approach_v2_2026-12-14",
+      "protected_inputs": [
+        "Live game/ and active camera runtime",
+        "Canonical data_reference/ geometry and 1,349 observations; 419 areas / 12,502 footprints",
+        "All four read-only archives",
+        "state/studio-state.json 0/8 approvals; Josh sole creative Director",
+        "Approved art/source plates and prior proofs; no promotion",
+        "One writer; zero paid APIs/billing; zero .polygon() calls"
+      ],
+      "acceptance_evidence": [
+        "All 7 approved modular art files saved in ground/, buildings/, intersections/, and fg_props/",
+        "PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3 scripts/art_lint.py --build-dir proofs/worldbuilding/slice1_modular_v1_2026-12-14 passes",
+        "Full-size 1:1 captures of 79th St and 78th St intersections show zero vertical knife seams",
+        "Jusselia walks cleanly behind and in front of Y-sort foreground props with a warm neutral contact shadow",
+        "Smooth 1280x720 walkthrough MP4 delivered for Director review"
+      ],
+      "retry_limit": "Three bounded repairs per concrete defect",
+      "stop_conditions": [
+        "Existing writer or changed protected inputs",
+        "Genuine creative tradeoff outside current authorization",
+        "No production integration, promotion, source overwrite, slice approval, paid API billing, or watcher restart"
+      ],
+      "manifest": "proofs/worldbuilding/slice1_modular_v1_2026-12-14/layer_manifest.json"
+    },
+    "previous_completed_action": {
+      "id": "dwb04_metric_layout_connectors_then_isolated_corridor_2026_12_14",
+      "outcome": "Built and delivered the first provisional connected 37th Avenue 77th\u201380th rendered preview in Josh-selected view B. The 57-second native-size MP4 passed fresh independent preview review and Drive/local byte verification. Finished production style, complete source reconstruction, gameplay and accessibility are not accepted; whole-block production visual FAIL and 0/8 approvals remain.",
+      "recorded_in": [
+        "proofs/worldbuilding/dwb04_connected_corridor_2026-12-14/README.md",
+        "proofs/worldbuilding/dwb04_connected_corridor_2026-12-14/INDEPENDENT_REVIEW.md",
+        "proofs/worldbuilding/dwb04_connected_corridor_2026-12-14/drive_delivery.json",
+        "docs/AUDIT_STATUS.md"
+      ]
+    },
+    "progress": "Representative Post Office section v1 captures, 4x crops, comparison sheet, and 18s MP4 complete and uploaded to private Drive folder. Fresh read-only independent review per INDEPENDENT_REVIEW_BRIEF.md is the next step.",
+    "next_step": "Prepare a small complete representative scene with actual intended assets, the real actor, plausible source-backed street/sidewalk dimensions, planting, lighting and occlusion at gameplay size. Agents own the layout/placeholder/dimension work. Separate QA must confirm review readiness before asking Josh for one visible choice. The earlier corridor clip no longer requires Josh review.",
+    "report": "proofs/worldbuilding/dwb04_connected_corridor_2026-12-14/INDEPENDENT_REVIEW.md",
+    "outcome": "Built and delivered the first provisional connected 37th Avenue 77th\u201380th rendered preview in Josh-selected view B. The 57-second native-size MP4 passed fresh independent preview review and Drive/local byte verification. Finished production style, complete source reconstruction, gameplay and accessibility are not accepted; whole-block production visual FAIL and 0/8 approvals remain.",
+    "recorded_in": [
+      "proofs/worldbuilding/dwb04_connected_corridor_2026-12-14/README.md",
+      "proofs/worldbuilding/dwb04_connected_corridor_2026-12-14/drive_delivery.json"
+    ],
+    "records_check_policy": {
+      "status": "PAUSED_BY_DIRECTOR",
+      "scope": "Open-ended dwb25+ records, crossing, agency and anchor discovery",
+      "resume_rule": "Only a bounded material issue identified in independent review and authorized within scope; never automatic quota recovery"
+    },
+    "superseded_director_review_request": {
+      "id": "director_visual_review_dwb04_provisional_render_2026_12_14",
+      "reason": "Josh cannot judge the intended game look when actual intended assets are absent. Producer review request withdrawn; no approval inferred.",
+      "recorded_in": [
+        "docs/DIRECTOR_COLLABORATION_LOG.md",
+        "proofs/worldbuilding/dwb04_connected_corridor_2026-12-14/README.md"
+      ]
+    }
+  },
+  "central_gap_only_one_shot_2026_12_13": {
+    "artifact_folder": "proofs/slice1/block_walk_v1_2026-12-13/central_gap_only_v1",
+    "status": "FAILED_CLOSED_NO_RETRY",
+    "expected_canvas_px": [
+      320,
+      720
+    ],
+    "actual_canvas_px": [
+      836,
+      1881
+    ],
+    "output_aspect": "4:9",
+    "west_candidate": {
+      "path": "proofs/slice1/block_walk_v1_2026-12-13/central_gap_only_v1/west_raw_one_shot_rejected.png",
+      "sha256": "fbb290d2491c629aa162e3f09e3aa349c1ebaff41b4605269b4bf5d0f019b954"
+    },
+    "east_candidate": {
+      "path": "proofs/slice1/block_walk_v1_2026-12-13/central_gap_only_v1/east_raw_one_shot_rejected.png",
+      "sha256": "5f4db081e105fc981f26f0a47c606e987c4484a0cfb777783226125844e078b2"
+    },
+    "review": "proofs/slice1/block_walk_v1_2026-12-13/central_gap_only_v1/ONE_SHOT_REVIEW_2026-12-13.md",
+    "independent_verdict": "FAIL_FIXED_SIZE_INSERTS",
+    "resize_or_composition": false,
+    "neighbor_source_files_modified": false,
+    "game_or_runtime_modified": false,
+    "further_retry_allowed": false
+  },
+  "native_size_seam_feasibility_2026_12_13": {
+    "report": "docs/NATIVE_SIZE_SEAM_FEASIBILITY_2026-12-13.md",
+    "independent_verdict": "PASS_CONDITIONAL_CLEAN_BACKDROP_FAIL_UNCHANGED_FLATTENED_BLOCK",
+    "west_changed_outside_gap": 80299,
+    "east_changed_outside_gap": 12059,
+    "package_files_match": 127,
+    "source_hashes_match": 6,
+    "art_generated": false,
+    "runtime_changed": false
+  },
+  "paused_east_paint_for_opening_route_2026_12_13": {
+    "id": "native_size_east_paint_proof_2026_12_13",
+    "status": "authorized_pending",
+    "task": "Use the verified East geometry to hand-author one native 320\u00d7720 panel and the adjoining transparent backdrop in the isolated proof, then obtain an independent playing-size and 4\u00d7 review before committing to the West panel.",
+    "preferred_owner": "Gemini/Antigravity when available",
+    "fallback_owner": "Codex on quota or availability; Gemini/Antigravity if Codex is unavailable",
+    "scope": "One hand-authored East candidate in native Blender canvas, with the geometry guide and the existing verified transparent footprint behind the Post Office. Keep this outside the live game and current walkthrough.",
+    "protected_inputs": [
+      "Approved source plates and all opaque Post Office pixels",
+      "Saved block package, runtime, captures and walkthrough",
+      "Game, actor/door/camera direction, approval state"
+    ],
+    "acceptance_checks": [
+      "East panel is 320x720 and every changed pixel is inside the East gap or the verified East backdrop",
+      "Independent reviewer finds no visible join at playing size and evaluates curb, foliage and crossing at 4x",
+      "Original plates, active runtime and saved proof hashes still match"
+    ],
+    "retry_limit": "One East painted candidate. The West panel stays queued until East review. Both earlier connector methods remain closed.",
+    "stop_conditions": [
+      "An independent review finds visible seam, broken ground or crossed road markings",
+      "The geometry requires an edit to a protected source or runtime"
+    ],
+    "quota_behavior": "Transfer the same scoped action to the other available agent without waiting for quota.",
+    "checkpoint": {
+      "state": "EAST_PAINT_INPUTS_READY",
+      "report": "proofs/slice1/block_walk_v1_2026-12-13/native_size_clean_backdrop_v1/east_ground_layout_check/README.md",
+      "blender_start": "proofs/slice1/block_walk_v1_2026-12-13/native_size_clean_backdrop_v1/east_paint_inputs/east_paint_start.blend",
+      "write_mask": "proofs/slice1/block_walk_v1_2026-12-13/native_size_clean_backdrop_v1/east_paint_inputs/east_backdrop_write_mask.png",
+      "inputs_receipt": "proofs/slice1/block_walk_v1_2026-12-13/native_size_clean_backdrop_v1/east_paint_inputs/PAINT_INPUTS.json"
+    }
+  },
+  "opening_walk_2026_12_13": {
+    "report": "proofs/opening/the_letter_v1_2026-12-13/README.md",
+    "archive_border": "69th Street/BQE west, Astoria Boulevard/Grand Central Parkway north, Junction Boulevard/94th Street east, Roosevelt Avenue/Broadway south",
+    "route_distance_m": 545.3,
+    "coverage": {
+      "buildings": 12502,
+      "roads": 542,
+      "parks": 131,
+      "elevatedRail": 43,
+      "stations7": 4,
+      "citibike": 62,
+      "trees": 7416,
+      "signs": 185,
+      "landmarks": 12,
+      "known_point_features": 13
+    },
+    "verification": "PASS_HEADLESS_AND_NATIVE_CAPTURE",
+    "formal_slice_approval": false,
+    "pacing": {
+      "previous_speed": 12.0,
+      "trial_speed": 19.2,
+      "evidence": "proofs/opening/the_letter_v1_2026-12-13/evidence/pacing_2026-12-13/pace_probe.log"
+    },
+    "coverage_pass": {
+      "counts": {
+        "street_faces_by_status": {
+          "street_enclosed": 306,
+          "coverage_edge": 74,
+          "median_or_small_face": 39
+        },
+        "archived_buildings": 12502,
+        "buildings_in_face_inventory": 12502,
+        "unassigned_buildings_retained_in_world": 0,
+        "walk_layer_segments": {
+          "footpath": 412,
+          "sidewalk": 4334,
+          "crossing": 2427,
+          "evidence_gap": 58
+        },
+        "archived_crossing_nodes": 1293,
+        "bounds_area_m2": 4891978.2,
+        "positive_street_faces_area_m2": 4892333.9,
+        "archived_osm_sha256": "80d012a6da413c7e84c190f6a62f6cc6e351d59f9b1a16da24c953c1f5f17ffa"
+      },
+      "test_run_multiplier": 3,
+      "map_key": "M",
+      "inventory": "proofs/opening/the_letter_v1_2026-12-13/runtime/data/neighborhood_blocks.csv",
+      "map_capture": "proofs/opening/the_letter_v1_2026-12-13/evidence/neighborhood_coverage_2026-12-13/08_sidewalk_connections.png"
+    },
+    "sidewalk_test": {
+      "summary": {
+        "archived_nodes": 6112,
+        "archived_components": 35,
+        "archived_largest_component_nodes": 5993,
+        "components_with_provisional_joins": 30,
+        "largest_component_nodes": 6011,
+        "joins_added": 5,
+        "maximum_join_length_m": 9.0,
+        "block_records_retained": 419,
+        "building_records_retained": 12502,
+        "world_sha256": "57aa0d7121bd0712b542ede70f403a9a0753fd08740183f76f831049b1cc3dea",
+        "inventory_sha256": "2f25bd9ee8c24223ba961851c7c0edd4c44522ae7b23b21bcd773dbac0bf8d7e"
+      },
+      "distances_m": {
+        "west_to_east": 2236.4,
+        "north_to_south": 1932.3,
+        "post_office_to_roosevelt_77": 313.1,
+        "roosevelt_77_to_solange": 255.3
+      },
+      "key": "P",
+      "report": "proofs/opening/the_letter_v1_2026-12-13/evidence/sidewalk_walk_2026-12-13/README.md"
+    },
+    "frontage_sweep": {
+      "report": "proofs/opening/the_letter_v1_2026-12-13/evidence/frontage_sweep_2026-12-13/README.md",
+      "street_corridors_passed": 7,
+      "blocks_sampled": 216,
+      "samples": 2130,
+      "source_gaps": 3,
+      "small_or_edge_faces_pending": 113,
+      "street_enclosed_without_sample": 90
+    },
+    "whole_neighborhood_screen": {
+      "summary": {
+        "retained_faces": 419,
+        "retained_buildings": 12502,
+        "standard_faces_with_samples": 306,
+        "standard_faces_without_eligible_archived_edges": 0,
+        "new_standard_faces_sampled": 90,
+        "total_frontage_samples": 4653,
+        "source_gap_samples": 156,
+        "detached_samples": 5,
+        "street_review_ids": 25,
+        "edge_small_queue_count": 113,
+        "queue_by_class": {
+          "edge_with_archived_buildings": 55,
+          "small_without_archived_buildings": 39,
+          "edge_without_archived_buildings": 19
+        },
+        "groups_by_quadrant_and_status": {
+          "NW": {
+            "edge_with_archived_buildings": 9,
+            "edge_without_archived_buildings": 4,
+            "sampled_archive_sources": 72
+          },
+          "NE": {
+            "edge_with_archived_buildings": 19,
+            "edge_without_archived_buildings": 4,
+            "sampled_archive_sources": 89,
+            "small_without_archived_buildings": 13
+          },
+          "SW": {
+            "edge_with_archived_buildings": 12,
+            "edge_without_archived_buildings": 3,
+            "sampled_archive_sources": 70,
+            "small_without_archived_buildings": 19
+          },
+          "SE": {
+            "edge_with_archived_buildings": 15,
+            "edge_without_archived_buildings": 8,
+            "sampled_archive_sources": 75,
+            "small_without_archived_buildings": 7
+          }
+        },
+        "source_gap_corridors": {
+          "Astoria Boulevard": 119,
+          "70th Street": 10,
+          "25th Avenue": 9,
+          "42nd Avenue": 5,
+          "Junction Boulevard": 5,
+          "37th Avenue": 3,
+          "96th Street": 3,
+          "(unnamed archived street)": 2,
+          "Jackson Mill Road": 2,
+          "69th Street": 1,
+          "27th Avenue": 1,
+          "100th Street": 1
+        },
+        "street_corridors_in_remaining_sweep": 61
+      },
+      "report": "proofs/opening/the_letter_v1_2026-12-13/evidence/whole_neighborhood_coverage_2026-12-13/README.md"
+    },
+    "place_inventory": {
+      "report": "proofs/opening/the_letter_v1_2026-12-13/evidence/whole_neighborhood_places_2026-12-13/README.md",
+      "observations": 1349,
+      "block_count": 419,
+      "located_provisional": 1282,
+      "fixture_gaps": [
+        "sewer_plate",
+        "fdny_red_lamp"
+      ]
+    },
+    "historic_designations": {
+      "report": "proofs/opening/the_letter_v1_2026-12-13/evidence/historic_designations_2026-12-13/README.md",
+      "summary": {
+        "district": "Jackson Heights Historic District",
+        "lp_number": "LP-01831",
+        "designation_date": "1993-10-19",
+        "city_district_footprint_rows": 710,
+        "distinct_source_bin_values": 690,
+        "city_designation_register_points_inside_archived_context": 698,
+        "city_individual_landmark_site_polygons_found_in_archived_context": 0,
+        "spatial_status": {
+          "spatial_match": 680,
+          "review_ambiguous_or_low_overlap": 30
+        },
+        "archived_footprints_retained": 12502,
+        "coarse_match_method": {
+          "grid_m": 1,
+          "min_overlap": 0.62,
+          "minimum_lead": 0.16,
+          "unique_archived_match": true
+        },
+        "federal_pinned_examples": 1,
+        "base_world_sha256": "57aa0d7121bd0712b542ede70f403a9a0753fd08740183f76f831049b1cc3dea"
+      },
+      "map_key": "H",
+      "verification": "PASS_HEADLESS_AND_NATIVE_CAPTURE"
+    },
+    "places_overlay": {
+      "report": "proofs/opening/the_letter_v1_2026-12-13/evidence/place_overlay_2026-12-13/README.md",
+      "key": "I",
+      "located_observations": 1282,
+      "verification": "PASS_HEADLESS_AND_NATIVE_CAPTURE"
+    }
+  },
+  "production_board_mobile_view": {
+    "status": "same_wifi_only",
+    "launcher": "Share Paseo Production Board on Wi-Fi.command",
+    "default_mode": "127.0.0.1 loopback-only",
+    "share_mode": "Binds to selected local IPv4 and requires random unguessable token path; read-only board, live signal API, and proof images only.",
+    "constraints": [
+      "Same trusted Wi-Fi; Mac must remain awake and server running",
+      "No internet hosting or Godot video stream",
+      "Board reflects one active writer and factual activity signals; no synthetic parallel agents",
+      "Link is HTTP and should not be forwarded beyond the trusted local network"
+    ],
+    "implementation": "scripts/production_board.py"
+  },
+  "fixture_archival_image_review_2026_12_13": {
+    "register_csv": "proofs/opening/the_letter_v1_2026-12-13/evidence/whole_neighborhood_places_2026-12-13/archival_fixture_image_review_2026-12-13.csv",
+    "summary_json": "proofs/opening/the_letter_v1_2026-12-13/evidence/whole_neighborhood_places_2026-12-13/archival_fixture_image_review_summary.json",
+    "images_inspected_this_batch": 24,
+    "total_dated_frames_inspected_with_nypl": 30,
+    "visible_manhole_or_sewer_covers_found": 7,
+    "visible_manhole_intersections": 6,
+    "confirmed_overhead_fdny_red_lamps": 0,
+    "canonical_counts_preserved": {
+      "map_faces": 419,
+      "archived_buildings": 12502,
+      "canonical_place_observations": 1349
+    },
+    "note": "Provisional dated-photo sightings saved separately without altering canonical observation or block fixture statuses."
+  },
+  "world_building_system": {
+    "path": "docs/WORLD_BUILDING_SYSTEM.md",
+    "status": "working_ruler_candidate_review_pending_production_unchanged",
+    "authority": "Canonical for world-building roles, source/metric/style layers, module interfaces, QA gates and handoff; subordinate to Josh decisions and existing technical/camera/slice approvals.",
+    "established_at_local": "2026-12-13 7:40 PM America/New_York",
+    "reconciliation": "docs/WORLD_ART_DIRECTION_RECONCILIATION_2026-12-13.md",
+    "resolved": [
+      "DJ-027 final verdict on December 5 closes DJ-014 for the warm-lit oblique pixel still direction; older medium-open prose is stale.",
+      "DJ-032 selects current Track A presentation at 1280\u00d7720 with 2\u00d7 nearest-neighbor Mother 3 sprites; old 384\u00d7216 live-resolution notes are superseded.",
+      "master_palette.json governs global swatches; eb_materials.json supplies material measurements/cluster guidance.",
+      "Candidate 06 remains a proof direction, not global art, production fit, promotion, or slice approval."
+    ],
+    "unresolved": [
+      "Production transform remains unchanged/null. Proof-only editable 1.63 m / 106 px convention and fixed oblique candidate await independent review; source evidence is not calibration.",
+      "exact curb, sidewalk, entrance and ramp dimensions require source/survey distinctions",
+      "complete assembled world still has a visual continuity FAIL despite selected style direction"
+    ]
+  },
+  "art_direction_lineage_reconciliation_2026_12_13": {
+    "status": "completed_read_only",
+    "report": "docs/WORLD_ART_DIRECTION_RECONCILIATION_2026-12-13.md",
+    "review_owner": "Codex local fallback; Gemini/Antigravity project-document transfer was blocked by automatic review, with no data sent externally",
+    "finding": "DJ-027 final visual verdict closes DJ-014 for the still style; DJ-032 later sets current Track A resolution/rendering family; metric camera transform stays open.",
+    "game_art_camera_changes": false
+  },
+  "previous_completed_action": {
+    "id": "dwb04_metric_layout_connectors_then_isolated_corridor_2026_12_14",
+    "outcome": "Built and delivered the first provisional connected 37th Avenue 77th\u201380th rendered preview in Josh-selected view B. The 57-second native-size MP4 passed fresh independent preview review and Drive/local byte verification. Finished production style, complete source reconstruction, gameplay and accessibility are not accepted; whole-block production visual FAIL and 0/8 approvals remain.",
+    "recorded_in": [
+      "proofs/worldbuilding/dwb04_connected_corridor_2026-12-14/README.md",
+      "proofs/worldbuilding/dwb04_connected_corridor_2026-12-14/INDEPENDENT_REVIEW.md",
+      "proofs/worldbuilding/dwb04_connected_corridor_2026-12-14/drive_delivery.json",
+      "docs/AUDIT_STATUS.md"
+    ]
+  },
+  "dwb02_working_ruler": {
+    "status": "candidate_awaiting_independent_review",
+    "packet": "proofs/worldbuilding/dwb02_working_ruler_2026-12-14/README.md",
+    "pixels_per_meter": 65.03067484662577,
+    "actor_height_m": 1.63,
+    "actor_display_px": 106,
+    "editable_working_convention": true,
+    "production_settings_changed": false,
+    "held_out_check": "builder internal consistency PASS; no empirical calibration; independent review pending",
+    "corridor_handoff": "Exact D-WB-04 / D-WB-05 prerequisites in packet; not built",
+    "records_checks": "PAUSED; no auto dwb25+",
+    "verification": "Builder arithmetic, six native/4x images, protected hash comparison, art lint, 24 tests and architecture guard PASS; independent review pending.",
+    "validation": "proofs/worldbuilding/dwb02_working_ruler_2026-12-14/validation.json"
+  },
+  "dwb02_working_ruler_independent_review": {
+    "status": "ACCEPT_WORKING_CONVENTION_ONLY",
+    "report": "proofs/worldbuilding/dwb02_working_ruler_2026-12-14/INDEPENDENT_REVIEW.md",
+    "protected_files_checked": 1690,
+    "material_defects": 0,
+    "empirical_calibration": false,
+    "whole_corridor_visual_acceptance": false
+  },
+  "dwb04_preparation": {
+    "status": "FIRST_PROVISIONAL_RENDER_DELIVERED_FINAL_KIT_NOT_ACCEPTED",
+    "packet": "proofs/worldbuilding/dwb04_connected_corridor_2026-12-14/WORK_ORDER.md",
+    "manifest": "proofs/worldbuilding/dwb04_connected_corridor_2026-12-14/input_manifest.json",
+    "layout_seed": "proofs/worldbuilding/dwb04_connected_corridor_2026-12-14/layout_seed.json",
+    "full_metric_layout": "built, source preserved, ordinary details estimated",
+    "module_manifest": "77 metric modules and 77 shared connector records; provisional raster presentation",
+    "art": "first source-photo-referenced render built; finished production style/source reconstruction not accepted",
+    "mp4": "UPLOADED_BYTES_VERIFIED",
+    "active_worker": null,
+    "video_url": "https://drive.google.com/file/d/1OZCH9NK6u4q--qHwWBZrNOl2UnRFebEY/view?usp=drivesdk",
+    "independent_review": "proofs/worldbuilding/dwb04_connected_corridor_2026-12-14/INDEPENDENT_REVIEW.md",
+    "framing_decision": "proofs/worldbuilding/dwb04_connected_corridor_2026-12-14/framing_decision.json"
+  },
+  "dwb04_render_delivery": {
+    "video_url": "https://drive.google.com/file/d/1OZCH9NK6u4q--qHwWBZrNOl2UnRFebEY/view?usp=drivesdk",
+    "sha256": "51f1bdf3b2047d0a7c908a028f1221cb2a9d8e35a84538c3cbb00034a20a8f32",
+    "size_bytes": 16014937,
+    "duration_seconds": 57.033333,
+    "native_size": [
+      1280,
+      720
+    ],
+    "independent_preview_review": "PASS_WITH_EXPLICIT_LIMITS",
+    "production_visual": "FAIL_REMAINS",
+    "gameplay_accessibility": "NOT_TESTED",
+    "protected_hashes_match": 1690,
+    "receipt": "proofs/worldbuilding/dwb04_connected_corridor_2026-12-14/drive_delivery.json",
+    "iphone_playback": "not directly observed",
+    "director_review_status": "WITHDRAWN_AS_UNREPRESENTATIVE; internal technical study retained",
+    "new_approval_inferred": false
+  },
+  "entrance_approach_v2": {
+    "proof": "proofs/worldbuilding/post_office_approach_v2_2026-12-14",
+    "status": "scoped_independent_PASS_delivered",
+    "setback_estimate_m": 3.5,
+    "video_url": "https://drive.google.com/file/d/1HK8qpZ6P_nYMFvLN4TvwisoLE9wwXVWT/view?usp=drivesdk",
+    "comparison_url": "https://drive.google.com/file/d/1rI8BR_JAHCsuh62nsDBEcvweOHjpXSJ1/view?usp=drivesdk",
+    "production_promotion": false,
+    "director_approval": "not_inferred",
+    "director_feedback": "Accepted 2026-12-14: Josh replied Perfect. Much better. Use 3.5 m approach as baseline for Slice 1 full block."
+  }
+}

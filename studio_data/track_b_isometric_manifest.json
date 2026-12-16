@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "checkpoint_id": "TRACK_B_2_TO_1_ISOMETRIC_DJ_032",
+  "decision_date": "2026-12-06",
+  "status": "frozen_alternate_split_track",
+  "active_track": "TRACK_A_EARTHBOUND_3Q_OBLIQUE",
+  "zip_path": "archive/track-b-isometric-checkpoint-2026-12-06.zip",
+  "zip_bytes": 39918362,
+  "zip_sha256": "b28b832cb611e726eb00918102432c8adb3aa1bbebd7b0d070621dc746b87d93",
+  "file_count": 21,
+  "files": [
+    {
+      "path": "proofs/slice1/iso_corner_walk/Play.command",
+      "bytes": 211,
+      "sha256": "45fd99f2024d47b45f3d8d04b905bc5a4eaeb2d46278a7df753e5cdf785020f5"
+    },
+    {
+      "path": "proofs/slice1/iso_corner_walk/build_iso_assets.py",
+      "bytes": 22068,
+      "sha256": "49361dec60ab962b9f46abd51f5bb2d43c51bbdc4e9d9273124cc9c340addda0"
+    },
+    {
+      "path": "proofs/slice1/iso_corner_walk/fg_lamppost.png",
+      "bytes": 19734,
+      "sha256": "f805c6f3fa7bab8990686da96a023c9468face41669362230a4b1f7043afff42"
+    },
+    {
+      "path": "proofs/slice1/iso_corner_walk/fg_left_tree.png",
+      "bytes": 45250,
+      "sha256": "c58aed11f08b3bf16979ef622053d070593b62b24a28973d170b3f034f75bf3a"
+    },
+    {
+      "path": "proofs/slice1/iso_corner_walk/fg_mailbox.png",
+      "bytes": 9244,
+      "sha256": "7b0b47d12ca353b4f631a9a0e0be2026c22221aff3a8559ca8ec6c5b64387901"
+    },
+    {
+      "path": "proofs/slice1/iso_corner_walk/iso_cleanup_inspect.png",
+      "bytes": 166730,
+      "sha256": "0a08cfd8a437da198b1c7a678aec737d640aecae2808f366197b040a38ac8e32"
+    },
+    {
+      "path": "proofs/slice1/iso_corner_walk/iso_corner_1280x720.png",
+      "bytes": 1415992,
+      "sha256": "b0d246cb3bb12964ffafefae5b0e69d5645442f37c48d7ac54e1406386c1303f"
+    },
+    {
+      "path": "proofs/slice1/iso_corner_walk/iso_walk_preview.gif",
+      "bytes": 26629934,
+      "sha256": "e29442ad9465c17b11feed35360e3d611fe2fd2f48c60b831d37e5abade49a2c"
+    },
+    {
+      "path": "proofs/slice1/iso_corner_walk/live_iso_v1_37th.png",
+      "bytes": 1603289,
+      "sha256": "c406bdc5b2a84ad57e14a07d7adc902cd27d5c866305c190bbc89645144b088d"
+    },
+    {
+      "path": "proofs/slice1/iso_corner_walk/live_iso_v1_78th_tree.png",
+      "bytes": 1608324,
+      "sha256": "45ca37fc7622dc805a7bddb57c378832aa55fe8c2aea1c4c66e02ca1071ae384"
+    },
+    {
+      "path": "proofs/slice1/iso_corner_walk/live_iso_v1_behind_lamp.png",
+      "bytes": 1605970,
+      "sha256": "247ff0e7780e16787ebe182d2d85a8ae8b7ec795a07672b0391388b246192fa9"
+    },
+    {
+      "path": "proofs/slice1/iso_corner_walk/live_iso_v3_steps.png",
+      "bytes": 1603833,
+      "sha256": "3992ef046128c03353836ee9db1c677876b08231abdd7f6dbaded1f44b6a71ef"
+    },
+    {
+      "path": "proofs/slice1/iso_corner_walk/project.godot",
+      "bytes": 547,
+      "sha256": "69cbec1007769368f74d4b58bcab208350b250f5870d1585517604cb7a123f17"
+    },
+    {
+      "path": "proofs/slice1/iso_corner_walk/shadow.png",
+      "bytes": 163,
+      "sha256": "105b88f59b5458c497df3d9bedd1caab40b6e3b54d6f0e83f559241b1bde05ef"
+    },
+    {
+      "path": "proofs/slice1/iso_corner_walk/walk.gd",
+      "bytes": 23652,
+      "sha256": "97053002779ca677f6b5f4159c89e0529627155871e709b78ab49053bdd2d846"
+    },
+    {
+      "path": "proofs/slice1/iso_corner_walk/walk.tscn",
+      "bytes": 160,
+      "sha256": "014884889cd17e33cb9319d88d7dc607ddaa2093444b1b0176cef6b337befbb9"
+    },
+    {
+      "path": "proofs/slice1/iso_corner_walk/walk_atlas.png",
+      "bytes": 11513,
+      "sha256": "1b14ef0521d77ee90a73b6f09c75c5034849b457a87327cd5a7eae8cefbd8620"
+    },
+    {
+      "path": "proofs/slice1/iso_corner_walk/walk_atlas_v1.png",
+      "bytes": 8468,
+      "sha256": "0f84b6a3b265fa2f7f4abf5b36cd45c1449c5fbc0fe8d75cd76678e3d776a87b"
+    },
+    {
+      "path": "proofs/slice1/projection_and_history_review/scene_b_isometric.png",
+      "bytes": 1550775,
+      "sha256": "00e7678a9cbdad8f956e10df16d850b4cc74858cd9cffc7960b0e1d9f8e7b513"
+    },
+    {
+      "path": "proofs/slice1/projection_and_history_review/three_angles_v1_comparison.png",
+      "bytes": 3974589,
+      "sha256": "ae120056842f67d97395e5bca7d6145ec34030fccfa881d9e368f1469ef28342"
+    },
+    {
+      "path": "docs/TRACK_B_ISOMETRIC_CHECKPOINT.md",
+      "bytes": 4458,
+      "sha256": "88451e7322c29ec2455cd7fbe4455358e1f450859722e7c57d468e910ca8f503"
+    }
+  ]
+}
