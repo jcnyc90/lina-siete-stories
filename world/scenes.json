@@ -30,7 +30,11 @@
       "introDialogue": [
         {
           "speaker": "Jusselia",
-          "text": "Golden hour along 37th Ave. Check the Post Office, cross west to P.S. 69Q, or head east to 79th St & Parva Cafe."
+          "text": "Golden hour on 37th Ave. Come on, Spencer\u2014let's check the 78-02 Post Office before they close."
+        },
+        {
+          "speaker": "Spencer",
+          "text": "*Sniff-sniff!* Hold on\u2014something papery and important smells right around that blue mailbox!"
         }
       ],
       "hotspots": [
@@ -81,10 +85,15 @@
           "label": "Inspect Mailbox & Pigeon",
           "dialogue": [
             {
+              "speaker": "Spencer",
+              "text": "*Arf!* Found it! A crumpled routing slip tucked right under the blue USPS box!"
+            },
+            {
               "speaker": "Jusselia",
-              "text": "Blue USPS box outside 78-02 37th Ave\u2014and a Jackson Heights pigeon keeping watch over the 5:00 PM pickup. Wait... there's a crumpled routing receipt tucked under the leg."
+              "text": "Wait\u2014this is a certified routing receipt for a whole bundle of Jackson Heights tenant notices from 78-02. Let's step inside the Post Office lobby and ask the clerk."
             }
-          ]
+          ],
+          "clueId": "clue_receipt"
         },
         {
           "id": "garden",
@@ -148,6 +157,24 @@
             "y": 565,
             "facing": "right"
           }
+        },
+        {
+          "id": "postal_clerk",
+          "x": 910,
+          "y": 510,
+          "r": 115,
+          "label": "Talk to Postal Clerk",
+          "clueId": "clue_clerk",
+          "dialogue": [
+            {
+              "speaker": "Postal Clerk",
+              "text": "You found the routing slip? Thank goodness\u2014a temp carrier dropped a bright yellow 78-02 Annex folder heading west past 78th St toward P.S. 69Q."
+            },
+            {
+              "speaker": "Spencer",
+              "text": "*Woof!* West across 78th St! Let's trot over to P.S. 69Q before the wind blows it away."
+            }
+          ]
         }
       ]
     },
@@ -213,14 +240,15 @@
           "label": "Inspect Yellow Folder",
           "dialogue": [
             {
-              "speaker": "Jusselia",
-              "text": "Wait\u2014someone dropped a yellow folder right beside the tree! The cover stamp reads: '78-02 ANNEX \u2014 DELIVER TO PARVA TABLE, 79TH ST.'"
+              "speaker": "Spencer",
+              "text": "*Sniff!* Direct hit! Yellow folder right beside the tree trunk!"
             },
             {
               "speaker": "Jusselia",
-              "text": "That matches the misrouted tenant notices from the Post Office. We need to head east to 79th St & Parva Cafe."
+              "text": "Look at the stamp on the cover: '78-02 ANNEX \u2014 RETURN TO PARVA TABLE, 79TH ST.' That's where Andrea is waiting for us. Let's head east to 79th St & Parva Cafe!"
             }
-          ]
+          ],
+          "clueId": "clue_folder"
         },
         {
           "id": "sign_78th_east",
@@ -283,7 +311,7 @@
           "x": 535,
           "y": 575,
           "r": 82,
-          "label": "Inspect Parva Bistro Table",
+          "label": "Meet Andrea at Parva Table",
           "dialogue": [
             {
               "speaker": "Jusselia",
@@ -292,6 +320,21 @@
             {
               "speaker": "Jusselia",
               "text": "There's a handwritten note on the back: 'Meet north by Travers Park before sundown.' Looks like our trail leads up to 34th Ave."
+            }
+          ],
+          "caseFinale": true,
+          "solvedDialogue": [
+            {
+              "speaker": "Andrea",
+              "text": "You actually tracked down the 78-02 Annex folder! And Spencer looks very proud of himself."
+            },
+            {
+              "speaker": "Spencer",
+              "text": "*Happy tail wag!* (Accepting payment in pandebono crumbs.)"
+            },
+            {
+              "speaker": "Jusselia",
+              "text": "Wait, Andrea\u2014flip the return slip over. There's a second stamp on the back: 'NORTH UP 78TH ST \u2014 TRAVERS PARK BEFORE SUNDOWN.' Someone misrouted these notices on purpose."
             }
           ]
         },
