@@ -25,6 +25,10 @@
   const mapClose = document.getElementById('map-close');
   const soundBtn = document.getElementById('sound-btn');
   const fadeEl = document.getElementById('fade');
+  const titleScreen = document.getElementById('title-screen');
+  const titlePlayBtn = document.getElementById('title-play-btn');
+  const titleNewBtn = document.getElementById('title-new-btn');
+  let titleActive = true;
 
   // --- Procedural Web Audio ---
   let audioCtx = null;
@@ -612,7 +616,7 @@
       dialogueText.textContent = activeLine.text.slice(0, typedChars);
     }
 
-    if (transitioning || dialogueEl.style.display === 'flex' || anyModalOpen()) {
+    if (titleActive || transitioning || dialogueEl.style.display === 'flex' || anyModalOpen()) {
       player.moving = false;
       spencer.moving = false;
       promptChip.style.display = 'none';
@@ -849,8 +853,8 @@
   }
 
   Promise.all([
-    fetch('world/scenes.json?v=6').then(r => r.json()),
-    fetch('world/WORLD_MAP.json?v=6').then(r => r.json())
+    fetch('world/scenes.json?v=7').then(r => r.json()),
+    fetch('world/WORLD_MAP.json?v=7').then(r => r.json())
   ]).then(([sData, mData]) => {
     sceneData = sData;
     worldMap = mData;
@@ -864,7 +868,27 @@
     loadImg(sc.bg);
     renderMapPins();
     updateCaseUI();
-    if (sc.introDialogue) showDialogue(sc.introDialogue);
+    if (clueCount() > 0 || caseState.solved) {
+      titlePlayBtn.textContent = caseState.solved ? 'Continue Exploring ▸' : `Continue Case #1 (${clueCount()}/3) ▸`;
+      titleNewBtn.style.display = 'inline-block';
+    }
+    function startFromTitle(reset) {
+      if (reset) {
+        caseState = { clues: {}, solved: false };
+        saveCaseState();
+        updateCaseUI();
+      }
+      initAudio();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      titleActive = false;
+      titleScreen.style.opacity = '0';
+      setTimeout(() => { titleScreen.style.display = 'none'; }, 350);
+      if (sc.introDialogue && clueCount() === 0 && !caseState.solved) {
+        showDialogue(sc.introDialogue);
+      }
+    }
+    titlePlayBtn.addEventListener('click', () => startFromTitle(false));
+    titleNewBtn.addEventListener('click', () => startFromTitle(true));
     requestAnimationFrame(loop);
   });
 })();
