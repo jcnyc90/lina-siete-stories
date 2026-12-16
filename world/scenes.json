@@ -25,6 +25,21 @@
             "w": 320,
             "h": 170
           }
+        ],
+        "pigeons": true,
+        "windowGlow": [
+          {
+            "x": 355,
+            "y": 245,
+            "w": 68,
+            "h": 115
+          },
+          {
+            "x": 790,
+            "y": 245,
+            "w": 68,
+            "h": 115
+          }
         ]
       },
       "introDialogue": [
@@ -125,43 +140,58 @@
     },
     "post_office_lobby": {
       "label": "78-02 Post Office Lobby",
-      "bg": "assets/post_office_lobby_1280x720.png",
+      "bg": "assets/bg_post_office_lobby.jpg",
       "exterior": false,
-      "minX": 140,
-      "maxX": 1140,
-      "minY": 470,
-      "maxY": 645,
+      "minX": 265,
+      "maxX": 950,
+      "minY": 475,
+      "maxY": 665,
       "ambient": {
-        "sunbeams": false,
+        "sunbeams": true,
         "windLeaves": false,
-        "dustMotes": true
+        "dustMotes": true,
+        "pigeons": false,
+        "windowGlow": [
+          {
+            "x": 65,
+            "y": 22,
+            "w": 115,
+            "h": 215
+          },
+          {
+            "x": 355,
+            "y": 105,
+            "w": 68,
+            "h": 145
+          }
+        ]
       },
       "hotspots": [
         {
+          "id": "po_boxes",
+          "x": 310,
+          "y": 530,
+          "r": 95,
+          "label": "Inspect Brass P.O. Boxes",
+          "dialogue": [
+            {
+              "speaker": "Jusselia",
+              "text": "Rows of original 1940s brass P.O. boxes\u2014still polished every morning. Half of Jackson Heights' small businesses started with one of these."
+            }
+          ]
+        },
+        {
           "id": "mural",
-          "x": 640,
-          "y": 485,
+          "x": 695,
+          "y": 480,
           "r": 120,
           "label": "Inspect 1940 Mural",
           "modal": "mural"
         },
         {
-          "id": "exit_door",
-          "x": 640,
-          "y": 640,
-          "r": 95,
-          "label": "Exit to 37th Ave",
-          "transition": {
-            "target": "post_office_ext",
-            "x": 545,
-            "y": 565,
-            "facing": "right"
-          }
-        },
-        {
           "id": "postal_clerk",
-          "x": 910,
-          "y": 510,
+          "x": 915,
+          "y": 555,
           "r": 115,
           "label": "Talk to Postal Clerk",
           "clueId": "clue_clerk",
@@ -175,6 +205,19 @@
               "text": "*Woof!* West across 78th St! Let's trot over to P.S. 69Q before the wind blows it away."
             }
           ]
+        },
+        {
+          "id": "exit_door",
+          "x": 500,
+          "y": 660,
+          "r": 105,
+          "label": "Exit to 37th Ave",
+          "transition": {
+            "target": "post_office_ext",
+            "x": 545,
+            "y": 565,
+            "facing": "right"
+          }
         }
       ]
     },
@@ -202,6 +245,27 @@
             "y": 200,
             "w": 130,
             "h": 220
+          }
+        ],
+        "pigeons": true,
+        "windowGlow": [
+          {
+            "x": 205,
+            "y": 140,
+            "w": 100,
+            "h": 110
+          },
+          {
+            "x": 570,
+            "y": 140,
+            "w": 110,
+            "h": 110
+          },
+          {
+            "x": 935,
+            "y": 140,
+            "w": 100,
+            "h": 110
           }
         ]
       },
@@ -289,6 +353,21 @@
             "y": 195,
             "w": 115,
             "h": 225
+          }
+        ],
+        "pigeons": true,
+        "windowGlow": [
+          {
+            "x": 465,
+            "y": 395,
+            "w": 160,
+            "h": 105
+          },
+          {
+            "x": 745,
+            "y": 395,
+            "w": 150,
+            "h": 105
           }
         ]
       },
