@@ -30,7 +30,7 @@
       "introDialogue": [
         {
           "speaker": "Jusselia",
-          "text": "Golden hour at 37th Ave & 78th St. Check the Post Office, or cross west on 78th St to visit P.S. 69Q."
+          "text": "Golden hour along 37th Ave. Check the Post Office, cross west to P.S. 69Q, or head east to 79th St & Parva Cafe."
         }
       ],
       "hotspots": [
@@ -103,14 +103,14 @@
           "id": "east_edge",
           "x": 1205,
           "y": 585,
-          "r": 78,
-          "label": "Continue East toward 79th St",
-          "dialogue": [
-            {
-              "speaker": "Jusselia",
-              "text": "Mid-block shops heading east toward 79th St and Parva Cafe. That next Hero Screen is queued on the Production Board!"
-            }
-          ]
+          "r": 85,
+          "label": "Walk East \u2192 79th St & Parva Cafe",
+          "transition": {
+            "target": "corner_79th_parva",
+            "x": 145,
+            "y": 588,
+            "facing": "right"
+          }
         }
       ]
     },
@@ -234,6 +234,92 @@
             "y": 588,
             "facing": "right"
           }
+        }
+      ]
+    },
+    "corner_79th_parva": {
+      "label": "37th Ave & 79th St \u00b7 Parva Cafe",
+      "bg": "assets/bg_parva_79th.jpg",
+      "exterior": true,
+      "minX": 85,
+      "maxX": 1190,
+      "minY": 545,
+      "maxY": 635,
+      "ambient": {
+        "sunbeams": true,
+        "windLeaves": true,
+        "dustMotes": true,
+        "canopyZones": [
+          {
+            "x": 700,
+            "y": 215,
+            "w": 295,
+            "h": 240
+          },
+          {
+            "x": 1165,
+            "y": 195,
+            "w": 115,
+            "h": 225
+          }
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "west_edge",
+          "x": 95,
+          "y": 588,
+          "r": 85,
+          "label": "Walk West \u2192 78-02 Post Office",
+          "transition": {
+            "target": "post_office_ext",
+            "x": 1140,
+            "y": 588,
+            "facing": "left"
+          }
+        },
+        {
+          "id": "parva_table",
+          "x": 535,
+          "y": 575,
+          "r": 82,
+          "label": "Inspect Parva Bistro Table",
+          "dialogue": [
+            {
+              "speaker": "Jusselia",
+              "text": "A still-warm cortado and a folded neighborhood paper\u2014and tucked underneath is the matching return slip from 78-02!"
+            },
+            {
+              "speaker": "Jusselia",
+              "text": "There's a handwritten note on the back: 'Meet north by Travers Park before sundown.' Looks like our trail leads up to 34th Ave."
+            }
+          ]
+        },
+        {
+          "id": "parva_door",
+          "x": 690,
+          "y": 550,
+          "r": 80,
+          "label": "Parva Cafe Entrance",
+          "dialogue": [
+            {
+              "speaker": "Jusselia",
+              "text": "Warm pandebono and espresso drifting straight out onto 37th Ave. Easily the best debrief spot in Jackson Heights."
+            }
+          ]
+        },
+        {
+          "id": "sign_79th",
+          "x": 1165,
+          "y": 590,
+          "r": 85,
+          "label": "37 Ave & 79 St Crosswalk",
+          "dialogue": [
+            {
+              "speaker": "Jusselia",
+              "text": "79th Street corner\u2014heading north from here takes you right up to Travers Park and the Sunday Farmers Market."
+            }
+          ]
         }
       ]
     }
