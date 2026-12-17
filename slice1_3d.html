@@ -273,7 +273,7 @@
 
   <div id="landmark-banner">
     <div id="landmark-title">78-02 Post Office</div>
-    <div id="landmark-sub">78-02 37th Ave · Jackson Heights Historic District</div>
+    <div id="landmark-sub">78-02 37th Ave · 1937 New Deal WPA Landmark</div>
   </div>
 
   <div id="stick-zone"></div>
@@ -311,9 +311,9 @@
     scene.background = new THREE.Color(0xebd0b3);
     scene.fog = new THREE.FogExp2(0xe8c7a6, 0.0042);
 
-    // Diorama Camera Rig: 34° narrow FOV + ~39° pitch; supports smooth N/S flip
-    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.5, 420);
-    let camFacingSouth = true; // Starts looking South toward 78-02 Post Office facade!
+    // Diorama Camera Rig: portrait-adaptive FOV + smooth N/S flip
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.5, 420);
+    let camFacingSouth = true;
     function isPortrait() { return window.innerHeight > window.innerWidth; }
     function syncCameraFov() {
       camera.fov = isPortrait() ? 48 : 36;
@@ -341,24 +341,58 @@
     scene.add(sunLight.target);
 
     // -----------------------------------------------------------------------
-    // 2. Procedural Painterly Sidewalk, Asphalt, Crosswalks & Street Signs
+    // 2. Painterly Ground Textures (Fine Sidewalk, Asphalt, Courtyard Grass)
     // -----------------------------------------------------------------------
     function makeSidewalkTexture() {
       const c = document.createElement('canvas');
       c.width = 256; c.height = 256;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#ddd2c2';
+      ctx.fillStyle = '#dcd2c4';
       ctx.fillRect(0, 0, 256, 256);
-      for (let i = 0; i < 900; i++) {
-        ctx.fillStyle = i % 2 === 0 ? 'rgba(182,162,140,0.22)' : 'rgba(255,248,236,0.24)';
-        ctx.fillRect(Math.random() * 256, Math.random() * 256, 3 + Math.random() * 4, 2 + Math.random() * 3);
+      // Subtle warm concrete aggregate grain (no harsh dark bathroom-tile grid)
+      for (let i = 0; i < 1800; i++) {
+        const x = Math.random() * 256;
+        const y = Math.random() * 256;
+        ctx.fillStyle = i % 3 === 0
+          ? 'rgba(166, 152, 140, 0.16)'
+          : (i % 3 === 1 ? 'rgba(255, 249, 238, 0.20)' : 'rgba(130, 118, 126, 0.10)');
+        ctx.fillRect(x, y, 2 + Math.random() * 2.5, 2 + Math.random() * 2.5);
       }
-      ctx.strokeStyle = 'rgba(92, 78, 96, 0.34)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(1, 1, 126, 126);
-      ctx.strokeRect(129, 1, 126, 126);
-      ctx.strokeRect(1, 129, 126, 126);
-      ctx.strokeRect(129, 129, 126, 126);
+      // Delicate sunlit expansion joints
+      ctx.strokeStyle = 'rgba(116, 104, 118, 0.14)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, 128.5); ctx.lineTo(256, 128.5);
+      ctx.moveTo(128.5, 0); ctx.lineTo(128.5, 256);
+      ctx.moveTo(0, 0.5); ctx.lineTo(256, 0.5);
+      ctx.moveTo(0.5, 0); ctx.lineTo(0.5, 256);
+      ctx.stroke();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    function makeCourtyardGrassTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#738f5b';
+      ctx.fillRect(0, 0, 256, 256);
+      // Soft Ghibli painterly garden mottling & golden-hour dappled blades
+      for (let i = 0; i < 1400; i++) {
+        const x = Math.random() * 256;
+        const y = Math.random() * 256;
+        const r = 1.5 + Math.random() * 4.5;
+        ctx.fillStyle = i % 4 === 0
+          ? 'rgba(154, 182, 102, 0.24)'
+          : (i % 4 === 1 ? 'rgba(84, 114, 72, 0.26)' : (i % 4 === 2 ? 'rgba(198, 182, 106, 0.14)' : 'rgba(68, 92, 66, 0.18)'));
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
       const tex = new THREE.CanvasTexture(c);
       tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -398,42 +432,11 @@
       return new THREE.CanvasTexture(c);
     }
 
-    function makeTreeSpriteTexture() {
-      const c = document.createElement('canvas');
-      c.width = 160; c.height = 192;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#6c4d3e';
-      ctx.strokeStyle = '#392e40';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.roundRect(69, 112, 22, 74, 5);
-      ctx.fill(); ctx.stroke();
-      const puffs = [
-        { x: 52, y: 88, r: 34, col: '#4a7a52' },
-        { x: 108, y: 90, r: 32, col: '#5a8a58' },
-        { x: 80, y: 60, r: 42, col: '#6fa05d' },
-        { x: 64, y: 52, r: 26, col: '#9bc068' },
-        { x: 98, y: 66, r: 24, col: '#d9a44e' },
-      ];
-      for (const p of puffs) {
-        ctx.fillStyle = p.col;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#392e40';
-        ctx.lineWidth = 3.5;
-        ctx.stroke();
-      }
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      return tex;
-    }
-
     function makeStreetSignBladeTexture(text) {
       const c = document.createElement('canvas');
       c.width = 256; c.height = 64;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#1f6e43'; // Classic NYC DOT street sign green
+      ctx.fillStyle = '#1f6e43';
       ctx.fillRect(0, 0, 256, 64);
       ctx.strokeStyle = '#fff7e8';
       ctx.lineWidth = 4;
@@ -449,7 +452,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 3. Load Phase 0 Real-World Chunk + All Bespoke Hero & Prop Assets
+    // 3. Load Data-Driven Real-World Chunk + Bespoke Hero & Prop Assets
     // -----------------------------------------------------------------------
     const texLoader = new THREE.TextureLoader();
     const gltfLoader = new GLTFLoader();
@@ -474,8 +477,10 @@
 
     let worldMeta = null;
     let collisionPolys = [];
+    const SPAWN_SPOTS = {};
     const trees = [];
     const billboardProps = [];
+    const SIDEWALK_Y = 0.14;
 
     async function initWorld() {
       const loaderMsg = document.getElementById('loader-msg');
@@ -510,6 +515,7 @@
         collisionPolys = worldMeta.collisionPolygons || [];
 
         const sidewalkTex = makeSidewalkTexture();
+        const grassTex = makeCourtyardGrassTexture();
         const asphaltTex = makeAsphaltTexture();
 
         const matMap = {
@@ -526,39 +532,48 @@
           roof_trim:            new THREE.MeshLambertMaterial({ color: 0x5c4d63 }),
           roof_cap:             new THREE.MeshLambertMaterial({ color: 0x6f6075 }),
           awning_fabric:        new THREE.MeshLambertMaterial({ color: 0x3b7358 }),
+          courtyard_grass:      new THREE.MeshLambertMaterial({ map: grassTex }),
           sidewalk_concrete:    new THREE.MeshLambertMaterial({ map: sidewalkTex }),
+          curb_stone:           new THREE.MeshLambertMaterial({ color: 0x9b919f }),
           street_asphalt:       new THREE.MeshLambertMaterial({ map: asphaltTex }),
         };
 
-        loaderMsg.textContent = 'Streaming real 37th Ave footprints…';
+        const groundMats = new Set(['courtyard_grass', 'sidewalk_concrete', 'curb_stone', 'street_asphalt']);
+
+        loaderMsg.textContent = 'Streaming verified 37th Ave footprints…';
         const gltf = await gltfLoader.loadAsync('world/slice1_37th_ave.glb');
         gltf.scene.traverse((obj) => {
           if (obj.isMesh) {
             const mName = obj.material?.name || '';
             if (matMap[mName]) obj.material = matMap[mName];
-            const isGround = (mName === 'sidewalk_concrete' || mName === 'street_asphalt');
+            const isGround = groundMats.has(mName);
             obj.castShadow = !isGround;
             obj.receiveShadow = true;
           }
         });
         scene.add(gltf.scene);
 
-        // Mount the 4 Bespoke Hero Landmark Facade Panels flush on their real 37th Ave walls!
-        mountHeroFacades({
+        // 100% Data-Driven Hero Landmark Facades & Spawn Points from build_world.py
+        mountHeroFacades(worldMeta.heroFacades || [], {
           post_office_ext: texHeroPO,
           ps69_ext: texHeroPS69,
           lety_bakery: texHeroLety,
           parva_corner: texHeroParva,
         });
 
-        // Crosswalks + Exact NYC Street Sign Posts ONLY at real crosswalk corners
+        // 100% Data-Driven Crosswalks & NYC Street Signs
         addCrosswalksAndSigns(worldMeta.crosswalks || []);
 
-        // Hand-painted NYC street props (lampposts, fire hydrants, USPS mailbox, fire escapes)
-        addStreetProps(texLamp, texHydrant, texMailbox, texFireEscape);
+        // 100% Data-Driven Fire Escapes (only on QA-verified 4+ story residential walls)
+        addFireEscapes(worldMeta.fireEscapes || [], texFireEscape);
 
-        // Painterly street trees
-        addStreetTrees(texTree);
+        // 100% Data-Driven Curb Props (trees, lampposts, hydrants, mailbox — all QA-verified on sidewalks)
+        addCurbProps(worldMeta.curbProps || [], {
+          tree: texTree,
+          lamppost: texLamp,
+          hydrant: texHydrant,
+          mailbox: texMailbox,
+        });
 
         // 4-Direction Jusselia & Spencer
         setupCharacters(texJusselia, texSpencer);
@@ -566,7 +581,7 @@
         // Drifting golden-hour leaves
         setupLeaves();
 
-        // Start right outside 78-02 Post Office facing its bespoke facade!
+        // Start right outside 78-02 Post Office facing its bespoke facade
         snapToLandmark('post_office_ext');
 
         document.getElementById('loader').classList.add('hidden');
@@ -577,26 +592,24 @@
       }
     }
 
-    // Mount bespoke non-repeating Hero Landmark facades flush on their exact 37th Ave wall
-    function mountHeroFacades(texByHero) {
-      const AVE_ROT = 0.129; // Exact Queens 37th Ave angle (~7.4 deg)
-      const heroPanels = [
-        // 78-02 Post Office (South side, flush 0.08m in front of real north wall z=13.95)
-        { id: 'post_office_ext', x: 29.9, z: 13.85, w: 22.0, h: 6.15, rotY: Math.PI + AVE_ROT },
-        // P.S. 69Q (South side, flush on real north school wall)
-        { id: 'ps69_ext',        x: -55.0, z: 28.5, w: 26.0, h: 19.5, rotY: Math.PI + AVE_ROT },
-        // Lety's Bakery & Cafe (North side, flush 0.08m in front of real south wall)
-        { id: 'lety_bakery',     x: -58.5, z: -0.05, w: 13.5, h: 4.2,  rotY: AVE_ROT },
-        // Parva Cafe 79th St Corner (North side, flush on real 79th St corner wall)
-        { id: 'parva_corner',    x: 83.9,  z: -19.75, w: 14.5, h: 9.2, rotY: AVE_ROT },
-      ];
-      for (const hp of heroPanels) {
+    function mountHeroFacades(heroFacades, texByHero) {
+      for (const hp of heroFacades) {
+        // Populate landmark teleport & proximity banner data directly from metadata
+        SPAWN_SPOTS[hp.id] = {
+          x: hp.spawnX,
+          z: hp.spawnZ,
+          faceSouth: !!hp.faceSouth,
+          title: hp.name,
+          sub: hp.sub,
+        };
+
         const tex = texByHero[hp.id];
         if (!tex) continue;
         const mat = new THREE.MeshLambertMaterial({ map: tex, side: THREE.FrontSide });
         const geo = new THREE.PlaneGeometry(hp.w, hp.h);
         const mesh = new THREE.Mesh(geo, mat);
-        mesh.position.set(hp.x, hp.h * 0.5 + 0.02, hp.z);
+        const baseY = Math.min(SIDEWALK_Y, Math.max(0.02, (hp.parentHeight || hp.h) - hp.h));
+        mesh.position.set(hp.x, baseY + hp.h * 0.5, hp.z);
         mesh.rotation.y = hp.rotY;
         mesh.receiveShadow = true;
         scene.add(mesh);
@@ -615,7 +628,7 @@
       const aveAngle = 0.129;
       for (const cw of crosswalks) {
         const grp = new THREE.Group();
-        grp.position.set(cw.x, 0.055, cw.z);
+        grp.position.set(cw.x, 0.048, cw.z);
         grp.rotation.y = aveAngle;
         for (const offset of [-6.8, 6.8]) {
           for (let s = -4; s <= 4; s += 1.35) {
@@ -633,10 +646,9 @@
         }
         scene.add(grp);
 
-        // Place NYC Green Street Sign ONLY at this verified crosswalk corner!
-        const stNum = (cw.label.split('/')[1] || '78 ST').trim();
+        const stNum = cw.street || (cw.label.split('/')[1] || '78 ST').trim();
         const signGrp = new THREE.Group();
-        signGrp.position.set(cw.x - 6.8, 0.02, cw.z - 6.8);
+        signGrp.position.set(cw.x - 6.8, SIDEWALK_Y, cw.z - 6.8);
         const post = new THREE.Mesh(postGeo, postMat);
         post.position.y = 1.8;
         post.castShadow = true;
@@ -656,41 +668,8 @@
       }
     }
 
-    function addStreetProps(texLamp, texHydrant, texMailbox, texFireEscape) {
-      function placeBillboardProp(tex, x, z, w, h, yBase = 0.02) {
-        if (pointInsideAnyBuilding(x, z, 0.6)) return;
-        const mat = new THREE.MeshLambertMaterial({
-          map: tex,
-          transparent: true,
-          alphaTest: 0.4,
-          side: THREE.DoubleSide,
-        });
-        const geo = new THREE.PlaneGeometry(w, h);
-        geo.translate(0, h * 0.5, 0);
-        const m = new THREE.Mesh(geo, mat);
-        m.position.set(x, yBase, z);
-        m.castShadow = true;
-        scene.add(m);
-        billboardProps.push(m);
-      }
-
-      // 1. Hand-painted NYC Lampposts along both curbs of 37th Ave
-      for (const lx of [-86, -54, -22, 10, 44, 76]) {
-        const aveZ = -0.118 * lx - 4.5;
-        placeBillboardProp(texLamp, lx, aveZ - 7.8, 2.8, 4.8);
-        placeBillboardProp(texLamp, lx + 12, aveZ + 8.4, 2.8, 4.8);
-      }
-
-      // 2. Hand-painted NYC Fire Hydrants near 77th, 78th, and 79th St corners
-      for (const cw of (worldMeta.crosswalks || [])) {
-        placeBillboardProp(texHydrant, cw.x + 8.5, cw.z - 6.6, 0.95, 0.95);
-        placeBillboardProp(texHydrant, cw.x - 9.0, cw.z + 7.4, 0.95, 0.95);
-      }
-
-      // 3. Hand-painted Blue USPS Mailbox right outside 78-02 Post Office!
-      placeBillboardProp(texMailbox, 68.5, -13.5, 1.1, 1.15); // Placed at 79th St corner (78-02 already has its own mailbox in the facade art)
-
-      // 4. Hand-painted Wrought-Iron Fire Escapes mounted on tall pre-war facades along 37th Ave
+    function addFireEscapes(fireEscapes, texFireEscape) {
+      if (!fireEscapes.length) return;
       const feMat = new THREE.MeshLambertMaterial({
         map: texFireEscape,
         transparent: true,
@@ -698,15 +677,7 @@
         side: THREE.DoubleSide,
       });
       const feGeo = new THREE.PlaneGeometry(3.6, 3.4);
-      const feSpots = [
-        { x: 12,  z: -12.2, y: 5.5, rotY: 0.129 },
-        { x: 12,  z: -12.2, y: 9.0, rotY: 0.129 },
-        { x: 34,  z: -14.8, y: 5.5, rotY: 0.129 },
-        { x: 34,  z: -14.8, y: 9.0, rotY: 0.129 },
-        { x: 88,  z: -20.2, y: 9.8, rotY: 0.129 },
-        { x: 88,  z: -20.2, y: 13.4, rotY: 0.129 },
-      ];
-      for (const f of feSpots) {
+      for (const f of fireEscapes) {
         const m = new THREE.Mesh(feGeo, feMat);
         m.position.set(f.x, f.y, f.z);
         m.rotation.y = f.rotY;
@@ -714,27 +685,41 @@
       }
     }
 
-    function addStreetTrees(treeTex) {
-      const treeMat = new THREE.MeshLambertMaterial({
-        map: treeTex,
-        transparent: true,
-        alphaTest: 0.45,
-        side: THREE.DoubleSide,
-      });
-      const treeGeo = new THREE.PlaneGeometry(4.4, 5.6);
-      treeGeo.translate(0, 2.8, 0);
+    function addCurbProps(curbProps, texByType) {
+      const specs = {
+        tree:     { w: 4.4,  h: 5.6,  alpha: 0.45 },
+        lamppost: { w: 2.6,  h: 4.6,  alpha: 0.40 },
+        hydrant:  { w: 0.90, h: 0.90, alpha: 0.40 },
+        mailbox:  { w: 1.05, h: 1.10, alpha: 0.40 },
+      };
+      const mats = {};
+      const geos = {};
+      for (const [type, sp] of Object.entries(specs)) {
+        const tex = texByType[type];
+        if (!tex) continue;
+        mats[type] = new THREE.MeshLambertMaterial({
+          map: tex,
+          transparent: true,
+          alphaTest: sp.alpha,
+          side: THREE.DoubleSide,
+        });
+        const geo = new THREE.PlaneGeometry(sp.w, sp.h);
+        geo.translate(0, sp.h * 0.5, 0);
+        geos[type] = geo;
+      }
 
-      const xPositions = [-78, -42, -26, 4, 42, 74, 94];
-      for (const tx of xPositions) {
-        const aveZ = -0.118 * tx - 4.5;
-        for (const sideOffset of [-7.4, 7.6]) {
-          const tz = aveZ + sideOffset;
-          if (pointInsideAnyBuilding(tx, tz, 1.4)) continue;
-          const m = new THREE.Mesh(treeGeo, treeMat);
-          m.position.set(tx, 0.02, tz);
-          m.castShadow = true;
-          scene.add(m);
+      for (const p of curbProps) {
+        const mat = mats[p.type];
+        const geo = geos[p.type];
+        if (!mat || !geo) continue;
+        const m = new THREE.Mesh(geo, mat);
+        m.position.set(p.x, SIDEWALK_Y, p.z);
+        m.castShadow = true;
+        scene.add(m);
+        if (p.type === 'tree') {
           trees.push({ mesh: m, phase: Math.random() * Math.PI * 2 });
+        } else {
+          billboardProps.push(m);
         }
       }
     }
@@ -743,7 +728,7 @@
     // 4. Jusselia & Spencer 4-Direction Sprite System + Breadcrumb Follow AI
     // -----------------------------------------------------------------------
     const player = {
-      pos: new THREE.Vector3(28, 0, 8.5),
+      pos: new THREE.Vector3(0, 0, 0),
       vel: new THREE.Vector3(),
       dir: 0,
       animTime: 0,
@@ -753,7 +738,7 @@
     };
 
     const spencer = {
-      pos: new THREE.Vector3(26.6, 0, 8.8),
+      pos: new THREE.Vector3(1.4, 0, 0),
       dir: 0,
       animTime: 0,
       mesh: null,
@@ -788,7 +773,7 @@
 
       const pShad = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.72), shadowMat);
       pShad.rotation.x = -Math.PI / 2;
-      pShad.position.y = 0.05;
+      pShad.position.y = SIDEWALK_Y + 0.015;
       scene.add(pShad);
       player.shadow = pShad;
 
@@ -810,7 +795,7 @@
 
       const sShad = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.48), shadowMat);
       sShad.rotation.x = -Math.PI / 2;
-      sShad.position.y = 0.05;
+      sShad.position.y = SIDEWALK_Y + 0.015;
       scene.add(sShad);
       spencer.shadow = sShad;
 
@@ -900,21 +885,14 @@
     }
 
     // -----------------------------------------------------------------------
-    // 7. Landmark Snap, Flip View & Proximity Banner
+    // 7. Landmark Snap, Flip View & Collision-Aware Spring-Arm Camera
     // -----------------------------------------------------------------------
-    const SPAWN_SPOTS = {
-      post_office_ext: { x: 28.5, z: 8.8,   faceSouth: true,  title: '78-02 Post Office', sub: '78-02 37th Ave · 1937 New Deal WPA Landmark' },
-      ps69_ext:        { x: -55.0, z: 18.0, faceSouth: true,  title: 'P.S. 69Q Schoolyard', sub: '77-02 37th Ave · Historic Red-Brick School' },
-      lety_bakery:     { x: -56.0, z: 3.5,  faceSouth: false, title: "Lety's Bakery & Cafe", sub: '77-07 37th Ave · Pan Dulce & Tres Leches' },
-      parva_corner:    { x: 80.0,  z: -14.5, faceSouth: false, title: 'Parva Cafe (79th St Corner)', sub: '37th Ave & 79th St · Golden-Hour Coffee Stop' },
-    };
-
     function getCamOffset() {
       const h = isPortrait() ? 6.6 : 8.2;
       const d = isPortrait() ? 14.5 : 16.5;
       return new THREE.Vector3(0, h, camFacingSouth ? -d : d);
     }
-    // Spring-arm camera occlusion solver: pulls camera smoothly in front of any building wall!
+
     function computeSafeCameraPos(targetPos, rawOffset) {
       const originX = targetPos.x, originZ = targetPos.z;
       const steps = 16;
@@ -936,7 +914,8 @@
     }
 
     function snapToLandmark(id) {
-      const sp = SPAWN_SPOTS[id] || SPAWN_SPOTS.post_office_ext;
+      const sp = SPAWN_SPOTS[id] || Object.values(SPAWN_SPOTS)[0];
+      if (!sp) return;
       camFacingSouth = sp.faceSouth;
       player.pos.set(sp.x, 0, sp.z);
       resolveBuildingCollisions(player.pos, 0.8);
@@ -1029,13 +1008,11 @@
       }
       const mag = Math.hypot(sx, sy);
       if (mag > 1) { sx /= mag; sy /= mag; }
-      // Map screen-space input cleanly to world-space based on camera N/S flip
       const ix = camFacingSouth ? -sx : sx;
       const iz = camFacingSouth ? -sy : sy;
       return { ix, iz, sx, sy };
     }
 
-    // Screen-space directional hysteresis so sprite facing ALWAYS matches screen motion
     function pickScreenDir(sx, sy, currentDir) {
       const ax = Math.abs(sx), ay = Math.abs(sy);
       if (ax < 0.08 && ay < 0.08) return currentDir;
@@ -1092,9 +1069,9 @@
         setSpriteFrame(player.tex, player.dir, 0);
       }
 
-      player.mesh.position.set(player.pos.x, 0.03, player.pos.z);
+      player.mesh.position.set(player.pos.x, SIDEWALK_Y + 0.005, player.pos.z);
       player.mesh.rotation.y = camFacingSouth ? Math.PI : 0;
-      player.shadow.position.set(player.pos.x, 0.05, player.pos.z);
+      player.shadow.position.set(player.pos.x, SIDEWALK_Y + 0.015, player.pos.z);
 
       // 2. Spencer breadcrumb follow AI
       const lastPt = spencer.trail[spencer.trail.length - 1];
@@ -1120,11 +1097,11 @@
       } else {
         setSpriteFrame(spencer.tex, spencer.dir, 0);
       }
-      spencer.mesh.position.set(spencer.pos.x, 0.03, spencer.pos.z);
+      spencer.mesh.position.set(spencer.pos.x, SIDEWALK_Y + 0.005, spencer.pos.z);
       spencer.mesh.rotation.y = camFacingSouth ? Math.PI : 0;
-      spencer.shadow.position.set(spencer.pos.x, 0.05, spencer.pos.z);
+      spencer.shadow.position.set(spencer.pos.x, SIDEWALK_Y + 0.015, spencer.pos.z);
 
-      // 3. Collision-Aware Street-Level Diorama Camera (Never clips inside buildings!)
+      // 3. Collision-Aware Street-Level Diorama Camera
       const camOff = getCamOffset();
       const focusPos = new THREE.Vector3(
         player.pos.x + player.vel.x * 0.35,
@@ -1155,7 +1132,7 @@
       if (leafMesh) {
         for (let i = 0; i < LEAF_COUNT; i++) {
           const l = leafData[i];
-          const ly = ((l.oy - elapsed * l.spd) % 6.5 + 6.5) % 6.5 + 0.15;
+          const ly = ((l.oy - elapsed * l.spd) % 6.5 + 6.5) % 6.5 + 0.25;
           const lx = player.pos.x + l.ox + Math.sin(elapsed * 1.2 + l.phase) * 1.6;
           const lz = player.pos.z + l.oz + Math.cos(elapsed * 0.9 + l.phase) * 1.2;
           dummy.position.set(lx, ly, lz);
