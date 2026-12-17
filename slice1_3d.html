@@ -103,14 +103,14 @@
     /* Landmark discovery toast */
     #landmark-banner {
       position: fixed;
-      bottom: max(22px, env(safe-area-inset-bottom));
+      bottom: max(10px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       max-width: 90vw;
       background: var(--panel);
       border: 2px solid var(--gold);
       border-radius: 14px;
-      padding: 10px 16px;
+      padding: 7px 14px;
       text-align: center;
       box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
       backdrop-filter: blur(10px);
@@ -581,14 +581,14 @@
     function mountHeroFacades(texByHero) {
       const AVE_ROT = 0.129; // Exact Queens 37th Ave angle (~7.4 deg)
       const heroPanels = [
-        // 78-02 Post Office (South side, faces North toward 37th Ave)
-        { id: 'post_office_ext', x: 29.8, z: 13.75, w: 22.0, h: 6.2,  rotY: Math.PI + AVE_ROT },
-        // P.S. 69Q (South side, faces North toward 37th Ave schoolyard)
-        { id: 'ps69_ext',        x: -55.0, z: 29.5, w: 26.0, h: 19.5, rotY: Math.PI + AVE_ROT },
-        // Lety's Bakery & Cafe (North side, faces South toward 37th Ave)
-        { id: 'lety_bakery',     x: -56.0, z: -0.25, w: 12.5, h: 4.3, rotY: AVE_ROT },
-        // Parva Cafe 79th St Corner (North side, faces South toward 37th Ave)
-        { id: 'parva_corner',    x: 82.0,  z: -19.5, w: 14.0, h: 9.2, rotY: AVE_ROT },
+        // 78-02 Post Office (South side, flush 0.08m in front of real north wall z=13.95)
+        { id: 'post_office_ext', x: 29.9, z: 13.85, w: 22.0, h: 6.15, rotY: Math.PI + AVE_ROT },
+        // P.S. 69Q (South side, flush on real north school wall)
+        { id: 'ps69_ext',        x: -55.0, z: 28.5, w: 26.0, h: 19.5, rotY: Math.PI + AVE_ROT },
+        // Lety's Bakery & Cafe (North side, flush 0.08m in front of real south wall)
+        { id: 'lety_bakery',     x: -58.5, z: -0.05, w: 13.5, h: 4.2,  rotY: AVE_ROT },
+        // Parva Cafe 79th St Corner (North side, flush on real 79th St corner wall)
+        { id: 'parva_corner',    x: 83.9,  z: -19.75, w: 14.5, h: 9.2, rotY: AVE_ROT },
       ];
       for (const hp of heroPanels) {
         const tex = texByHero[hp.id];
@@ -677,8 +677,8 @@
       // 1. Hand-painted NYC Lampposts along both curbs of 37th Ave
       for (const lx of [-86, -54, -22, 10, 44, 76]) {
         const aveZ = -0.118 * lx - 4.5;
-        placeBillboardProp(texLamp, lx, aveZ - 6.8, 3.2, 5.2);
-        placeBillboardProp(texLamp, lx + 12, aveZ + 7.2, 3.2, 5.2);
+        placeBillboardProp(texLamp, lx, aveZ - 7.8, 2.8, 4.8);
+        placeBillboardProp(texLamp, lx + 12, aveZ + 8.4, 2.8, 4.8);
       }
 
       // 2. Hand-painted NYC Fire Hydrants near 77th, 78th, and 79th St corners
@@ -688,7 +688,7 @@
       }
 
       // 3. Hand-painted Blue USPS Mailbox right outside 78-02 Post Office!
-      placeBillboardProp(texMailbox, 24.5, 11.4, 1.2, 1.25);
+      placeBillboardProp(texMailbox, 68.5, -13.5, 1.1, 1.15); // Placed at 79th St corner (78-02 already has its own mailbox in the facade art)
 
       // 4. Hand-painted Wrought-Iron Fire Escapes mounted on tall pre-war facades along 37th Ave
       const feMat = new THREE.MeshLambertMaterial({
