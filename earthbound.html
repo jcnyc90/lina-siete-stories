@@ -3,15 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Lina Siete Stories — 37th Ave (2.5D Oblique)</title>
+  <title>Lina Siete Stories — 37th Ave (EarthBound 16-Bit)</title>
   <style>
-    :root {
-      --bg: #1d1624;
-      --cream: #fff7e8;
-      --gold: #f4c15d;
-      --panel: rgba(26, 19, 36, 0.90);
-      --border: #fff3d6;
-    }
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -26,149 +19,167 @@
       height: 100%;
       height: 100dvh;
       overflow: hidden;
-      background: var(--bg);
-      color: var(--cream);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #141020;
+      color: #fffdf5;
+      font-family: "Courier New", Courier, ui-monospace, Menlo, monospace;
       touch-action: none;
     }
     #game {
       display: block;
       width: 100%;
       height: 100%;
-      image-rendering: auto;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
       touch-action: none;
     }
 
-    /* Top HUD */
-    #hud {
+    /* Authentic EarthBound SNES Double-Bordered Pixel Windows */
+    .eb-box {
+      background: #151226;
+      border: 3px solid #fffdf5;
+      border-radius: 7px;
+      box-shadow:
+        0 0 0 2px #151226,
+        inset 0 0 0 2px #585478,
+        0 4px 0 rgba(0, 0, 0, 0.45);
+      color: #fffdf5;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    /* Top Bar */
+    #top-hud {
       position: fixed;
-      top: max(10px, env(safe-area-inset-top));
-      left: max(10px, env(safe-area-inset-left));
-      right: max(10px, env(safe-area-inset-right));
+      top: max(8px, env(safe-area-inset-top));
+      left: max(8px, env(safe-area-inset-left));
+      right: max(8px, env(safe-area-inset-right));
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
+      gap: 6px;
       pointer-events: none;
       z-index: 10;
     }
-    .pill {
-      background: var(--panel);
-      border: 2px solid rgba(255, 243, 214, 0.35);
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--cream);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
-      white-space: nowrap;
+    #loc-box {
+      padding: 6px 10px;
+      font-size: 12px;
+      line-height: 1.25;
+      pointer-events: auto;
     }
-    .pill span { color: var(--gold); }
-    .hud-right {
+    #loc-box .sub {
+      color: #ffe27a;
+      font-size: 11px;
+    }
+    .top-btns {
       display: flex;
       gap: 6px;
       pointer-events: auto;
-      align-items: center;
     }
-    .hud-btn {
-      background: var(--panel);
-      border: 2px solid rgba(244, 193, 93, 0.72);
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 12.5px;
+    .eb-btn {
+      background: #151226;
+      border: 3px solid #fffdf5;
+      border-radius: 7px;
+      box-shadow: 0 0 0 2px #151226, inset 0 0 0 2px #585478, 0 3px 0 rgba(0, 0, 0, 0.45);
+      color: #ffe27a;
+      font-family: inherit;
+      font-size: 12px;
       font-weight: 800;
-      color: var(--gold);
+      padding: 6px 10px;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
     }
-    .hud-btn:active { transform: scale(0.95); }
-    #fps-pill {
-      font-size: 11px;
-      font-weight: 600;
-      color: #d6c8e8;
-      padding: 7px 10px;
-    }
+    .eb-btn:active { transform: translateY(2px); }
 
-    /* Quick Jump Menu */
+    /* Jump / Warp Menu */
     #jump-menu {
       position: fixed;
       top: max(54px, calc(env(safe-area-inset-top) + 46px));
-      right: max(10px, env(safe-area-inset-right));
-      background: var(--panel);
-      border: 2px solid var(--gold);
-      border-radius: 14px;
-      padding: 8px;
+      right: max(8px, env(safe-area-inset-right));
+      padding: 7px;
       display: none;
       flex-direction: column;
-      gap: 6px;
-      z-index: 20;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      gap: 5px;
+      z-index: 22;
+      min-width: 210px;
     }
     #jump-menu.open { display: flex; }
     .jump-item {
-      background: rgba(255, 247, 232, 0.08);
-      border: 1px solid rgba(255, 247, 232, 0.18);
-      border-radius: 9px;
-      padding: 9px 13px;
-      color: var(--cream);
-      font-size: 13px;
+      background: #231e3c;
+      border: 2px solid #585478;
+      border-radius: 4px;
+      color: #fffdf5;
+      font-family: inherit;
+      font-size: 12px;
       font-weight: 700;
+      padding: 7px 9px;
       text-align: left;
       cursor: pointer;
     }
     .jump-item:hover, .jump-item:active {
-      border-color: var(--gold);
-      color: var(--gold);
+      border-color: #ffe27a;
+      color: #ffe27a;
+      background: #302952;
     }
 
-    /* EarthBound Action Button (bottom-right) */
-    #action-btn {
+    /* EarthBound Party Rolling Status Cards (Bottom Center) */
+    #party-bar {
       position: fixed;
-      right: max(18px, env(safe-area-inset-right));
-      bottom: max(22px, env(safe-area-inset-bottom));
-      min-width: 112px;
-      height: 52px;
-      padding: 0 18px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #ffe299 0%, #f0b144 100%);
-      border: 3px solid #2b1d38;
-      box-shadow: 0 0 0 2px #fff7e8, 0 8px 22px rgba(0, 0, 0, 0.52);
-      color: #261833;
-      font-size: 14px;
-      font-weight: 900;
-      letter-spacing: 0.2px;
-      cursor: pointer;
-      z-index: 15;
-      opacity: 0;
-      transform: translateY(10px) scale(0.95);
+      left: 50%;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 12;
       pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
     }
-    #action-btn.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
+    .status-card {
+      width: 112px;
+      padding: 5px 7px;
+      background: #1b1730;
+      border: 3px solid #fffdf5;
+      border-radius: 7px;
+      box-shadow: 0 0 0 2px #151226, inset 0 0 0 2px #6b638f, 0 4px 0 rgba(0, 0, 0, 0.5);
+      transition: transform 0.14s ease;
     }
-    #action-btn:active { transform: scale(0.94); }
+    .status-card.bump { transform: translateY(-5px); }
+    .sc-name {
+      font-size: 11px;
+      font-weight: 900;
+      color: #ffe27a;
+      text-align: center;
+      border-bottom: 2px solid #4d476b;
+      padding-bottom: 2px;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+    .sc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      margin-top: 2px;
+    }
+    .sc-lbl { color: #b7b0d6; font-weight: 800; font-size: 10px; }
+    .sc-odo {
+      background: #0b0914;
+      border: 1.5px solid #79729c;
+      border-radius: 3px;
+      padding: 1px 4px;
+      color: #7ef2a6;
+      font-weight: 900;
+      font-size: 11px;
+      min-width: 34px;
+      text-align: right;
+    }
+    .sc-odo.pp { color: #8ad8ff; }
 
-    /* EarthBound Classic Dialogue Window */
+    /* EarthBound Dialogue Box (Top-Center/Bottom-Center Classic SNES Window) */
     #dialog-box {
       position: fixed;
       left: 50%;
-      bottom: max(16px, env(safe-area-inset-bottom));
+      bottom: max(104px, calc(env(safe-area-inset-bottom) + 92px));
       transform: translateX(-50%);
-      width: min(560px, calc(100vw - 24px));
-      background: #1d1429;
-      border: 3px solid #fff3d6;
-      border-radius: 16px;
-      box-shadow: inset 0 0 0 3px #4b3863, 0 12px 34px rgba(0, 0, 0, 0.68);
-      padding: 16px 18px 14px;
+      width: min(460px, calc(100vw - 18px));
+      padding: 12px 14px 10px;
       z-index: 25;
       display: none;
       cursor: pointer;
@@ -176,52 +187,50 @@
     #dialog-box.open { display: block; }
     #dialog-speaker {
       display: inline-block;
-      background: #f4c15d;
-      color: #241630;
-      font-size: 12px;
+      background: #ffe27a;
+      color: #151226;
+      font-size: 11px;
       font-weight: 900;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      letter-spacing: 0.3px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
     }
     #dialog-text {
-      font-size: 15.5px;
-      line-height: 1.48;
-      font-weight: 600;
-      color: #fff7e8;
-      min-height: 46px;
+      font-size: 14px;
+      line-height: 1.45;
+      font-weight: 700;
+      color: #fffdf5;
+      min-height: 44px;
+      white-space: pre-wrap;
     }
-    #dialog-next {
+    #dialog-cursor {
       text-align: right;
       font-size: 12px;
-      font-weight: 800;
-      color: var(--gold);
-      margin-top: 6px;
-      animation: bob 0.9s ease-in-out infinite;
+      color: #ffe27a;
+      margin-top: 4px;
+      height: 14px;
+      animation: blink 0.7s steps(2) infinite;
     }
-    @keyframes bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(3px); }
-    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
 
-    /* Floating Virtual Thumbstick */
+    /* Virtual Thumbstick Zone (Bottom Left) */
     #stick-zone {
       position: fixed;
       left: 0;
       bottom: 0;
-      width: 56vw;
-      height: 58vh;
+      width: 48vw;
+      height: 50vh;
       z-index: 8;
       touch-action: none;
     }
     #stick-base {
       position: fixed;
-      width: 108px;
-      height: 108px;
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
-      background: rgba(28, 21, 38, 0.42);
-      border: 2px solid rgba(255, 247, 232, 0.45);
+      background: rgba(21, 18, 38, 0.55);
+      border: 3px solid rgba(255, 253, 245, 0.7);
       transform: translate(-50%, -50%);
       pointer-events: none;
       display: none;
@@ -231,1019 +240,1380 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 46px;
-      height: 46px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #ffe6b8, #f4c15d);
-      border: 2px solid #392e40;
+      background: #ffe27a;
+      border: 3px solid #151226;
       transform: translate(-50%, -50%);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    /* SNES A / B Buttons (Bottom Right) */
+    #ab-pad {
+      position: fixed;
+      right: max(12px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      z-index: 16;
+    }
+    .snes-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 3px solid #fffdf5;
+      box-shadow: 0 0 0 2px #151226, 0 4px 0 rgba(0, 0, 0, 0.5);
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+    }
+    .snes-btn:active { transform: translateY(2px); }
+    #btn-b {
+      background: #5852a8;
+      color: #fffdf5;
+      width: 48px;
+      height: 48px;
+      font-size: 11px;
+    }
+    #btn-a {
+      background: #e65555;
+      color: #fffdf5;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    #btn-a.ready {
+      background: #f5b942;
+      color: #151226;
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 520px) {
+      #party-bar {
+        left: 10px;
+        transform: none;
+        bottom: max(10px, env(safe-area-inset-bottom));
+      }
+      .status-card { width: 92px; padding: 4px 5px; }
+      .sc-name { font-size: 10px; }
+      .sc-row { font-size: 10px; }
+      .sc-odo { font-size: 10px; min-width: 28px; }
     }
 
     @media (pointer: coarse) { #hint { display: none !important; } }
     #hint {
       position: fixed;
-      left: max(14px, env(safe-area-inset-left));
-      bottom: max(14px, env(safe-area-inset-bottom));
-      background: var(--panel);
-      border: 1.5px solid rgba(255, 247, 232, 0.24);
-      border-radius: 10px;
-      padding: 6px 11px;
-      font-size: 11.5px;
-      color: #d6c8e8;
+      left: 12px;
+      bottom: 84px;
+      padding: 5px 8px;
+      font-size: 11px;
+      color: #d7d1f0;
       pointer-events: none;
       z-index: 10;
     }
 
-    /* Loading Overlay */
-    #loader {
+    #fade {
       position: fixed;
       inset: 0;
-      background: linear-gradient(180deg, #2b1f38 0%, #1d1624 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      z-index: 30;
-      transition: opacity 0.35s ease;
+      background: #0e0b18;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      z-index: 40;
     }
-    #loader.hidden { opacity: 0; pointer-events: none; }
-    #loader h1 { margin: 0; font-size: 22px; color: var(--gold); letter-spacing: 0.4px; }
-    #loader p { margin: 0; font-size: 13.5px; color: #d6c8e8; }
+    #fade.on { opacity: 1; }
   </style>
 </head>
 <body>
   <canvas id="game"></canvas>
+  <div id="fade"></div>
 
-  <div id="hud">
-    <div class="pill" id="loc-pill">📍 <span>37th Ave</span> · 78th St</div>
-    <div class="hud-right">
-      <div class="pill" id="fps-pill">60 FPS</div>
-      <button class="hud-btn" id="jump-btn">Landmarks ▾</button>
+  <div id="top-hud">
+    <div id="loc-box" class="eb-box">
+      <div id="loc-main">37th Ave · 78th St</div>
+      <div id="loc-sub" class="sub">Jackson Heights, Queens</div>
+    </div>
+    <div class="top-btns">
+      <button class="eb-btn" id="bgm-btn">♪ OFF</button>
+      <button class="eb-btn" id="jump-btn">MAP ▾</button>
     </div>
   </div>
 
-  <div id="jump-menu">
-    <button class="jump-item" data-target="post_office">📮 78-02 Post Office</button>
-    <button class="jump-item" data-target="ps69">🏫 P.S. 69Q (77-02 37th Ave)</button>
-    <button class="jump-item" data-target="lety">🥐 Lety's Bakery (77-07 37th Ave)</button>
-    <button class="jump-item" data-target="parva">☕ Parva Cafe (79th St Corner)</button>
+  <div id="jump-menu" class="eb-box">
+    <button class="jump-item" data-target="post_office">▶ 78-02 Post Office</button>
+    <button class="jump-item" data-target="lety">▶ Lety's Bakery (77-07)</button>
+    <button class="jump-item" data-target="ps69">▶ P.S. 69Q (77-02)</button>
+    <button class="jump-item" data-target="parva">▶ Parva Cafe (79th St)</button>
   </div>
 
-  <button id="action-btn">Check</button>
-
-  <div id="dialog-box">
-    <div id="dialog-speaker">78-02 Post Office</div>
+  <div id="dialog-box" class="eb-box">
+    <div id="dialog-speaker">SIGN</div>
     <div id="dialog-text"></div>
-    <div id="dialog-next">Tap to continue ▼</div>
+    <div id="dialog-cursor">▼</div>
+  </div>
+
+  <div id="party-bar">
+    <div class="status-card" id="card-j">
+      <div class="sc-name">JUSSELIA</div>
+      <div class="sc-row"><span class="sc-lbl">HP</span><span class="sc-odo" id="j-hp">120</span></div>
+      <div class="sc-row"><span class="sc-lbl">PP</span><span class="sc-odo pp" id="j-pp">045</span></div>
+    </div>
+    <div class="status-card" id="card-s">
+      <div class="sc-name">SPENCER</div>
+      <div class="sc-row"><span class="sc-lbl">HP</span><span class="sc-odo" id="s-hp">065</span></div>
+      <div class="sc-row"><span class="sc-lbl">PP</span><span class="sc-odo pp" id="s-pp">012</span></div>
+    </div>
   </div>
 
   <div id="stick-zone"></div>
   <div id="stick-base"><div id="stick-knob"></div></div>
 
-  <div id="hint">WASD / Arrows to walk · Space / Enter to talk</div>
-
-  <div id="loader">
-    <h1>Lina Siete Stories</h1>
-    <p id="loader-msg">Painting 37th Ave (77th–79th St)…</p>
+  <div id="ab-pad">
+    <button class="snes-btn" id="btn-b">RUN<br>B</button>
+    <button class="snes-btn" id="btn-a">CHK<br>A</button>
   </div>
 
+  <div id="hint" class="eb-box">WASD/Arrows · Shift=Run · Z/Space=Check</div>
+
   <script>
-    (() => {
-      const canvas = document.getElementById('game');
-      const ctx = canvas.getContext('2d');
-      let viewW = window.innerWidth;
-      let viewH = window.innerHeight;
-      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  (() => {
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    const fadeEl = document.getElementById('fade');
 
-      function resize() {
-        viewW = window.innerWidth;
-        viewH = window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(viewW * dpr);
-        canvas.height = Math.round(viewH * dpr);
+    // -----------------------------------------------------------------------
+    // 1. Authentic SNES Pixel-Art Virtual Framebuffer (Integer Nearest-Neighbor)
+    // -----------------------------------------------------------------------
+    let viewW = window.innerWidth;
+    let viewH = window.innerHeight;
+    let PIXEL_SCALE = 2;
+    let vW = 200;
+    let vH = 400;
+
+    const vCanvas = document.createElement('canvas');
+    const vCtx = vCanvas.getContext('2d');
+
+    function resize() {
+      viewW = window.innerWidth;
+      viewH = window.innerHeight;
+      // Target chunky SNES EarthBound resolution (~180-230px wide on iPhone, ~380-460px on desktop)
+      PIXEL_SCALE = viewW < 520 ? 2 : (viewW < 1000 ? 2 : 3);
+      vW = Math.ceil(viewW / PIXEL_SCALE);
+      vH = Math.ceil(viewH / PIXEL_SCALE);
+      vCanvas.width = vW;
+      vCanvas.height = vH;
+      canvas.width = viewW;
+      canvas.height = viewH;
+      vCtx.imageSmoothingEnabled = false;
+      ctx.imageSmoothingEnabled = false;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // -----------------------------------------------------------------------
+    // 2. Retro 16-Bit Web Audio Synth (EarthBound Blips, Door Chime, BGM)
+    // -----------------------------------------------------------------------
+    let audioCtx = null;
+    let bgmOn = false;
+    let bgmTimer = null;
+    let bgmStep = 0;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
       }
-      window.addEventListener('resize', resize);
-      resize();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
 
-      // ---------------------------------------------------------------------
-      // 1. World Dimensions & True EarthBound 2.5D Oblique Street Layout
-      //    37th Ave running West -> East across 77th St, 78th St, 79th St
-      // ---------------------------------------------------------------------
-      const WORLD_W = 2960;
-      const WORLD_H = 1280;
+    function playTone(freq, dur = 0.055, type = 'square', vol = 0.055) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(vol, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur);
+    }
 
-      // Vertical bands (Y coordinates)
-      const NORTH_YARD_Y   = 0;
-      const NORTH_BLDG_BOT = 445;   // South-facing front wall base of North buildings
-      const NORTH_WALK_TOP = 445;
-      const NORTH_WALK_BOT = 560;   // Curb edge
-      const ROAD_TOP       = 560;
-      const ROAD_BOT       = 720;   // 160px wide 37th Ave roadway
-      const SOUTH_WALK_TOP = 720;
-      const SOUTH_WALK_BOT = 840;   // Front edge of South buildings / courtyards
-      const SOUTH_BLDG_BOT = 1220;
+    function sfxBlip() { playTone(560 + Math.random() * 80, 0.032, 'square', 0.03); }
+    function sfxSelect() { playTone(660, 0.05, 'square', 0.045); setTimeout(() => playTone(880, 0.06, 'square', 0.045), 45); }
+    function sfxDoor() {
+      playTone(392, 0.07, 'triangle', 0.08);
+      setTimeout(() => playTone(523, 0.08, 'triangle', 0.08), 60);
+      setTimeout(() => playTone(659, 0.12, 'triangle', 0.08), 120);
+    }
+    function sfxHeal() {
+      [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.09, 'square', 0.04), i * 65));
+    }
 
-      // Cross-street center X positions (West -> East: 77th, 78th, 79th St)
-      const CROSS_STREETS = [
-        { name: '77 ST', x: 240,  w: 126 },
-        { name: '78 ST', x: 1420, w: 126 },
-        { name: '79 ST', x: 2600, w: 126 },
-      ];
+    // Cozy Onett-inspired sunny walking loop (pentatonic major bounce)
+    const BGM_MELODY = [
+      523, 0, 659, 784, 659, 0, 587, 523,
+      440, 0, 523, 659, 587, 0, 0,   0,
+      523, 0, 659, 784, 880, 0, 784, 659,
+      587, 659, 523, 0, 523, 0, 0,   0,
+    ];
+    const BGM_BASS = [
+      131, 0, 196, 0, 131, 0, 196, 0,
+      175, 0, 220, 0, 196, 0, 147, 0,
+      131, 0, 196, 0, 175, 0, 220, 0,
+      196, 0, 147, 0, 131, 0, 196, 0,
+    ];
 
-      // ---------------------------------------------------------------------
-      // 2. Load Existing Hand-Painted Assets (with cache buster)
-      // ---------------------------------------------------------------------
-      const VER = 'eb1';
-      const ASSET_PATHS = {
-        jusselia:   `assets/jusselia_4dir_sheet.png?v=${VER}`,
-        spencer:    `assets/spencer_4dir_sheet.png?v=${VER}`,
-        postOffice: `assets/hero_post_office.jpg?v=${VER}`,
-        ps69:       `assets/hero_ps69q.jpg?v=${VER}`,
-        lety:       `assets/hero_lety_bakery.jpg?v=${VER}`,
-        parva:      `assets/hero_parva_corner.jpg?v=${VER}`,
-        brick:      `assets/tex_prewar_brick.jpg?v=${VER}`,
-        comm:       `assets/tex_commercial_strip.jpg?v=${VER}`,
-        tree:       `assets/prop_tree.png?v=${VER}`,
-        lamp:       `assets/prop_lamppost.png?v=${VER}`,
-        hydrant:    `assets/prop_hydrant.png?v=${VER}`,
-        mailbox:    `assets/prop_mailbox.png?v=${VER}`,
-      };
-
-      const IMG = {};
-      function loadAllAssets() {
-        const entries = Object.entries(ASSET_PATHS);
-        return Promise.all(entries.map(([key, src]) => new Promise((resolve) => {
-          const im = new Image();
-          im.onload = () => { IMG[key] = im; resolve(); };
-          im.onerror = () => { console.warn('Missing asset:', src); resolve(); };
-          im.src = src;
-        })));
+    function toggleBgm() {
+      ensureAudio();
+      bgmOn = !bgmOn;
+      document.getElementById('bgm-btn').textContent = bgmOn ? '♪ ON' : '♪ OFF';
+      if (bgmOn) {
+        if (bgmTimer) clearInterval(bgmTimer);
+        bgmTimer = setInterval(() => {
+          if (!bgmOn || !audioCtx) return;
+          const m = BGM_MELODY[bgmStep % BGM_MELODY.length];
+          const b = BGM_BASS[bgmStep % BGM_BASS.length];
+          if (m) playTone(m, 0.15, 'square', 0.025);
+          if (b) playTone(b, 0.18, 'triangle', 0.048);
+          bgmStep++;
+        }, 195);
+      } else if (bgmTimer) {
+        clearInterval(bgmTimer);
+        bgmTimer = null;
       }
+    }
+    document.getElementById('bgm-btn').addEventListener('click', toggleBgm);
 
-      // ---------------------------------------------------------------------
-      // 3. Buildings (Real 37th Ave Order: North Side + South Side)
-      //    Each building has a 2.5D Oblique Roof + Front Facade + Collision Box
-      // ---------------------------------------------------------------------
-      const BUILDINGS = [
-        // --- NORTH SIDE: West of 77th St ---
-        { id: 'n_west', x: 20, y: NORTH_BLDG_BOT, w: 145, wallH: 200, roofH: 85, img: 'brick', roofCol: '#6e525d', trimCol: '#8b6a72', label: '37th Ave Apartments' },
-
-        // --- NORTH SIDE: Block 1 (77th St -> 78th St) ---
-        { id: 'n_77_corner', x: 322, y: NORTH_BLDG_BOT, w: 255, wallH: 215, roofH: 92, img: 'brick', roofCol: '#6b4d5a', trimCol: '#917076', label: '77-01 Pre-War Brick' },
-        {
-          id: 'lety',
-          hero: true,
-          x: 590, y: NORTH_BLDG_BOT, w: 380, wallH: 196, roofH: 76,
-          img: 'lety', roofCol: '#7b5349', trimCol: '#c48d68',
-          label: "Lety's Bakery & Cafe",
-          sub: '77-07 37th Ave · Pan Dulce & Tres Leches',
-          spawn: { x: 780, y: 492 },
-          doorX: 780,
-          dialog: [
-            "Warm cinnamon, sweet conchas, and fresh espresso drift right out of Lety's Bakery onto 37th Ave.",
-            "Spencer sits politely by the welcome mat, staring intensely at the tres leches cake in the window.",
-            "Jusselia: \"Okay, okay—we'll grab a box on the way back from the Post Office.\""
-          ]
-        },
-        { id: 'n_77_shops', x: 984, y: NORTH_BLDG_BOT, w: 356, wallH: 185, roofH: 72, img: 'comm', roofCol: '#5d4d5e', trimCol: '#8a7682', label: '37th Ave Commercial Strip' },
-
-        // --- NORTH SIDE: Block 2 (78th St -> 79th St) ---
-        { id: 'n_78_apt', x: 1502, y: NORTH_BLDG_BOT, w: 320, wallH: 220, roofH: 94, img: 'brick', roofCol: '#6c4f5c', trimCol: '#91737d', label: '78th St Pre-War Brick' },
-        { id: 'n_78_shops', x: 1834, y: NORTH_BLDG_BOT, w: 325, wallH: 185, roofH: 74, img: 'comm', roofCol: '#5b4b5c', trimCol: '#867280', label: '37th Ave Shops' },
-        {
-          id: 'parva',
-          hero: true,
-          x: 2170, y: NORTH_BLDG_BOT, w: 355, wallH: 245, roofH: 86,
-          img: 'parva', roofCol: '#634853', trimCol: '#b88565',
-          label: 'Parva Cafe (79th St Corner)',
-          sub: '37th Ave & 79th St · Golden-Hour Coffee Stop',
-          spawn: { x: 2348, y: 492 },
-          doorX: 2348,
-          dialog: [
-            "Parva Cafe glows gold at the 79th Street corner, right where the late-afternoon light hits 37th Ave.",
-            "The chalkboard outside lists pandebono, buñuelos, and iced cortados.",
-            "Spencer immediately claims the sunny patch right beside the corner awning."
-          ]
-        },
-
-        // --- NORTH SIDE: East of 79th St ---
-        { id: 'n_east', x: 2682, y: NORTH_BLDG_BOT, w: 258, wallH: 215, roofH: 90, img: 'brick', roofCol: '#6b4f5c', trimCol: '#8f727d', label: '79th St Garden Apartments' },
-
-        // --- SOUTH SIDE: West of 77th St ---
-        { id: 's_west', x: 20, y: SOUTH_WALK_BOT + 245, w: 145, wallH: 175, roofH: 70, img: 'brick', roofCol: '#634957', trimCol: '#8a6c77', southSide: true, label: '77th St Residences' },
-
-        // --- SOUTH SIDE: Block 1 (77th St -> 78th St) ---
-        {
-          id: 'ps69',
-          hero: true,
-          x: 332, y: SOUTH_WALK_BOT + 315, w: 470, wallH: 245, roofH: 72,
-          img: 'ps69', roofCol: '#6d4448', trimCol: '#a6766e',
-          southSide: true,
-          label: 'P.S. 69Q Schoolyard',
-          sub: '77-02 37th Ave · Historic Red-Brick School',
-          spawn: { x: 567, y: 786 },
-          doorX: 567,
-          dialog: [
-            "P.S. 69Q stands tall in warm red brick along 77th Street and 37th Avenue.",
-            "After-school chalk drawings still brighten the concrete courtyard behind the iron fence.",
-            "Spencer sniffs a stray dandelion poking through the gate."
-          ]
-        },
-        { id: 's_77_garden', x: 820, y: SOUTH_WALK_BOT + 260, w: 518, wallH: 185, roofH: 75, img: 'brick', roofCol: '#684c59', trimCol: '#8d6e78', southSide: true, label: 'Jackson Heights Garden Court' },
-
-        // --- SOUTH SIDE: Block 2 (78th St -> 79th St) ---
-        {
-          id: 'post_office',
-          hero: true,
-          x: 1515, y: SOUTH_WALK_BOT + 278, w: 495, wallH: 208, roofH: 70,
-          img: 'postOffice', roofCol: '#6a4c56', trimCol: '#bba288',
-          southSide: true,
-          label: '78-02 Post Office',
-          sub: '78-02 37th Ave · 1937 New Deal WPA Landmark',
-          spawn: { x: 1762, y: 784 },
-          doorX: 1762,
-          dialog: [
-            "The 1937 Jackson Heights Post Office — a classic WPA brick-and-limestone landmark with hydrangeas blooming behind the iron fence.",
-            "Jusselia checks the blue USPS collection box out front and waves to the postal carrier heading inside.",
-            "\"Still the prettiest corner on 37th Ave.\""
-          ]
-        },
-        { id: 's_78_apt', x: 2030, y: SOUTH_WALK_BOT + 265, w: 492, wallH: 190, roofH: 75, img: 'brick', roofCol: '#664a57', trimCol: '#8c6e78', southSide: true, label: '37th Ave Pre-War Apartments' },
-
-        // --- SOUTH SIDE: East of 79th St ---
-        { id: 's_east', x: 2682, y: SOUTH_WALK_BOT + 255, w: 258, wallH: 185, roofH: 72, img: 'comm', roofCol: '#5d4c5d', trimCol: '#897482', southSide: true, label: '79th St Corner Shops' },
-      ];
-
-      // Build solid collision rectangles for every building
-      const COLLIDERS = BUILDINGS.map((b) => {
-        if (b.southSide) {
-          // South-side buildings block from SOUTH_WALK_BOT down to their base
-          return { x: b.x, y: SOUTH_WALK_BOT + 4, w: b.w, h: b.y - SOUTH_WALK_BOT };
-        }
-        // North-side buildings block their footprint above NORTH_BLDG_BOT
-        return { x: b.x, y: b.y - b.wallH - b.roofH, w: b.w, h: b.wallH + b.roofH };
+    // -----------------------------------------------------------------------
+    // 3. Load 4-Direction Pixel Sprites for Jusselia & Spencer
+    // -----------------------------------------------------------------------
+    const SPRITES = {};
+    function loadImg(key, src) {
+      return new Promise((res) => {
+        const im = new Image();
+        im.onload = () => { SPRITES[key] = im; res(); };
+        im.onerror = () => res();
+        im.src = src;
       });
+    }
 
-      // ---------------------------------------------------------------------
-      // 4. Hand-Painted Street Props (Curb-Aligned, Zero Road Overlap)
-      // ---------------------------------------------------------------------
-      const PROPS = [
-        // North Sidewalk Curb (y = 548)
-        { type: 'tree',     x: 410,  y: 548, w: 108, h: 142 },
-        { type: 'lamp',     x: 545,  y: 550, w: 68,  h: 118 },
-        { type: 'tree',     x: 1045, y: 548, w: 108, h: 142 },
-        { type: 'hydrant',  x: 1320, y: 552, w: 30,  h: 34  },
-        { type: 'lamp',     x: 1560, y: 550, w: 68,  h: 118 },
-        { type: 'tree',     x: 1740, y: 548, w: 108, h: 142 },
-        { type: 'lamp',     x: 2070, y: 550, w: 68,  h: 118 },
-        { type: 'hydrant',  x: 2495, y: 552, w: 30,  h: 34  },
-        { type: 'tree',     x: 2770, y: 548, w: 108, h: 142 },
+    // -----------------------------------------------------------------------
+    // 4. Procedural 16x16 SNES Pixel Tile & Prop Atlas (Unified Pixel Density!)
+    // -----------------------------------------------------------------------
+    function mkCanvas(w, h, fn) {
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const g = c.getContext('2d');
+      g.imageSmoothingEnabled = false;
+      fn(g, w, h);
+      return c;
+    }
 
-        // South Sidewalk Curb (y = 736)
-        { type: 'hydrant',  x: 342,  y: 738, w: 30,  h: 34  },
-        { type: 'tree',     x: 880,  y: 738, w: 108, h: 142 },
-        { type: 'lamp',     x: 1170, y: 738, w: 68,  h: 118 },
-        { type: 'tree',     x: 1295, y: 738, w: 108, h: 142 },
-        { type: 'lamp',     x: 1545, y: 738, w: 68,  h: 118 },
-        { type: 'tree',     x: 2110, y: 738, w: 108, h: 142 },
-        { type: 'mailbox',  x: 2470, y: 742, w: 36,  h: 42  },
-        { type: 'lamp',     x: 2745, y: 738, w: 68,  h: 118 },
-      ];
+    // Pixel helper
+    function px(g, x, y, w, h, col) { g.fillStyle = col; g.fillRect(x|0, y|0, w|0, h|0); }
 
-      // NYC DOT Street Sign Posts at each intersection corner
-      const STREET_SIGNS = CROSS_STREETS.map((cs) => ({
-        x: cs.x - cs.w / 2 - 14,
-        y: NORTH_WALK_BOT - 6,
-        st: cs.name,
-      }));
-
-      // ---------------------------------------------------------------------
-      // 5. Cozy Neighborhood NPCs (EarthBound-Style Mini Sprites)
-      // ---------------------------------------------------------------------
-      const NPCS = [
-        {
-          id: 'npc_baker',
-          name: 'Doña Marisol',
-          x: 680, y: 472,
-          shirt: '#f4ece1', hair: '#3b2621', pants: '#3b4a66',
-          dialog: [
-            "Doña Marisol: \"Fresh batch of guava pastelitos just came out, Jusselia!\"",
-            "\"And don't think I didn't see Spencer giving me those puppy eyes.\""
-          ]
-        },
-        {
-          id: 'npc_neighbor',
-          name: 'Mr. Alvarez',
-          x: 1620, y: 778,
-          shirt: '#4d7c66', hair: '#b8b2be', pants: '#3d3648',
-          dialog: [
-            "Mr. Alvarez: \"Nothing beats 37th Ave right before sunset. The hydrangeas by the Post Office are finally in full bloom.\"",
-            "\"Tell your sister I said hello!\""
-          ]
-        },
-        {
-          id: 'npc_coffee',
-          name: 'Mateo',
-          x: 2285, y: 476,
-          shirt: '#c46c52', hair: '#2a1d24', pants: '#2f384d',
-          dialog: [
-            "Mateo: \"Best cafecito in Queens right here on 79th. Grab a table before the evening rush!\""
-          ]
+    const TILES = {
+      // Bright Onett-style grass with pixel tufts & tiny wildflowers
+      grass: mkCanvas(32, 32, (g) => {
+        px(g, 0, 0, 32, 32, '#62b35c');
+        // Subtle sunlit pixel grass strokes
+        const tufts = [[3,5],[14,9],[24,4],[7,20],[19,25],[27,16],[2,28],[12,15]];
+        for (const [x,y] of tufts) {
+          px(g, x, y, 2, 1, '#7ed16b');
+          px(g, x+1, y+1, 2, 1, '#4d964b');
         }
-      ];
+        // Tiny EarthBound flowers
+        px(g, 25, 24, 2, 2, '#fff59e'); px(g, 26, 25, 1, 1, '#f08060');
+        px(g, 9, 10, 2, 2, '#ffd4e5');
+      }),
 
-      // Interactive hotspots (Hero Landmarks + NPCs)
-      const HOTSPOTS = [
-        ...BUILDINGS.filter((b) => b.hero).map((b) => ({
-          id: b.id,
-          name: b.label,
-          actionLabel: 'Check',
-          x: b.doorX,
-          y: b.southSide ? SOUTH_WALK_BOT - 12 : NORTH_BLDG_BOT + 18,
-          radius: 78,
-          dialog: b.dialog,
-        })),
-        ...NPCS.map((n) => ({
-          id: n.id,
-          name: n.name,
-          actionLabel: 'Talk',
-          x: n.x,
-          y: n.y,
-          radius: 64,
-          dialog: n.dialog,
-        })),
-      ];
+      // Warm sunny EarthBound sidewalk tile (16x16 beveled concrete slab)
+      sidewalk: mkCanvas(16, 16, (g) => {
+        px(g, 0, 0, 16, 16, '#efe2c6');
+        px(g, 0, 0, 16, 1, '#fff6e0');   // top sunlight bevel
+        px(g, 0, 0, 1, 16, '#fff6e0');   // left highlight
+        px(g, 0, 15, 16, 1, '#cbb99a');  // bottom seam
+        px(g, 15, 0, 1, 16, '#cbb99a');  // right seam
+        px(g, 4, 6, 1, 1, '#dccaa8');
+        px(g, 11, 11, 1, 1, '#dccaa8');
+      }),
 
-      // ---------------------------------------------------------------------
-      // 6. Player (Jusselia) & Companion (Spencer) State
-      // ---------------------------------------------------------------------
-      const player = {
-        x: 1762,
-        y: 784,
-        vx: 0,
-        vy: 0,
-        dir: 0, // 0=South, 1=North, 2=East, 3=West
-        anim: 0,
-        speed: 225,
-      };
+      // SNES EarthBound slate-blue speckled asphalt
+      road: mkCanvas(32, 32, (g) => {
+        px(g, 0, 0, 32, 32, '#535870');
+        const dots = [[4,6,'#646a85'],[15,3,'#464a61'],[26,11,'#646a85'],[9,19,'#464a61'],[22,26,'#646a85'],[3,28,'#464a61'],[18,15,'#646a85']];
+        for (const [x,y,c] of dots) px(g, x, y, 2, 1, c);
+      }),
 
-      const spencer = {
-        x: 1712,
-        y: 788,
-        dir: 0,
-        anim: 0,
-        trail: [],
-      };
-
-      const cam = { x: player.x, y: player.y };
-
-      // Drifting golden-hour leaves
-      const LEAVES = Array.from({ length: 42 }, () => ({
-        x: Math.random() * WORLD_W,
-        y: Math.random() * WORLD_H,
-        vx: 14 + Math.random() * 18,
-        vy: 10 + Math.random() * 14,
-        phase: Math.random() * Math.PI * 2,
-        size: 3.5 + Math.random() * 3,
-      }));
-
-      // ---------------------------------------------------------------------
-      // 7. Dialogue System (EarthBound Typewriter Box)
-      // ---------------------------------------------------------------------
-      const dialogBox = document.getElementById('dialog-box');
-      const dialogSpeaker = document.getElementById('dialog-speaker');
-      const dialogText = document.getElementById('dialog-text');
-      const dialogNext = document.getElementById('dialog-next');
-      const actionBtn = document.getElementById('action-btn');
-
-      let activeDialog = null; // { name, lines, index, charCount }
-      let nearbyHotspot = null;
-
-      function openDialog(hotspot) {
-        activeDialog = {
-          name: hotspot.name,
-          lines: hotspot.dialog,
-          index: 0,
-          charCount: 0,
-        };
-        dialogSpeaker.textContent = hotspot.name;
-        dialogText.textContent = '';
-        dialogBox.classList.add('open');
-        actionBtn.classList.remove('visible');
-      }
-
-      function advanceDialog() {
-        if (!activeDialog) return;
-        const full = activeDialog.lines[activeDialog.index];
-        if (activeDialog.charCount < full.length) {
-          activeDialog.charCount = full.length;
-          dialogText.textContent = full;
-          return;
-        }
-        activeDialog.index++;
-        if (activeDialog.index >= activeDialog.lines.length) {
-          activeDialog = null;
-          dialogBox.classList.remove('open');
-        } else {
-          activeDialog.charCount = 0;
-          dialogText.textContent = '';
-        }
-      }
-
-      dialogBox.addEventListener('click', advanceDialog);
-      actionBtn.addEventListener('click', () => {
-        if (activeDialog) advanceDialog();
-        else if (nearbyHotspot) openDialog(nearbyHotspot);
-      });
-
-      // ---------------------------------------------------------------------
-      // 8. Controls: Virtual Thumbstick + Keyboard + Quick Jump
-      // ---------------------------------------------------------------------
-      const keys = {};
-      window.addEventListener('keydown', (e) => {
-        keys[e.code] = true;
-        if (e.code === 'Space' || e.code === 'Enter') {
-          e.preventDefault();
-          if (activeDialog) advanceDialog();
-          else if (nearbyHotspot) openDialog(nearbyHotspot);
-        }
-      });
-      window.addEventListener('keyup', (e) => { keys[e.code] = false; });
-
-      const stickZone = document.getElementById('stick-zone');
-      const stickBase = document.getElementById('stick-base');
-      const stickKnob = document.getElementById('stick-knob');
-      const stick = { active: false, id: null, ox: 0, oy: 0, dx: 0, dy: 0 };
-      const MAX_R = 46;
-      const DEAD = 8;
-
-      stickZone.addEventListener('pointerdown', (e) => {
-        if (activeDialog || stick.active) return;
-        stick.active = true;
-        stick.id = e.pointerId;
-        stick.ox = e.clientX;
-        stick.oy = e.clientY;
-        stick.dx = 0; stick.dy = 0;
-        stickBase.style.left = `${e.clientX}px`;
-        stickBase.style.top = `${e.clientY}px`;
-        stickBase.style.display = 'block';
-        stickKnob.style.transform = 'translate(-50%, -50%)';
-        stickZone.setPointerCapture(e.pointerId);
-      });
-
-      stickZone.addEventListener('pointermove', (e) => {
-        if (!stick.active || e.pointerId !== stick.id) return;
-        const vx = e.clientX - stick.ox;
-        const vy = e.clientY - stick.oy;
-        const dist = Math.hypot(vx, vy);
-        if (dist < DEAD) {
-          stick.dx = 0; stick.dy = 0;
-          stickKnob.style.transform = 'translate(-50%, -50%)';
-          return;
-        }
-        const clamped = Math.min(dist, MAX_R);
-        const nx = (vx / dist) * clamped;
-        const ny = (vy / dist) * clamped;
-        stick.dx = nx / MAX_R;
-        stick.dy = ny / MAX_R;
-        stickKnob.style.transform = `translate(calc(-50% + ${nx}px), calc(-50% + ${ny}px))`;
-      });
-
-      function endStick(e) {
-        if (!stick.active || e.pointerId !== stick.id) return;
-        stick.active = false;
-        stick.id = null;
-        stick.dx = 0; stick.dy = 0;
-        stickBase.style.display = 'none';
-      }
-      stickZone.addEventListener('pointerup', endStick);
-      stickZone.addEventListener('pointercancel', endStick);
-
-      // Quick Jump Menu
-      const jumpBtn = document.getElementById('jump-btn');
-      const jumpMenu = document.getElementById('jump-menu');
-      jumpBtn.addEventListener('click', () => jumpMenu.classList.toggle('open'));
-      jumpMenu.querySelectorAll('.jump-item').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = BUILDINGS.find((b) => b.id === btn.dataset.target);
-          if (target && target.spawn) {
-            player.x = target.spawn.x;
-            player.y = target.spawn.y;
-            player.dir = target.southSide ? 0 : 1;
-            spencer.x = player.x - 46;
-            spencer.y = player.y + 4;
-            spencer.trail = [];
-            cam.x = player.x;
-            cam.y = player.y;
-          }
-          jumpMenu.classList.remove('open');
-        });
-      });
-
-      // ---------------------------------------------------------------------
-      // 9. Collision Solver (Circle vs AABB)
-      // ---------------------------------------------------------------------
-      function resolveCollisions(ent, r = 18) {
-        ent.x = Math.max(36, Math.min(WORLD_W - 36, ent.x));
-        ent.y = Math.max(NORTH_WALK_TOP + 12, Math.min(SOUTH_WALK_BOT - 6, ent.y));
-
-        // Allow walking into cross-streets north/south slightly
-        for (const b of COLLIDERS) {
-          const cx = Math.max(b.x, Math.min(ent.x, b.x + b.w));
-          const cy = Math.max(b.y, Math.min(ent.y, b.y + b.h));
-          const dx = ent.x - cx;
-          const dy = ent.y - cy;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < r * r && d2 > 1e-6) {
-            const d = Math.sqrt(d2);
-            const push = r - d;
-            ent.x += (dx / d) * push;
-            ent.y += (dy / d) * push;
-          }
-        }
-      }
-
-      function pickDir(dx, dy, cur) {
-        const ax = Math.abs(dx), ay = Math.abs(dy);
-        if (ax < 0.08 && ay < 0.08) return cur;
-        if (ax > ay * 1.15) return dx > 0 ? 2 : 3;
-        if (ay > ax * 1.15) return dy > 0 ? 0 : 1;
-        return cur;
-      }
-
-      // ---------------------------------------------------------------------
-      // 10. Painterly 2.5D Oblique Rendering Helpers
-      // ---------------------------------------------------------------------
-      function drawGround() {
-        // 1. Lush Ghibli Courtyard Grass Background (behind buildings & yards)
-        ctx.fillStyle = '#6d8b58';
-        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
-
-        // Soft dappled grass patches
-        ctx.fillStyle = 'rgba(148, 178, 98, 0.28)';
-        for (let gx = 40; gx < WORLD_W; gx += 110) {
-          ctx.beginPath();
-          ctx.ellipse(gx, 140 + (gx % 60), 46, 22, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.beginPath();
-          ctx.ellipse(gx + 30, 1120 + (gx % 50), 50, 24, 0, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // 2. North & South Sidewalks (Warm sunlit concrete)
-        ctx.fillStyle = '#dfd3c3';
-        ctx.fillRect(0, NORTH_WALK_TOP, WORLD_W, NORTH_WALK_BOT - NORTH_WALK_TOP);
-        ctx.fillRect(0, SOUTH_WALK_TOP, WORLD_W, SOUTH_WALK_BOT - SOUTH_WALK_TOP);
-
-        // Delicate sidewalk expansion joints (subtle, NOT a dark bathroom grid)
-        ctx.strokeStyle = 'rgba(116, 102, 118, 0.18)';
-        ctx.lineWidth = 1.5;
-        for (let x = 0; x < WORLD_W; x += 64) {
-          ctx.beginPath();
-          ctx.moveTo(x, NORTH_WALK_TOP);
-          ctx.lineTo(x, NORTH_WALK_BOT);
-          ctx.moveTo(x, SOUTH_WALK_TOP);
-          ctx.lineTo(x, SOUTH_WALK_BOT);
-          ctx.stroke();
-        }
-        ctx.beginPath();
-        ctx.moveTo(0, (NORTH_WALK_TOP + NORTH_WALK_BOT) * 0.5);
-        ctx.lineTo(WORLD_W, (NORTH_WALK_TOP + NORTH_WALK_BOT) * 0.5);
-        ctx.moveTo(0, (SOUTH_WALK_TOP + SOUTH_WALK_BOT) * 0.5);
-        ctx.lineTo(WORLD_W, (SOUTH_WALK_TOP + SOUTH_WALK_BOT) * 0.5);
-        ctx.stroke();
-
-        // 3. 37th Ave Asphalt Roadway
-        ctx.fillStyle = '#4e475a';
-        ctx.fillRect(0, ROAD_TOP, WORLD_W, ROAD_BOT - ROAD_TOP);
-
-        // Cross-Streets (77th, 78th, 79th St running North-South)
-        for (const cs of CROSS_STREETS) {
-          ctx.fillStyle = '#4e475a';
-          ctx.fillRect(cs.x - cs.w / 2, 0, cs.w, WORLD_H);
-
-          // Cross-street centerlines
-          ctx.fillStyle = 'rgba(244, 193, 93, 0.55)';
-          ctx.fillRect(cs.x - 4, 0, 2.5, ROAD_TOP - 32);
-          ctx.fillRect(cs.x + 1.5, 0, 2.5, ROAD_TOP - 32);
-          ctx.fillRect(cs.x - 4, ROAD_BOT + 32, 2.5, WORLD_H - ROAD_BOT);
-          ctx.fillRect(cs.x + 1.5, ROAD_BOT + 32, 2.5, WORLD_H - ROAD_BOT);
-
-          // Sidewalk curb lips bordering cross-street
-          ctx.fillStyle = '#b4a8b0';
-          ctx.fillRect(cs.x - cs.w / 2 - 5, 0, 5, ROAD_TOP);
-          ctx.fillRect(cs.x + cs.w / 2, 0, 5, ROAD_TOP);
-          ctx.fillRect(cs.x - cs.w / 2 - 5, ROAD_BOT, 5, WORLD_H - ROAD_BOT);
-          ctx.fillRect(cs.x + cs.w / 2, ROAD_BOT, 5, WORLD_H - ROAD_BOT);
-        }
-
-        // 4. 3D Oblique Curbs along 37th Ave (with soft drop shadow onto asphalt)
-        ctx.fillStyle = '#b8acb4';
-        ctx.fillRect(0, NORTH_WALK_BOT - 8, WORLD_W, 8);
-        ctx.fillStyle = 'rgba(34, 24, 44, 0.34)';
-        ctx.fillRect(0, NORTH_WALK_BOT, WORLD_W, 6);
-
-        ctx.fillStyle = '#c8bcc4';
-        ctx.fillRect(0, SOUTH_WALK_TOP, WORLD_W, 7);
-
-        // Clear curb overlays across cross-streets
-        for (const cs of CROSS_STREETS) {
-          ctx.fillStyle = '#4e475a';
-          ctx.fillRect(cs.x - cs.w / 2, NORTH_WALK_BOT - 10, cs.w, 18);
-          ctx.fillRect(cs.x - cs.w / 2, SOUTH_WALK_TOP - 2, cs.w, 12);
-        }
-
-        // 5. 37th Ave Double Yellow Centerline (broken at intersections)
-        const midY = (ROAD_TOP + ROAD_BOT) * 0.5;
-        ctx.fillStyle = '#ebb64d';
-        const segments = [
-          [0, CROSS_STREETS[0].x - 86],
-          [CROSS_STREETS[0].x + 86, CROSS_STREETS[1].x - 86],
-          [CROSS_STREETS[1].x + 86, CROSS_STREETS[2].x - 86],
-          [CROSS_STREETS[2].x + 86, WORLD_W],
+      // EarthBound chunky round-puff pixel tree (32x44)
+      tree: mkCanvas(32, 44, (g) => {
+        // Trunk
+        px(g, 13, 28, 6, 14, '#7d4d34');
+        px(g, 13, 28, 2, 14, '#9e6645');
+        px(g, 18, 28, 1, 14, '#472a20');
+        px(g, 12, 41, 8, 2, '#472a20');
+        // Dark outline silhouette for canopy
+        const puffs = [
+          [16, 15, 13, '#264234'],
+          [9,  20, 8,  '#264234'],
+          [23, 20, 8,  '#264234'],
         ];
-        for (const [x1, x2] of segments) {
-          ctx.fillRect(x1, midY - 4.5, x2 - x1, 3);
-          ctx.fillRect(x1, midY + 1.5, x2 - x1, 3);
+        for (const [cx, cy, r, c] of puffs) {
+          g.fillStyle = c; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
         }
-
-        // 6. Crisp White NYC Zebra Crosswalks at 77th, 78th, and 79th St
-        ctx.fillStyle = 'rgba(255, 247, 232, 0.85)';
-        for (const cs of CROSS_STREETS) {
-          // West & East crosswalks across 37th Ave
-          for (const side of [-1, 1]) {
-            const cx = cs.x + side * (cs.w / 2 + 16);
-            for (let sy = ROAD_TOP + 12; sy < ROAD_BOT - 16; sy += 22) {
-              ctx.fillRect(cx - 12, sy, 24, 11);
-            }
-          }
-          // North & South crosswalks across the cross street
-          for (const sy of [ROAD_TOP - 26, ROAD_BOT + 10]) {
-            for (let sx = cs.x - cs.w / 2 + 10; sx < cs.x + cs.w / 2 - 14; sx += 22) {
-              ctx.fillRect(sx, sy, 11, 20);
-            }
-          }
+        // Mid green foliage
+        const mids = [
+          [16, 15, 11, '#3f8a4c'],
+          [9,  20, 6.5,'#3f8a4c'],
+          [23, 20, 6.5,'#357544'],
+        ];
+        for (const [cx, cy, r, c] of mids) {
+          g.fillStyle = c; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
         }
-      }
-
-      function drawBuilding(b) {
-        const wallTop = b.y - b.wallH;
-        const roofTop = wallTop - b.roofH;
-
-        // Ground contact shadow
-        ctx.fillStyle = 'rgba(38, 28, 48, 0.28)';
-        ctx.fillRect(b.x + 6, b.y - 4, b.w, 12);
-
-        // 2.5D Oblique Rooftop
-        ctx.fillStyle = b.roofCol;
-        ctx.fillRect(b.x, roofTop, b.w, b.roofH);
-
-        // Rooftop parapet trim + inner gravel recess
-        ctx.strokeStyle = b.trimCol;
-        ctx.lineWidth = 4;
-        ctx.strokeRect(b.x + 2, roofTop + 2, b.w - 4, b.roofH - 4);
-        ctx.fillStyle = 'rgba(28, 20, 38, 0.22)';
-        ctx.fillRect(b.x + 12, roofTop + 12, b.w - 24, b.roofH - 24);
-
-        // Front Facade (Hero Landmark or Modular Brick/Commercial)
-        const im = IMG[b.img];
-        if (im) {
-          if (b.hero) {
-            ctx.drawImage(im, b.x, wallTop, b.w, b.wallH);
-          } else {
-            // Tile cleanly without squashing
-            ctx.save();
-            ctx.beginPath();
-            ctx.rect(b.x, wallTop, b.w, b.wallH);
-            ctx.clip();
-            const tileW = b.wallH * (im.width / im.height);
-            for (let tx = b.x; tx < b.x + b.w; tx += tileW) {
-              ctx.drawImage(im, tx, wallTop, tileW, b.wallH);
-            }
-            ctx.restore();
-          }
-        } else {
-          ctx.fillStyle = '#9c6258';
-          ctx.fillRect(b.x, wallTop, b.w, b.wallH);
+        // Bright sunlit EarthBound top-left canopy highlights
+        const hi = [
+          [13, 11, 7, '#6ec458'],
+          [11, 9,  4, '#a2e06e'],
+          [20, 14, 4, '#6ec458'],
+          [8,  18, 3, '#6ec458'],
+        ];
+        for (const [cx, cy, r, c] of hi) {
+          g.fillStyle = c; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
         }
+        // Warm autumn accent leaves
+        px(g, 19, 10, 2, 2, '#f2c14e');
+        px(g, 22, 17, 2, 2, '#f2c14e');
+      }),
 
-        // Crisp EarthBound-style cornice & dark warm outline
-        ctx.fillStyle = b.trimCol;
-        ctx.fillRect(b.x - 3, wallTop - 6, b.w + 6, 9);
-        ctx.strokeStyle = '#33243b';
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(b.x, roofTop, b.w, b.roofH + b.wallH);
+      // Pixel NYC Green Lamppost (18x42)
+      lamp: mkCanvas(18, 42, (g) => {
+        px(g, 4, 38, 6, 4, '#243630');
+        px(g, 5, 36, 4, 3, '#38574b');
+        px(g, 6, 8, 2, 29, '#2d473d');
+        px(g, 6, 8, 1, 29, '#4c7364');
+        // Curved arm
+        px(g, 7, 7, 6, 2, '#2d473d');
+        px(g, 12, 8, 4, 2, '#2d473d');
+        // Warm glowing lamp globe
+        px(g, 12, 10, 5, 3, '#ffe484');
+        px(g, 13, 10, 3, 2, '#fff9d6');
+      }),
 
-        // Subtle golden glow indicator at interactive Hero Landmark door
-        if (b.hero) {
-          const pulse = 0.55 + 0.35 * Math.sin(performance.now() * 0.004);
-          const gx = b.doorX;
-          const gy = b.southSide ? SOUTH_WALK_BOT - 10 : NORTH_BLDG_BOT + 12;
-          ctx.save();
-          ctx.fillStyle = `rgba(244, 193, 93, ${pulse * 0.32})`;
-          ctx.beginPath();
-          ctx.ellipse(gx, gy, 24, 10, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-      }
+      // Pixel Red NYC Fire Hydrant (10x14)
+      hydrant: mkCanvas(10, 14, (g) => {
+        px(g, 2, 12, 6, 2, '#3d1c24');
+        px(g, 3, 4, 4, 8, '#d94141');
+        px(g, 3, 4, 2, 8, '#f56958');
+        px(g, 2, 3, 6, 2, '#c43135');
+        px(g, 4, 1, 2, 2, '#e8e0d5');
+        px(g, 1, 6, 2, 2, '#e8e0d5');
+        px(g, 7, 6, 2, 2, '#e8e0d5');
+      }),
 
-      function drawProp(p, elapsed) {
-        const im = IMG[p.type];
-        if (!im) return;
-        // Ground contact shadow
-        ctx.fillStyle = 'rgba(38, 28, 48, 0.30)';
-        ctx.beginPath();
-        ctx.ellipse(p.x, p.y, p.w * 0.34, p.w * 0.13, 0, 0, Math.PI * 2);
-        ctx.fill();
+      // Pixel Blue USPS Mailbox (14x18)
+      mailbox: mkCanvas(14, 18, (g) => {
+        px(g, 2, 14, 2, 4, '#1b2847');
+        px(g, 10, 14, 2, 4, '#1b2847');
+        px(g, 1, 3, 12, 12, '#244b8f');
+        px(g, 2, 1, 10, 3, '#356ac4');
+        px(g, 2, 4, 4, 10, '#356ac4');
+        px(g, 3, 5, 8, 2, '#fffdf5'); // mail slot
+        px(g, 3, 9, 8, 2, '#d94141'); // USPS red stripe
+        px(g, 1, 14, 12, 1, '#152038');
+      }),
 
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        if (p.type === 'tree') {
-          ctx.rotate(Math.sin(elapsed * 1.4 + p.x * 0.01) * 0.025);
-        }
-        ctx.drawImage(im, -p.w / 2, -p.h + 4, p.w, p.h);
-        ctx.restore();
-      }
-
-      function drawStreetSign(s) {
-        // Contact shadow
-        ctx.fillStyle = 'rgba(38, 28, 48, 0.30)';
-        ctx.beginPath();
-        ctx.ellipse(s.x, s.y, 10, 4, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Pole
-        ctx.fillStyle = '#565564';
-        ctx.fillRect(s.x - 2.5, s.y - 78, 5, 78);
-
-        // NYC DOT Green Sign Blades
-        ctx.fillStyle = '#1f6e43';
-        ctx.strokeStyle = '#fff7e8';
-        ctx.lineWidth = 1.5;
-        ctx.fillRect(s.x - 32, s.y - 90, 64, 15);
-        ctx.strokeRect(s.x - 32, s.y - 90, 64, 15);
-
-        ctx.fillStyle = '#195a36';
-        ctx.fillRect(s.x - 24, s.y - 74, 48, 14);
-        ctx.strokeRect(s.x - 24, s.y - 74, 48, 14);
-
-        ctx.fillStyle = '#fff7e8';
-        ctx.font = 'bold 9.5px -apple-system, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('37 AVE', s.x, s.y - 82);
-        ctx.fillText(s.st, s.x, s.y - 67);
-      }
-
-      function drawNpc(n, elapsed) {
-        const bob = Math.sin(elapsed * 3.2 + n.x) * 1.5;
+      // Classic EarthBound Chunky Pixel NYC Yellow Cab (42x24)
+      taxi: mkCanvas(42, 24, (g) => {
         // Shadow
-        ctx.fillStyle = 'rgba(38, 28, 48, 0.34)';
-        ctx.beginPath();
-        ctx.ellipse(n.x, n.y, 14, 6, 0, 0, Math.PI * 2);
-        ctx.fill();
+        px(g, 2, 20, 38, 4, 'rgba(20,16,32,0.45)');
+        // Wheels
+        px(g, 6, 17, 7, 6, '#1c1926'); px(g, 8, 19, 3, 2, '#c4c2d4');
+        px(g, 28, 17, 7, 6, '#1c1926'); px(g, 30, 19, 3, 2, '#c4c2d4');
+        // Body
+        px(g, 2, 10, 38, 9, '#f5be36');
+        px(g, 2, 10, 38, 2, '#ffe57f');
+        px(g, 2, 17, 38, 2, '#c78a1e');
+        // Cabin roof (oblique)
+        px(g, 9, 3, 22, 8, '#f5be36');
+        px(g, 11, 3, 18, 2, '#ffe57f');
+        // Windows
+        px(g, 11, 5, 8, 5, '#7cc7e8'); px(g, 12, 6, 3, 2, '#d6f4ff');
+        px(g, 21, 5, 8, 5, '#7cc7e8'); px(g, 22, 6, 3, 2, '#d6f4ff');
+        // Checker stripe
+        for (let i = 0; i < 6; i++) px(g, 8 + i * 4, 14, 2, 2, '#1c1926');
+        // Taxi top light
+        px(g, 18, 1, 6, 2, '#fff9d6');
+        // Headlights & taillights
+        px(g, 38, 12, 2, 3, '#fff9d6');
+        px(g, 2, 12, 2, 3, '#e64545');
+        // Crisp outline
+        g.strokeStyle = '#1e1829'; g.lineWidth = 1;
+        g.strokeRect(2.5, 10.5, 37, 8);
+      }),
+    };
 
-        // Cute EarthBound-style chibi neighbor
-        const y0 = n.y + bob;
-        ctx.strokeStyle = '#2a1d33';
-        ctx.lineWidth = 2;
+    // -----------------------------------------------------------------------
+    // 5. True EarthBound 2.5D Oblique Building Renderer (3-Plane Pixel Volume!)
+    //    Every building has: Front Wall + Slanted Right Side Wall + Oblique Roof
+    // -----------------------------------------------------------------------
+    function drawObliqueBuilding(g, b) {
+      const { x, y, w, h, d, wallCol, sideCol, roofCol, trimCol, style } = b;
+      const topY = y - h;
+      // EarthBound oblique offset: side wall recedes up-right by (d, -d*0.65)
+      const dx = d;
+      const dy = Math.round(d * 0.65);
 
-        // Legs
-        ctx.fillStyle = n.pants;
-        ctx.fillRect(n.x - 8, y0 - 15, 6, 14);
-        ctx.fillRect(n.x + 2, y0 - 15, 6, 14);
-        ctx.strokeRect(n.x - 8, y0 - 15, 6, 14);
-        ctx.strokeRect(n.x + 2, y0 - 15, 6, 14);
+      // 1. Crisp diagonal ground shadow
+      g.fillStyle = 'rgba(24, 18, 40, 0.32)';
+      g.beginPath();
+      g.moveTo(x + w, y);
+      g.lineTo(x + w + dx + 8, y - dy);
+      g.lineTo(x + w + dx + 8, y + 6);
+      g.lineTo(x + 8, y + 6);
+      g.lineTo(x, y);
+      g.closePath();
+      g.fill();
 
-        // Torso
-        ctx.fillStyle = n.shirt;
-        ctx.beginPath();
-        ctx.roundRect(n.x - 11, y0 - 33, 22, 20, 5);
-        ctx.fill(); ctx.stroke();
+      // 2. Oblique Parallelogram Roof (Top Plane)
+      g.fillStyle = roofCol;
+      g.beginPath();
+      g.moveTo(x, topY);
+      g.lineTo(x + dx, topY - dy);
+      g.lineTo(x + w + dx, topY - dy);
+      g.lineTo(x + w, topY);
+      g.closePath();
+      g.fill();
 
-        // Head
-        ctx.fillStyle = '#e8b994';
-        ctx.beginPath();
-        ctx.arc(n.x, y0 - 44, 12, 0, Math.PI * 2);
-        ctx.fill(); ctx.stroke();
+      // Roof inner recess & sunlit rim
+      g.fillStyle = 'rgba(255, 250, 230, 0.25)';
+      g.fillRect(x + 2, topY - 2, w - 4, 2);
+      g.strokeStyle = '#241c33';
+      g.lineWidth = 1;
+      g.stroke();
 
-        // Hair cap
-        ctx.fillStyle = n.hair;
-        ctx.beginPath();
-        ctx.arc(n.x, y0 - 47, 12.2, Math.PI, Math.PI * 2);
-        ctx.fill();
+      // Rooftop details (AC unit / skylight)
+      px(g, x + Math.floor(w * 0.62) + Math.floor(dx * 0.5), topY - Math.floor(dy * 0.65), 12, 7, '#a8adc4');
+      px(g, x + Math.floor(w * 0.62) + Math.floor(dx * 0.5), topY - Math.floor(dy * 0.65), 12, 2, '#dce0f0');
 
-        // Eyes
-        ctx.fillStyle = '#2a1d33';
-        ctx.fillRect(n.x - 5, y0 - 45, 2.5, 3.5);
-        ctx.fillRect(n.x + 2.5, y0 - 45, 2.5, 3.5);
+      // 3. Oblique Right Side Wall (Shaded 3D Depth Plane)
+      g.fillStyle = sideCol;
+      g.beginPath();
+      g.moveTo(x + w, topY);
+      g.lineTo(x + w + dx, topY - dy);
+      g.lineTo(x + w + dx, y - dy);
+      g.lineTo(x + w, y);
+      g.closePath();
+      g.fill();
+      g.strokeStyle = '#241c33';
+      g.stroke();
+
+      // Side wall pixel windows
+      for (let wy = topY + 10; wy < y - 18; wy += 16) {
+        px(g, x + w + Math.floor(dx * 0.38), wy - Math.floor(dy * 0.35), 5, 8, '#363b54');
+        px(g, x + w + Math.floor(dx * 0.38), wy - Math.floor(dy * 0.35), 2, 4, '#6b8eb8');
       }
 
-      function drawSprite(im, x, y, drawW, drawH, dirRow, frameCol) {
-        if (!im) return;
-        // Contact shadow
-        ctx.fillStyle = 'rgba(38, 28, 48, 0.38)';
-        ctx.beginPath();
-        ctx.ellipse(x, y, drawW * 0.28, drawW * 0.11, 0, 0, Math.PI * 2);
-        ctx.fill();
+      // 4. Front Facade Base
+      px(g, x, topY, w, h, wallCol);
 
-        const cellW = im.width / 4;
-        const cellH = im.height / 4;
-        ctx.drawImage(
-          im,
-          frameCol * cellW, dirRow * cellH, cellW, cellH,
-          x - drawW / 2, y - drawH + 6, drawW, drawH
-        );
+      // Subtle brick horizontal courses
+      g.fillStyle = 'rgba(40, 22, 32, 0.14)';
+      for (let by = topY + 4; by < y - 2; by += 6) {
+        g.fillRect(x + 1, by, w - 2, 1);
       }
 
-      // ---------------------------------------------------------------------
-      // 11. Main Update & Render Loop (60 FPS)
-      // ---------------------------------------------------------------------
-      const locPill = document.getElementById('loc-pill');
-      const fpsPill = document.getElementById('fps-pill');
-      let lastTs = performance.now();
-      let fpsFrames = 0;
-      let fpsAccum = 0;
+      // Cornice & Base Plinth
+      px(g, x - 2, topY - 2, w + 4, 4, trimCol);
+      px(g, x, y - 4, w, 4, '#5a5366');
 
-      function loop(ts) {
-        requestAnimationFrame(loop);
-        const dt = Math.min((ts - lastTs) / 1000, 0.05);
-        lastTs = ts;
-        const elapsed = ts / 1000;
-
-        // 1. Update Dialogue Typewriter
-        if (activeDialog) {
-          const full = activeDialog.lines[activeDialog.index];
-          if (activeDialog.charCount < full.length) {
-            activeDialog.charCount = Math.min(full.length, activeDialog.charCount + dt * 52);
-            dialogText.textContent = full.slice(0, Math.floor(activeDialog.charCount));
-            dialogNext.textContent = '';
-          } else {
-            dialogNext.textContent = activeDialog.index < activeDialog.lines.length - 1
-              ? 'Tap for next ▼' : 'Tap to close ✓';
+      // 5. Bespoke Hero Landmark & Neighborhood Architecture Details
+      if (style === 'post_office') {
+        // 78-02 Post Office: 1937 WPA Brick + Limestone Archway + Hydrangea Garden!
+        const cx = x + Math.floor(w / 2);
+        // Limestone pediment & pilasters
+        px(g, cx - 24, topY + 10, 48, h - 10, '#e3d5bc');
+        px(g, cx - 26, topY + 10, 52, 4, '#f5ebd6');
+        // Triangular pediment
+        g.fillStyle = '#f5ebd6';
+        g.beginPath();
+        g.moveTo(cx - 28, topY + 10);
+        g.lineTo(cx, topY + 1);
+        g.lineTo(cx + 28, topY + 10);
+        g.closePath();
+        g.fill();
+        g.strokeStyle = '#241c33'; g.stroke();
+        // Archway + double wood doors
+        px(g, cx - 12, y - 26, 24, 26, '#5c3c2e');
+        px(g, cx - 10, y - 24, 9, 14, '#7cc7e8');
+        px(g, cx + 1,  y - 24, 9, 14, '#7cc7e8');
+        px(g, cx - 16, y - 3, 32, 3, '#cfc1a7'); // stone steps
+        // Sign banner
+        px(g, cx - 22, topY + 15, 44, 9, '#244b8f');
+        g.fillStyle = '#fffdf5';
+        g.font = 'bold 6px monospace';
+        g.textAlign = 'center';
+        g.fillText('78-02 POST', cx, topY + 21);
+        // Tall arched WPA windows on left & right
+        for (const wx of [x + 14, x + 36, x + w - 48, x + w - 26]) {
+          px(g, wx, topY + 18, 12, 22, '#2e3852');
+          px(g, wx + 1, topY + 19, 10, 18, '#8ecae6');
+          px(g, wx + 5, topY + 19, 2, 18, '#e3d5bc');
+          px(g, wx + 1, topY + 27, 10, 2, '#e3d5bc');
+          px(g, wx - 1, topY + 40, 14, 2, '#e3d5bc');
+        }
+        // Hydrangea garden & black iron fence along right front!
+        px(g, x + w - 54, y - 8, 50, 8, '#3f8a4c');
+        for (let hx = x + w - 50; hx < x + w - 8; hx += 9) {
+          px(g, hx, y - 10, 5, 5, '#8c7ae6');
+          px(g, hx + 2, y - 9, 3, 3, '#a8c6fa');
+        }
+        for (let fx = x + w - 54; fx <= x + w - 4; fx += 5) px(g, fx, y - 9, 1, 9, '#1f1b2e');
+        px(g, x + w - 54, y - 9, 50, 1, '#1f1b2e');
+      } else if (style === 'lety') {
+        // Lety's Bakery & Cafe (77-07 37th Ave): Red/Cream Striped Awning + Glowing Pastry Windows!
+        const cx = x + Math.floor(w / 2);
+        // Upper 2nd floor windows
+        for (let wx = x + 12; wx < x + w - 16; wx += 22) {
+          px(g, wx, topY + 9, 12, 14, '#363b54');
+          px(g, wx + 1, topY + 10, 10, 11, '#ffd98e');
+          px(g, wx - 1, topY + 23, 14, 2, '#f5ebd6');
+        }
+        // Sign board
+        px(g, x + 8, topY + 28, w - 16, 11, '#3b1d2e');
+        px(g, x + 9, topY + 29, w - 18, 9, '#c73e4c');
+        g.fillStyle = '#fff6cc';
+        g.font = 'bold 7px monospace';
+        g.textAlign = 'center';
+        g.fillText("LETY'S BAKERY", cx, topY + 36);
+        // Striped pixel awning
+        for (let ax = x + 4; ax < x + w - 4; ax += 6) {
+          const isRed = ((ax - x) / 6) % 2 === 0;
+          px(g, ax, topY + 39, 6, 9, isRed ? '#d94848' : '#fff6e0');
+          px(g, ax, topY + 48, 6, 2, isRed ? '#9e2b2b' : '#d6c6a5');
+        }
+        // Warm glowing pastry display windows + center door
+        px(g, x + 8, y - 22, 32, 18, '#ffe699');
+        px(g, x + 12, y - 10, 6, 4, '#f08a5d'); // cake
+        px(g, x + 22, y - 10, 6, 4, '#fffdf5'); // tres leches
+        px(g, x + 31, y - 10, 5, 4, '#d97b43'); // concha
+        px(g, x + w - 40, y - 22, 32, 18, '#ffe699');
+        px(g, x + w - 34, y - 10, 8, 4, '#f5a8c0');
+        px(g, x + w - 20, y - 10, 7, 4, '#d97b43');
+        // Center door
+        px(g, cx - 9, y - 22, 18, 22, '#5c3424');
+        px(g, cx - 7, y - 20, 14, 12, '#ffe89e');
+        px(g, cx + 4, y - 11, 2, 2, '#f5be36');
+      } else if (style === 'ps69') {
+        // P.S. 69Q (77-02 37th Ave): Historic Red-Brick School + Flagpole + Iron Gate
+        const cx = x + Math.floor(w / 2);
+        // Stone center tower accent
+        px(g, cx - 22, topY + 4, 44, h - 4, '#b84b46');
+        px(g, cx - 24, topY + 4, 48, 4, '#e6dac3');
+        px(g, cx - 20, topY + 11, 40, 10, '#e6dac3');
+        g.fillStyle = '#2b2238';
+        g.font = 'bold 7px monospace';
+        g.textAlign = 'center';
+        g.fillText('P.S. 69Q', cx, topY + 19);
+        // Tall school windows (2 rows)
+        for (let wy of [topY + 12, topY + 34]) {
+          for (const wx of [x + 10, x + 28, x + w - 40, x + w - 22]) {
+            px(g, wx, wy, 12, 16, '#2e3852');
+            px(g, wx + 1, wy + 1, 10, 14, '#8ecae6');
+            px(g, wx + 5, wy + 1, 2, 14, '#e6dac3');
+            px(g, wx + 1, wy + 7, 10, 2, '#e6dac3');
           }
         }
-
-        // 2. Player Movement (paused while reading dialogue)
-        let ix = 0, iy = 0;
-        if (!activeDialog) {
-          if (keys.KeyA || keys.ArrowLeft)  ix -= 1;
-          if (keys.KeyD || keys.ArrowRight) ix += 1;
-          if (keys.KeyW || keys.ArrowUp)    iy -= 1;
-          if (keys.KeyS || keys.ArrowDown)  iy += 1;
-          if (stick.active) { ix += stick.dx; iy += stick.dy; }
-          const mag = Math.hypot(ix, iy);
-          if (mag > 1) { ix /= mag; iy /= mag; }
-        }
-
-        const blend = 1 - Math.exp(-15 * dt);
-        player.vx += (ix * player.speed - player.vx) * blend;
-        player.vy += (iy * player.speed - player.vy) * blend;
-        player.x += player.vx * dt;
-        player.y += player.vy * dt;
-        resolveCollisions(player, 18);
-
-        const spd = Math.hypot(player.vx, player.vy);
-        if (spd > 12) {
-          player.dir = pickDir(ix, iy, player.dir);
-          player.anim += dt * (4 + spd * 0.028);
-        } else {
-          player.anim = 0;
-        }
-
-        // 3. Spencer Breadcrumb Follow AI
-        const lastPt = spencer.trail[spencer.trail.length - 1];
-        if (!lastPt || Math.hypot(player.x - lastPt.x, player.y - lastPt.y) > 10) {
-          spencer.trail.push({ x: player.x, y: player.y });
-          if (spencer.trail.length > 32) spencer.trail.shift();
-        }
-        const distP = Math.hypot(player.x - spencer.x, player.y - spencer.y);
-        if (distP > 44 && spencer.trail.length > 3) {
-          const t = spencer.trail[Math.max(0, spencer.trail.length - 5)];
-          const dx = t.x - spencer.x;
-          const dy = t.y - spencer.y;
-          const d = Math.hypot(dx, dy) + 1e-6;
-          const step = Math.min(d, player.speed * 1.05 * dt);
-          spencer.x += (dx / d) * step;
-          spencer.y += (dy / d) * step;
-          resolveCollisions(spencer, 13);
-          spencer.dir = pickDir(dx, dy, spencer.dir);
-          spencer.anim += dt * 9.5;
-        } else {
-          spencer.anim = 0;
-        }
-
-        // 4. Nearby Hotspot Check
-        nearbyHotspot = null;
-        let bestDist = Infinity;
-        for (const h of HOTSPOTS) {
-          const d = Math.hypot(player.x - h.x, player.y - h.y);
-          if (d < h.radius && d < bestDist) {
-            bestDist = d;
-            nearbyHotspot = h;
+        // School double entrance
+        px(g, cx - 12, y - 24, 24, 24, '#472a24');
+        px(g, cx - 10, y - 22, 9, 14, '#ffd98e');
+        px(g, cx + 1, y - 22, 9, 14, '#ffd98e');
+      } else if (style === 'parva') {
+        // Parva Cafe (79th St Corner): Sage & Espresso Awning + Warm Corner Cafe Glow
+        const cx = x + Math.floor(w / 2);
+        // Upper pre-war brick apartments
+        for (let wy of [topY + 8, topY + 26]) {
+          for (let wx = x + 10; wx < x + w - 14; wx += 22) {
+            px(g, wx, wy, 12, 12, '#363b54');
+            px(g, wx + 1, wy + 1, 10, 10, '#a3d5f0');
+            px(g, wx - 1, wy + 12, 14, 2, '#e6dac3');
           }
         }
-        if (nearbyHotspot && !activeDialog) {
-          actionBtn.textContent = `${nearbyHotspot.actionLabel} · ${nearbyHotspot.name.split(' ')[0]}`;
-          actionBtn.classList.add('visible');
-        } else {
-          actionBtn.classList.remove('visible');
+        // Cafe sign
+        px(g, x + 8, topY + 42, w - 16, 10, '#2a4a3e');
+        g.fillStyle = '#ffe599';
+        g.font = 'bold 7px monospace';
+        g.textAlign = 'center';
+        g.fillText('PARVA CAFE', cx, topY + 49);
+        // Forest-green & cream awning
+        for (let ax = x + 4; ax < x + w - 4; ax += 6) {
+          const isGreen = ((ax - x) / 6) % 2 === 0;
+          px(g, ax, topY + 52, 6, 8, isGreen ? '#2f6e53' : '#f5ebd6');
+          px(g, ax, topY + 60, 6, 2, isGreen ? '#1e4a37' : '#c9bca3');
         }
+        // Glowing cafe interior windows & corner door
+        px(g, x + 8, y - 22, 30, 18, '#ffd98e');
+        px(g, x + w - 38, y - 22, 30, 18, '#ffd98e');
+        px(g, cx - 9, y - 22, 18, 22, '#4a2e24');
+        px(g, cx - 7, y - 20, 14, 13, '#ffeaa7');
+      } else {
+        // Modular Jackson Heights Brick Apartments / Commercial Shops
+        const rows = h > 68 ? [topY + 10, topY + 30] : [topY + 10];
+        for (const wy of rows) {
+          for (let wx = x + 10; wx < x + w - 14; wx += 20) {
+            px(g, wx, wy, 11, 13, '#363b54');
+            px(g, wx + 1, wy + 1, 9, 10, (wx + wy) % 3 === 0 ? '#ffe08a' : '#8ac4e6');
+            px(g, wx - 1, wy + 13, 13, 2, '#e3d5bc');
+          }
+        }
+        // Ground-floor awning & storefront
+        if (style === 'shop') {
+          for (let ax = x + 4; ax < x + w - 4; ax += 6) {
+            px(g, ax, y - 26, 6, 6, ((ax - x) / 6) % 2 === 0 ? '#3a7a6b' : '#f5ebd6');
+          }
+          px(g, x + 8, y - 20, w - 16, 16, '#4a3d52');
+          px(g, x + 11, y - 18, Math.floor(w * 0.42), 11, '#ffd98e');
+          px(g, x + w - 24, y - 18, 12, 18, '#5c3c2e');
+        } else {
+          // Apartment stoop door
+          const cx = x + Math.floor(w / 2);
+          px(g, cx - 8, y - 20, 16, 20, '#4f3229');
+          px(g, cx - 6, y - 18, 12, 9, '#ffd98e');
+        }
+      }
 
-        // 5. Smooth Camera Follow (Zoomed cleanly for iPhone Portrait & Desktop)
-        const zoom = viewW < 600 ? 0.88 : 1.0;
-        const camBlend = 1 - Math.exp(-7.5 * dt);
-        cam.x += (player.x - cam.x) * camBlend;
-        cam.y += (player.y - cam.y) * camBlend;
+      // Crisp dark SNES pixel outline around front facade
+      g.strokeStyle = '#241c33';
+      g.lineWidth = 1;
+      g.strokeRect(x + 0.5, topY + 0.5, w - 1, h - 1);
+    }
 
-        const halfW = (viewW / zoom) * 0.5;
-        const halfH = (viewH / zoom) * 0.5;
-        const clampedX = Math.max(halfW, Math.min(WORLD_W - halfW, cam.x));
-        const clampedY = Math.max(halfH, Math.min(WORLD_H - halfH, cam.y));
+    // -----------------------------------------------------------------------
+    // 6. World Map & Interiors Data (37th Ave: 77th St -> 78th St -> 79th St)
+    // -----------------------------------------------------------------------
+    const WORLD_W = 1320;
+    const WORLD_H = 520;
+    const N_WALK_TOP = 160;
+    const N_WALK_BOT = 216;
+    const ROAD_TOP   = 216;
+    const ROAD_BOT   = 296;
+    const S_WALK_TOP = 296;
+    const S_WALK_BOT = 352;
 
-        // 6. Render World
-        ctx.save();
-        ctx.scale(dpr * zoom, dpr * zoom);
-        ctx.translate(halfW - clampedX, halfH - clampedY);
+    const CROSS_STREETS = [
+      { name: '77 ST', x: 110,  w: 64 },
+      { name: '78 ST', x: 650,  w: 64 },
+      { name: '79 ST', x: 1190, w: 64 },
+    ];
 
-        drawGround();
+    const BUILDINGS = [
+      // North Side: Block 1 (77th -> 78th St)
+      { id: 'n_b1', x: 160, y: N_WALK_TOP, w: 112, h: 78, d: 22, wallCol: '#c46f5a', sideCol: '#8f4c42', roofCol: '#5b828e', trimCol: '#e6d7be', style: 'apt' },
+      {
+        id: 'lety', hero: true, interior: 'lety',
+        x: 288, y: N_WALK_TOP, w: 148, h: 74, d: 20,
+        wallCol: '#d98a5b', sideCol: '#a35d3b', roofCol: '#d46a5a', trimCol: '#fff0d4',
+        style: 'lety', name: "Lety's Bakery", doorX: 362, spawn: { x: 362, y: 184 }
+      },
+      { id: 'n_b3', x: 452, y: N_WALK_TOP, w: 144, h: 66, d: 20, wallCol: '#c98863', sideCol: '#945d45', roofCol: '#5e768c', trimCol: '#e6d7be', style: 'shop' },
 
-        // Build Y-Sorted Draw Queue (Buildings, Props, Street Signs, NPCs, Jusselia, Spencer)
-        const drawList = [];
+      // North Side: Block 2 (78th -> 79th St)
+      { id: 'n_b4', x: 700, y: N_WALK_TOP, w: 136, h: 82, d: 22, wallCol: '#bd6858', sideCol: '#87453e', roofCol: '#557d7b', trimCol: '#e6d7be', style: 'apt' },
+      { id: 'n_b5', x: 852, y: N_WALK_TOP, w: 128, h: 68, d: 20, wallCol: '#cc946a', sideCol: '#96694a', roofCol: '#69728f', trimCol: '#e6d7be', style: 'shop' },
+      {
+        id: 'parva', hero: true, interior: 'parva',
+        x: 996, y: N_WALK_TOP, w: 140, h: 88, d: 22,
+        wallCol: '#b86c5a', sideCol: '#82463d', roofCol: '#3f7a67', trimCol: '#f2e4c9',
+        style: 'parva', name: 'Parva Cafe', doorX: 1066, spawn: { x: 1066, y: 184 }
+      },
+
+      // South Side: Block 1 (77th -> 78th St)
+      {
+        id: 'ps69', hero: true, south: true,
+        x: 164, y: S_WALK_BOT + 96, w: 196, h: 78, d: 20,
+        wallCol: '#b84b46', sideCol: '#823134', roofCol: '#5b6782', trimCol: '#e6dac3',
+        style: 'ps69', name: 'P.S. 69Q', doorX: 262, spawn: { x: 262, y: 332 },
+        dialog: [
+          "P.S. 69Q — Jackson Heights' historic red-brick school on 77th & 37th Ave.",
+          "Colorful chalk hopscotch squares cover the courtyard behind the iron fence.",
+          "Spencer barks happily at a pigeon perched on the flagpole!"
+        ]
+      },
+      { id: 's_b2', south: true, x: 382, y: S_WALK_BOT + 92, w: 208, h: 74, d: 20, wallCol: '#c4755e', sideCol: '#8d4f43', roofCol: '#5f7c8a', trimCol: '#e6d7be', style: 'apt' },
+
+      // South Side: Block 2 (78th -> 79th St)
+      {
+        id: 'post_office', hero: true, south: true, interior: 'post_office',
+        x: 704, y: S_WALK_BOT + 92, w: 210, h: 72, d: 20,
+        wallCol: '#b85a4e', sideCol: '#823a36', roofCol: '#55708a', trimCol: '#f0e4cc',
+        style: 'post_office', name: '78-02 Post Office', doorX: 809, spawn: { x: 809, y: 332 }
+      },
+      { id: 's_b4', south: true, x: 936, y: S_WALK_BOT + 94, w: 200, h: 76, d: 20, wallCol: '#c77c61', sideCol: '#8f5443', roofCol: '#5e7a6d', trimCol: '#e6d7be', style: 'apt' },
+    ];
+
+    const PROPS = [
+      // North Sidewalk Curb (y = 208)
+      { type: 'tree',    x: 195,  y: 208 },
+      { type: 'lamp',    x: 265,  y: 210 },
+      { type: 'tree',    x: 472,  y: 208 },
+      { type: 'hydrant', x: 590,  y: 211, dialog: ["It's a bright red NYC fire hydrant.", "Spencer gives it a thorough, professional inspection."] },
+      { type: 'lamp',    x: 730,  y: 210 },
+      { type: 'tree',    x: 825,  y: 208 },
+      { type: 'lamp',    x: 965,  y: 210 },
+      { type: 'hydrant', x: 1128, y: 211, dialog: ["A sturdy NYC fire hydrant on the 79th St corner."] },
+
+      // South Sidewalk Curb (y = 308)
+      { type: 'hydrant', x: 168,  y: 309, dialog: ["A red fire hydrant outside P.S. 69Q."] },
+      { type: 'tree',    x: 398,  y: 308 },
+      { type: 'lamp',    x: 512,  y: 309 },
+      { type: 'tree',    x: 575,  y: 308 },
+      { type: 'mailbox', x: 764,  y: 310, dialog: ["A classic blue USPS collection box outside 78-02.", "Next pickup: 5:00 PM!"] },
+      { type: 'lamp',    x: 928,  y: 309 },
+      { type: 'tree',    x: 1020, y: 308 },
+      { type: 'lamp',    x: 1125, y: 309 },
+    ];
+
+    // Moving NYC Yellow Cabs cruising down 37th Ave!
+    const CARS = [
+      { x: 200, y: 236, vx: 42 },
+      { x: 880, y: 236, vx: 38 },
+      { x: 540, y: 274, vx: -40 },
+    ];
+
+    const NPCS = [
+      {
+        id: 'marisol', name: 'Doña Marisol', x: 320, y: 176,
+        shirt: '#fff5e0', hair: '#3b241d', pants: '#3b5680',
+        dialog: [
+          "Doña Marisol: \"Fresh guava pastelitos just came out of the oven, Jusselia!\"",
+          "\"Step right inside Lety's whenever you're hungry!\""
+        ]
+      },
+      {
+        id: 'alvarez', name: 'Mr. Alvarez', x: 742, y: 326,
+        shirt: '#48916b', hair: '#c9c4d6', pants: '#3f3852',
+        dialog: [
+          "Mr. Alvarez: \"The hydrangeas by the 78-02 Post Office look straight out of a postcard today.\"",
+          "\"You can head right inside to check the neighborhood bulletin board!\""
+        ]
+      },
+      {
+        id: 'mateo', name: 'Mateo', x: 1024, y: 176,
+        shirt: '#e06753', hair: '#241921', pants: '#2f3d59',
+        dialog: [
+          "Mateo: \"Nothing beats an iced cortado from Parva Cafe at golden hour.\"",
+          "\"Head on inside—they just brewed a fresh pot!\""
+        ]
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 7. Cozy Enterable EarthBound Interiors!
+    // -----------------------------------------------------------------------
+    const INTERIORS = {
+      lety: {
+        name: "Lety's Bakery & Cafe",
+        sub: '77-07 37th Ave · Inside',
+        w: 176, h: 160,
+        floor1: '#f7e7c8', floor2: '#ebd3ab', wallCol: '#d97a54',
+        exitX: 88, exitY: 150,
+        returnPos: { x: 362, y: 184 },
+        clerk: { name: 'Lety (Baker)', x: 88, y: 60, shirt: '#fffdf5', hair: '#2e1d19', pants: '#c73e4c' },
+        dialog: [
+          "Lety: \"Welcome in, Jusselia! Here—try a warm cinnamon concha on the house!\"",
+          "* Jusselia and Spencer shared a fresh pan dulce!\n* Jusselia's HP & PP maxed out!"
+        ],
+        heals: true,
+      },
+      post_office: {
+        name: '78-02 Post Office',
+        sub: '1937 WPA Lobby · Inside',
+        w: 176, h: 160,
+        floor1: '#e6dfd3', floor2: '#d4cab9', wallCol: '#8a6b5c',
+        exitX: 88, exitY: 150,
+        returnPos: { x: 809, y: 332 },
+        clerk: { name: 'Postal Clerk', x: 88, y: 60, shirt: '#4d7ec4', hair: '#2a2230', pants: '#233252' },
+        dialog: [
+          "Postal Clerk: \"Afternoon, Jusselia! The Jackson Heights Historic District walking map is pinned right on the board.\"",
+          "\"Watch out for rush hour on 37th Ave—those yellow cabs move fast!\""
+        ],
+        heals: false,
+      },
+      parva: {
+        name: 'Parva Cafe',
+        sub: '79th St Corner · Inside',
+        w: 176, h: 160,
+        floor1: '#d9c5a3', floor2: '#c9b28e', wallCol: '#3c6e58',
+        exitX: 88, exitY: 150,
+        returnPos: { x: 1066, y: 184 },
+        clerk: { name: 'Barista', x: 88, y: 60, shirt: '#2b2433', hair: '#4a2e20', pants: '#2e4057' },
+        dialog: [
+          "Barista: \"One iced cortado and a warm pandebono coming right up!\"",
+          "* The cozy aroma of Colombian coffee fills the room.\n* Jusselia feels energized! HP & PP restored!"
+        ],
+        heals: true,
+      }
+    };
+
+    // -----------------------------------------------------------------------
+    // 8. Game State: Mode ('overworld' | 'interior'), Player, Spencer, Dialog
+    // -----------------------------------------------------------------------
+    let mode = 'overworld';
+    let currentInterior = null;
+    let transitioning = false;
+
+    const player = { x: 809, y: 332, vx: 0, vy: 0, dir: 0, anim: 0, hp: 120, pp: 45 };
+    const spencer = { x: 785, y: 334, dir: 0, anim: 0, trail: [], hp: 65, pp: 12 };
+    const cam = { x: player.x, y: player.y };
+
+    let activeDialog = null;
+    let nearbyTarget = null;
+    let isRunning = false;
+
+    const dialogBox = document.getElementById('dialog-box');
+    const dialogSpeaker = document.getElementById('dialog-speaker');
+    const dialogText = document.getElementById('dialog-text');
+    const dialogCursor = document.getElementById('dialog-cursor');
+    const btnA = document.getElementById('btn-a');
+    const btnB = document.getElementById('btn-b');
+    const locMain = document.getElementById('loc-main');
+    const locSub = document.getElementById('loc-sub');
+
+    function bumpPartyCards() {
+      const cj = document.getElementById('card-j');
+      const cs = document.getElementById('card-s');
+      cj.classList.add('bump'); cs.classList.add('bump');
+      setTimeout(() => { cj.classList.remove('bump'); cs.classList.remove('bump'); }, 220);
+    }
+
+    function openDialog(speaker, lines, heals = false) {
+      ensureAudio();
+      sfxSelect();
+      activeDialog = { speaker, lines, index: 0, chars: 0, heals, blipAccum: 0 };
+      dialogSpeaker.textContent = speaker;
+      dialogText.textContent = '';
+      dialogBox.classList.add('open');
+      if (heals) {
+        sfxHeal();
+        bumpPartyCards();
+      }
+    }
+
+    function advanceDialog() {
+      if (!activeDialog) return;
+      ensureAudio();
+      const full = activeDialog.lines[activeDialog.index];
+      if (activeDialog.chars < full.length) {
+        activeDialog.chars = full.length;
+        dialogText.textContent = full;
+        return;
+      }
+      sfxSelect();
+      activeDialog.index++;
+      if (activeDialog.index >= activeDialog.lines.length) {
+        activeDialog = null;
+        dialogBox.classList.remove('open');
+      } else {
+        activeDialog.chars = 0;
+        dialogText.textContent = '';
+      }
+    }
+
+    function transitionToInterior(intKey) {
+      if (transitioning) return;
+      ensureAudio();
+      sfxDoor();
+      transitioning = true;
+      fadeEl.classList.add('on');
+      setTimeout(() => {
+        mode = 'interior';
+        currentInterior = INTERIORS[intKey];
+        player.x = currentInterior.exitX;
+        player.y = currentInterior.exitY - 14;
+        player.dir = 1;
+        spencer.x = player.x - 18;
+        spencer.y = player.y + 6;
+        spencer.trail = [];
+        fadeEl.classList.remove('on');
+        transitioning = false;
+      }, 220);
+    }
+
+    function exitInterior() {
+      if (transitioning || !currentInterior) return;
+      ensureAudio();
+      sfxDoor();
+      transitioning = true;
+      fadeEl.classList.add('on');
+      const ret = currentInterior.returnPos;
+      setTimeout(() => {
+        mode = 'overworld';
+        currentInterior = null;
+        player.x = ret.x;
+        player.y = ret.y;
+        player.dir = 0;
+        spencer.x = player.x - 20;
+        spencer.y = player.y;
+        spencer.trail = [];
+        cam.x = player.x;
+        cam.y = player.y;
+        fadeEl.classList.remove('on');
+        transitioning = false;
+      }, 220);
+    }
+
+    function triggerAction() {
+      ensureAudio();
+      if (activeDialog) { advanceDialog(); return; }
+      if (!nearbyTarget) return;
+      if (nearbyTarget.type === 'door') {
+        transitionToInterior(nearbyTarget.interior);
+      } else {
+        openDialog(nearbyTarget.name, nearbyTarget.dialog, !!nearbyTarget.heals);
+      }
+    }
+
+    dialogBox.addEventListener('click', advanceDialog);
+    btnA.addEventListener('click', triggerAction);
+    btnB.addEventListener('pointerdown', () => { isRunning = true; });
+    btnB.addEventListener('pointerup', () => { isRunning = false; });
+    btnB.addEventListener('pointercancel', () => { isRunning = false; });
+
+    // Keyboard & Thumbstick
+    const keys = {};
+    window.addEventListener('keydown', (e) => {
+      keys[e.code] = true;
+      if (e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyZ') {
+        e.preventDefault();
+        triggerAction();
+      }
+    });
+    window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+    const stickZone = document.getElementById('stick-zone');
+    const stickBase = document.getElementById('stick-base');
+    const stickKnob = document.getElementById('stick-knob');
+    const stick = { active: false, id: null, ox: 0, oy: 0, dx: 0, dy: 0 };
+    const MAX_R = 40;
+
+    stickZone.addEventListener('pointerdown', (e) => {
+      ensureAudio();
+      if (activeDialog || stick.active) return;
+      stick.active = true; stick.id = e.pointerId;
+      stick.ox = e.clientX; stick.oy = e.clientY;
+      stick.dx = 0; stick.dy = 0;
+      stickBase.style.left = `${e.clientX}px`;
+      stickBase.style.top = `${e.clientY}px`;
+      stickBase.style.display = 'block';
+      stickKnob.style.transform = 'translate(-50%, -50%)';
+      stickZone.setPointerCapture(e.pointerId);
+    });
+    stickZone.addEventListener('pointermove', (e) => {
+      if (!stick.active || e.pointerId !== stick.id) return;
+      const vx = e.clientX - stick.ox, vy = e.clientY - stick.oy;
+      const d = Math.hypot(vx, vy);
+      if (d < 7) { stick.dx = 0; stick.dy = 0; stickKnob.style.transform = 'translate(-50%, -50%)'; return; }
+      const c = Math.min(d, MAX_R);
+      const nx = (vx / d) * c, ny = (vy / d) * c;
+      stick.dx = nx / MAX_R; stick.dy = ny / MAX_R;
+      stickKnob.style.transform = `translate(calc(-50% + ${nx}px), calc(-50% + ${ny}px))`;
+    });
+    function endStick(e) {
+      if (!stick.active || e.pointerId !== stick.id) return;
+      stick.active = false; stick.id = null; stick.dx = 0; stick.dy = 0;
+      stickBase.style.display = 'none';
+    }
+    stickZone.addEventListener('pointerup', endStick);
+    stickZone.addEventListener('pointercancel', endStick);
+
+    // Quick Jump Map
+    const jumpBtn = document.getElementById('jump-btn');
+    const jumpMenu = document.getElementById('jump-menu');
+    jumpBtn.addEventListener('click', () => { ensureAudio(); sfxSelect(); jumpMenu.classList.toggle('open'); });
+    jumpMenu.querySelectorAll('.jump-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ensureAudio(); sfxSelect();
+        const b = BUILDINGS.find((x) => x.id === btn.dataset.target);
+        if (b && b.spawn) {
+          mode = 'overworld'; currentInterior = null;
+          player.x = b.spawn.x; player.y = b.spawn.y;
+          player.dir = b.south ? 0 : 1;
+          spencer.x = player.x - 20; spencer.y = player.y + 2; spencer.trail = [];
+          cam.x = player.x; cam.y = player.y;
+        }
+        jumpMenu.classList.remove('open');
+      });
+    });
+
+    // -----------------------------------------------------------------------
+    // 9. Drawing Characters, NPCs, Street Signs & Interiors
+    // -----------------------------------------------------------------------
+    function drawChibiNpc(g, n, elapsed) {
+      const bob = Math.sin(elapsed * 3.5 + n.x) > 0 ? 0 : -1;
+      px(g, n.x - 5, n.y - 1, 10, 3, 'rgba(20,16,32,0.4)');
+      const y0 = n.y + bob;
+      // Legs
+      px(g, n.x - 4, y0 - 6, 3, 6, n.pants);
+      px(g, n.x + 1, y0 - 6, 3, 6, n.pants);
+      // Shirt
+      px(g, n.x - 5, y0 - 14, 10, 9, n.shirt);
+      // Head
+      px(g, n.x - 5, y0 - 23, 10, 9, '#f2c59d');
+      px(g, n.x - 5, y0 - 25, 10, 4, n.hair);
+      // Classic EarthBound dot eyes
+      px(g, n.x - 3, y0 - 19, 1, 2, '#1c1526');
+      px(g, n.x + 2, y0 - 19, 1, 2, '#1c1526');
+      // Outline top
+      g.strokeStyle = '#1c1526'; g.lineWidth = 1;
+      g.strokeRect(n.x - 5.5, y0 - 24.5, 11, 24);
+    }
+
+    function drawCharSprite(g, im, x, y, size, dir, frame) {
+      px(g, x - Math.floor(size * 0.25), y - 2, Math.floor(size * 0.5), 4, 'rgba(20,16,32,0.42)');
+      if (!im) return;
+      const cw = im.width / 4, ch = im.height / 4;
+      g.drawImage(im, frame * cw, dir * ch, cw, ch, Math.round(x - size / 2), Math.round(y - size + 3), size, size);
+    }
+
+    function drawStreetSign(g, x, y, st) {
+      px(g, x - 3, y - 1, 6, 2, 'rgba(20,16,32,0.4)');
+      px(g, x - 1, y - 34, 2, 34, '#6d7385');
+      px(g, x - 16, y - 40, 32, 7, '#1d7546');
+      px(g, x - 13, y - 33, 26, 7, '#165c36');
+      g.fillStyle = '#fffdf5';
+      g.font = 'bold 5px monospace';
+      g.textAlign = 'center';
+      g.fillText('37 AVE', x, y - 35);
+      g.fillText(st, x, y - 28);
+    }
+
+    function drawOverworld(g, elapsed) {
+      // 1. Tiled 16-bit EarthBound Grass Background
+      for (let gx = 0; gx < WORLD_W; gx += 32) {
+        for (let gy = 0; gy < WORLD_H; gy += 32) {
+          g.drawImage(TILES.grass, gx, gy);
+        }
+      }
+
+      // 2. Tiled Sunny Sidewalks
+      for (let sx = 0; sx < WORLD_W; sx += 16) {
+        for (let sy = N_WALK_TOP; sy < N_WALK_BOT; sy += 16) g.drawImage(TILES.sidewalk, sx, sy);
+        for (let sy = S_WALK_TOP; sy < S_WALK_BOT; sy += 16) g.drawImage(TILES.sidewalk, sx, sy);
+      }
+
+      // 3. Tiled 37th Ave Roadway + Cross-Streets
+      for (let rx = 0; rx < WORLD_W; rx += 32) {
+        for (let ry = ROAD_TOP; ry < ROAD_BOT; ry += 32) g.drawImage(TILES.road, rx, ry);
+      }
+      for (const cs of CROSS_STREETS) {
+        for (let rx = cs.x - cs.w / 2; rx < cs.x + cs.w / 2; rx += 32) {
+          for (let ry = 0; ry < WORLD_H; ry += 32) g.drawImage(TILES.road, rx, ry);
+        }
+        // Cross-street yellow lines
+        px(g, cs.x - 2, 0, 1, ROAD_TOP - 14, '#f5c74c');
+        px(g, cs.x + 1, 0, 1, ROAD_TOP - 14, '#f5c74c');
+        px(g, cs.x - 2, ROAD_BOT + 14, 1, WORLD_H - ROAD_BOT, '#f5c74c');
+        px(g, cs.x + 1, ROAD_BOT + 14, 1, WORLD_H - ROAD_BOT, '#f5c74c');
+      }
+
+      // 4. Crisp 3D Pixel Curbs along 37th Ave
+      px(g, 0, N_WALK_BOT - 3, WORLD_W, 3, '#c4b497');
+      px(g, 0, N_WALK_BOT, WORLD_W, 2, '#34364a');
+      px(g, 0, S_WALK_TOP, WORLD_W, 3, '#fff6e0');
+      for (const cs of CROSS_STREETS) {
+        for (let rx = cs.x - cs.w / 2; rx < cs.x + cs.w / 2; rx += 32) {
+          g.drawImage(TILES.road, rx, ROAD_TOP - 4, 32, 10);
+          g.drawImage(TILES.road, rx, ROAD_BOT - 4, 32, 10);
+        }
+      }
+
+      // 5. Double Yellow 37th Ave Centerline & White Crosswalks
+      const midY = Math.floor((ROAD_TOP + ROAD_BOT) / 2);
+      const segs = [[0, 68], [152, 608], [692, 1148], [1232, WORLD_W]];
+      for (const [x1, x2] of segs) {
+        px(g, x1, midY - 2, x2 - x1, 1, '#f5c74c');
+        px(g, x1, midY + 1, x2 - x1, 1, '#f5c74c');
+      }
+      for (const cs of CROSS_STREETS) {
+        for (const side of [-1, 1]) {
+          const cx = cs.x + side * (cs.w / 2 + 8);
+          for (let sy = ROAD_TOP + 6; sy < ROAD_BOT - 8; sy += 10) px(g, cx - 5, sy, 10, 5, '#fffdf5');
+        }
+        for (const sy of [ROAD_TOP - 11, ROAD_BOT + 4]) {
+          for (let sx = cs.x - cs.w / 2 + 6; sx < cs.x + cs.w / 2 - 8; sx += 10) px(g, sx, sy, 5, 8, '#fffdf5');
+        }
+      }
+
+      // 6. Y-Sorted Entities (Buildings, Props, Signs, Cars, NPCs, Jusselia, Spencer)
+      const q = [];
+      for (const b of BUILDINGS) {
+        const sortY = b.south ? S_WALK_BOT + 12 : b.y;
+        q.push({ y: sortY, fn: () => drawObliqueBuilding(g, b) });
+      }
+      for (const p of PROPS) {
+        const im = TILES[p.type];
+        q.push({ y: p.y, fn: () => {
+          px(g, p.x - Math.floor(im.width * 0.3), p.y - 2, Math.floor(im.width * 0.6), 4, 'rgba(20,16,32,0.34)');
+          g.drawImage(im, Math.round(p.x - im.width / 2), Math.round(p.y - im.height + 2));
+        }});
+      }
+      for (const cs of CROSS_STREETS) {
+        const sx = cs.x - cs.w / 2 - 10;
+        q.push({ y: N_WALK_BOT - 2, fn: () => drawStreetSign(g, sx, N_WALK_BOT - 2, cs.name) });
+      }
+      for (const c of CARS) {
+        q.push({ y: c.y + 10, fn: () => {
+          g.save();
+          g.translate(Math.round(c.x), Math.round(c.y));
+          if (c.vx < 0) { g.scale(-1, 1); g.drawImage(TILES.taxi, -21, -12); }
+          else g.drawImage(TILES.taxi, -21, -12);
+          g.restore();
+        }});
+      }
+      for (const n of NPCS) {
+        q.push({ y: n.y, fn: () => drawChibiNpc(g, n, elapsed) });
+      }
+      q.push({ y: player.y, fn: () => drawCharSprite(g, SPRITES.jusselia, player.x, player.y, 34, player.dir, Math.floor(player.anim) % 4) });
+      q.push({ y: spencer.y, fn: () => drawCharSprite(g, SPRITES.spencer, spencer.x, spencer.y, 20, spencer.dir, Math.floor(spencer.anim) % 4) });
+
+      q.sort((a, b) => a.y - b.y);
+      for (const item of q) item.fn();
+    }
+
+    function drawInterior(g, elapsed) {
+      const room = currentInterior;
+      px(g, 0, 0, vW, vH, '#141020');
+      const ox = Math.floor((vW - room.w) / 2);
+      const oy = Math.floor((vH - room.h) / 2);
+      g.save();
+      g.translate(ox, oy);
+
+      // Checkered SNES Interior Floor
+      for (let fx = 0; fx < room.w; fx += 16) {
+        for (let fy = 40; fy < room.h; fy += 16) {
+          const alt = ((fx / 16) + (fy / 16)) % 2 === 0;
+          px(g, fx, fy, 16, 16, alt ? room.floor1 : room.floor2);
+        }
+      }
+      // Back Wall + Wood Wainscoting
+      px(g, 0, 0, room.w, 42, room.wallCol);
+      px(g, 0, 32, room.w, 10, '#5e3c2c');
+      // Windows on back wall
+      for (const wx of [24, room.w - 52]) {
+        px(g, wx, 8, 28, 20, '#2e3852');
+        px(g, wx + 2, 10, 24, 16, '#ffe599');
+        px(g, wx + 13, 10, 2, 16, '#fffdf5');
+      }
+      // Service Counter
+      px(g, 30, 64, room.w - 60, 18, '#7a4d36');
+      px(g, 30, 62, room.w - 60, 5, '#e8d8be');
+      // Exit Mat
+      px(g, room.exitX - 16, room.h - 10, 32, 10, '#c73e4c');
+      px(g, room.exitX - 13, room.h - 8, 26, 6, '#ffe27a');
+
+      // Clerk, Jusselia, Spencer Y-sorted
+      const q = [
+        { y: room.clerk.y, fn: () => drawChibiNpc(g, room.clerk, elapsed) },
+        { y: player.y, fn: () => drawCharSprite(g, SPRITES.jusselia, player.x, player.y, 34, player.dir, Math.floor(player.anim) % 4) },
+        { y: spencer.y, fn: () => drawCharSprite(g, SPRITES.spencer, spencer.x, spencer.y, 20, spencer.dir, Math.floor(spencer.anim) % 4) },
+      ];
+      q.sort((a, b) => a.y - b.y);
+      for (const item of q) item.fn();
+
+      // Crisp room frame
+      g.strokeStyle = '#fffdf5'; g.lineWidth = 2;
+      g.strokeRect(0, 0, room.w, room.h);
+      g.restore();
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. Main 60 FPS Loop
+    // -----------------------------------------------------------------------
+    function pickDir(dx, dy, cur) {
+      const ax = Math.abs(dx), ay = Math.abs(dy);
+      if (ax < 0.08 && ay < 0.08) return cur;
+      if (ax > ay * 1.15) return dx > 0 ? 2 : 3;
+      if (ay > ax * 1.15) return dy > 0 ? 0 : 1;
+      return cur;
+    }
+
+    let lastTs = performance.now();
+    function loop(ts) {
+      requestAnimationFrame(loop);
+      const dt = Math.min((ts - lastTs) / 1000, 0.05);
+      lastTs = ts;
+      const elapsed = ts / 1000;
+
+      // 1. Typewriter Dialogue + Blip SFX
+      if (activeDialog) {
+        const full = activeDialog.lines[activeDialog.index];
+        if (activeDialog.chars < full.length) {
+          const prev = Math.floor(activeDialog.chars);
+          activeDialog.chars = Math.min(full.length, activeDialog.chars + dt * 44);
+          const cur = Math.floor(activeDialog.chars);
+          if (cur > prev) {
+            dialogText.textContent = full.slice(0, cur);
+            activeDialog.blipAccum++;
+            if (activeDialog.blipAccum % 3 === 0) sfxBlip();
+          }
+          dialogCursor.style.visibility = 'hidden';
+        } else {
+          dialogCursor.style.visibility = 'visible';
+        }
+      }
+
+      // 2. Movement
+      let ix = 0, iy = 0;
+      const runHeld = isRunning || keys.ShiftLeft || keys.ShiftRight;
+      if (!activeDialog && !transitioning) {
+        if (keys.KeyA || keys.ArrowLeft)  ix -= 1;
+        if (keys.KeyD || keys.ArrowRight) ix += 1;
+        if (keys.KeyW || keys.ArrowUp)    iy -= 1;
+        if (keys.KeyS || keys.ArrowDown)  iy += 1;
+        if (stick.active) { ix += stick.dx; iy += stick.dy; }
+        const mag = Math.hypot(ix, iy);
+        if (mag > 1) { ix /= mag; iy /= mag; }
+      }
+
+      const spd = runHeld ? 132 : 84;
+      player.vx = ix * spd;
+      player.vy = iy * spd;
+      player.x += player.vx * dt;
+      player.y += player.vy * dt;
+
+      if (mode === 'overworld') {
+        player.x = Math.max(24, Math.min(WORLD_W - 24, player.x));
+        player.y = Math.max(N_WALK_TOP + 8, Math.min(S_WALK_BOT - 4, player.y));
+        // Update cruising yellow cabs (EarthBound-style: brake politely if Jusselia is in front!)
+        for (const c of CARS) {
+          const inLane = Math.abs(player.y - c.y) < 22;
+          const ahead = c.vx > 0 ? (player.x > c.x && player.x - c.x < 46) : (player.x < c.x && c.x - player.x < 46);
+          if (!(inLane && ahead)) {
+            c.x += c.vx * dt;
+            if (c.vx > 0 && c.x > WORLD_W + 40) c.x = -40;
+            if (c.vx < 0 && c.x < -40) c.x = WORLD_W + 40;
+          }
+        }
+      } else if (currentInterior) {
+        player.x = Math.max(16, Math.min(currentInterior.w - 16, player.x));
+        player.y = Math.max(88, Math.min(currentInterior.h - 6, player.y));
+        // Step onto exit mat to return to 37th Ave
+        if (player.y > currentInterior.h - 12 && Math.abs(player.x - currentInterior.exitX) < 18) {
+          exitInterior();
+        }
+      }
+
+      if (Math.hypot(player.vx, player.vy) > 6) {
+        player.dir = pickDir(ix, iy, player.dir);
+        player.anim += dt * (runHeld ? 11 : 7.5);
+      } else {
+        player.anim = 0;
+      }
+
+      // 3. EarthBound Caterpillar Party-Chain Follow for Spencer
+      const lastPt = spencer.trail[spencer.trail.length - 1];
+      if (!lastPt || Math.hypot(player.x - lastPt.x, player.y - lastPt.y) > 4) {
+        spencer.trail.push({ x: player.x, y: player.y });
+        if (spencer.trail.length > 20) spencer.trail.shift();
+      }
+      const distP = Math.hypot(player.x - spencer.x, player.y - spencer.y);
+      if (distP > 19 && spencer.trail.length > 3) {
+        const tgt = spencer.trail[Math.max(0, spencer.trail.length - 5)];
+        const dx = tgt.x - spencer.x, dy = tgt.y - spencer.y;
+        const d = Math.hypot(dx, dy) + 1e-6;
+        const step = Math.min(d, spd * 1.05 * dt);
+        spencer.x += (dx / d) * step;
+        spencer.y += (dy / d) * step;
+        spencer.dir = pickDir(dx, dy, spencer.dir);
+        spencer.anim += dt * 9;
+      } else {
+        spencer.anim = 0;
+      }
+
+      // 4. Nearby Interactable Detection
+      nearbyTarget = null;
+      if (mode === 'overworld') {
+        let best = 36;
         for (const b of BUILDINGS) {
-          // Sort north buildings by their wall base, south buildings by SOUTH_WALK_BOT + 12 so player walks in front of them on the sidewalk
-          const sortY = b.southSide ? SOUTH_WALK_BOT + 12 : b.y;
-          drawList.push({ sortY, draw: () => drawBuilding(b) });
-        }
-        for (const p of PROPS) {
-          drawList.push({ sortY: p.y, draw: () => drawProp(p, elapsed) });
-        }
-        for (const s of STREET_SIGNS) {
-          drawList.push({ sortY: s.y, draw: () => drawStreetSign(s) });
+          if (!b.hero) continue;
+          const dy = b.south ? (S_WALK_BOT - 6) : (N_WALK_TOP + 12);
+          const d = Math.hypot(player.x - b.doorX, player.y - dy);
+          if (d < best) {
+            best = d;
+            nearbyTarget = b.interior
+              ? { type: 'door', name: b.name, interior: b.interior }
+              : { type: 'dialog', name: b.name, dialog: b.dialog };
+          }
         }
         for (const n of NPCS) {
-          drawList.push({ sortY: n.y, draw: () => drawNpc(n, elapsed) });
+          const d = Math.hypot(player.x - n.x, player.y - n.y);
+          if (d < best) { best = d; nearbyTarget = { type: 'dialog', name: n.name, dialog: n.dialog }; }
         }
-        drawList.push({
-          sortY: player.y,
-          draw: () => drawSprite(IMG.jusselia, player.x, player.y, 76, 76, player.dir, Math.floor(player.anim) % 4)
-        });
-        drawList.push({
-          sortY: spencer.y,
-          draw: () => drawSprite(IMG.spencer, spencer.x, spencer.y, 44, 44, spencer.dir, Math.floor(spencer.anim) % 4)
-        });
-
-        drawList.sort((a, b) => a.sortY - b.sortY);
-        for (const item of drawList) item.draw();
-
-        // Drifting Golden-Hour Leaves
-        ctx.fillStyle = '#f4be58';
-        for (const lf of LEAVES) {
-          lf.x = (lf.x + lf.vx * dt) % WORLD_W;
-          lf.y = (lf.y + lf.vy * dt + Math.sin(elapsed * 2 + lf.phase) * 0.4 + WORLD_H) % WORLD_H;
-          ctx.save();
-          ctx.translate(lf.x, lf.y);
-          ctx.rotate(elapsed * 1.6 + lf.phase);
-          ctx.fillRect(-lf.size, -lf.size * 0.5, lf.size * 2, lf.size);
-          ctx.restore();
+        for (const p of PROPS) {
+          if (!p.dialog) continue;
+          const d = Math.hypot(player.x - p.x, player.y - p.y);
+          if (d < 26 && d < best) { best = d; nearbyTarget = { type: 'dialog', name: '37TH AVE', dialog: p.dialog }; }
         }
-
-        ctx.restore();
-
-        // Warm Golden-Hour Atmosphere Glaze
-        const grad = ctx.createLinearGradient(0, 0, viewW, viewH);
-        grad.addColorStop(0, 'rgba(255, 206, 134, 0.14)');
-        grad.addColorStop(1, 'rgba(72, 42, 92, 0.10)');
-        ctx.save();
-        ctx.scale(dpr, dpr);
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, viewW, viewH);
-        ctx.restore();
-
-        // HUD Block Indicator & FPS
-        const blockText = player.x < 320 ? '77th St' :
-                          player.x < 1360 ? '77th–78th St' :
-                          player.x < 1480 ? '78th St' :
-                          player.x < 2540 ? '78th–79th St' : '79th St';
-        locPill.innerHTML = `📍 <span>37th Ave</span> · ${blockText}`;
-
-        fpsFrames++;
-        fpsAccum += dt;
-        if (fpsAccum >= 0.5) {
-          fpsPill.textContent = `${Math.round(fpsFrames / fpsAccum)} FPS`;
-          fpsFrames = 0;
-          fpsAccum = 0;
+      } else if (currentInterior) {
+        const d = Math.hypot(player.x - currentInterior.clerk.x, player.y - 90);
+        if (d < 42) {
+          nearbyTarget = {
+            type: 'dialog',
+            name: currentInterior.clerk.name,
+            dialog: currentInterior.dialog,
+            heals: currentInterior.heals,
+          };
         }
       }
 
-      loadAllAssets().then(() => {
-        document.getElementById('loader').classList.add('hidden');
-        requestAnimationFrame(loop);
-      });
-    })();
+      if (nearbyTarget && !activeDialog) {
+        btnA.classList.add('ready');
+        btnA.innerHTML = nearbyTarget.type === 'door' ? 'ENTER<br>A' : 'TALK<br>A';
+      } else {
+        btnA.classList.remove('ready');
+        btnA.innerHTML = 'CHK<br>A';
+      }
+
+      // 5. Render to Pixel-Crisp Virtual Canvas -> Blit Nearest-Neighbor to Screen
+      vCtx.imageSmoothingEnabled = false;
+      vCtx.clearRect(0, 0, vW, vH);
+
+      if (mode === 'overworld') {
+        cam.x += (player.x - cam.x) * (1 - Math.exp(-8 * dt));
+        cam.y += (player.y - cam.y) * (1 - Math.exp(-8 * dt));
+        const cx = Math.max(vW / 2, Math.min(WORLD_W - vW / 2, cam.x));
+        const cy = Math.max(vH / 2, Math.min(WORLD_H - vH / 2, cam.y));
+        vCtx.save();
+        vCtx.translate(Math.round(vW / 2 - cx), Math.round(vH / 2 - cy));
+        drawOverworld(vCtx, elapsed);
+        vCtx.restore();
+
+        const blk = player.x < 150 ? '77th St' : (player.x < 610 ? '77th–78th St' : (player.x < 690 ? '78th St' : (player.x < 1150 ? '78th–79th St' : '79th St')));
+        locMain.textContent = `37th Ave · ${blk}`;
+        locSub.textContent = 'Jackson Heights, Queens';
+      } else if (currentInterior) {
+        drawInterior(vCtx, elapsed);
+        locMain.textContent = currentInterior.name;
+        locSub.textContent = currentInterior.sub;
+      }
+
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, viewW, viewH);
+      ctx.drawImage(vCanvas, 0, 0, vW, vH, 0, 0, viewW, viewH);
+    }
+
+    Promise.all([
+      loadImg('jusselia', 'assets/jusselia_4dir_sheet.png?v=eb2'),
+      loadImg('spencer', 'assets/spencer_4dir_sheet.png?v=eb2'),
+    ]).then(() => requestAnimationFrame(loop));
+  })();
   </script>
 </body>
 </html>
