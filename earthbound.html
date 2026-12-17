@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Lina Siete Stories — Jackson Heights World Map (16-Bit)</title>
+  <title>Lina Siete Stories — Full Jackson Heights World Map (16-Bit)</title>
   <style>
     * {
       box-sizing: border-box;
@@ -56,15 +56,17 @@
     }
     #loc-box {
       padding: 5px 9px;
-      font-size: 11.5px;
+      font-size: 11px;
       line-height: 1.25;
       pointer-events: auto;
+      max-width: 52vw;
     }
-    #loc-box .sub { color: #ffe27a; font-size: 10.5px; }
+    #loc-main { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #loc-sub { color: #ffe27a; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .top-btns {
       display: flex;
-      gap: 5px;
+      gap: 4px;
       pointer-events: auto;
       flex-wrap: wrap;
       justify-content: flex-end;
@@ -76,9 +78,9 @@
       box-shadow: 0 0 0 2px #161229, inset 0 0 0 2px #5c567d, 0 3px 0 rgba(0, 0, 0, 0.45);
       color: #fffdf5;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 900;
-      padding: 5px 8px;
+      padding: 5px 7px;
       cursor: pointer;
     }
     .eb-btn:active { transform: translateY(2px); }
@@ -88,26 +90,26 @@
       box-shadow: 0 0 0 2px #161229, inset 0 0 0 2px #b88418, 0 3px 0 rgba(0, 0, 0, 0.45);
     }
 
-    /* Full Interactive Town Map Modal */
+    /* Full Interactive World Map Modal */
     #map-modal {
       position: fixed;
       inset: 0;
-      background: rgba(12, 10, 22, 0.78);
+      background: rgba(12, 10, 22, 0.84);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
       z-index: 30;
     }
     #map-modal.open { display: flex; }
     #map-card {
-      width: min(440px, 96vw);
-      max-height: 88dvh;
+      width: min(460px, 96vw);
+      max-height: 90dvh;
       overflow-y: auto;
-      padding: 12px;
+      padding: 11px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .map-head {
       display: flex;
@@ -116,19 +118,21 @@
       border-bottom: 2px solid #5c567d;
       padding-bottom: 6px;
     }
-    .map-head h2 { margin: 0; font-size: 14px; color: #ffe27a; }
+    .map-head h2 { margin: 0; font-size: 13px; color: #ffe27a; }
+    .map-bounds { font-size: 10px; color: #c7c0e3; line-height: 1.3; }
     #minimap {
       width: 100%;
       height: auto;
       border: 2px solid #fffdf5;
       border-radius: 4px;
       image-rendering: pixelated;
-      background: #23332b;
+      background: #247840;
+      cursor: crosshair;
     }
     .warp-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 5px;
     }
     .warp-btn {
       background: #251f40;
@@ -136,11 +140,14 @@
       border-radius: 4px;
       color: #fffdf5;
       font-family: inherit;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 7px 6px;
+      padding: 6px 6px;
       text-align: left;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .warp-btn:active, .warp-btn:hover {
       border-color: #ffe27a;
@@ -148,7 +155,7 @@
       background: #332c57;
     }
 
-    /* EarthBound Party Status Cards */
+    /* EarthBound Party Rolling Status Cards */
     #party-bar {
       position: fixed;
       left: 10px;
@@ -159,7 +166,7 @@
       pointer-events: none;
     }
     .status-card {
-      width: 96px;
+      width: 94px;
       padding: 4px 6px;
       background: #1b1730;
       border: 3px solid #fffdf5;
@@ -177,13 +184,7 @@
       padding-bottom: 2px;
       margin-bottom: 3px;
     }
-    .sc-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10px;
-      margin-top: 2px;
-    }
+    .sc-row { display: flex; justify-content: space-between; align-items: center; font-size: 10px; margin-top: 2px; }
     .sc-lbl { color: #b7b0d6; font-weight: 800; }
     .sc-odo {
       background: #0b0914;
@@ -314,6 +315,22 @@
       z-index: 10;
     }
 
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #161229;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      z-index: 50;
+      transition: opacity 0.25s ease;
+    }
+    #loader.hidden { opacity: 0; pointer-events: none; }
+    #loader h1 { margin: 0; font-size: 18px; color: #ffe27a; }
+    #loader p { margin: 0; font-size: 12px; color: #cfc9eb; }
+
     #fade {
       position: fixed;
       inset: 0;
@@ -330,41 +347,41 @@
   <canvas id="game"></canvas>
   <div id="fade"></div>
 
+  <div id="loader">
+    <h1>LINA SIETE STORIES</h1>
+    <p id="loader-msg">Loading 18,182 Jackson Heights buildings…</p>
+  </div>
+
   <div id="top-hud">
     <div id="loc-box" class="eb-box">
-      <div id="loc-main">37th Ave · 78th St</div>
-      <div id="loc-sub" class="sub">Jackson Heights, Queens</div>
+      <div id="loc-main">37 AVE · 78 ST</div>
+      <div id="loc-sub">Jackson Heights · 18,182 Bldgs</div>
     </div>
     <div class="top-btns">
       <button class="eb-btn" id="speed-btn">1X</button>
-      <button class="eb-btn" id="bgm-btn">♪ OFF</button>
+      <button class="eb-btn" id="zoom-btn">VIEW</button>
+      <button class="eb-btn" id="bgm-btn">♪</button>
       <button class="eb-btn" id="map-btn">MAP</button>
     </div>
   </div>
 
-  <!-- Interactive Full Town Map Modal -->
+  <!-- Interactive Full Jackson Heights World Map Modal -->
   <div id="map-modal">
     <div id="map-card" class="eb-box">
       <div class="map-head">
         <h2>JACKSON HEIGHTS WORLD MAP</h2>
         <button class="eb-btn" id="map-close">✕</button>
       </div>
-      <canvas id="minimap" width="320" height="220"></canvas>
-      <div class="warp-grid">
-        <button class="warp-btn" data-warp="travers">🌳 Travers Park (34th Ave)</button>
-        <button class="warp-btn" data-warp="berkeley">🏛️ Garden Co-ops (35th Ave)</button>
-        <button class="warp-btn" data-warp="ps69">🏫 P.S. 69Q (77th & 37th)</button>
-        <button class="warp-btn" data-warp="lety">🥐 Lety's Bakery (77-07)</button>
-        <button class="warp-btn" data-warp="post_office">📮 78-02 Post Office</button>
-        <button class="warp-btn" data-warp="parva">☕ Parva Cafe (79th & 37th)</button>
-        <button class="warp-btn" data-warp="diversity">🪔 Diversity Plaza (74th St)</button>
-        <button class="warp-btn" data-warp="train7">🚇 7 Train · Roosevelt Ave</button>
+      <div class="map-bounds">
+        Bounds: 69th St/BQE (W) · Astoria Blvd/GCP (N) · Junction Blvd/94th St (E) · Roosevelt Ave/Broadway (S) · Tap map to fast-travel!
       </div>
+      <canvas id="minimap" width="360" height="320"></canvas>
+      <div class="warp-grid" id="warp-grid"></div>
     </div>
   </div>
 
   <div id="dialog-box" class="eb-box">
-    <div id="dialog-speaker">SIGN</div>
+    <div id="dialog-speaker">LANDMARK</div>
     <div id="dialog-text"></div>
     <div id="dialog-cursor">▼</div>
   </div>
@@ -372,13 +389,13 @@
   <div id="party-bar">
     <div class="status-card" id="card-j">
       <div class="sc-name">JUSSELIA</div>
-      <div class="sc-row"><span class="sc-lbl">HP</span><span class="sc-odo" id="j-hp">120</span></div>
-      <div class="sc-row"><span class="sc-lbl">PP</span><span class="sc-odo pp" id="j-pp">045</span></div>
+      <div class="sc-row"><span class="sc-lbl">HP</span><span class="sc-odo">120</span></div>
+      <div class="sc-row"><span class="sc-lbl">PP</span><span class="sc-odo pp">045</span></div>
     </div>
     <div class="status-card" id="card-s">
       <div class="sc-name">SPENCER</div>
-      <div class="sc-row"><span class="sc-lbl">HP</span><span class="sc-odo" id="s-hp">065</span></div>
-      <div class="sc-row"><span class="sc-lbl">PP</span><span class="sc-odo pp" id="s-pp">012</span></div>
+      <div class="sc-row"><span class="sc-lbl">HP</span><span class="sc-odo">065</span></div>
+      <div class="sc-row"><span class="sc-lbl">PP</span><span class="sc-odo pp">012</span></div>
     </div>
   </div>
 
@@ -390,19 +407,22 @@
     <button class="snes-btn" id="btn-a">CHK<br>A</button>
   </div>
 
-  <div id="hint" class="eb-box">WASD/Arrows · X=2x Speed · Shift=Run · Space=Check · M=Map</div>
+  <div id="hint" class="eb-box">WASD/Arrows · X=2x Speed · V=Overworld View · M=Full Map · Space=Check</div>
 
   <script>
   (() => {
     const canvas = document.getElementById('game');
     const ctx = canvas.getContext('2d');
     const fadeEl = document.getElementById('fade');
+    const loaderEl = document.getElementById('loader');
+    const loaderMsg = document.getElementById('loader-msg');
 
     // -----------------------------------------------------------------------
-    // 1. Crisp Integer Pixel-Art Virtual Framebuffer
+    // 1. Crisp Nearest-Neighbor Virtual Framebuffer (Street View & Overworld View)
     // -----------------------------------------------------------------------
     let viewW = window.innerWidth;
     let viewH = window.innerHeight;
+    let overworldView = false;
     let PIXEL_SCALE = 2;
     let vW = 200;
     let vH = 400;
@@ -413,7 +433,8 @@
     function resize() {
       viewW = window.innerWidth;
       viewH = window.innerHeight;
-      PIXEL_SCALE = viewW < 520 ? 2 : (viewW < 1100 ? 2 : 3);
+      const baseScale = viewW < 520 ? 2 : (viewW < 1100 ? 2 : 3);
+      PIXEL_SCALE = overworldView ? 1 : baseScale;
       vW = Math.ceil(viewW / PIXEL_SCALE);
       vH = Math.ceil(viewH / PIXEL_SCALE);
       vCanvas.width = vW;
@@ -427,781 +448,420 @@
     resize();
 
     // -----------------------------------------------------------------------
-    // 2. 16-Bit SNES Web Audio Synth (Voice Blips, Door Chime, Train, BGM)
+    // 2. Retro 16-Bit Web Audio Synth
     // -----------------------------------------------------------------------
-    let audioCtx = null;
-    let bgmOn = false;
-    let bgmTimer = null;
-    let bgmStep = 0;
-
+    let audioCtx = null, bgmOn = false, bgmTimer = null, bgmStep = 0;
     function ensureAudio() {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
-      }
+      if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
     }
-    function playTone(freq, dur = 0.05, type = 'square', vol = 0.05) {
+    function playTone(freq, dur = 0.05, type = 'square', vol = 0.048) {
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
-      g.gain.setValueAtTime(vol, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-      osc.connect(g);
-      g.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + dur);
+      const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      osc.type = type; osc.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + dur);
     }
-    function sfxBlip() { playTone(580 + Math.random() * 75, 0.03, 'square', 0.028); }
-    function sfxSelect() { playTone(660, 0.045, 'square', 0.042); setTimeout(() => playTone(880, 0.055, 'square', 0.042), 42); }
-    function sfxDoor() {
-      playTone(392, 0.065, 'triangle', 0.075);
-      setTimeout(() => playTone(523, 0.075, 'triangle', 0.075), 55);
-      setTimeout(() => playTone(659, 0.11, 'triangle', 0.075), 110);
-    }
-    function sfxHeal() {
-      [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.085, 'square', 0.038), i * 62));
-    }
+    const sfxBlip = () => playTone(580 + Math.random() * 75, 0.028, 'square', 0.026);
+    const sfxSelect = () => { playTone(660, 0.045, 'square', 0.04); setTimeout(() => playTone(880, 0.055, 'square', 0.04), 42); };
+    const sfxDoor = () => { playTone(392, 0.065, 'triangle', 0.07); setTimeout(() => playTone(523, 0.075, 'triangle', 0.07), 55); setTimeout(() => playTone(659, 0.1, 'triangle', 0.07), 110); };
+    const sfxHeal = () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.085, 'square', 0.036), i * 62));
 
-    const BGM_MELODY = [
-      523, 0, 659, 784, 659, 0, 587, 523,
-      440, 0, 523, 659, 587, 0, 0,   0,
-      523, 0, 659, 784, 880, 0, 784, 659,
-      587, 659, 523, 0, 523, 0, 0,   0,
-    ];
-    const BGM_BASS = [
-      131, 0, 196, 0, 131, 0, 196, 0,
-      175, 0, 220, 0, 196, 0, 147, 0,
-      131, 0, 196, 0, 175, 0, 220, 0,
-      196, 0, 147, 0, 131, 0, 196, 0,
-    ];
-    function toggleBgm() {
-      ensureAudio();
-      bgmOn = !bgmOn;
-      const btn = document.getElementById('bgm-btn');
-      btn.textContent = bgmOn ? '♪ ON' : '♪ OFF';
-      btn.classList.toggle('active', bgmOn);
+    const BGM_M = [523,0,659,784,659,0,587,523,440,0,523,659,587,0,0,0,523,0,659,784,880,0,784,659,587,659,523,0,523,0,0,0];
+    const BGM_B = [131,0,196,0,131,0,196,0,175,0,220,0,196,0,147,0,131,0,196,0,175,0,220,0,196,0,147,0,131,0,196,0];
+    document.getElementById('bgm-btn').addEventListener('click', () => {
+      ensureAudio(); bgmOn = !bgmOn;
+      const b = document.getElementById('bgm-btn');
+      b.classList.toggle('active', bgmOn);
       if (bgmOn) {
         if (bgmTimer) clearInterval(bgmTimer);
         bgmTimer = setInterval(() => {
           if (!bgmOn || !audioCtx) return;
-          const m = BGM_MELODY[bgmStep % BGM_MELODY.length];
-          const b = BGM_BASS[bgmStep % BGM_BASS.length];
-          if (m) playTone(m, 0.14, 'square', 0.024);
-          if (b) playTone(b, 0.17, 'triangle', 0.045);
+          const m = BGM_M[bgmStep % BGM_M.length], bs = BGM_B[bgmStep % BGM_B.length];
+          if (m) playTone(m, 0.14, 'square', 0.022);
+          if (bs) playTone(bs, 0.17, 'triangle', 0.044);
           bgmStep++;
         }, 190);
-      } else if (bgmTimer) {
-        clearInterval(bgmTimer); bgmTimer = null;
-      }
-    }
-    document.getElementById('bgm-btn').addEventListener('click', toggleBgm);
+      } else if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+    });
 
     // -----------------------------------------------------------------------
-    // 3. Hand-Crafted HD EarthBound Pixel Sprite Compiler (Zero Blurry Arcs!)
+    // 3. Hand-Compiled Crisp Original-EarthBound Pixel Art Tiles
     // -----------------------------------------------------------------------
     function mkCanvas(w, h, fn) {
-      const c = document.createElement('canvas');
-      c.width = w; c.height = h;
-      const g = c.getContext('2d');
-      g.imageSmoothingEnabled = false;
-      fn(g, w, h);
-      return c;
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d'); g.imageSmoothingEnabled = false; fn(g, w, h); return c;
     }
     function px(g, x, y, w, h, col) { g.fillStyle = col; g.fillRect(x|0, y|0, w|0, h|0); }
-
     function compilePixelArt(rows, pal) {
-      const h = rows.length;
-      const w = rows[0].length;
-      return mkCanvas(w, h, (g) => {
-        for (let y = 0; y < h; y++) {
-          const r = rows[y];
-          for (let x = 0; x < w; x++) {
-            const ch = r[x];
-            if (ch !== '.' && pal[ch]) {
-              g.fillStyle = pal[ch];
-              g.fillRect(x, y, 1, 1);
+      return mkCanvas(rows[0].length, rows.length, (g) => {
+        for (let y = 0; y < rows.length; y++) {
+          for (let x = 0; x < rows[y].length; x++) {
+            const ch = rows[y][x];
+            if (ch !== '.' && pal[ch]) { g.fillStyle = pal[ch]; g.fillRect(x, y, 1, 1); }
+          }
+        }
+      });
+    }
+
+    const TILES = {
+      grass: mkCanvas(64, 64, (g) => {
+        px(g, 0, 0, 64, 64, '#38d968');
+        const tuft = (x, y) => {
+          px(g, x, y, 1, 2, '#1f9e52'); px(g, x+1, y+1, 1, 2, '#1f9e52');
+          px(g, x+2, y, 1, 2, '#1f9e52'); px(g, x+3, y+1, 1, 2, '#1f9e52'); px(g, x+4, y, 1, 2, '#1f9e52');
+        };
+        [[6,8],[38,14],[18,32],[50,40],[10,54],[34,50]].forEach(([x,y]) => tuft(x,y));
+      }),
+      tree: compilePixelArt([
+        '......kkkkkk........',
+        '....kkLLLLLLkk......',
+        '...kLLHLLLLLLGk.....',
+        '..kLLLLLLLLGGGGk....',
+        '.kLLHLLLLGGGGGGDk...',
+        '.kLLLLLLGGGGGGGDDk..',
+        'kLLHLLLGGGGGGGGGDDk.',
+        'kLLLLGGGGGGGGGGGDDDk',
+        'kLLLGGGGGGGGGGGGDDDk',
+        'kLLGGGGGGGGGGGGGDDDk',
+        '.kGGGGGGGGGGGGGGDDk.',
+        '.kGGGGGGGGDDDDDDDk..',
+        '..kkGGGDDDDDDDDkk...',
+        '....kkkkkBBkkkk.....',
+        '.......kTBBk........',
+        '.......kTBBk........',
+        '......kTTBBBk.......',
+        '......kkkkkkk.......',
+      ], { k:'#162028', H:'#9ef57a', L:'#52db66', G:'#28ad5c', D:'#1d7554', T:'#b8704b', B:'#7d4430' }),
+      starPin: compilePixelArt([
+        '...kk...',
+        '..kYYk..',
+        'kkYYYYkk',
+        'kYYWWYYk',
+        '.kYYYYk.',
+        '..kYYk..',
+        '...kk...',
+      ], { k:'#161229', Y:'#ffe24a', W:'#fffdf5' }),
+    };
+
+    // EarthBound architectural color palettes for the 18,182 real buildings
+    const BLDG_PALS = [
+      { wall: '#c96f59', side: '#8f4a3f', roof: '#5a7e8c' }, // Classic JH brick + slate roof
+      { wall: '#d98c5f', side: '#9e6041', roof: '#65856c' }, // Warm ochre brick + sage roof
+      { wall: '#e8d7b5', side: '#b5a282', roof: '#6f6b91' }, // Cream limestone + lavender-slate roof
+      { wall: '#bd5c52', side: '#853c38', roof: '#4e6f85' }, // Red pre-war brick + steel blue roof
+      { wall: '#cfa078', side: '#967052', roof: '#855c63' }, // Warm tan Tudor + plum roof
+      { wall: '#d47c62', side: '#995344', roof: '#4f7d73' }, // Terracotta + teal roof
+    ];
+
+    // -----------------------------------------------------------------------
+    // 4. Full World Data (from world/queens_twin.json) + Spatial Grid Index
+    // -----------------------------------------------------------------------
+    const MAP_SCALE = 2.0; // Scales 4183x3734 -> 8366x7468 crisp SNES pixels!
+    const CELL = 256;
+
+    let WORLD_W = 8366;
+    let WORLD_H = 7468;
+    let worldData = null;
+    let bldgGrid = new Map();
+    let streetGrid = new Map();
+    let buildings = [];
+    let streets = [];
+    let parks = [];
+    let places = [];
+    let historicPoly = null;
+    let parkTrees = [];
+    let rooseveltSegs = [];
+
+    const gridKey = (cx, cy) => `${cx},${cy}`;
+    function insertGrid(map, minX, minY, maxX, maxY, obj) {
+      const x0 = Math.floor(minX / CELL), x1 = Math.floor(maxX / CELL);
+      const y0 = Math.floor(minY / CELL), y1 = Math.floor(maxY / CELL);
+      for (let cx = x0; cx <= x1; cx++) {
+        for (let cy = y0; cy <= y1; cy++) {
+          const k = gridKey(cx, cy);
+          let arr = map.get(k);
+          if (!arr) { arr = []; map.set(k, arr); }
+          arr.push(obj);
+        }
+      }
+    }
+
+    function queryGrid(map, minX, minY, maxX, maxY) {
+      const x0 = Math.floor(minX / CELL), x1 = Math.floor(maxX / CELL);
+      const y0 = Math.floor(minY / CELL), y1 = Math.floor(maxY / CELL);
+      const seen = new Set();
+      const out = [];
+      for (let cx = x0; cx <= x1; cx++) {
+        for (let cy = y0; cy <= y1; cy++) {
+          const arr = map.get(gridKey(cx, cy));
+          if (!arr) continue;
+          for (const item of arr) {
+            if (!seen.has(item.id)) { seen.add(item.id); out.push(item); }
+          }
+        }
+      }
+      return out;
+    }
+
+    function streetWidth(name, type) {
+      const n = (name || '').toUpperCase();
+      if (n.includes('EXPY') || n.includes('PKWY') || n.includes('NORTHERN BLVD') || n.includes('ASTORIA BLVD')) return 36;
+      if (n.includes('ROOSEVELT') || n.includes('JUNCTION') || n.includes('BROADWAY')) return 30;
+      if (n.includes('34 AVE')) return 28;
+      if (n.includes('37 AVE') || n.includes('35 AVE') || n.includes('31 AVE') || n.includes('32 AVE')) return 24;
+      return type === '2' || type === '3' ? 26 : 20;
+    }
+
+    function indexWorld(data) {
+      worldData = data;
+      WORLD_W = Math.round(data.meta.worldW * MAP_SCALE);
+      WORLD_H = Math.round(data.meta.worldH * MAP_SCALE);
+
+      // 1. Index 1,275 Real Streets
+      streets = data.streets.map((s, idx) => {
+        const pts = s.p.map(([x, y]) => [x * MAP_SCALE, y * MAP_SCALE]);
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        for (const [x, y] of pts) {
+          if (x < minX) minX = x; if (y < minY) minY = y;
+          if (x > maxX) maxX = x; if (y > maxY) maxY = y;
+        }
+        const obj = {
+          id: idx, name: s.n || '', t: s.t || '1', pts,
+          w: streetWidth(s.n, s.t),
+          isOpenSt: (s.n || '').toUpperCase() === '34 AVE',
+          isRoosevelt: (s.n || '').toUpperCase().includes('ROOSEVELT'),
+          minX, minY, maxX, maxY,
+        };
+        insertGrid(streetGrid, minX - 40, minY - 40, maxX + 40, maxY + 40, obj);
+        if (obj.isRoosevelt) rooseveltSegs.push(obj);
+        return obj;
+      });
+
+      // 2. Index 26 Real Parks + Deterministic Crisp Pixel Trees inside Parks
+      parks = data.parks.map((pk, idx) => {
+        const pts = pk.p.map(([x, y]) => [x * MAP_SCALE, y * MAP_SCALE]);
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        for (const [x, y] of pts) {
+          if (x < minX) minX = x; if (y < minY) minY = y;
+          if (x > maxX) maxX = x; if (y > maxY) maxY = y;
+        }
+        // Scatter a few crisp EarthBound pixel trees around each park
+        const cx = (minX + maxX) * 0.5, cy = (minY + maxY) * 0.5;
+        parkTrees.push({ x: cx - 18, y: cy - 8 });
+        if (maxX - minX > 80) {
+          parkTrees.push({ x: cx + 26, y: cy + 12 });
+          parkTrees.push({ x: cx - 32, y: cy + 20 });
+        }
+        return { id: idx, name: pk.n, pts, minX, minY, maxX, maxY };
+      });
+
+      if (data.historicDistricts && data.historicDistricts[0]) {
+        historicPoly = data.historicDistricts[0].p.map(([x, y]) => [x * MAP_SCALE, y * MAP_SCALE]);
+      }
+
+      // 3. Index 40 Real Named Landmarks & Historic Co-ops
+      places = data.places.map((pl) => ({
+        ...pl,
+        wx: Math.round(pl.x * MAP_SCALE),
+        wy: Math.round(pl.y * MAP_SCALE),
+        interior: pl.id === 'post_office_ext' ? 'post_office' : (pl.id === 'lety_bakery' ? 'lety' : (pl.id === 'parva_cafe' ? 'parva' : null)),
+      }));
+
+      // 4. Index all 18,182 Real NYC Buildings with EarthBound Oblique Extrusion Params
+      buildings = data.buildings.map((b, idx) => {
+        const minX = b[0] * MAP_SCALE, minY = b[1] * MAP_SCALE;
+        const maxX = b[2] * MAP_SCALE, maxY = b[3] * MAP_SCALE;
+        const hFt = b[4] || 24;
+        const raw = b[5] || [];
+        const poly = [];
+        for (let i = 0; i < raw.length; i += 2) poly.push([raw[i] * MAP_SCALE, raw[i + 1] * MAP_SCALE]);
+        const extH = Math.max(12, Math.min(48, Math.round(hFt * 0.42)));
+        const dx = Math.round(extH * 0.24);
+        const pal = BLDG_PALS[(idx * 7 + Math.round(hFt)) % BLDG_PALS.length];
+        const obj = { id: idx, minX, minY, maxX, maxY, extH, dx, poly, pal, hFt };
+        insertGrid(bldgGrid, minX - 10, minY - extH - 10, maxX + dx + 10, maxY + 10, obj);
+        return obj;
+      });
+    }
+
+    // Point-in-polygon + Safe Spawn Finder (pushes Jusselia onto the sidewalk right outside any landmark)
+    function pointInPoly(px0, py0, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+        if (((yi > py0) !== (yj > py0)) && (px0 < (xj - xi) * (py0 - yi) / (yj - yi + 1e-9) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+
+    function isInsideBuilding(x, y, pad = 4) {
+      const cands = queryGrid(bldgGrid, x - pad, y - pad, x + pad, y + pad);
+      for (const b of cands) {
+        if (x < b.minX - pad || x > b.maxX + pad || y < b.minY - pad || y > b.maxY + pad) continue;
+        if (pointInPoly(x, y, b.poly)) return true;
+      }
+      return false;
+    }
+
+    function findNearestWalkable(tx, ty) {
+      if (!isInsideBuilding(tx, ty, 6)) return { x: tx, y: ty };
+      for (let r = 10; r <= 120; r += 10) {
+        for (let a = 0; a < 12; a++) {
+          const ang = (a / 12) * Math.PI * 2;
+          const cx = tx + Math.cos(ang) * r, cy = ty + Math.sin(ang) * r;
+          if (!isInsideBuilding(cx, cy, 6)) return { x: Math.round(cx), y: Math.round(cy) };
+        }
+      }
+      return { x: tx, y: ty };
+    }
+
+    function resolveBuildingCollisions(ent, r = 6) {
+      ent.x = Math.max(20, Math.min(WORLD_W - 20, ent.x));
+      ent.y = Math.max(20, Math.min(WORLD_H - 20, ent.y));
+      const cands = queryGrid(bldgGrid, ent.x - r - 4, ent.y - r - 4, ent.x + r + 4, ent.y + r + 4);
+      for (const b of cands) {
+        if (ent.x < b.minX - r || ent.x > b.maxX + r || ent.y < b.minY - r || ent.y > b.maxY + r) continue;
+        const poly = b.poly;
+        for (let i = 0; i < poly.length; i++) {
+          const a = poly[i], c = poly[(i + 1) % poly.length];
+          const abx = c[0] - a[0], aby = c[1] - a[1], lenSq = abx * abx + aby * aby;
+          if (lenSq < 1e-4) continue;
+          const t = Math.max(0, Math.min(1, ((ent.x - a[0]) * abx + (ent.y - a[1]) * aby) / lenSq));
+          const cx = a[0] + t * abx, cy = a[1] + t * aby;
+          const dx = ent.x - cx, dy = ent.y - cy, d2 = dx * dx + dy * dy;
+          if (d2 < r * r && d2 > 1e-6) {
+            const d = Math.sqrt(d2), push = r - d;
+            ent.x += (dx / d) * push; ent.y += (dy / d) * push;
+          }
+        }
+      }
+    }
+
+    function getNearestStreetName(x, y) {
+      const cands = queryGrid(streetGrid, x - 90, y - 90, x + 90, y + 90);
+      let best = 'JACKSON HEIGHTS', bestD = Infinity;
+      for (const s of cands) {
+        if (!s.name) continue;
+        for (const [px0, py0] of s.pts) {
+          const d = Math.hypot(x - px0, y - py0);
+          if (d < bestD) { bestD = d; best = s.name; }
+        }
+      }
+      return best;
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. Crisp 16-Bit EarthBound 2.5D Oblique Building Renderer for Real Polygons
+    // -----------------------------------------------------------------------
+    function drawRealObliqueBuilding(g, b) {
+      const { poly, extH, dx, pal } = b;
+      if (poly.length < 3) return;
+
+      // 1. Crisp diagonal ground shadow
+      g.fillStyle = 'rgba(18, 16, 34, 0.28)';
+      g.beginPath();
+      g.moveTo(poly[0][0] + 5, poly[0][1] + 4);
+      for (let i = 1; i < poly.length; i++) g.lineTo(poly[i][0] + 5, poly[i][1] + 4);
+      g.closePath();
+      g.fill();
+
+      // 2. Extruded Vertical Walls (South-facing sunlit wall + East-facing shaded oblique wall)
+      for (let i = 0; i < poly.length; i++) {
+        const [x1, y1] = poly[i];
+        const [x2, y2] = poly[(i + 1) % poly.length];
+        const ex = x2 - x1, ey = y2 - y1;
+        // Draw visible front/side faces (positive normal facing camera bottom-right)
+        const isFront = (ex < 0 && Math.abs(ex) >= Math.abs(ey) * 0.5) || (ey > 0);
+        if (!isFront && Math.hypot(ex, ey) < 4) continue;
+        const shaded = Math.abs(ey) > Math.abs(ex);
+        g.fillStyle = shaded ? pal.side : pal.wall;
+        g.beginPath();
+        g.moveTo(x1, y1);
+        g.lineTo(x2, y2);
+        g.lineTo(x2 + dx, y2 - extH);
+        g.lineTo(x1 + dx, y1 - extH);
+        g.closePath();
+        g.fill();
+
+        // Multi-pane EarthBound pixel windows on wider front walls!
+        const edgeLen = Math.hypot(ex, ey);
+        if (!shaded && edgeLen >= 18 && !overworldView) {
+          const steps = Math.min(5, Math.floor(edgeLen / 14));
+          const rows = extH >= 28 ? 2 : 1;
+          for (let r = 0; r < rows; r++) {
+            const fracY = rows === 2 ? (r === 0 ? 0.32 : 0.68) : 0.52;
+            for (let s = 1; s <= steps; s++) {
+              const t = s / (steps + 1);
+              const wx = Math.round(x1 + ex * t + dx * fracY) - 3;
+              const wy = Math.round(y1 + ey * t - extH * fracY) - 3;
+              px(g, wx, wy, 6, 7, '#181624');
+              px(g, wx + 1, wy + 1, 4, 5, ((b.id + s + r) % 3 === 0) ? '#ffe694' : '#85c8eb');
+              px(g, wx + 2, wy + 1, 1, 5, '#f5ebd6');
+              px(g, wx + 1, wy + 3, 4, 1, '#f5ebd6');
             }
           }
         }
-      });
-    }
-
-    // Authentic Original-EarthBound Crisp Pixel Tiles & Props!
-    const TILES = {
-      // Vibrant Onett-style grass with W-shaped tufts & zero grid artifacts
-      grass: mkCanvas(64, 64, (g) => {
-        px(g, 0, 0, 64, 64, '#38d968');
-        // Organic EarthBound W-tufts (exact style from Onett screenshot!)
-        const drawTuft = (x, y) => {
-          px(g, x, y, 1, 2, '#1f9e52');
-          px(g, x+1, y+1, 1, 2, '#1f9e52');
-          px(g, x+2, y, 1, 2, '#1f9e52');
-          px(g, x+3, y+1, 1, 2, '#1f9e52');
-          px(g, x+4, y, 1, 2, '#1f9e52');
-        };
-        [[6,8],[38,14],[18,32],[50,40],[10,54],[34,50]].forEach(([x,y]) => drawTuft(x,y));
-      }),
-
-      // EarthBound Pixel Flower Clusters (Red & White with crisp dark outline/stem)
-      flowerRed: compilePixelArt([
-        '..kk..',
-        '.kRRk.',
-        'kRYYRk',
-        '.kRRk.',
-        '..kGk.',
-        '.kGGk.',
-        '..kk..',
-      ], { k:'#182028', R:'#f03e5c', Y:'#fff380', G:'#1b7a46' }),
-
-      flowerWhite: compilePixelArt([
-        '..kk..',
-        '.kWWk.',
-        'kWYYWk',
-        '.kWWk.',
-        '..kGk.',
-        '.kGGk.',
-        '..kk..',
-      ], { k:'#182028', W:'#fffdf5', Y:'#ff8866', G:'#1b7a46' }),
-
-      // EarthBound Onett-Style Clustered Pixel Tree (28x36, 1px crisp dark outline!)
-      tree: compilePixelArt([
-        '..........kkkkkk............',
-        '........kkLLLLLLkk..........',
-        '.......kLLHLLLLLLGk.........',
-        '......kLLHHLLLLLLGGk........',
-        '.....kLLLLLLLLLLGGGGk.......',
-        '....kLLHLLLLLLGGGGGGk.......',
-        '....kLLLLLLLLGGGGGGDk.......',
-        '...kLLHLLLLGGGGGGGGDDk......',
-        '..kLLLLLLLGGGGGGGGGDDDk.....',
-        '..kLLHHLLGGGGGGGGGGDDDk.....',
-        '.kLLLLLLGGGGGGGGGGGGDDDk....',
-        '.kLLLLGGGGGGGGGGGGGGDDDk....',
-        '.kLLLGGGGGGGGGGGGGGGDDDk....',
-        'kLLLLGGGGGGGGGGGGGGGDDDDk...',
-        'kLLLGGGGGGGGGGGGGGGGDDDDk...',
-        'kLLLGGGGGGGGGGGGGGGGDDDDk...',
-        'kLLGGGGGGGGGGGGGGGGGDDDDk...',
-        '.kGGGGGGGGGGGGGGGGGGDDDk....',
-        '.kGGGGGGGGGGGGGGGGGGDDDk....',
-        '..kGGGGGGGGGGGGGGGGDDDk.....',
-        '..kGGGGGGGGDDDDDDDDDDk......',
-        '...kGGGDDDDDDDDDDDDDk.......',
-        '....kkkDDDDDDDDDDkkk........',
-        '.......kkkkkkBkkk...........',
-        '..........kBBBBk............',
-        '..........kTBBBk............',
-        '..........kTBBBk............',
-        '..........kTBBBk............',
-        '.........kTTBBBBk...........',
-        '........kTTBBBBBBk..........',
-        '........kkkkkkkkkk..........',
-      ], {
-        k: '#162028', H: '#9ef57a', L: '#52db66', G: '#28ad5c', D: '#1d7554',
-        T: '#b8704b', B: '#7d4430'
-      }),
-
-      // EarthBound Wooden/Red Picket Fence Section (16x16)
-      fenceH: compilePixelArt([
-        '..kk....kk....kk',
-        '.kPPk..kPPk..kPP',
-        '.kPRk..kPRk..kPR',
-        'kPRRkkkkRRkkkkRR',
-        'kPRRRRRRRRRRRRRR',
-        'kPRRkkkkRRkkkkRR',
-        '.kPRk..kPRk..kPR',
-        '.kPRk..kPRk..kPR',
-        'kPRRkkkkRRkkkkRR',
-        'kPRRRRRRRRRRRRRR',
-        'kPRRkkkkRRkkkkRR',
-        '.kDRk..kDRk..kDR',
-        '.kDRk..kDRk..kDR',
-        '..kk....kk....kk',
-      ], { k:'#181624', P:'#f28888', R:'#cc5260', D:'#8c3242' }),
-
-      // Wrought-Iron Jackson Heights Historic Fence (16x14)
-      ironFence: compilePixelArt([
-        '.k...k...k...k..',
-        'kkk.kkk.kkk.kkk.',
-        'kSkkkSkkkSkkkSkk',
-        '.k...k...k...k..',
-        '.k...k...k...k..',
-        '.k...k...k...k..',
-        '.k...k...k...k..',
-        '.k...k...k...k..',
-        '.k...k...k...k..',
-        'kkkkkkkkkkkkkkkk',
-        '.k...k...k...k..',
-        '.k...k...k...k..',
-      ], { k:'#1e2230', S:'#5c6680' }),
-
-      // Warm EarthBound Cream Beveled Sidewalk Tile (16x16)
-      sidewalk: mkCanvas(16, 16, (g) => {
-        px(g, 0, 0, 16, 16, '#f5ead0');
-        px(g, 0, 0, 16, 1, '#fffaf0');
-        px(g, 0, 0, 1, 16, '#fffaf0');
-        px(g, 0, 15, 16, 1, '#c9b795');
-        px(g, 15, 0, 1, 16, '#c9b795');
-        px(g, 5, 6, 1, 1, '#dfd0b0');
-        px(g, 11, 11, 1, 1, '#dfd0b0');
-      }),
-
-      // Crisp SNES EarthBound Asphalt Tile (32x32)
-      road: mkCanvas(32, 32, (g) => {
-        px(g, 0, 0, 32, 32, '#4d536b');
-        [[4,5,'#616885'],[17,3,'#3e4359'],[26,12,'#616885'],[9,20,'#3e4359'],[22,26,'#616885'],[3,28,'#3e4359']].forEach(([x,y,c]) => px(g,x,y,2,1,c));
-      }),
-
-      // 34th Ave Open Street Brick Promenade Tile (16x16)
-      plaza: mkCanvas(16, 16, (g) => {
-        px(g, 0, 0, 16, 16, '#e3be96');
-        px(g, 0, 0, 16, 1, '#f7dec0');
-        px(g, 0, 7, 16, 1, '#b88f69');
-        px(g, 0, 15, 16, 1, '#b88f69');
-        px(g, 7, 0, 1, 8, '#b88f69');
-        px(g, 15, 8, 1, 8, '#b88f69');
-      }),
-
-      // NYC Green Lamppost (16x36)
-      lamp: mkCanvas(16, 36, (g) => {
-        px(g, 3, 33, 6, 3, '#182420');
-        px(g, 4, 31, 4, 3, '#2d5246');
-        px(g, 5, 6, 2, 26, '#234036');
-        px(g, 5, 6, 1, 26, '#487d6b');
-        px(g, 6, 5, 6, 2, '#182420');
-        px(g, 10, 6, 4, 2, '#234036');
-        px(g, 10, 8, 5, 3, '#ffe57a');
-        px(g, 11, 8, 3, 2, '#fffdf5');
-      }),
-
-      // Red Fire Hydrant (10x14)
-      hydrant: compilePixelArt([
-        '...kkkk...',
-        '...kWWk...',
-        '..kRRRRk..',
-        '.kWRRRRWk.',
-        '..kLRRRk..',
-        '..kLRRRk..',
-        '..kLRRRk..',
-        '..kDRRRk..',
-        '.kkkkkkkk.',
-      ], { k:'#181624', W:'#f0ebe1', L:'#ff7566', R:'#d93842', D:'#96202c' }),
-
-      // Blue USPS Mailbox (14x18)
-      mailbox: compilePixelArt([
-        '..kkkkkkkkkk..',
-        '.kLLBBBBBBBBk.',
-        'kLLBBBBBBBBBBk',
-        'kLLBWWWWWWBBBk',
-        'kLLBBBBBBBBBBk',
-        'kLLBRRRRRRBBBk',
-        'kLLBBBBBBBBBBk',
-        'kLLBBBBBBBBBBk',
-        'kDDBBBBBBBBBBk',
-        '.kkkkkkkkkkkk.',
-        '..kDk....kDk..',
-        '..kkk....kkk..',
-      ], { k:'#141824', L:'#5294f5', B:'#2658b8', D:'#193778', W:'#fffdf5', R:'#e64545' }),
-
-      // Park Bench (24x12)
-      bench: mkCanvas(24, 12, (g) => {
-        px(g, 1, 1, 22, 10, '#181624');
-        px(g, 2, 2, 20, 3, '#c9804b');
-        px(g, 2, 6, 20, 3, '#a66237');
-        px(g, 3, 9, 2, 3, '#2d3545');
-        px(g, 19, 9, 2, 3, '#2d3545');
-      }),
-
-      // NYC Yellow Cab (40x22)
-      taxi: mkCanvas(40, 22, (g) => {
-        px(g, 2, 18, 36, 4, 'rgba(20,16,32,0.42)');
-        px(g, 5, 15, 7, 6, '#181624'); px(g, 7, 17, 3, 2, '#d2d4e6');
-        px(g, 27, 15, 7, 6, '#181624'); px(g, 29, 17, 3, 2, '#d2d4e6');
-        px(g, 2, 9, 36, 8, '#f5c036');
-        px(g, 2, 9, 36, 2, '#ffe885');
-        px(g, 9, 2, 20, 8, '#f5c036');
-        px(g, 10, 4, 8, 5, '#7ad0f5'); px(g, 11, 5, 3, 2, '#e6faff');
-        px(g, 20, 4, 8, 5, '#7ad0f5'); px(g, 21, 5, 3, 2, '#e6faff');
-        for (let i = 0; i < 6; i++) px(g, 7 + i * 4, 13, 2, 2, '#181624');
-        px(g, 17, 0, 6, 2, '#fffdf5');
-        g.strokeStyle = '#181624'; g.lineWidth = 1;
-        g.strokeRect(2.5, 9.5, 35, 7);
-      }),
-    };
-
-    // -----------------------------------------------------------------------
-    // 4. Crisp EarthBound 3-Plane Oblique Building Renderer (Onett/Fourside Grade!)
-    // -----------------------------------------------------------------------
-    function drawObliqueBuilding(g, b) {
-      const { x, y, w, h, d, wallCol, sideCol, roofCol, trimCol, style } = b;
-      const topY = y - h;
-      const dx = d;
-      const dy = Math.round(d * 0.65);
-
-      // 1. Crisp diagonal ground shadow
-      g.fillStyle = 'rgba(20, 18, 36, 0.30)';
-      g.beginPath();
-      g.moveTo(x + w, y);
-      g.lineTo(x + w + dx + 6, y - dy);
-      g.lineTo(x + w + dx + 6, y + 5);
-      g.lineTo(x + 6, y + 5);
-      g.lineTo(x, y);
-      g.closePath();
-      g.fill();
-
-      // 2. Oblique Parallelogram Roof
-      g.fillStyle = roofCol;
-      g.beginPath();
-      g.moveTo(x, topY);
-      g.lineTo(x + dx, topY - dy);
-      g.lineTo(x + w + dx, topY - dy);
-      g.lineTo(x + w, topY);
-      g.closePath();
-      g.fill();
-      // Roof bright horizontal stripe (iconic EarthBound Onett/Twoson roof shading!)
-      g.fillStyle = 'rgba(255, 253, 240, 0.28)';
-      g.beginPath();
-      g.moveTo(x + 3, topY - 2);
-      g.lineTo(x + Math.round(dx * 0.45) + 3, topY - Math.round(dy * 0.45) - 2);
-      g.lineTo(x + w + Math.round(dx * 0.45) - 3, topY - Math.round(dy * 0.45) - 2);
-      g.lineTo(x + w - 3, topY - 2);
-      g.closePath();
-      g.fill();
-      g.strokeStyle = '#181624'; g.lineWidth = 1; g.stroke();
-
-      // 3. Oblique Shaded Right Side Wall with pixel siding & side windows
-      g.fillStyle = sideCol;
-      g.beginPath();
-      g.moveTo(x + w, topY);
-      g.lineTo(x + w + dx, topY - dy);
-      g.lineTo(x + w + dx, y - dy);
-      g.lineTo(x + w, y);
-      g.closePath();
-      g.fill();
-      g.strokeStyle = '#181624'; g.stroke();
-
-      // Crisp pixel cross-frame side windows
-      for (let wy = topY + 12; wy < y - 16; wy += 18) {
-        const sx = x + w + Math.floor(dx * 0.35);
-        const sy = wy - Math.floor(dy * 0.35);
-        px(g, sx, sy, 6, 9, '#181624');
-        px(g, sx + 1, sy + 1, 4, 7, '#5a789e');
-        px(g, sx + 1, sy + 4, 4, 1, '#e8dec5');
+        g.strokeStyle = '#181624';
+        g.lineWidth = 1;
+        g.stroke();
       }
 
-      // 4. Front Facade with crisp horizontal siding/brick courses
-      px(g, x, topY, w, h, wallCol);
-      g.fillStyle = 'rgba(24, 16, 28, 0.16)';
-      for (let by = topY + 4; by < y - 3; by += 4) g.fillRect(x + 1, by, w - 2, 1);
-      // Eave shadow right under roof
-      px(g, x + 1, topY + 2, w - 2, 3, 'rgba(24, 16, 28, 0.25)');
-      // Cornice & stone foundation
-      px(g, x - 2, topY - 2, w + 4, 4, trimCol);
-      g.strokeStyle = '#181624'; g.strokeRect(x - 1.5, topY - 1.5, w + 3, 3);
-      px(g, x, y - 4, w, 4, '#595266');
-
-      // Reusable crisp EarthBound multi-pane window helper!
-      const drawPaneWin = (wx, wy, ww = 12, wh = 14, lit = false) => {
-        px(g, wx, wy, ww, wh, '#181624');
-        px(g, wx + 1, wy + 1, ww - 2, wh - 2, lit ? '#ffe58f' : '#85c8eb');
-        // Sky reflection + cross mullions
-        if (!lit) px(g, wx + 2, wy + 2, 3, 3, '#dcf5ff');
-        px(g, wx + Math.floor(ww / 2), wy + 1, 1, wh - 2, '#f5ebd6');
-        px(g, wx + 1, wy + Math.floor(wh / 2), ww - 2, 1, '#f5ebd6');
-        px(g, wx - 1, wy + wh, ww + 2, 2, '#f5ebd6');
-        px(g, wx - 1, wy + wh + 2, ww + 2, 1, '#181624');
-      };
-
-      const cx = x + Math.floor(w / 2);
-
-      if (style === 'post_office') {
-        // 78-02 Post Office (1937 WPA)
-        px(g, cx - 24, topY + 10, 48, h - 10, '#ebe0c7');
-        g.fillStyle = '#fff5de';
-        g.beginPath(); g.moveTo(cx - 28, topY + 11); g.lineTo(cx, topY + 1); g.lineTo(cx + 28, topY + 11); g.closePath();
-        g.fill(); g.strokeStyle = '#181624'; g.stroke();
-        px(g, cx - 22, topY + 14, 44, 9, '#224a94');
-        g.fillStyle = '#fffdf5'; g.font = 'bold 6px monospace'; g.textAlign = 'center';
-        g.fillText('78-02 POST', cx, topY + 21);
-        px(g, cx - 11, y - 24, 22, 24, '#181624');
-        px(g, cx - 10, y - 23, 9, 21, '#6b4232');
-        px(g, cx + 1,  y - 23, 9, 21, '#6b4232');
-        px(g, cx - 8,  y - 21, 6, 10, '#9bd6f2');
-        px(g, cx + 2,  y - 21, 6, 10, '#9bd6f2');
-        px(g, cx - 15, y - 3, 30, 3, '#d9ccb0');
-        for (const wx of [x + 12, x + 32, x + w - 44, x + w - 24]) drawPaneWin(wx, topY + 18, 12, 20, false);
-        // Blooming purple/blue hydrangeas behind iron fence
-        px(g, x + w - 54, y - 8, 50, 8, '#28ad5c');
-        for (let hx = x + w - 50; hx < x + w - 8; hx += 8) {
-          px(g, hx, y - 10, 5, 5, '#8373e6');
-          px(g, hx + 1, y - 9, 3, 3, '#b5d2ff');
-        }
-        for (let fx = x + w - 54; fx < x + w - 4; fx += 16) g.drawImage(TILES.ironFence, fx, y - 12);
-      } else if (style === 'lety') {
-        // Lety's Bakery & Cafe (77-07 37th Ave)
-        for (let wx = x + 12; wx < x + w - 16; wx += 22) drawPaneWin(wx, topY + 8, 12, 13, true);
-        px(g, x + 8, topY + 26, w - 16, 11, '#181624');
-        px(g, x + 9, topY + 27, w - 18, 9, '#cf3847');
-        g.fillStyle = '#fff5b8'; g.font = 'bold 7px monospace'; g.textAlign = 'center';
-        g.fillText("LETY'S BAKERY", cx, topY + 34);
-        // Striped EarthBound awning with dark outline
-        for (let ax = x + 4; ax < x + w - 4; ax += 6) {
-          const r = ((ax - x) / 6) % 2 === 0;
-          px(g, ax, topY + 37, 6, 9, r ? '#e0414c' : '#fffdf5');
-          px(g, ax, topY + 46, 6, 2, '#181624');
-        }
-        px(g, x + 8, y - 22, 34, 18, '#181624'); px(g, x + 9, y - 21, 32, 16, '#ffe899');
-        px(g, x + 12, y - 10, 6, 4, '#f08a5d'); px(g, x + 22, y - 10, 7, 4, '#fffdf5');
-        px(g, x + w - 42, y - 22, 34, 18, '#181624'); px(g, x + w - 41, y - 21, 32, 16, '#ffe899');
-        px(g, x + w - 34, y - 10, 8, 4, '#ff9ebb'); px(g, x + w - 21, y - 10, 7, 4, '#d97b43');
-        px(g, cx - 9, y - 22, 18, 22, '#181624'); px(g, cx - 8, y - 21, 16, 20, '#5e3524');
-        px(g, cx - 6, y - 19, 12, 11, '#ffeb99');
-      } else if (style === 'ps69') {
-        // P.S. 69Q (77-02 37th Ave)
-        px(g, cx - 22, topY + 4, 44, h - 4, '#c44b45');
-        px(g, cx - 22, topY + 10, 44, 10, '#f2e6cc');
-        g.strokeStyle = '#181624'; g.strokeRect(cx - 21.5, topY + 10.5, 43, 9);
-        g.fillStyle = '#181624'; g.font = 'bold 7px monospace'; g.textAlign = 'center';
-        g.fillText('P.S. 69Q', cx, topY + 18);
-        for (const wy of [topY + 11, topY + 33]) {
-          for (const wx of [x + 10, x + 28, x + w - 40, x + w - 22]) drawPaneWin(wx, wy, 12, 15, false);
-        }
-        px(g, cx - 12, y - 24, 24, 24, '#181624');
-        px(g, cx - 11, y - 23, 10, 22, '#5c3328');
-        px(g, cx + 1,  y - 23, 10, 22, '#5c3328');
-        px(g, cx - 9,  y - 20, 7, 11, '#ffe08a');
-        px(g, cx + 2,  y - 20, 7, 11, '#ffe08a');
-      } else if (style === 'parva') {
-        // Parva Cafe (79th St Corner)
-        for (const wy of [topY + 8, topY + 26]) {
-          for (let wx = x + 10; wx < x + w - 14; wx += 22) drawPaneWin(wx, wy, 12, 12, false);
-        }
-        px(g, x + 8, topY + 42, w - 16, 10, '#181624');
-        px(g, x + 9, topY + 43, w - 18, 8, '#285947');
-        g.fillStyle = '#ffe899'; g.font = 'bold 7px monospace'; g.textAlign = 'center';
-        g.fillText('PARVA CAFE', cx, topY + 50);
-        for (let ax = x + 4; ax < x + w - 4; ax += 6) {
-          const gr = ((ax - x) / 6) % 2 === 0;
-          px(g, ax, topY + 52, 6, 8, gr ? '#2e7d5b' : '#fffdf5');
-          px(g, ax, topY + 60, 6, 2, '#181624');
-        }
-        px(g, x + 8, y - 22, 30, 18, '#181624'); px(g, x + 9, y - 21, 28, 16, '#ffdf85');
-        px(g, x + w - 38, y - 22, 30, 18, '#181624'); px(g, x + w - 37, y - 21, 28, 16, '#ffdf85');
-        px(g, cx - 9, y - 22, 18, 22, '#181624'); px(g, cx - 8, y - 21, 16, 20, '#4f2f24');
-        px(g, cx - 6, y - 19, 12, 12, '#ffeb99');
-      } else if (style === 'coop') {
-        // Historic 35th Ave Tudor / Garden Co-op (The Berkeley / Chateau)
-        for (const wy of [topY + 10, topY + 30]) {
-          for (let wx = x + 10; wx < x + w - 14; wx += 20) drawPaneWin(wx, wy, 12, 13, (wx + wy) % 3 === 0);
-        }
-        // Tudor stone archway entrance + courtyard awning
-        px(g, cx - 14, y - 26, 28, 26, '#e8dcc0');
-        px(g, cx - 9, y - 22, 18, 22, '#181624');
-        px(g, cx - 8, y - 21, 16, 20, '#4a332b');
-        px(g, cx - 6, y - 19, 12, 10, '#ffe38f');
-        if (b.tag) {
-          px(g, cx - 24, topY + 2, 48, 8, '#1f4f38');
-          g.fillStyle = '#ffe599'; g.font = 'bold 5.5px monospace'; g.textAlign = 'center';
-          g.fillText(b.tag, cx, topY + 8);
-        }
-      } else {
-        // Queens Commercial Shops & Pre-War Brick
-        const rows = h > 66 ? [topY + 9, topY + 28] : [topY + 9];
-        for (const wy of rows) {
-          for (let wx = x + 10; wx < x + w - 14; wx += 20) drawPaneWin(wx, wy, 11, 12, (wx + wy) % 3 === 0);
-        }
-        if (style === 'shop') {
-          for (let ax = x + 4; ax < x + w - 4; ax += 6) {
-            px(g, ax, y - 27, 6, 7, ((ax - x) / 6) % 2 === 0 ? (b.awnCol || '#3c78a8') : '#fffdf5');
-            px(g, ax, y - 20, 6, 1, '#181624');
-          }
-          px(g, x + 7, y - 19, w - 14, 15, '#181624');
-          px(g, x + 8, y - 18, Math.floor(w * 0.44), 12, '#ffe08a');
-          px(g, x + w - 22, y - 18, 12, 18, '#5c3c2e');
-        } else {
-          px(g, cx - 8, y - 20, 16, 20, '#181624');
-          px(g, cx - 7, y - 19, 14, 18, '#52342a');
-          px(g, cx - 5, y - 17, 10, 9, '#ffe08a');
-        }
-      }
-
-      // Crisp 1px black pixel outline around front facade
-      g.strokeStyle = '#181624'; g.lineWidth = 1;
-      g.strokeRect(x + 0.5, topY + 0.5, w - 1, h - 1);
+      // 3. Elevated Oblique Rooftop Polygon
+      g.fillStyle = pal.roof;
+      g.beginPath();
+      g.moveTo(poly[0][0] + dx, poly[0][1] - extH);
+      for (let i = 1; i < poly.length; i++) g.lineTo(poly[i][0] + dx, poly[i][1] - extH);
+      g.closePath();
+      g.fill();
+      g.strokeStyle = '#181624';
+      g.lineWidth = 1;
+      g.stroke();
     }
 
     // -----------------------------------------------------------------------
-    // 5. FULL JACKSON HEIGHTS WORLD MAP (4 Avenues x 6 Streets!)
-    //    Avenues (N -> S): 34th Ave (Open St + Travers Park), 35th Ave (Co-ops),
-    //                      37th Ave (Hero Landmarks), Roosevelt Ave (7 Train!)
-    //    Streets (W -> E): 74th, 76th, 77th, 78th, 79th, 82nd St
-    // -----------------------------------------------------------------------
-    const WORLD_W = 2440;
-    const WORLD_H = 1480;
-
-    // Cross-Street Centers (West -> East)
-    const STREETS = [
-      { name: '74 ST', x: 140,  w: 64 },
-      { name: '76 ST', x: 580,  w: 58 },
-      { name: '77 ST', x: 1020, w: 58 },
-      { name: '78 ST', x: 1460, w: 62 },
-      { name: '79 ST', x: 1900, w: 58 },
-      { name: '82 ST', x: 2320, w: 64 },
-    ];
-
-    // Avenue Bands (North -> South)
-    const AVES = [
-      { id: '34', name: '34th Ave · Open Street', walkTop: 150, roadTop: 192, roadBot: 244, walkBot: 286, isOpenSt: true },
-      { id: '35', name: '35th Ave · Historic Co-ops', walkTop: 460, roadTop: 504, roadBot: 564, walkBot: 608 },
-      { id: '37', name: '37th Ave · Main Strip', walkTop: 780, roadTop: 826, roadBot: 894, walkBot: 940 },
-      { id: 'roos', name: 'Roosevelt Ave · 7 Train', walkTop: 1120, roadTop: 1166, roadBot: 1244, walkBot: 1290, isRoosevelt: true },
-    ];
-
-    // Travers Park bounds (between 77th & 78th St on 34th Ave!)
-    const TRAVERS_PARK = { x: 1056, y: 20, w: 368, h: 128 };
-
-    // Build entire multi-avenue Jackson Heights neighborhood!
-    const BUILDINGS = [
-      // --- 34th AVE NORTH (Garden Co-ops + Travers Park Lawn at 77th-78th) ---
-      { id: 'c34_1', x: 186, y: 148, w: 170, h: 74, d: 18, wallCol: '#d99166', sideCol: '#9e6244', roofCol: '#698a74', trimCol: '#f5ebd6', style: 'coop', tag: '34TH AVE' },
-      { id: 'c34_2', x: 376, y: 148, w: 168, h: 76, d: 18, wallCol: '#c76e5a', sideCol: '#8f493e', roofCol: '#5b768f', trimCol: '#f5ebd6', style: 'coop' },
-      { id: 'c34_3', x: 626, y: 148, w: 176, h: 76, d: 18, wallCol: '#cc7c60', sideCol: '#945242', roofCol: '#63806e', trimCol: '#f5ebd6', style: 'coop', tag: 'CHATEAU' },
-      { id: 'c34_4', x: 820, y: 148, w: 162, h: 72, d: 18, wallCol: '#c46c5e', sideCol: '#8a4640', roofCol: '#5f6f8c', trimCol: '#f5ebd6', style: 'coop' },
-      // (1056..1424 is TRAVERS PARK!)
-      { id: 'c34_5', x: 1506, y: 148, w: 174, h: 76, d: 18, wallCol: '#cc7a5c', sideCol: '#915140', roofCol: '#5e7e7a', trimCol: '#f5ebd6', style: 'coop', tag: 'TOWERS' },
-      { id: 'c34_6', x: 1700, y: 148, w: 162, h: 74, d: 18, wallCol: '#bf6858', sideCol: '#87443c', roofCol: '#6b6f8f', trimCol: '#f5ebd6', style: 'coop' },
-      { id: 'c34_7', x: 1946, y: 148, w: 168, h: 74, d: 18, wallCol: '#d48a63', sideCol: '#995f44', roofCol: '#557d6e', trimCol: '#f5ebd6', style: 'coop' },
-      { id: 'c34_8', x: 2132, y: 148, w: 150, h: 72, d: 18, wallCol: '#c26c5a', sideCol: '#8a483e', roofCol: '#5e738c', trimCol: '#f5ebd6', style: 'coop' },
-
-      // --- 35th AVE NORTH (Historic Garden Co-ops: The Berkeley on 77th-78th!) ---
-      { id: 'c35_1', x: 186, y: 458, w: 170, h: 78, d: 18, wallCol: '#c46c5a', sideCol: '#8a473e', roofCol: '#5a788a', trimCol: '#f2e6cc', style: 'coop' },
-      { id: 'c35_2', x: 376, y: 458, w: 168, h: 76, d: 18, wallCol: '#d48661', sideCol: '#995c44', roofCol: '#69785b', trimCol: '#f2e6cc', style: 'coop' },
-      { id: 'c35_3', x: 626, y: 458, w: 176, h: 80, d: 18, wallCol: '#bd6556', sideCol: '#85433b', roofCol: '#5b6c8a', trimCol: '#f2e6cc', style: 'coop' },
-      { id: 'c35_4', x: 820, y: 458, w: 162, h: 76, d: 18, wallCol: '#cf7d5c', sideCol: '#945440', roofCol: '#59806e', trimCol: '#f2e6cc', style: 'coop' },
-      {
-        id: 'berkeley', hero: true,
-        x: 1068, y: 458, w: 192, h: 84, d: 20,
-        wallCol: '#b85c4e', sideCol: '#823b35', roofCol: '#4c7566', trimCol: '#f5ebd6',
-        style: 'coop', tag: 'THE BERKELEY', name: 'The Berkeley (1937)', doorX: 1164, spawn: { x: 1164, y: 482 },
-        dialog: [
-          "The Berkeley (1937) — one of Jackson Heights' most beloved Art Deco garden co-ops on 35th Ave.",
-          "Behind the brick archway sits a quiet green interior courtyard shared by the whole block."
-        ]
-      },
-      { id: 'c35_6', x: 1278, y: 458, w: 146, h: 76, d: 18, wallCol: '#cc8260', sideCol: '#915943', roofCol: '#63758c', trimCol: '#f2e6cc', style: 'coop' },
-      { id: 'c35_7', x: 1506, y: 458, w: 178, h: 78, d: 18, wallCol: '#c46c5c', sideCol: '#8a483f', roofCol: '#577a78', trimCol: '#f2e6cc', style: 'coop', tag: 'DUNROBIN' },
-      { id: 'c35_8', x: 1702, y: 458, w: 160, h: 76, d: 18, wallCol: '#d48d68', sideCol: '#996248', roofCol: '#6e6a8c', trimCol: '#f2e6cc', style: 'coop' },
-      { id: 'c35_9', x: 1946, y: 458, w: 168, h: 78, d: 18, wallCol: '#bf6858', sideCol: '#87443c', roofCol: '#557a67', trimCol: '#f2e6cc', style: 'coop' },
-      { id: 'c35_10', x: 2132, y: 458, w: 150, h: 74, d: 18, wallCol: '#c9785d', sideCol: '#8f5041', roofCol: '#5e738c', trimCol: '#f2e6cc', style: 'coop' },
-
-      // --- 37th AVE NORTH (Diversity Plaza -> Lety's Bakery -> Parva Cafe -> 82nd St!) ---
-      {
-        id: 'diversity', hero: true,
-        x: 186, y: 778, w: 172, h: 74, d: 18,
-        wallCol: '#e09652', sideCol: '#a66838', roofCol: '#c95757', trimCol: '#fff0cc',
-        style: 'shop', awnCol: '#d9534f', name: 'Diversity Plaza · Little India', doorX: 272, spawn: { x: 272, y: 804 },
-        dialog: [
-          "74th Street & 37th Ave — the vibrant heart of Little India and Diversity Plaza!",
-          "The scent of cardamom chai, samosas, and marigold garlands fills the whole corner."
-        ]
-      },
-      { id: 'c37_2', x: 376, y: 778, w: 168, h: 72, d: 18, wallCol: '#cc7f5c', sideCol: '#915641', roofCol: '#5c788f', trimCol: '#f5ebd6', style: 'shop', awnCol: '#3c7a6b' },
-      { id: 'c37_3', x: 626, y: 778, w: 176, h: 76, d: 18, wallCol: '#c46c58', sideCol: '#8a483d', roofCol: '#69728f', trimCol: '#f5ebd6', style: 'shop', awnCol: '#4a6ea8' },
-      { id: 'c37_4', x: 820, y: 778, w: 162, h: 70, d: 18, wallCol: '#d48d63', sideCol: '#996245', roofCol: '#5a8072', trimCol: '#f5ebd6', style: 'shop', awnCol: '#c45c5c' },
-
-      // Block 77th-78th North: Lety's Bakery (Hero, Enterable!)
-      {
-        id: 'lety', hero: true, interior: 'lety',
-        x: 1068, y: 778, w: 166, h: 74, d: 20,
-        wallCol: '#d98a5b', sideCol: '#a35d3b', roofCol: '#d46a5a', trimCol: '#fff0d4',
-        style: 'lety', name: "Lety's Bakery", doorX: 1151, spawn: { x: 1151, y: 804 }
-      },
-      { id: 'c37_6', x: 1252, y: 778, w: 170, h: 68, d: 18, wallCol: '#c98863', sideCol: '#945d45', roofCol: '#5e768c', trimCol: '#f5ebd6', style: 'shop', awnCol: '#387a68' },
-
-      // Block 78th-79th North: Shops + Parva Cafe (Hero, Enterable!)
-      { id: 'c37_7', x: 1506, y: 778, w: 178, h: 76, d: 18, wallCol: '#bd6858', sideCol: '#87453e', roofCol: '#557d7b', trimCol: '#f5ebd6', style: 'shop', awnCol: '#4c75a8' },
-      {
-        id: 'parva', hero: true, interior: 'parva',
-        x: 1700, y: 778, w: 162, h: 86, d: 20,
-        wallCol: '#b86c5a', sideCol: '#82463d', roofCol: '#3f7a67', trimCol: '#f2e4c9',
-        style: 'parva', name: 'Parva Cafe', doorX: 1781, spawn: { x: 1781, y: 804 }
-      },
-      { id: 'c37_9', x: 1946, y: 778, w: 168, h: 72, d: 18, wallCol: '#cc7f5c', sideCol: '#915641', roofCol: '#5c788f', trimCol: '#f5ebd6', style: 'shop', awnCol: '#c75c52' },
-      { id: 'c37_10', x: 2132, y: 778, w: 150, h: 74, d: 18, wallCol: '#c46c58', sideCol: '#8a483d', roofCol: '#6b6a8c', trimCol: '#f5ebd6', style: 'shop', awnCol: '#3d7d63' },
-
-      // --- 37th AVE SOUTH / ROOSEVELT NORTH (P.S. 69Q + 78-02 Post Office + Roosevelt Shops!) ---
-      { id: 's37_1', x: 186, y: 1118, w: 172, h: 76, d: 18, wallCol: '#c4755e', sideCol: '#8d4f43', roofCol: '#5f7c8a', trimCol: '#f2e6cc', style: 'shop', awnCol: '#c95d4f' },
-      { id: 's37_2', x: 376, y: 1118, w: 168, h: 72, d: 18, wallCol: '#cf8260', sideCol: '#945943', roofCol: '#69785b', trimCol: '#f2e6cc', style: 'shop', awnCol: '#3b7a6b' },
-      { id: 's37_3', x: 626, y: 1118, w: 176, h: 74, d: 18, wallCol: '#bd6858', sideCol: '#87453e', roofCol: '#5b6c8a', trimCol: '#f2e6cc', style: 'apt' },
-      { id: 's37_4', x: 820, y: 1118, w: 162, h: 72, d: 18, wallCol: '#cc7f5c', sideCol: '#915641', roofCol: '#59806e', trimCol: '#f2e6cc', style: 'shop', awnCol: '#4a6ea8' },
-
-      // P.S. 69Q (77-02 37th Ave — South Side of 37th Ave!)
-      {
-        id: 'ps69', hero: true, south37: true,
-        x: 1068, y: 1044, w: 204, h: 76, d: 18,
-        wallCol: '#b84b46', sideCol: '#823134', roofCol: '#5b6782', trimCol: '#e6dac3',
-        style: 'ps69', name: 'P.S. 69Q', doorX: 1170, spawn: { x: 1170, y: 924 },
-        dialog: [
-          "P.S. 69Q (77-02 37th Ave) — Jackson Heights' historic red-brick public school.",
-          "Chalk hopscotch squares brighten the yard behind the iron gate.",
-          "Spencer barks happily at a flock of pigeons!"
-        ]
-      },
-      { id: 's37_6', x: 1290, y: 1118, w: 132, h: 72, d: 18, wallCol: '#c4755e', sideCol: '#8d4f43', roofCol: '#5f7c8a', trimCol: '#f2e6cc', style: 'apt' },
-
-      // 78-02 Post Office (Hero, Enterable!)
-      {
-        id: 'post_office', hero: true, south37: true, interior: 'post_office',
-        x: 1506, y: 1042, w: 210, h: 72, d: 18,
-        wallCol: '#b85a4e', sideCol: '#823a36', roofCol: '#55708a', trimCol: '#f0e4cc',
-        style: 'post_office', name: '78-02 Post Office', doorX: 1611, spawn: { x: 1611, y: 924 }
-      },
-      { id: 's37_8', x: 1732, y: 1118, w: 130, h: 74, d: 18, wallCol: '#c77c61', sideCol: '#8f5443', roofCol: '#5e7a6d', trimCol: '#f2e6cc', style: 'shop', awnCol: '#c75c52' },
-      { id: 's37_9', x: 1946, y: 1118, w: 168, h: 74, d: 18, wallCol: '#c46c58', sideCol: '#8a483d', roofCol: '#5b6c8a', trimCol: '#f2e6cc', style: 'shop', awnCol: '#4a6ea8' },
-      {
-        id: 'train7', hero: true,
-        x: 2132, y: 1118, w: 150, h: 72, d: 18,
-        wallCol: '#996a7a', sideCol: '#694454', roofCol: '#7a4d8f', trimCol: '#f2e6cc',
-        style: 'shop', awnCol: '#8e44ad', name: '82nd St · 7 Train Station', doorX: 2207, spawn: { x: 2207, y: 1146 },
-        dialog: [
-          "82nd Street–Jackson Heights Station on the iconic Elevated 7 Train!",
-          "A silver-and-purple Flushing-bound 7 Train rumbles overhead along Roosevelt Avenue."
-        ]
-      },
-    ];
-
-    // Solid building footprints for collision (allows walking freely on ALL sidewalks, avenues, streets, and Travers Park!)
-    const COLLIDERS = BUILDINGS.map((b) => ({
-      x: b.x + 2, y: b.y - b.h + 14, w: b.w - 4, h: b.h - 14
-    }));
-
-    // Crisp Pixel Trees, Lampposts, Hydrants, Mailboxes, Benches & Flowers across all 4 avenues
-    const PROPS = [];
-    // Travers Park trees, benches & wildflowers
-    [1082, 1170, 1295, 1392].forEach((x) => PROPS.push({ type: 'tree', x, y: 66 }));
-    [1126, 1240, 1345].forEach((x) => PROPS.push({ type: 'bench', x, y: 122, dialog: ["A sunny wooden bench in Travers Park. Neighbors are chatting under the oak trees."] }));
-    // Street trees & lampposts along every avenue!
-    for (const ave of AVES) {
-      for (let x = 220; x <= 2220; x += 220) {
-        if (STREETS.some((s) => Math.abs(x - s.x) < 48)) continue;
-        PROPS.push({ type: 'tree', x, y: ave.roadTop - 6 });
-        PROPS.push({ type: 'lamp', x: x + 90, y: ave.roadTop - 4 });
-        if (!ave.isRoosevelt) {
-          PROPS.push({ type: 'tree', x: x + 45, y: ave.roadBot + 12 });
-        }
-      }
-    }
-    // Signature curb props
-    PROPS.push({ type: 'mailbox', x: 1554, y: 906, dialog: ["The classic blue USPS collection box outside 78-02 Post Office.", "Next pickup: 5:00 PM!"] });
-    PROPS.push({ type: 'hydrant', x: 1072, y: 908, dialog: ["A bright red NYC fire hydrant outside P.S. 69Q.", "Spencer inspects it thoroughly."] });
-    PROPS.push({ type: 'hydrant', x: 1412, y: 822, dialog: ["A sturdy NYC fire hydrant on 78th & 37th."] });
-
-    // Flower clusters (Onett charm!)
-    const FLOWERS = [];
-    for (let i = 0; i < 55; i++) {
-      const fx = 60 + ((i * 197) % (WORLD_W - 120));
-      const fy = (i % 2 === 0) ? (38 + (i * 23) % 90) : (295 + (i * 41) % 145);
-      if (!STREETS.some((s) => Math.abs(fx - s.x) < 42)) {
-        FLOWERS.push({ x: fx, y: fy, red: i % 2 === 0 });
-      }
-    }
-
-    // Cruising NYC Yellow Cabs on 35th Ave, 37th Ave & Roosevelt Ave
-    const CARS = [
-      { x: 300,  y: 522, vx: 42 },
-      { x: 1500, y: 546, vx: -38 },
-      { x: 420,  y: 846, vx: 46 },
-      { x: 1200, y: 846, vx: 44 },
-      { x: 1850, y: 874, vx: -45 },
-      { x: 600,  y: 1188, vx: 52 },
-      { x: 1700, y: 1222, vx: -50 },
-    ];
-
-    // Iconic Elevated 7 Train cruising overhead along Roosevelt Ave!
-    const TRAIN7 = { x: -320, y: 1172, vx: 135 };
-
-    // Neighborhood NPCs across all 4 avenues
-    const NPCS = [
-      { id: 'travers_npc', name: 'Park Gardener', x: 1240, y: 138, shirt: '#52c46b', hair: '#593b2e', pants: '#3b4f6b',
-        dialog: ["Gardener: \"Welcome to Travers Park & the 34th Ave Open Street!\"", "\"Try tapping the 1X button at the top right to toggle 2X walking speed across Jackson Heights!\""] },
-      { id: 'marisol', name: 'Doña Marisol', x: 1110, y: 800, shirt: '#fff5e0', hair: '#3b241d', pants: '#3b5680',
-        dialog: ["Doña Marisol: \"Fresh guava pastelitos just came out of the oven, Jusselia!\"", "\"Step right inside Lety's whenever you're hungry!\""] },
-      { id: 'alvarez', name: 'Mr. Alvarez', x: 1568, y: 924, shirt: '#48916b', hair: '#c9c4d6', pants: '#3f3852',
-        dialog: ["Mr. Alvarez: \"The hydrangeas by the 78-02 Post Office look straight out of a postcard today.\""] },
-      { id: 'mateo', name: 'Mateo', x: 1740, y: 800, shirt: '#e06753', hair: '#241921', pants: '#2f3d59',
-        dialog: ["Mateo: \"Nothing beats an iced cortado from Parva Cafe at golden hour!\""] },
-      { id: 'taco_npc', name: 'Don Carlos', x: 1408, y: 1142, shirt: '#f5be36', hair: '#241c24', pants: '#323a4d',
-        dialog: ["Don Carlos: \"Tacos al pastor right under the 7 Train! Listen to that train roll by!\""] },
-    ];
-
-    // -----------------------------------------------------------------------
-    // 6. Enterable EarthBound Interiors
+    // 6. Enterable Interiors (78-02 Post Office, Lety's Bakery, Parva Cafe)
     // -----------------------------------------------------------------------
     const INTERIORS = {
-      lety: {
-        name: "Lety's Bakery & Cafe", sub: '77-07 37th Ave · Inside',
-        w: 176, h: 160, floor1: '#f7e7c8', floor2: '#ebd3ab', wallCol: '#d97a54',
-        exitX: 88, exitY: 150, returnPos: { x: 1151, y: 804 },
-        clerk: { name: 'Lety (Baker)', x: 88, y: 60, shirt: '#fffdf5', hair: '#2e1d19', pants: '#c73e4c' },
-        dialog: [
-          "Lety: \"Welcome in, Jusselia! Here—try a warm cinnamon concha on the house!\"",
-          "* Jusselia and Spencer shared a fresh pan dulce!\n* HP & PP maxed out!"
-        ],
-        heals: true,
-      },
       post_office: {
         name: '78-02 Post Office', sub: '1937 WPA Lobby · Inside',
         w: 176, h: 160, floor1: '#e6dfd3', floor2: '#d4cab9', wallCol: '#8a6b5c',
-        exitX: 88, exitY: 150, returnPos: { x: 1611, y: 924 },
-        clerk: { name: 'Postal Clerk', x: 88, y: 60, shirt: '#4d7ec4', hair: '#2a2230', pants: '#233252' },
-        dialog: [
-          "Postal Clerk: \"Afternoon, Jusselia! The full Jackson Heights Historic District map is open—explore from Travers Park down to the 7 Train!\""
-        ],
+        exitX: 88, exitY: 150, clerk: { name: 'Postal Clerk', x: 88, y: 60, shirt: '#4d7ec4', hair: '#2a2230', pants: '#233252' },
+        dialog: ["Postal Clerk: \"Afternoon, Jusselia! All 18,182 buildings from 69th St/BQE to Junction Blvd and Astoria Blvd to Roosevelt Ave are mapped!\"", "\"Tap MAP anytime to see the whole neighborhood or fast-travel!\""],
         heals: false,
       },
-      parva: {
-        name: 'Parva Cafe', sub: '79th St Corner · Inside',
-        w: 176, h: 160, floor1: '#d9c5a3', floor2: '#c9b28e', wallCol: '#3c6e58',
-        exitX: 88, exitY: 150, returnPos: { x: 1781, y: 804 },
-        clerk: { name: 'Barista', x: 88, y: 60, shirt: '#2b2433', hair: '#4a2e20', pants: '#2e4057' },
-        dialog: [
-          "Barista: \"One iced cortado and a warm pandebono coming right up!\"",
-          "* Jusselia feels energized! HP & PP restored!"
-        ],
+      lety: {
+        name: "Lety's Bakery & Cafe", sub: '77-07 37th Ave · Inside',
+        w: 176, h: 160, floor1: '#f7e7c8', floor2: '#ebd3ab', wallCol: '#d97a54',
+        exitX: 88, exitY: 150, clerk: { name: 'Lety (Baker)', x: 88, y: 60, shirt: '#fffdf5', hair: '#2e1d19', pants: '#c73e4c' },
+        dialog: ["Lety: \"Welcome in, Jusselia! Grab a warm cinnamon concha for the walk!\"", "* Jusselia and Spencer shared a pan dulce! HP & PP maxed out!"],
         heals: true,
-      }
+      },
+      parva: {
+        name: 'Parva Bakeshop & Cafe', sub: '82-01 Northern Blvd · Inside',
+        w: 176, h: 160, floor1: '#d9c5a3', floor2: '#c9b28e', wallCol: '#3c6e58',
+        exitX: 88, exitY: 150, clerk: { name: 'Barista', x: 88, y: 60, shirt: '#2b2433', hair: '#4a2e20', pants: '#2e4057' },
+        dialog: ["Barista: \"One iced cortado and a warm pandebono coming right up!\"", "* Jusselia feels energized! HP & PP restored!"],
+        heals: true,
+      },
     };
 
     // -----------------------------------------------------------------------
-    // 7. Game State, 2x Speed Toggle & Controls
+    // 7. Player, Spencer, Controls, 2X Speed, Overworld Zoom & Interactive Map
     // -----------------------------------------------------------------------
     const SPRITES = {};
-    function loadImg(key, src) {
-      return new Promise((res) => {
-        const im = new Image();
-        im.onload = () => { SPRITES[key] = im; res(); };
-        im.onerror = () => res();
-        im.src = src;
-      });
+    function loadImg(k, src) {
+      return new Promise((res) => { const im = new Image(); im.onload = () => { SPRITES[k] = im; res(); }; im.onerror = () => res(); im.src = src; });
     }
 
-    let mode = 'overworld';
-    let currentInterior = null;
-    let transitioning = false;
-    let speed2x = false;
-    let isRunning = false;
-
-    // Start right outside 78-02 Post Office on 37th Ave
-    const player = { x: 1611, y: 924, vx: 0, vy: 0, dir: 0, anim: 0 };
-    const spencer = { x: 1588, y: 924, dir: 0, anim: 0, trail: [] };
+    let mode = 'overworld', currentInterior = null, returnPos = null, transitioning = false;
+    let speed2x = false, isRunning = false;
+    const player = { x: 2856, y: 5628, vx: 0, vy: 0, dir: 0, anim: 0 };
+    const spencer = { x: 2838, y: 5630, dir: 0, anim: 0, trail: [] };
     const cam = { x: player.x, y: player.y };
-
-    let activeDialog = null;
-    let nearbyTarget = null;
+    let activeDialog = null, nearbyTarget = null;
 
     const dialogBox = document.getElementById('dialog-box');
     const dialogSpeaker = document.getElementById('dialog-speaker');
@@ -1210,146 +870,163 @@
     const btnA = document.getElementById('btn-a');
     const btnB = document.getElementById('btn-b');
     const speedBtn = document.getElementById('speed-btn');
+    const zoomBtn = document.getElementById('zoom-btn');
     const locMain = document.getElementById('loc-main');
     const locSub = document.getElementById('loc-sub');
 
     function toggleSpeed2x() {
-      ensureAudio();
-      sfxSelect();
-      speed2x = !speed2x;
+      ensureAudio(); sfxSelect(); speed2x = !speed2x;
       speedBtn.textContent = speed2x ? '» 2X' : '1X';
       speedBtn.classList.toggle('active', speed2x);
     }
     speedBtn.addEventListener('click', toggleSpeed2x);
 
-    function bumpPartyCards() {
-      const cj = document.getElementById('card-j');
-      const cs = document.getElementById('card-s');
+    function toggleOverworldView() {
+      ensureAudio(); sfxSelect(); overworldView = !overworldView;
+      zoomBtn.textContent = overworldView ? 'WORLD' : 'VIEW';
+      zoomBtn.classList.toggle('active', overworldView);
+      resize();
+    }
+    zoomBtn.addEventListener('click', toggleOverworldView);
+
+    function bumpParty() {
+      const cj = document.getElementById('card-j'), cs = document.getElementById('card-s');
       cj.classList.add('bump'); cs.classList.add('bump');
       setTimeout(() => { cj.classList.remove('bump'); cs.classList.remove('bump'); }, 220);
     }
 
     function openDialog(speaker, lines, heals = false) {
       ensureAudio(); sfxSelect();
-      activeDialog = { speaker, lines, index: 0, chars: 0, heals, blipAccum: 0 };
-      dialogSpeaker.textContent = speaker;
-      dialogText.textContent = '';
+      activeDialog = { speaker, lines, index: 0, chars: 0, blipAccum: 0 };
+      dialogSpeaker.textContent = speaker; dialogText.textContent = '';
       dialogBox.classList.add('open');
-      if (heals) { sfxHeal(); bumpPartyCards(); }
+      if (heals) { sfxHeal(); bumpParty(); }
     }
     function advanceDialog() {
       if (!activeDialog) return;
-      ensureAudio();
       const full = activeDialog.lines[activeDialog.index];
-      if (activeDialog.chars < full.length) {
-        activeDialog.chars = full.length; dialogText.textContent = full; return;
-      }
-      sfxSelect();
-      activeDialog.index++;
-      if (activeDialog.index >= activeDialog.lines.length) {
-        activeDialog = null; dialogBox.classList.remove('open');
-      } else {
-        activeDialog.chars = 0; dialogText.textContent = '';
-      }
+      if (activeDialog.chars < full.length) { activeDialog.chars = full.length; dialogText.textContent = full; return; }
+      sfxSelect(); activeDialog.index++;
+      if (activeDialog.index >= activeDialog.lines.length) { activeDialog = null; dialogBox.classList.remove('open'); }
+      else { activeDialog.chars = 0; dialogText.textContent = ''; }
     }
 
-    function transitionToInterior(intKey) {
+    function enterInterior(key) {
       if (transitioning) return;
       ensureAudio(); sfxDoor(); transitioning = true; fadeEl.classList.add('on');
+      returnPos = { x: player.x, y: player.y };
       setTimeout(() => {
-        mode = 'interior'; currentInterior = INTERIORS[intKey];
+        mode = 'interior'; currentInterior = INTERIORS[key];
         player.x = currentInterior.exitX; player.y = currentInterior.exitY - 14; player.dir = 1;
-        spencer.x = player.x - 18; spencer.y = player.y + 6; spencer.trail = [];
+        spencer.x = player.x - 16; spencer.y = player.y + 4; spencer.trail = [];
         fadeEl.classList.remove('on'); transitioning = false;
       }, 200);
     }
     function exitInterior() {
       if (transitioning || !currentInterior) return;
       ensureAudio(); sfxDoor(); transitioning = true; fadeEl.classList.add('on');
-      const ret = currentInterior.returnPos;
+      const r = returnPos || { x: 2856, y: 5628 };
       setTimeout(() => {
         mode = 'overworld'; currentInterior = null;
-        player.x = ret.x; player.y = ret.y; player.dir = 0;
-        spencer.x = player.x - 20; spencer.y = player.y; spencer.trail = [];
-        cam.x = player.x; cam.y = player.y;
+        player.x = r.x; player.y = r.y; player.dir = 0;
+        spencer.x = r.x - 16; spencer.y = r.y; spencer.trail = [];
+        cam.x = r.x; cam.y = r.y;
         fadeEl.classList.remove('on'); transitioning = false;
       }, 200);
+    }
+
+    function warpTo(wx, wy) {
+      const safe = findNearestWalkable(wx, wy);
+      mode = 'overworld'; currentInterior = null;
+      player.x = safe.x; player.y = safe.y; player.dir = 0;
+      spencer.x = safe.x - 16; spencer.y = safe.y + 2; spencer.trail = [];
+      cam.x = safe.x; cam.y = safe.y;
     }
 
     function triggerAction() {
       ensureAudio();
       if (activeDialog) { advanceDialog(); return; }
       if (!nearbyTarget) return;
-      if (nearbyTarget.type === 'door') transitionToInterior(nearbyTarget.interior);
+      if (nearbyTarget.interior) enterInterior(nearbyTarget.interior);
       else openDialog(nearbyTarget.name, nearbyTarget.dialog, !!nearbyTarget.heals);
     }
-
     dialogBox.addEventListener('click', advanceDialog);
     btnA.addEventListener('click', triggerAction);
     btnB.addEventListener('pointerdown', () => { isRunning = true; });
     btnB.addEventListener('pointerup', () => { isRunning = false; });
     btnB.addEventListener('pointercancel', () => { isRunning = false; });
 
-    // Interactive Town Map Modal & Minimap Renderer
+    // Full Interactive World Map Modal
     const mapModal = document.getElementById('map-modal');
     const minimap = document.getElementById('minimap');
     const mCtx = minimap.getContext('2d');
+    let mapBgCache = null;
 
-    function renderMinimap() {
+    function buildMapBgCache() {
       const mw = minimap.width, mh = minimap.height;
       const sx = mw / WORLD_W, sy = mh / WORLD_H;
-      px(mCtx, 0, 0, mw, mh, '#2e8f4e');
-      // Travers Park highlight
-      px(mCtx, TRAVERS_PARK.x * sx, TRAVERS_PARK.y * sy, TRAVERS_PARK.w * sx, TRAVERS_PARK.h * sy, '#5ce67a');
-      // Streets & Avenues
-      for (const a of AVES) {
-        px(mCtx, 0, a.roadTop * sy, mw, (a.roadBot - a.roadTop) * sy, a.isOpenSt ? '#e3be96' : (a.isRoosevelt ? '#7a4d8f' : '#4a5068'));
-      }
-      for (const s of STREETS) {
-        px(mCtx, (s.x - s.w / 2) * sx, 0, s.w * sx, mh, '#4a5068');
-      }
-      // Buildings
-      for (const b of BUILDINGS) {
-        px(mCtx, b.x * sx, (b.y - b.h) * sy, b.w * sx, b.h * sy, b.hero ? '#ffe27a' : '#c46c5a');
-      }
-      // Labels
-      mCtx.fillStyle = '#fffdf5'; mCtx.font = 'bold 9px monospace'; mCtx.textAlign = 'left';
-      mCtx.fillText('34 AVE · TRAVERS PARK', 6, 30);
-      mCtx.fillText('35 AVE · CO-OPS', 6, 78);
-      mCtx.fillText('37 AVE · MAIN', 6, 126);
-      mCtx.fillText('ROOSEVELT · 7 TRAIN', 6, 178);
-      // Player blinking dot
-      px(mCtx, player.x * sx - 3, player.y * sy - 3, 7, 7, '#161229');
-      px(mCtx, player.x * sx - 2, player.y * sy - 2, 5, 5, '#ff4d6d');
+      mapBgCache = mkCanvas(mw, mh, (g) => {
+        px(g, 0, 0, mw, mh, '#288f4c');
+        // Historic District subtle tint
+        if (historicPoly) {
+          g.fillStyle = 'rgba(255, 226, 122, 0.18)';
+          g.beginPath();
+          g.moveTo(historicPoly[0][0] * sx, historicPoly[0][1] * sy);
+          for (let i = 1; i < historicPoly.length; i++) g.lineTo(historicPoly[i][0] * sx, historicPoly[i][1] * sy);
+          g.closePath(); g.fill();
+          g.strokeStyle = '#ffe27a'; g.lineWidth = 1; g.stroke();
+        }
+        // 26 Real Parks
+        g.fillStyle = '#5ef285';
+        for (const pk of parks) {
+          g.beginPath(); g.moveTo(pk.pts[0][0] * sx, pk.pts[0][1] * sy);
+          for (let i = 1; i < pk.pts.length; i++) g.lineTo(pk.pts[i][0] * sx, pk.pts[i][1] * sy);
+          g.closePath(); g.fill();
+        }
+        // 1,275 Real Streets
+        for (const s of streets) {
+          g.strokeStyle = s.isOpenSt ? '#f5d293' : (s.isRoosevelt ? '#b57edc' : '#59617d');
+          g.lineWidth = s.w >= 30 ? 2.2 : 1.1;
+          g.beginPath(); g.moveTo(s.pts[0][0] * sx, s.pts[0][1] * sy);
+          for (let i = 1; i < s.pts.length; i++) g.lineTo(s.pts[i][0] * sx, s.pts[i][1] * sy);
+          g.stroke();
+        }
+        // 40 Real Landmarks
+        for (const pl of places) {
+          px(g, pl.wx * sx - 2, pl.wy * sy - 2, 4, 4, pl.cat === 'hero' ? '#ffe24a' : '#8ad8ff');
+        }
+        // Boundary labels
+        g.fillStyle = '#fffdf5'; g.font = 'bold 8px monospace'; g.textAlign = 'center';
+        g.fillText('ASTORIA BLVD / GCP', mw / 2, 11);
+        g.fillText('ROOSEVELT AVE / BROADWAY', mw / 2, mh - 5);
+        g.textAlign = 'left'; g.fillText('69 ST/BQE', 4, mh / 2);
+        g.textAlign = 'right'; g.fillText('JUNCTION/94 ST', mw - 4, mh / 2);
+      });
     }
 
-    function openMap() { ensureAudio(); sfxSelect(); renderMinimap(); mapModal.classList.add('open'); }
+    function openMap() {
+      ensureAudio(); sfxSelect();
+      if (!mapBgCache) buildMapBgCache();
+      mCtx.clearRect(0, 0, minimap.width, minimap.height);
+      mCtx.drawImage(mapBgCache, 0, 0);
+      const px0 = (player.x / WORLD_W) * minimap.width;
+      const py0 = (player.y / WORLD_H) * minimap.height;
+      px(mCtx, px0 - 4, py0 - 4, 9, 9, '#161229');
+      px(mCtx, px0 - 3, py0 - 3, 7, 7, '#ff3d68');
+      mapModal.classList.add('open');
+    }
     function closeMap() { mapModal.classList.remove('open'); }
     document.getElementById('map-btn').addEventListener('click', openMap);
     document.getElementById('map-close').addEventListener('click', closeMap);
 
-    const WARPS = {
-      travers:     { x: 1240, y: 168 },
-      berkeley:    { x: 1164, y: 482 },
-      ps69:        { x: 1170, y: 924 },
-      lety:        { x: 1151, y: 804 },
-      post_office: { x: 1611, y: 924 },
-      parva:       { x: 1781, y: 804 },
-      diversity:   { x: 272,  y: 804 },
-      train7:      { x: 2207, y: 1146 },
-    };
-    document.querySelectorAll('.warp-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        ensureAudio(); sfxSelect();
-        const w = WARPS[btn.dataset.warp];
-        if (w) {
-          mode = 'overworld'; currentInterior = null;
-          player.x = w.x; player.y = w.y; player.dir = 0;
-          spencer.x = w.x - 20; spencer.y = w.y + 2; spencer.trail = [];
-          cam.x = w.x; cam.y = w.y;
-        }
-        closeMap();
-      });
+    // Tap anywhere on the Full World Map to fast-travel there!
+    minimap.addEventListener('click', (e) => {
+      const rect = minimap.getBoundingClientRect();
+      const fx = (e.clientX - rect.left) / rect.width;
+      const fy = (e.clientY - rect.top) / rect.height;
+      ensureAudio(); sfxSelect();
+      warpTo(fx * WORLD_W, fy * WORLD_H);
+      closeMap();
     });
 
     // Keyboard & Touch Stick
@@ -1358,6 +1035,7 @@
       keys[e.code] = true;
       if (e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyZ') { e.preventDefault(); triggerAction(); }
       if (e.code === 'KeyX') toggleSpeed2x();
+      if (e.code === 'KeyV') toggleOverworldView();
       if (e.code === 'KeyM') { mapModal.classList.contains('open') ? closeMap() : openMap(); }
     });
     window.addEventListener('keyup', (e) => { keys[e.code] = false; });
@@ -1392,214 +1070,128 @@
     stickZone.addEventListener('pointercancel', endStick);
 
     // -----------------------------------------------------------------------
-    // 8. Rendering Overworld, Elevated 7 Train, NPCs & Interiors
+    // 8. Rendering Helpers
     // -----------------------------------------------------------------------
-    function drawChibiNpc(g, n, elapsed) {
-      const bob = Math.sin(elapsed * 3.5 + n.x) > 0 ? 0 : -1;
-      px(g, n.x - 5, n.y - 1, 10, 3, 'rgba(20,16,32,0.4)');
-      const y0 = n.y + bob;
-      px(g, n.x - 4, y0 - 6, 3, 6, n.pants);
-      px(g, n.x + 1, y0 - 6, 3, 6, n.pants);
-      px(g, n.x - 5, y0 - 14, 10, 9, n.shirt);
-      px(g, n.x - 5, y0 - 23, 10, 9, '#f2c59d');
-      px(g, n.x - 5, y0 - 25, 10, 4, n.hair);
-      px(g, n.x - 3, y0 - 19, 1, 2, '#181624');
-      px(g, n.x + 2, y0 - 19, 1, 2, '#181624');
-      g.strokeStyle = '#181624'; g.lineWidth = 1;
-      g.strokeRect(n.x - 5.5, y0 - 24.5, 11, 24);
-    }
-
     function drawCharSprite(g, im, x, y, size, dir, frame) {
-      px(g, x - Math.floor(size * 0.25), y - 2, Math.floor(size * 0.5), 4, 'rgba(20,16,32,0.42)');
+      px(g, x - Math.floor(size * 0.25), y - 2, Math.floor(size * 0.5), 4, 'rgba(18,16,32,0.44)');
       if (!im) return;
       const cw = im.width / 4, ch = im.height / 4;
       g.drawImage(im, frame * cw, dir * ch, cw, ch, Math.round(x - size / 2), Math.round(y - size + 3), size, size);
     }
 
-    function drawStreetSign(g, x, y, aveLbl, stLbl) {
-      px(g, x - 3, y - 1, 6, 2, 'rgba(20,16,32,0.4)');
-      px(g, x - 1, y - 32, 2, 32, '#6d7385');
-      px(g, x - 16, y - 38, 32, 7, '#1b7544');
-      px(g, x - 13, y - 31, 26, 7, '#145934');
-      g.fillStyle = '#fffdf5'; g.font = 'bold 5px monospace'; g.textAlign = 'center';
-      g.fillText(aveLbl, x, y - 33);
-      g.fillText(stLbl, x, y - 26);
+    function drawChibiNpc(g, n, elapsed) {
+      const bob = Math.sin(elapsed * 3.5 + n.x) > 0 ? 0 : -1;
+      px(g, n.x - 5, n.y - 1, 10, 3, 'rgba(20,16,32,0.4)');
+      const y0 = n.y + bob;
+      px(g, n.x - 4, y0 - 6, 3, 6, n.pants); px(g, n.x + 1, y0 - 6, 3, 6, n.pants);
+      px(g, n.x - 5, y0 - 14, 10, 9, n.shirt);
+      px(g, n.x - 5, y0 - 23, 10, 9, '#f2c59d'); px(g, n.x - 5, y0 - 25, 10, 4, n.hair);
+      px(g, n.x - 3, y0 - 19, 1, 2, '#181624'); px(g, n.x + 2, y0 - 19, 1, 2, '#181624');
+      g.strokeStyle = '#181624'; g.lineWidth = 1; g.strokeRect(n.x - 5.5, y0 - 24.5, 11, 24);
     }
 
-    function drawElevated7Train(g) {
-      // Steel El-Train Viaduct Shadow on Roosevelt Ave
-      px(g, 0, 1184, WORLD_W, 38, 'rgba(18, 16, 30, 0.34)');
-      // Overhead Steel Track Girders
-      px(g, 0, 1152, WORLD_W, 5, '#3b4254');
-      px(g, 0, 1178, WORLD_W, 5, '#3b4254');
-      for (let gx = 0; gx < WORLD_W; gx += 12) px(g, gx, 1156, 3, 22, '#2a2f3d');
-      // Silver & Purple NYC 7 Train (4 cars)
-      for (let c = 0; c < 4; c++) {
-        const cx = Math.round(TRAIN7.x + c * 68);
-        px(g, cx, 1154, 64, 22, '#181624');
-        px(g, cx + 1, 1155, 62, 20, '#cfd6e6');
-        px(g, cx + 1, 1155, 62, 4, '#eef3ff');
-        px(g, cx + 1, 1168, 62, 4, '#9b4dca'); // Iconic 7-train purple stripe!
-        for (let wx = cx + 6; wx < cx + 56; wx += 12) px(g, wx, 1159, 8, 7, '#49688a');
-        px(g, cx + 28, 1167, 8, 6, '#9b4dca');
-        g.fillStyle = '#fffdf5'; g.font = 'bold 6px monospace'; g.textAlign = 'center';
-        g.fillText('7', cx + 32, 1172);
-      }
-    }
-
-    function drawOverworld(g, elapsed, viewMinX, viewMaxX, viewMinY, viewMaxY) {
-      // 1. Vibrant EarthBound Grass (viewport-culled for 60 FPS across huge map!)
-      const gx0 = Math.floor(Math.max(0, viewMinX) / 64) * 64;
-      const gy0 = Math.floor(Math.max(0, viewMinY) / 64) * 64;
-      for (let gx = gx0; gx < Math.min(WORLD_W, viewMaxX + 64); gx += 64) {
-        for (let gy = gy0; gy < Math.min(WORLD_H, viewMaxY + 64); gy += 64) g.drawImage(TILES.grass, gx, gy);
+    function drawOverworld(g, elapsed, minX, maxX, minY, maxY) {
+      // 1. Vibrant EarthBound Grass Base
+      const gx0 = Math.floor(Math.max(0, minX) / 64) * 64;
+      const gy0 = Math.floor(Math.max(0, minY) / 64) * 64;
+      for (let gx = gx0; gx < Math.min(WORLD_W, maxX + 64); gx += 64) {
+        for (let gy = gy0; gy < Math.min(WORLD_H, maxY + 64); gy += 64) g.drawImage(TILES.grass, gx, gy);
       }
 
-      // 2. Travers Park Courtyard Path, Fountain & Stepping Stones (34th Ave, 77th-78th)
-      if (viewMinY < 220 && viewMaxX > 1020 && viewMinX < 1460) {
-        px(g, TRAVERS_PARK.x, TRAVERS_PARK.y, TRAVERS_PARK.w, TRAVERS_PARK.h, '#45e070');
-        // Park promenade circle & paths
-        for (let fx = TRAVERS_PARK.x; fx < TRAVERS_PARK.x + TRAVERS_PARK.w; fx += 16) {
-          g.drawImage(TILES.fenceH, fx, TRAVERS_PARK.y + TRAVERS_PARK.h - 14);
-        }
-        px(g, 1216, TRAVERS_PARK.y + TRAVERS_PARK.h - 16, 48, 20, '#f5ead0'); // Park gate opening!
-        // Stepping stones (EarthBound Onett touch!)
-        for (let sy = 40; sy < 130; sy += 18) {
-          px(g, 1232, sy, 14, 7, '#181624'); px(g, 1233, sy + 1, 12, 5, '#fff6e0');
-        }
-        // Cute pixel park fountain
-        px(g, 1222, 68, 36, 22, '#181624');
-        px(g, 1223, 69, 34, 20, '#d9d2c5');
-        px(g, 1227, 72, 26, 14, '#4cc9f0');
-        const sp = Math.sin(elapsed * 8) > 0 ? 2 : 0;
-        px(g, 1238, 74 - sp, 4, 6 + sp, '#e6faff');
+      // 2. Real NYC Parks (26 Parks)
+      for (const pk of parks) {
+        if (pk.maxX < minX || pk.minX > maxX || pk.maxY < minY || pk.minY > maxY) continue;
+        g.fillStyle = '#4ee875';
+        g.beginPath(); g.moveTo(pk.pts[0][0], pk.pts[0][1]);
+        for (let i = 1; i < pk.pts.length; i++) g.lineTo(pk.pts[i][0], pk.pts[i][1]);
+        g.closePath(); g.fill();
+        g.strokeStyle = '#1d7546'; g.lineWidth = 2; g.stroke();
       }
 
-      // 3. Avenues (Sidewalks + Roads + Open Street Promenade)
-      const sx0 = Math.floor(Math.max(0, viewMinX) / 16) * 16;
-      const rx0 = Math.floor(Math.max(0, viewMinX) / 32) * 32;
-      for (const a of AVES) {
-        if (a.walkBot < viewMinY - 20 || a.walkTop > viewMaxY + 20) continue;
-        for (let sx = sx0; sx < Math.min(WORLD_W, viewMaxX + 16); sx += 16) {
-          for (let sy = a.walkTop; sy < a.roadTop; sy += 16) g.drawImage(TILES.sidewalk, sx, sy);
-          for (let sy = a.roadBot; sy < a.walkBot; sy += 16) g.drawImage(TILES.sidewalk, sx, sy);
-        }
-        if (a.isOpenSt) {
-          for (let sx = sx0; sx < Math.min(WORLD_W, viewMaxX + 16); sx += 16) {
-            for (let sy = a.roadTop; sy < a.roadBot; sy += 16) g.drawImage(TILES.plaza, sx, sy);
-          }
-        } else {
-          for (let rx = rx0; rx < Math.min(WORLD_W, viewMaxX + 32); rx += 32) {
-            for (let ry = a.roadTop; ry < a.roadBot; ry += 32) g.drawImage(TILES.road, rx, ry);
-          }
-          const midY = Math.floor((a.roadTop + a.roadBot) / 2);
-          px(g, Math.max(0, viewMinX), midY - 2, Math.min(WORLD_W, viewMaxX) - Math.max(0, viewMinX), 1, '#f5c74c');
-          px(g, Math.max(0, viewMinX), midY + 1, Math.min(WORLD_W, viewMaxX) - Math.max(0, viewMinX), 1, '#f5c74c');
-        }
-        // 3D Curbs
-        px(g, Math.max(0, viewMinX), a.roadTop - 3, viewMaxX - viewMinX + 32, 3, '#c4b497');
-        px(g, Math.max(0, viewMinX), a.roadTop, viewMaxX - viewMinX + 32, 2, '#2d3145');
-        px(g, Math.max(0, viewMinX), a.roadBot, viewMaxX - viewMinX + 32, 3, '#fff6e0');
+      // 3. Real NYC Streets (Sidewalk Band -> Asphalt -> Centerline)
+      const visStreets = queryGrid(streetGrid, minX - 40, minY - 40, maxX + 40, maxY + 40);
+      g.lineCap = 'round'; g.lineJoin = 'round';
+      // Pass A: Warm Cream EarthBound Sidewalk Underlayer
+      for (const s of visStreets) {
+        g.strokeStyle = '#f2e4c4'; g.lineWidth = s.w + 14;
+        g.beginPath(); g.moveTo(s.pts[0][0], s.pts[0][1]);
+        for (let i = 1; i < s.pts.length; i++) g.lineTo(s.pts[i][0], s.pts[i][1]);
+        g.stroke();
+      }
+      // Pass B: Crisp Asphalt Roadway (or 34th Ave Open Street brick promenade)
+      for (const s of visStreets) {
+        g.strokeStyle = s.isOpenSt ? '#e3be96' : '#4d536b'; g.lineWidth = s.w;
+        g.beginPath(); g.moveTo(s.pts[0][0], s.pts[0][1]);
+        for (let i = 1; i < s.pts.length; i++) g.lineTo(s.pts[i][0], s.pts[i][1]);
+        g.stroke();
+      }
+      // Pass C: Yellow Centerlines on Avenues & Boulevards
+      for (const s of visStreets) {
+        if (s.isOpenSt || s.w < 24) continue;
+        g.strokeStyle = '#f5c74c'; g.lineWidth = 1.5;
+        g.beginPath(); g.moveTo(s.pts[0][0], s.pts[0][1]);
+        for (let i = 1; i < s.pts.length; i++) g.lineTo(s.pts[i][0], s.pts[i][1]);
+        g.stroke();
       }
 
-      // 4. Cross-Streets (74th, 76th, 77th, 78th, 79th, 82nd St) + Zebra Crosswalks
-      const ry0 = Math.floor(Math.max(0, viewMinY) / 32) * 32;
-      for (const s of STREETS) {
-        if (s.x + s.w < viewMinX - 40 || s.x - s.w > viewMaxX + 40) continue;
-        for (let rx = s.x - s.w / 2; rx < s.x + s.w / 2; rx += 32) {
-          for (let ry = ry0; ry < Math.min(WORLD_H, viewMaxY + 32); ry += 32) g.drawImage(TILES.road, rx, ry);
-        }
-        px(g, s.x - 2, Math.max(0, viewMinY), 1, viewMaxY - viewMinY + 32, '#f5c74c');
-        px(g, s.x + 1, Math.max(0, viewMinY), 1, viewMaxY - viewMinY + 32, '#f5c74c');
-
-        // Zebra crosswalks at every intersection
-        for (const a of AVES) {
-          for (const side of [-1, 1]) {
-            const cx = s.x + side * (s.w / 2 + 7);
-            for (let cy = a.roadTop + 5; cy < a.roadBot - 7; cy += 9) px(g, cx - 4, cy, 8, 4, '#fffdf5');
-          }
-          for (const cy of [a.roadTop - 10, a.roadBot + 3]) {
-            for (let cx = s.x - s.w / 2 + 5; cx < s.x + s.w / 2 - 7; cx += 9) px(g, cx, cy, 4, 7, '#fffdf5');
-          }
-        }
-      }
-
-      // 5. Wildflowers (flat on grass)
-      for (const f of FLOWERS) {
-        if (f.x < viewMinX - 10 || f.x > viewMaxX + 10 || f.y < viewMinY - 10 || f.y > viewMaxY + 10) continue;
-        g.drawImage(f.red ? TILES.flowerRed : TILES.flowerWhite, f.x, f.y);
-      }
-
-      // 6. Y-Sorted Entities (Viewport-Culled!)
+      // 4. Y-Sorted Real 18,182 Buildings, Park Trees, Landmarks, Jusselia & Spencer!
+      const visBldgs = queryGrid(bldgGrid, minX - 40, minY - 40, maxX + 40, maxY + 60);
       const q = [];
-      for (const b of BUILDINGS) {
-        if (b.x + b.w + b.d < viewMinX - 20 || b.x > viewMaxX + 20 || b.y < viewMinY - 20 || b.y - b.h - b.d > viewMaxY + 20) continue;
-        const sortY = b.south37 ? 948 : b.y;
-        q.push({ y: sortY, fn: () => drawObliqueBuilding(g, b) });
+      for (const b of visBldgs) q.push({ y: b.maxY, fn: () => drawRealObliqueBuilding(g, b) });
+      for (const t of parkTrees) {
+        if (t.x < minX - 24 || t.x > maxX + 24 || t.y < minY - 24 || t.y > maxY + 24) continue;
+        q.push({ y: t.y, fn: () => g.drawImage(TILES.tree, Math.round(t.x - 10), Math.round(t.y - 17)) });
       }
-      for (const p of PROPS) {
-        if (p.x < viewMinX - 36 || p.x > viewMaxX + 36 || p.y < viewMinY - 40 || p.y > viewMaxY + 40) continue;
-        const im = TILES[p.type];
-        q.push({ y: p.y, fn: () => {
-          px(g, p.x - Math.floor(im.width * 0.3), p.y - 2, Math.floor(im.width * 0.6), 4, 'rgba(20,16,32,0.32)');
-          g.drawImage(im, Math.round(p.x - im.width / 2), Math.round(p.y - im.height + 2));
-        }});
-      }
-      for (const s of STREETS) {
-        for (const a of AVES) {
-          const sx = s.x - s.w / 2 - 10, sy = a.roadTop - 3;
-          if (sx < viewMinX - 30 || sx > viewMaxX + 30 || sy < viewMinY - 40 || sy > viewMaxY + 40) continue;
-          const aLbl = a.id === 'roos' ? 'ROOSEVELT' : `${a.id} AVE`;
-          q.push({ y: sy, fn: () => drawStreetSign(g, sx, sy, aLbl, s.name) });
-        }
-      }
-      for (const c of CARS) {
-        if (c.x < viewMinX - 45 || c.x > viewMaxX + 45 || c.y < viewMinY - 30 || c.y > viewMaxY + 30) continue;
-        q.push({ y: c.y + 10, fn: () => {
-          g.save(); g.translate(Math.round(c.x), Math.round(c.y));
-          if (c.vx < 0) g.scale(-1, 1);
-          g.drawImage(TILES.taxi, -20, -11);
-          g.restore();
-        }});
-      }
-      for (const n of NPCS) {
-        if (n.x < viewMinX - 20 || n.x > viewMaxX + 20 || n.y < viewMinY - 30 || n.y > viewMaxY + 30) continue;
-        q.push({ y: n.y, fn: () => drawChibiNpc(g, n, elapsed) });
-      }
-      q.push({ y: player.y, fn: () => drawCharSprite(g, SPRITES.jusselia, player.x, player.y, 34, player.dir, Math.floor(player.anim) % 4) });
-      q.push({ y: spencer.y, fn: () => drawCharSprite(g, SPRITES.spencer, spencer.x, spencer.y, 20, spencer.dir, Math.floor(spencer.anim) % 4) });
+      const pSize = overworldView ? 38 : 28;
+      const sSize = overworldView ? 22 : 17;
+      q.push({ y: player.y, fn: () => drawCharSprite(g, SPRITES.jusselia, player.x, player.y, pSize, player.dir, Math.floor(player.anim) % 4) });
+      q.push({ y: spencer.y, fn: () => drawCharSprite(g, SPRITES.spencer, spencer.x, spencer.y, sSize, spencer.dir, Math.floor(spencer.anim) % 4) });
 
       q.sort((a, b) => a.y - b.y);
       for (const item of q) item.fn();
 
-      // 7. Overhead Elevated 7 Train on Roosevelt Ave (renders ABOVE street & player!)
-      if (viewMaxY > 1130 && viewMinY < 1260) drawElevated7Train(g);
+      // 5. Elevated 7 Train Steel Viaduct along Roosevelt Ave!
+      for (const s of visStreets) {
+        if (!s.isRoosevelt) continue;
+        g.strokeStyle = 'rgba(20, 16, 32, 0.35)'; g.lineWidth = 22;
+        g.beginPath(); g.moveTo(s.pts[0][0], s.pts[0][1] + 8);
+        for (let i = 1; i < s.pts.length; i++) g.lineTo(s.pts[i][0], s.pts[i][1] + 8);
+        g.stroke();
+        g.strokeStyle = '#6c428c'; g.lineWidth = 10;
+        g.beginPath(); g.moveTo(s.pts[0][0], s.pts[0][1] - 12);
+        for (let i = 1; i < s.pts.length; i++) g.lineTo(s.pts[i][0], s.pts[i][1] - 12);
+        g.stroke();
+      }
+
+      // 6. Crisp EarthBound Floating Star Pins on All 40 Real Landmarks
+      const bob = Math.round(Math.sin(elapsed * 5) * 2);
+      for (const pl of places) {
+        if (pl.wx < minX - 40 || pl.wx > maxX + 40 || pl.wy < minY - 40 || pl.wy > maxY + 40) continue;
+        g.drawImage(TILES.starPin, pl.wx - 4, pl.wy - 22 + bob);
+        if (pl.cat === 'hero' || overworldView) {
+          g.font = 'bold 6px monospace'; g.textAlign = 'center';
+          const tw = g.measureText(pl.name).width + 6;
+          px(g, pl.wx - tw / 2, pl.wy - 32 + bob, tw, 9, '#161229');
+          g.fillStyle = pl.cat === 'hero' ? '#ffe27a' : '#fffdf5';
+          g.fillText(pl.name, pl.wx, pl.wy - 25 + bob);
+        }
+      }
     }
 
     function drawInterior(g, elapsed) {
       const room = currentInterior;
       px(g, 0, 0, vW, vH, '#141020');
-      const ox = Math.floor((vW - room.w) / 2);
-      const oy = Math.floor((vH - room.h) / 2);
-      g.save();
-      g.translate(ox, oy);
+      const ox = Math.floor((vW - room.w) / 2), oy = Math.floor((vH - room.h) / 2);
+      g.save(); g.translate(ox, oy);
       for (let fx = 0; fx < room.w; fx += 16) {
-        for (let fy = 40; fy < room.h; fy += 16) {
-          px(g, fx, fy, 16, 16, ((fx / 16) + (fy / 16)) % 2 === 0 ? room.floor1 : room.floor2);
-        }
+        for (let fy = 40; fy < room.h; fy += 16) px(g, fx, fy, 16, 16, ((fx/16)+(fy/16))%2===0 ? room.floor1 : room.floor2);
       }
-      px(g, 0, 0, room.w, 42, room.wallCol);
-      px(g, 0, 32, room.w, 10, '#5e3c2c');
+      px(g, 0, 0, room.w, 42, room.wallCol); px(g, 0, 32, room.w, 10, '#5e3c2c');
       for (const wx of [22, room.w - 50]) {
-        px(g, wx, 8, 28, 20, '#181624');
-        px(g, wx + 2, 10, 24, 16, '#ffe599');
-        px(g, wx + 13, 10, 2, 16, '#fffdf5');
+        px(g, wx, 8, 28, 20, '#181624'); px(g, wx + 2, 10, 24, 16, '#ffe599'); px(g, wx + 13, 10, 2, 16, '#fffdf5');
       }
-      px(g, 30, 64, room.w - 60, 18, '#7a4d36');
-      px(g, 30, 62, room.w - 60, 5, '#e8d8be');
-      px(g, room.exitX - 16, room.h - 10, 32, 10, '#c73e4c');
-      px(g, room.exitX - 13, room.h - 8, 26, 6, '#ffe27a');
-
+      px(g, 30, 64, room.w - 60, 18, '#7a4d36'); px(g, 30, 62, room.w - 60, 5, '#e8d8be');
+      px(g, room.exitX - 16, room.h - 10, 32, 10, '#c73e4c'); px(g, room.exitX - 13, room.h - 8, 26, 6, '#ffe27a');
       const q = [
         { y: room.clerk.y, fn: () => drawChibiNpc(g, room.clerk, elapsed) },
         { y: player.y, fn: () => drawCharSprite(g, SPRITES.jusselia, player.x, player.y, 34, player.dir, Math.floor(player.anim) % 4) },
@@ -1612,22 +1204,8 @@
     }
 
     // -----------------------------------------------------------------------
-    // 9. Collision & Main 60 FPS Loop
+    // 9. Main 60 FPS Loop
     // -----------------------------------------------------------------------
-    function resolveWorldCollisions(ent, r = 9) {
-      ent.x = Math.max(18, Math.min(WORLD_W - 18, ent.x));
-      ent.y = Math.max(36, Math.min(WORLD_H - 36, ent.y));
-      for (const b of COLLIDERS) {
-        const cx = Math.max(b.x, Math.min(ent.x, b.x + b.w));
-        const cy = Math.max(b.y, Math.min(ent.y, b.y + b.h));
-        const dx = ent.x - cx, dy = ent.y - cy, d2 = dx * dx + dy * dy;
-        if (d2 < r * r && d2 > 1e-6) {
-          const d = Math.sqrt(d2), push = r - d;
-          ent.x += (dx / d) * push; ent.y += (dy / d) * push;
-        }
-      }
-    }
-
     function pickDir(dx, dy, cur) {
       const ax = Math.abs(dx), ay = Math.abs(dy);
       if (ax < 0.08 && ay < 0.08) return cur;
@@ -1636,14 +1214,13 @@
       return cur;
     }
 
-    let lastTs = performance.now();
+    let lastTs = performance.now(), streetTimer = 0, currentStreet = '37 AVE';
     function loop(ts) {
       requestAnimationFrame(loop);
       const dt = Math.min((ts - lastTs) / 1000, 0.05);
       lastTs = ts;
       const elapsed = ts / 1000;
 
-      // 1. Typewriter Dialogue
       if (activeDialog) {
         const full = activeDialog.lines[activeDialog.index];
         if (activeDialog.chars < full.length) {
@@ -1652,16 +1229,12 @@
           const cur = Math.floor(activeDialog.chars);
           if (cur > prev) {
             dialogText.textContent = full.slice(0, cur);
-            activeDialog.blipAccum++;
-            if (activeDialog.blipAccum % 3 === 0) sfxBlip();
+            if (++activeDialog.blipAccum % 3 === 0) sfxBlip();
           }
           dialogCursor.style.visibility = 'hidden';
-        } else {
-          dialogCursor.style.visibility = 'visible';
-        }
+        } else dialogCursor.style.visibility = 'visible';
       }
 
-      // 2. Movement with 2X Speed Toggle + Hold-B Sprint!
       let ix = 0, iy = 0;
       const runHeld = isRunning || keys.ShiftLeft || keys.ShiftRight;
       const mapOpen = mapModal.classList.contains('open');
@@ -1675,28 +1248,13 @@
         if (mag > 1) { ix /= mag; iy /= mag; }
       }
 
-      const baseSpd = speed2x ? 168 : 84; // Exact 2X walking speed toggle!
+      const baseSpd = (speed2x ? 190 : 95) * (overworldView ? 1.6 : 1.0);
       const spd = runHeld ? baseSpd * 1.35 : baseSpd;
-      player.vx = ix * spd;
-      player.vy = iy * spd;
-      player.x += player.vx * dt;
-      player.y += player.vy * dt;
+      player.vx = ix * spd; player.vy = iy * spd;
+      player.x += player.vx * dt; player.y += player.vy * dt;
 
       if (mode === 'overworld') {
-        resolveWorldCollisions(player, 9);
-        // Update Yellow Cabs (polite EarthBound braking)
-        for (const c of CARS) {
-          const inLane = Math.abs(player.y - c.y) < 20;
-          const ahead = c.vx > 0 ? (player.x > c.x && player.x - c.x < 46) : (player.x < c.x && c.x - player.x < 46);
-          if (!(inLane && ahead)) {
-            c.x += c.vx * dt;
-            if (c.vx > 0 && c.x > WORLD_W + 40) c.x = -40;
-            if (c.vx < 0 && c.x < -40) c.x = WORLD_W + 40;
-          }
-        }
-        // Update Elevated 7 Train
-        TRAIN7.x += TRAIN7.vx * dt;
-        if (TRAIN7.x > WORLD_W + 200) TRAIN7.x = -340;
+        resolveBuildingCollisions(player, 6);
       } else if (currentInterior) {
         player.x = Math.max(16, Math.min(currentInterior.w - 16, player.x));
         player.y = Math.max(88, Math.min(currentInterior.h - 6, player.y));
@@ -1705,71 +1263,52 @@
 
       if (Math.hypot(player.vx, player.vy) > 6) {
         player.dir = pickDir(ix, iy, player.dir);
-        player.anim += dt * (speed2x || runHeld ? 12.5 : 7.5);
-      } else {
-        player.anim = 0;
-      }
+        player.anim += dt * (speed2x || runHeld ? 13 : 8);
+      } else player.anim = 0;
 
-      // 3. Spencer Party-Chain Follow
+      // Spencer caterpillar party-chain follow
       const lastPt = spencer.trail[spencer.trail.length - 1];
       if (!lastPt || Math.hypot(player.x - lastPt.x, player.y - lastPt.y) > 4) {
         spencer.trail.push({ x: player.x, y: player.y });
         if (spencer.trail.length > 22) spencer.trail.shift();
       }
-      const distP = Math.hypot(player.x - spencer.x, player.y - spencer.y);
-      if (distP > 19 && spencer.trail.length > 3) {
+      if (Math.hypot(player.x - spencer.x, player.y - spencer.y) > 16 && spencer.trail.length > 3) {
         const tgt = spencer.trail[Math.max(0, spencer.trail.length - 5)];
         const dx = tgt.x - spencer.x, dy = tgt.y - spencer.y, d = Math.hypot(dx, dy) + 1e-6;
         const step = Math.min(d, spd * 1.05 * dt);
         spencer.x += (dx / d) * step; spencer.y += (dy / d) * step;
         spencer.dir = pickDir(dx, dy, spencer.dir);
         spencer.anim += dt * (speed2x ? 13 : 9);
-      } else {
-        spencer.anim = 0;
-      }
+      } else spencer.anim = 0;
 
-      // 4. Nearby Interactables
+      // Nearby Landmark Detection (all 40 real landmarks!)
       nearbyTarget = null;
       if (mode === 'overworld') {
-        let best = 38;
-        for (const b of BUILDINGS) {
-          if (!b.hero) continue;
-          const dy = b.south37 ? 930 : (b.y + 12);
-          const d = Math.hypot(player.x - b.doorX, player.y - dy);
+        let best = 48;
+        for (const pl of places) {
+          const d = Math.hypot(player.x - pl.wx, player.y - pl.wy);
           if (d < best) {
             best = d;
-            nearbyTarget = b.interior
-              ? { type: 'door', name: b.name, interior: b.interior }
-              : { type: 'dialog', name: b.name, dialog: b.dialog };
+            nearbyTarget = {
+              name: pl.name,
+              interior: pl.interior,
+              dialog: [`${pl.name} (${pl.address})`, pl.blurb || 'A landmark in Jackson Heights, Queens.'],
+            };
           }
         }
-        for (const n of NPCS) {
-          const d = Math.hypot(player.x - n.x, player.y - n.y);
-          if (d < best) { best = d; nearbyTarget = { type: 'dialog', name: n.name, dialog: n.dialog }; }
-        }
-        for (const p of PROPS) {
-          if (!p.dialog) continue;
-          const d = Math.hypot(player.x - p.x, player.y - p.y);
-          if (d < 26 && d < best) { best = d; nearbyTarget = { type: 'dialog', name: 'JACKSON HEIGHTS', dialog: p.dialog }; }
-        }
-      } else if (currentInterior) {
-        if (Math.hypot(player.x - currentInterior.clerk.x, player.y - 90) < 42) {
-          nearbyTarget = {
-            type: 'dialog', name: currentInterior.clerk.name,
-            dialog: currentInterior.dialog, heals: currentInterior.heals,
-          };
-        }
+      } else if (currentInterior && Math.hypot(player.x - currentInterior.clerk.x, player.y - 90) < 42) {
+        nearbyTarget = { name: currentInterior.clerk.name, dialog: currentInterior.dialog, heals: currentInterior.heals };
       }
 
       if (nearbyTarget && !activeDialog) {
         btnA.classList.add('ready');
-        btnA.innerHTML = nearbyTarget.type === 'door' ? 'ENTER<br>A' : 'TALK<br>A';
+        btnA.innerHTML = nearbyTarget.interior ? 'ENTER<br>A' : 'CHK<br>A';
       } else {
         btnA.classList.remove('ready');
         btnA.innerHTML = 'CHK<br>A';
       }
 
-      // 5. Render Framebuffer -> Crisp Nearest-Neighbor Screen
+      // Render Framebuffer -> Nearest-Neighbor Screen
       vCtx.imageSmoothingEnabled = false;
       vCtx.clearRect(0, 0, vW, vH);
 
@@ -1783,18 +1322,13 @@
         drawOverworld(vCtx, elapsed, cx - vW / 2, cx + vW / 2, cy - vH / 2, cy + vH / 2);
         vCtx.restore();
 
-        // Live Avenue & Cross-Street HUD Indicator
-        const aveName = player.y < 145 ? 'Travers Park' :
-                        player.y < 360 ? '34th Ave' :
-                        player.y < 680 ? '35th Ave' :
-                        player.y < 1030 ? '37th Ave' : 'Roosevelt Ave';
-        const stName = player.x < 360 ? '74th St' :
-                       player.x < 800 ? '76th St' :
-                       player.x < 1240 ? '77th St' :
-                       player.x < 1680 ? '78th St' :
-                       player.x < 2110 ? '79th St' : '82nd St';
-        locMain.textContent = `${aveName} · ${stName}`;
-        locSub.textContent = speed2x ? '2X Walk Speed · Queens' : 'Jackson Heights, Queens';
+        streetTimer += dt;
+        if (streetTimer > 0.35) {
+          streetTimer = 0;
+          currentStreet = getNearestStreetName(player.x, player.y);
+        }
+        locMain.textContent = currentStreet;
+        locSub.textContent = `${speed2x ? '» 2X · ' : ''}${overworldView ? 'Overworld' : 'Jackson Heights'}`;
       } else if (currentInterior) {
         drawInterior(vCtx, elapsed);
         locMain.textContent = currentInterior.name;
@@ -1806,10 +1340,38 @@
       ctx.drawImage(vCanvas, 0, 0, vW, vH, 0, 0, viewW, viewH);
     }
 
+    // Boot: Load Full 18,182-Building Jackson Heights Twin + Sprites
     Promise.all([
-      loadImg('jusselia', 'assets/jusselia_4dir_sheet.png?v=eb3'),
-      loadImg('spencer', 'assets/spencer_4dir_sheet.png?v=eb3'),
-    ]).then(() => requestAnimationFrame(loop));
+      fetch('world/queens_twin.json?v=eb4').then((r) => r.json()),
+      loadImg('jusselia', 'assets/jusselia_4dir_sheet.png?v=eb4'),
+      loadImg('spencer', 'assets/spencer_4dir_sheet.png?v=eb4'),
+    ]).then(([twinData]) => {
+      loaderMsg.textContent = 'Indexing 18,182 buildings & 1,275 streets…';
+      indexWorld(twinData);
+
+      // Populate Quick-Warp Grid with all 9 Hero Landmarks!
+      const warpGrid = document.getElementById('warp-grid');
+      places.filter((p) => p.cat === 'hero').forEach((pl) => {
+        const b = document.createElement('button');
+        b.className = 'warp-btn';
+        b.textContent = `★ ${pl.name}`;
+        b.addEventListener('click', () => {
+          ensureAudio(); sfxSelect();
+          warpTo(pl.wx, pl.wy);
+          closeMap();
+        });
+        warpGrid.appendChild(b);
+      });
+
+      // Spawn safely right outside 78-02 Post Office
+      const po = places.find((p) => p.id === 'post_office_ext') || places[0];
+      if (po) warpTo(po.wx, po.wy);
+
+      loaderEl.classList.add('hidden');
+      requestAnimationFrame(loop);
+    }).catch((err) => {
+      loaderMsg.textContent = 'Map load error: ' + err.message;
+    });
   })();
   </script>
 </body>
