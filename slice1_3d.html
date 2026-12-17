@@ -227,6 +227,7 @@
       color: #d6c8e8;
     }
 
+    @media (pointer: coarse) { #hint { display: none !important; } }
     #hint {
       position: fixed;
       right: max(12px, env(safe-area-inset-right));
@@ -313,8 +314,12 @@
     // Diorama Camera Rig: 34° narrow FOV + ~39° pitch; supports smooth N/S flip
     const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.5, 420);
     let camFacingSouth = true; // Starts looking South toward 78-02 Post Office facade!
-    const CAM_DIST_H = 16.5;
-    const CAM_DIST_Z = 21.0;
+    function isPortrait() { return window.innerHeight > window.innerWidth; }
+    function syncCameraFov() {
+      camera.fov = isPortrait() ? 48 : 36;
+      camera.updateProjectionMatrix();
+    }
+    syncCameraFov();
 
     // Golden-Hour Sunlight + Soft Lavender-Slate Shadow Bounce
     const hemiLight = new THREE.HemisphereLight(0xffe9c2, 0x6c5e85, 0.94);
@@ -479,7 +484,7 @@
         const [
           texBrick, texComm,
           texHeroPO, texHeroPS69, texHeroLety, texHeroParva,
-          texLamp, texHydrant, texMailbox, texFireEscape,
+          texLamp, texHydrant, texMailbox, texFireEscape, texTree,
           texJusselia, texSpencer, metaResp
         ] = await Promise.all([
           loadTex('assets/tex_prewar_brick.jpg', true),
@@ -492,6 +497,7 @@
           loadTex('assets/prop_hydrant.png', false),
           loadTex('assets/prop_mailbox.png', false),
           loadTex('assets/prop_fire_escape.png', false),
+          loadTex('assets/prop_tree.png', false),
           loadTex('assets/jusselia_4dir_sheet.png', false),
           loadTex('assets/spencer_4dir_sheet.png', false),
           fetch('world/slice1_37th_ave_meta.json').then((r) => r.json()),
@@ -552,7 +558,7 @@
         addStreetProps(texLamp, texHydrant, texMailbox, texFireEscape);
 
         // Painterly street trees
-        addStreetTrees();
+        addStreetTrees(texTree);
 
         // 4-Direction Jusselia & Spencer
         setupCharacters(texJusselia, texSpencer);
@@ -708,16 +714,15 @@
       }
     }
 
-    function addStreetTrees() {
-      const treeTex = makeTreeSpriteTexture();
+    function addStreetTrees(treeTex) {
       const treeMat = new THREE.MeshLambertMaterial({
         map: treeTex,
         transparent: true,
         alphaTest: 0.45,
         side: THREE.DoubleSide,
       });
-      const treeGeo = new THREE.PlaneGeometry(3.4, 4.1);
-      treeGeo.translate(0, 2.05, 0);
+      const treeGeo = new THREE.PlaneGeometry(4.4, 5.6);
+      treeGeo.translate(0, 2.8, 0);
 
       const xPositions = [-78, -42, -26, 4, 42, 74, 94];
       for (const tx of xPositions) {
@@ -905,7 +910,29 @@
     };
 
     function getCamOffset() {
-      return new THREE.Vector3(0, CAM_DIST_H, camFacingSouth ? -CAM_DIST_Z : CAM_DIST_Z);
+      const h = isPortrait() ? 6.6 : 8.2;
+      const d = isPortrait() ? 14.5 : 16.5;
+      return new THREE.Vector3(0, h, camFacingSouth ? -d : d);
+    }
+    // Spring-arm camera occlusion solver: pulls camera smoothly in front of any building wall!
+    function computeSafeCameraPos(targetPos, rawOffset) {
+      const originX = targetPos.x, originZ = targetPos.z;
+      const steps = 16;
+      let safeT = 1.0;
+      for (let i = 2; i <= steps; i++) {
+        const t = i / steps;
+        const sx = originX + rawOffset.x * t;
+        const sz = originZ + rawOffset.z * t;
+        if (pointInsideAnyBuilding(sx, sz, 1.15)) {
+          safeT = Math.max(0.38, (i - 1.5) / steps);
+          break;
+        }
+      }
+      return new THREE.Vector3(
+        originX + rawOffset.x * safeT,
+        Math.max(3.6, rawOffset.y * (0.65 + 0.35 * safeT)),
+        originZ + rawOffset.z * safeT
+      );
     }
 
     function snapToLandmark(id) {
@@ -915,9 +942,9 @@
       resolveBuildingCollisions(player.pos, 0.8);
       spencer.pos.set(player.pos.x + (camFacingSouth ? 1.4 : -1.4), 0, player.pos.z);
       spencer.trail = [];
-      const off = getCamOffset();
-      camera.position.copy(player.pos).add(off);
-      camera.lookAt(player.pos.x, 1.2, player.pos.z);
+      const safeCam = computeSafeCameraPos(player.pos, getCamOffset());
+      camera.position.copy(safeCam);
+      camera.lookAt(player.pos.x, isPortrait() ? 2.8 : 2.3, player.pos.z);
     }
 
     const jumpBtn = document.getElementById('jump-btn');
@@ -1097,17 +1124,18 @@
       spencer.mesh.rotation.y = camFacingSouth ? Math.PI : 0;
       spencer.shadow.position.set(spencer.pos.x, 0.05, spencer.pos.z);
 
-      // 3. Smooth Diorama Camera follow (with N/S flip)
+      // 3. Collision-Aware Street-Level Diorama Camera (Never clips inside buildings!)
       const camOff = getCamOffset();
-      const desiredCam = new THREE.Vector3(
-        player.pos.x + player.vel.x * 0.4,
+      const focusPos = new THREE.Vector3(
+        player.pos.x + player.vel.x * 0.35,
         0,
-        player.pos.z + player.vel.z * 0.4
-      ).add(camOff);
-      camera.position.lerp(desiredCam, 1 - Math.exp(-5.0 * dt));
+        player.pos.z + player.vel.z * 0.35
+      );
+      const desiredCam = computeSafeCameraPos(focusPos, camOff);
+      camera.position.lerp(desiredCam, 1 - Math.exp(-6.0 * dt));
       camera.lookAt(
         player.pos.x,
-        1.2,
+        isPortrait() ? 2.8 : 2.3,
         player.pos.z
       );
 
@@ -1170,7 +1198,7 @@
 
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
+      syncCameraFov();
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
