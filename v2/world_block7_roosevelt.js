@@ -295,6 +295,7 @@
     address: '74th St–Broadway & Roosevelt Ave',
     title: 'Roosevelt Ave · 74th St–Broadway',
     subtitle: 'Elevated 7 Train Corridor',
+    tileSize: TILE,
     cols: 48,
     rows: 18,
     w: 48 * TILE,
