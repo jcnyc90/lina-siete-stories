@@ -10,8 +10,8 @@
   "theme_color": "#161229",
   "icons": [
     {
-      "src": "assets/spencer_portrait.png",
-      "sizes": "192x192",
+      "src": "assets/prop_tree.png",
+      "sizes": "32x48",
       "type": "image/png"
     }
   ]
