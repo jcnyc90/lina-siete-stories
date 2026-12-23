@@ -12,7 +12,7 @@
       background: #141020;
       color: #fffdf5;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 900px;
+      max-width: 920px;
       margin-inline: auto;
     }
     header {
@@ -40,10 +40,10 @@
       font-size: 12.5px;
     }
     .btn.primary { background: #ffe27a; color: #161229; border-color: #ffe27a; }
-    h2 { font-size: 15px; color: #ffe27a; margin: 20px 0 10px; }
+    h2 { font-size: 15px; color: #ffe27a; margin: 22px 0 10px; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 12px;
     }
     .card {
@@ -56,7 +56,7 @@
       gap: 6px;
     }
     .card.pass { border-color: #5ee389; }
-    .card.building { border-color: #f5c342; }
+    .card.planned { border-color: #5f5685; }
     .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .badge {
       font-size: 10.5px;
@@ -67,8 +67,31 @@
       white-space: nowrap;
     }
     .badge.pass { background: rgba(94,227,137,0.18); color: #5ee389; }
-    .badge.building { background: rgba(245,195,66,0.18); color: #ffe27a; }
+    .badge.planned { background: rgba(185,177,212,0.16); color: #c7c0e3; }
     .detail { font-size: 12.5px; color: #d5cee8; line-height: 1.4; }
+    .kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi-tile {
+      background: #1e1933;
+      border: 1px solid #3c345c;
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .kpi-tile b { display: block; font-size: 20px; color: #5ee389; }
+    .kpi-tile span { font-size: 12px; color: #b9b1d4; }
+    ul.mod-list {
+      columns: 2;
+      gap: 20px;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: #d5cee8;
+      line-height: 1.6;
+    }
+    @media (max-width: 600px) { ul.mod-list { columns: 1; } }
     .note {
       margin-top: 18px;
       padding: 12px 14px;
@@ -79,6 +102,7 @@
       color: #d5cee8;
       line-height: 1.45;
     }
+    code { background: #141020; padding: 1px 4px; border-radius: 4px; font-size: 11.5px; }
   </style>
 </head>
 <body>
@@ -88,40 +112,76 @@
       <div class="sub">Jackson Heights 16-bit SNES RPG · Live Milestone Status (Updated Dec 23, 2026)</div>
     </div>
     <div class="actions">
-      <a class="btn primary" href="v2.html">Play v2 Hero Block ▸</a>
-      <a class="btn" href="earthbound.html">Sandbox (earthbound.html)</a>
+      <a class="btn primary" href="v2.html">Play v2 (3 Blocks) ▸</a>
+      <a class="btn" href="v2.html?qa=bot">Run ?qa=bot</a>
+      <a class="btn" href="earthbound.html">Sandbox</a>
       <a class="btn" href="V2_BLUEPRINT.md">V2 Blueprint</a>
       <a class="btn" href="STUDIO_RULES.md">Studio Rules</a>
-      <a class="btn" href="assets/SPRITE_SPEC.md">Sprite Spec</a>
+      <a class="btn" href="docs/SYNC_CHECKLIST.md">Playtest &amp; Sync Checklist</a>
     </div>
   </header>
+
+  <div class="kpi">
+    <div class="kpi-tile"><b>8 / 8 PASS</b><span>Automated ?qa=bot walkthrough</span></div>
+    <div class="kpi-tile"><b>3 Blocks</b><span>P.S. 69Q · 78-02 · Parva Cafe</span></div>
+    <div class="kpi-tile"><b>2 Interiors</b><span>Post Office Lobby &amp; Parva Cafe</span></div>
+    <div class="kpi-tile"><b>2027-03-16</b><span>Sync PAT expiration date</span></div>
+  </div>
 
   <h2>Stage &amp; Block Status</h2>
   <div class="grid">
     <div class="card pass">
-      <div class="top"><b>Stage 1 · Neighborhood Data &amp; Cleanup</b><span class="badge pass">Done</span></div>
-      <div class="detail"><code>queens_twin.json</code> sandbox indexed, retired pre-pivot clutter archived (<code>_old</code>), and <code>WORLD_MAP.json</code> addresses cleaned.</div>
+      <div class="top"><b>Stage 1 · Data &amp; Cleanup</b><span class="badge pass">Pass</span></div>
+      <div class="detail"><code>queens_twin.json</code> indexed, retired prototypes archived (<code>_old</code>), and <code>WORLD_MAP.json</code> addresses cleaned.</div>
     </div>
     <div class="card pass">
-      <div class="top"><b>Stage 2 · Sandbox QA &amp; Saves</b><span class="badge pass">Done</span></div>
+      <div class="top"><b>Stage 2 · Sandbox QA &amp; Saves</b><span class="badge pass">Pass</span></div>
       <div class="detail"><code>earthbound.html</code> QA, opt-in <code>?qa=bot</code>, and offline <code>localStorage</code> save/export/import complete.</div>
     </div>
     <div class="card pass">
-      <div class="top"><b>Stage 3 · Locked Character Sprites</b><span class="badge pass">Pass</span></div>
-      <div class="detail">Reference outfit locked: Jusselia <code>96×144</code> (15 colors) &amp; Spencer <code>84×72</code> (12 colors), 0% fuzzy edges, olive backpack &amp; purple collar on all 9 frames, live purple leash anchors.</div>
+      <div class="top"><b>Stage 3 · Locked 3×3 Sprites</b><span class="badge pass">Pass</span></div>
+      <div class="detail">3-row mirrored loader (<code>96×144</code> Jusselia / <code>84×72</code> Spencer), bottom-2px baseline lock, <code>?v=ref1</code> cache-buster, and live purple leash.</div>
     </div>
     <div class="card pass">
-      <div class="top"><b>Stage 4 · v2 Hero Block + P.S. 69Q</b><span class="badge pass">Pass</span></div>
-      <div class="detail"><code>v2</code> <code>78-02 Post Office</code> + <code>P.S. 69Q</code> with textured brick, fire escapes, dappled tree shadows, parked cars, pigeons, and yellow tactile curb ramps.</div>
+      <div class="top"><b>Stage 4 · 78-02 + P.S. 69Q</b><span class="badge pass">Pass</span></div>
+      <div class="detail">Multi-shade staggered brick &amp; limestone, fire escape, bay window, dappled tree shadows, ADA curb ramps, parked cars, and pigeons.</div>
     </div>
-    <div class="card building">
-      <div class="top"><b>Block 3 · Parva Cafe / 79th St Corner</b><span class="badge building">Building Now</span></div>
-      <div class="detail">Completing the east corner storefront and Chapter 1 finale encounter with Andrea at Parva Cafe.</div>
+    <div class="card pass">
+      <div class="top"><b>Block 3 · Parva Cafe + Ch. 1 Finale</b><span class="badge pass">Pass</span></div>
+      <div class="detail">79th St crosswalks, green <code>PARVA CAFE</code> awning, pandebono display window, bistro tables, enterable bakery interior, Andrea finale, fanfare &amp; <code>ch1_complete</code> save.</div>
+    </div>
+    <div class="card pass">
+      <div class="top"><b>Swarm Lane 1 · QA, CI &amp; PWA</b><span class="badge pass">Pass</span></div>
+      <div class="detail"><code>8/8</code> bot sweep, <code>docs/ci_check.yml</code>, <code>docs/SYNC_CHECKLIST.md</code>, <code>manifest.json</code>, and cache-first <code>sw.js</code> offline support.</div>
     </div>
   </div>
 
+  <h2>20-Item Modular Expansion Roadmap</h2>
+  <ul class="mod-list">
+    <li>1. <code>v2/engine.js</code> — 8/8 ?qa=bot sidewalk-lane waypoint</li>
+    <li>2. <code>board.html</code> — Live QA stats &amp; Block 3 PASS</li>
+    <li>3. <code>docs/ci_check.yml</code> — Automated JS/path/isolation CI</li>
+    <li>4. <code>docs/SYNC_CHECKLIST.md</code> — iPhone playtest &amp; PAT plan</li>
+    <li>5. <code>manifest.json</code> + <code>sw.js</code> — Offline iPhone PWA</li>
+    <li>6. <code>v2/weather_time.js</code> — Golden-hour / dusk / rain cycle</li>
+    <li>7. <code>v2/audio.js</code> — 16-bit synth SFX &amp; neighborhood BGM</li>
+    <li>8. <code>v2/npc_dialogue.js</code> — Reusable neighborhood NPC chatter</li>
+    <li>9. <code>v2/collectibles.js</code> — Stamp book &amp; neighborhood keepsakes</li>
+    <li>10. <code>v2/liquid_fx.js</code> — Pixel coffee/juice pour animations</li>
+    <li>11. <code>v2/world_block4.js</code> — Lety's Bakery &amp; 77th St</li>
+    <li>12. <code>v2/world_block5.js</code> — Travers Park &amp; Sunday Market</li>
+    <li>13. <code>v2/world_block6.js</code> — 34th Ave Open Street promenade</li>
+    <li>14. <code>v2/world_block7.js</code> — 74th St / Roosevelt 7 Train El</li>
+    <li>15. <code>v2/world_block8.js</code> — Garden Apartments Courtyard</li>
+    <li>16. <code>v2/world_block9.js</code> — K &amp; L Deli / Northern Blvd</li>
+    <li>17. <code>v2/story_ch2.js</code> — Ch. 2: The 7:14 Express</li>
+    <li>18. <code>v2/story_ch3.js</code> — Ch. 3: Market Day Alibi</li>
+    <li>19. <code>assets/jusselia_16bit_3x3.png</code> — Final pixel turnaround</li>
+    <li>20. <code>assets/spencer_16bit_3x3.png</code> — Final dog turnaround</li>
+  </ul>
+
   <div class="note">
-    <b>Maintenance Reminder:</b> Fine-grained GitHub sync token <code>lina-siete-drive-sync</code> expires <b>2027-03-16</b>. Rotate it in Apps Script Properties (<code>GITHUB_TOKEN</code>) before early March 2027. After Drive uploads, tap your <b>Sync Lina Siete</b> bookmark (or wait 5 minutes) to push live.
+    <b>Maintenance Reminder:</b> Fine-grained GitHub sync token <code>lina-siete-drive-sync</code> expires <b>2027-03-16</b>. Rotate it in Apps Script Properties before that date using <code>docs/SYNC_CHECKLIST.md</code>.
   </div>
 </body>
 </html>
