@@ -1,10 +1,11 @@
-/* Lina Siete Stories v2 — Mobile-First UI, Dialogue, Three-Block Map Modal & Save Controls */
+/* Lina Siete Stories v2 — Mobile-First UI, Dialogue, 8-Block Travel Map, Time Toggle & Save Controls */
 (function (root) {
   function initUI(hooks) {
     const dialogBox = document.getElementById('dialog-box');
     const dialogSpeaker = document.getElementById('dialog-speaker');
     const dialogText = document.getElementById('dialog-text');
     const dialogCursor = document.getElementById('dialog-cursor');
+    const timeBtn = document.getElementById('time-btn');
     const speedBtn = document.getElementById('speed-btn');
     const bgmBtn = document.getElementById('bgm-btn');
     const mapBtn = document.getElementById('map-btn');
@@ -12,6 +13,7 @@
     const mapModal = document.getElementById('map-modal');
     const minimap = document.getElementById('minimap');
     const saveStatus = document.getElementById('save-status');
+    const objTag = document.getElementById('obj-tag');
     const objText = document.getElementById('obj-text');
     const locMain = document.getElementById('loc-main');
     const locSub = document.getElementById('loc-sub');
@@ -20,7 +22,7 @@
 
     let activeDialog = null;
 
-    // Celebratory toast banner for Chapter 1 Complete!
+    // Celebratory toast banner for milestones & pickups
     const toastEl = document.createElement('div');
     toastEl.className = 'eb-box';
     toastEl.style.cssText = 'position:fixed;top:max(88px,14vh);left:50%;transform:translateX(-50%);padding:6px 12px;font-size:11px;color:#ffe27a;border-color:#7ef2a6;z-index:26;display:none;white-space:nowrap;';
@@ -30,12 +32,13 @@
       toastEl.textContent = msg;
       toastEl.style.display = 'block';
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 3600);
+      toastTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 3400);
     }
 
     function openDialog(speaker, lines) {
-      activeDialog = { speaker, lines, index: 0, chars: 0 };
-      dialogSpeaker.textContent = speaker;
+      if (!Array.isArray(lines)) lines = [String(lines || '')];
+      activeDialog = { speaker: speaker || 'NOTE', lines, index: 0, chars: 0 };
+      dialogSpeaker.textContent = activeDialog.speaker;
       dialogText.textContent = '';
       dialogBox.classList.add('open');
       hooks.sfxSelect();
@@ -72,39 +75,96 @@
       const g = minimap.getContext('2d');
       const w = minimap.width, h = minimap.height;
       g.clearRect(0, 0, w, h);
-      g.fillStyle = '#4e8c54';
+
+      // Clean neighborhood overview schematic
+      g.fillStyle = '#2e5938';
       g.fillRect(0, 0, w, h);
 
-      const ext = root.LinaWorldV2.EXTERIOR;
-      const sx = w / ext.w, sy = h / ext.h;
+      // Streets grid
       g.fillStyle = '#44495e';
-      g.fillRect(14 * 16 * sx, 0, 3 * 16 * sx, h);
-      g.fillRect(42 * 16 * sx, 0, 3 * 16 * sx, h);
-      g.fillRect(0, 12 * 16 * sy, w, 6 * 16 * sy);
-      g.fillStyle = '#e8dcc3';
-      g.fillRect(0, 8 * 16 * sy, 14 * 16 * sx, 4 * 16 * sy);
-      g.fillRect(17 * 16 * sx, 8 * 16 * sy, 25 * 16 * sx, 4 * 16 * sy);
-      g.fillRect(45 * 16 * sx, 8 * 16 * sy, 15 * 16 * sx, 4 * 16 * sy);
-      // Buildings
-      g.fillStyle = '#a84f3f'; g.fillRect(3 * 16 * sx, 1 * 16 * sy, 9 * 16 * sx, 7 * 16 * sy);
-      g.fillStyle = '#b85c4b'; g.fillRect(18 * 16 * sx, 2 * 16 * sy, 6 * 16 * sx, 6 * 16 * sy);
-      g.fillStyle = '#e6d6b5'; g.fillRect(25 * 16 * sx, 1 * 16 * sy, 9 * 16 * sx, 7 * 16 * sy);
-      g.fillStyle = '#d9955e'; g.fillRect(35 * 16 * sx, 2 * 16 * sy, 6 * 16 * sx, 6 * 16 * sy);
-      g.fillStyle = '#b56c4c'; g.fillRect(47 * 16 * sx, 1 * 16 * sy, 9 * 16 * sx, 7 * 16 * sy);
-      for (const hs of ext.hotspots) {
-        g.fillStyle = hs.interior ? '#ffe24a' : '#7ef2a6';
-        g.fillRect(hs.x * sx - 2.5, hs.y * sy - 2.5, 5, 5);
+      g.fillRect(0, 18, w, 14);      // Northern Blvd
+      g.fillRect(0, 54, w, 14);      // 34th Ave (Travers Park)
+      g.fillRect(0, 90, w, 16);      // 37th Ave (Hero Corridor)
+      g.fillRect(0, 126, w, 16);     // Roosevelt Ave (7 Train)
+      g.fillRect(48, 12, 12, h - 18);  // 74th St
+      g.fillRect(114, 12, 12, h - 18); // 78th St
+      g.fillRect(184, 12, 12, h - 18); // 79th St
+      g.fillRect(256, 12, 12, h - 18); // 82nd St
+
+      // Elevated 7 Train highlight on Roosevelt
+      g.fillStyle = '#b953b8';
+      g.fillRect(0, 132, w, 4);
+
+      const pins = [
+        { mode: 'block5_travers', label: 'TRAVERS', x: 132, y: 40, col: '#69c96c' },
+        { mode: 'northern_blvd', label: 'NORTHERN', x: 244, y: 12, col: '#f59f42' },
+        { mode: 'exterior', label: 'P.S.69Q', x: 84, y: 80, col: '#e66c55' },
+        { mode: 'exterior', label: '78-02 PO', x: 136, y: 80, col: '#e8dcc3' },
+        { mode: 'exterior', label: 'PARVA', x: 204, y: 80, col: '#d9955e' },
+        { mode: 'block4_lety', label: "LETY'S", x: 102, y: 108, col: '#ff8fb1' },
+        { mode: 'block6_courtyard', label: 'COURTYD', x: 244, y: 78, col: '#7ef2a6' },
+        { mode: 'roosevelt_7train', label: '7 TRAIN', x: 58, y: 122, col: '#d988ff' },
+      ];
+
+      g.font = 'bold 8px monospace';
+      g.textAlign = 'center';
+      for (const p of pins) {
+        g.fillStyle = p.col;
+        g.fillRect(p.x - 16, p.y - 6, 32, 12);
+        g.strokeStyle = '#161229';
+        g.lineWidth = 1.5;
+        g.strokeRect(p.x - 16, p.y - 6, 32, 12);
+        g.fillStyle = '#161229';
+        g.fillText(p.label, p.x, p.y + 3);
       }
-      const px0 = state.mode === 'post_office_lobby' ? 29.5 * 16 : (state.mode === 'parva_cafe_interior' ? 51.5 * 16 : state.player.x);
-      const py0 = state.mode === 'exterior' ? state.player.y : 8 * 16;
-      g.fillStyle = '#ff5a5f'; g.fillRect(px0 * sx - 4, py0 * sy - 4, 8, 8);
-      g.strokeStyle = '#fffdf5'; g.lineWidth = 1.5; g.strokeRect(px0 * sx - 4, py0 * sy - 4, 8, 8);
+
+      // Active player beacon
+      let px0 = 136, py0 = 80;
+      if (state.mode === 'exterior') {
+        px0 = state.player.x < 14 * 16 ? 84 : (state.player.x > 44 * 16 ? 204 : 136);
+        py0 = 80;
+      } else if (state.mode === 'post_office_lobby') {
+        px0 = 136; py0 = 80;
+      } else if (state.mode === 'parva_cafe_interior') {
+        px0 = 204; py0 = 80;
+      } else if (state.mode === 'block4_lety' || state.mode === 'lety_bakery_interior') {
+        px0 = 102; py0 = 108;
+      } else if (state.mode === 'block5_travers') {
+        px0 = 132; py0 = 40;
+      } else if (state.mode === 'block6_courtyard') {
+        px0 = 244; py0 = 78;
+      } else if (state.mode === 'roosevelt_7train') {
+        px0 = 58; py0 = 122;
+      } else if (state.mode === 'northern_blvd') {
+        px0 = 244; py0 = 12;
+      }
+      g.strokeStyle = '#fffdf5';
+      g.lineWidth = 2;
+      g.strokeRect(px0 - 18, py0 - 8, 36, 16);
+      g.fillStyle = '#ff5a5f';
+      g.fillRect(px0 - 3, py0 - 12, 6, 6);
+      g.textAlign = 'left';
+    }
+
+    const warpButtons = [];
+    function refreshWarpHighlight(activeMode) {
+      for (const item of warpButtons) {
+        const isCurrent = item.warp.mode === activeMode;
+        item.el.classList.toggle('active', isCurrent);
+      }
     }
 
     dialogBox.addEventListener('click', advanceDialog);
+    if (timeBtn) timeBtn.addEventListener('click', () => hooks.onCycleTime());
     speedBtn.addEventListener('click', () => hooks.onToggleSpeed());
     bgmBtn.addEventListener('click', () => hooks.onToggleBgm());
-    mapBtn.addEventListener('click', () => { hooks.sfxSelect(); drawMinimap(hooks.getState()); mapModal.classList.add('open'); });
+    mapBtn.addEventListener('click', () => {
+      hooks.sfxSelect();
+      const st = hooks.getState();
+      drawMinimap(st);
+      refreshWarpHighlight(st.mode);
+      mapModal.classList.add('open');
+    });
     mapClose.addEventListener('click', () => mapModal.classList.remove('open'));
     mapModal.addEventListener('click', (e) => { if (e.target === mapModal) mapModal.classList.remove('open'); });
 
@@ -120,20 +180,40 @@
       r.readAsText(f);
     });
 
-    const warpGrid = document.getElementById('warp-grid');
-    const warps = [
+    const heroGrid = document.getElementById('warp-grid-hero');
+    const extGrid = document.getElementById('warp-grid-ext');
+    const heroWarps = [
       { label: '★ P.S. 69Q (77-02)', x: 11 * 16 + 8, y: 10 * 16 + 8, mode: 'exterior' },
       { label: '★ 78-02 Post Office', x: 29 * 16 + 8, y: 10 * 16 + 8, mode: 'exterior' },
       { label: '★ Post Office Lobby', mode: 'post_office_lobby' },
       { label: '★ Parva Cafe (79 St)', x: 51 * 16 + 8, y: 10 * 16 + 8, mode: 'exterior' },
       { label: '★ Inside Parva Cafe', mode: 'parva_cafe_interior' },
     ];
-    for (const w of warps) {
-      const b = document.createElement('button');
-      b.className = 'warp-btn'; b.textContent = w.label;
-      b.addEventListener('click', () => { hooks.sfxSelect(); hooks.onWarp(w); mapModal.classList.remove('open'); });
-      warpGrid.appendChild(b);
+    const extWarps = [
+      { label: "B4 · Lety's Bakery", mode: 'block4_lety' },
+      { label: 'B5 · Travers Park', mode: 'block5_travers' },
+      { label: 'B6 · Garden Courtyard', mode: 'block6_courtyard' },
+      { label: 'B7 · Roosevelt / 7 Train', mode: 'roosevelt_7train' },
+      { label: 'B8 · Northern Blvd', mode: 'northern_blvd' },
+    ];
+
+    function addWarpButtons(list, container) {
+      if (!container) return;
+      for (const w of list) {
+        const b = document.createElement('button');
+        b.className = 'warp-btn';
+        b.textContent = w.label;
+        b.addEventListener('click', () => {
+          hooks.sfxSelect();
+          hooks.onWarp(w);
+          mapModal.classList.remove('open');
+        });
+        container.appendChild(b);
+        warpButtons.push({ warp: w, el: b });
+      }
     }
+    addWarpButtons(heroWarps, heroGrid);
+    addWarpButtons(extWarps, extGrid);
 
     const stickZone = document.getElementById('stick-zone');
     const stickBase = document.getElementById('stick-base');
@@ -172,9 +252,14 @@
       isDialogOpen: () => !!activeDialog,
       isMapOpen: () => mapModal.classList.contains('open'),
       setSaveStatus,
-      setObjective: (t) => { objText.textContent = t; },
+      setObjective: (t, tag) => { objText.textContent = t; if (tag && objTag) objTag.textContent = tag; },
       setLocation: (main, sub) => { locMain.textContent = main; locSub.textContent = sub; },
-      setSpeedUi: (on) => { speedBtn.textContent = on ? '» 2X' : '1X'; speedBtn.classList.toggle('active', on); },
+      setTimeUi: (label, isWarm) => {
+        if (!timeBtn) return;
+        timeBtn.textContent = label;
+        timeBtn.classList.toggle('active', !!isWarm);
+      },
+      setSpeedUi: (on) => { speedBtn.textContent = on ? '»2X' : '1X'; speedBtn.classList.toggle('active', on); },
       setBgmUi: (on) => bgmBtn.classList.toggle('active', on),
       setActionPrompt: (label) => {
         if (label && !activeDialog) { btnA.classList.add('ready'); btnA.innerHTML = label + '<br>A'; }
