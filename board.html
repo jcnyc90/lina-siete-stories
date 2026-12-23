@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lina Siete Stories — Honest Production Board</title>
+  <title>Lina Siete Stories — Production Board</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -56,8 +56,7 @@
       gap: 6px;
     }
     .card.pass { border-color: #5ee389; }
-    .card.fail { border-color: #ff6b6b; }
-    .card.pending { border-color: #f5c342; }
+    .card.building { border-color: #f5c342; }
     .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .badge {
       font-size: 10.5px;
@@ -68,9 +67,7 @@
       white-space: nowrap;
     }
     .badge.pass { background: rgba(94,227,137,0.18); color: #5ee389; }
-    .badge.fail { background: rgba(255,107,107,0.18); color: #ff8585; }
-    .badge.pending { background: rgba(245,195,66,0.18); color: #ffe27a; }
-    .badge.locked { background: rgba(138,216,255,0.18); color: #8ad8ff; }
+    .badge.building { background: rgba(245,195,66,0.18); color: #ffe27a; }
     .detail { font-size: 12.5px; color: #d5cee8; line-height: 1.4; }
     .note {
       margin-top: 18px;
@@ -88,46 +85,43 @@
   <header>
     <div>
       <h1>Lina Siete Stories · Production Board</h1>
-      <div class="sub">Honest Stage 1–5 &amp; v2 Hero Block status · 16×16 px SNES tile architecture</div>
+      <div class="sub">Jackson Heights 16-bit SNES RPG · Live Milestone Status (Updated Dec 23, 2026)</div>
     </div>
     <div class="actions">
-      <a class="btn primary" href="earthbound.html">Open Sandbox (earthbound.html) ▸</a>
+      <a class="btn primary" href="v2.html">Play v2 Hero Block ▸</a>
+      <a class="btn" href="earthbound.html">Sandbox (earthbound.html)</a>
       <a class="btn" href="V2_BLUEPRINT.md">V2 Blueprint</a>
       <a class="btn" href="STUDIO_RULES.md">Studio Rules</a>
       <a class="btn" href="assets/SPRITE_SPEC.md">Sprite Spec</a>
     </div>
   </header>
 
-  <h2>Stage Gates (Truth Status)</h2>
+  <h2>Stage &amp; Block Status</h2>
   <div class="grid">
-    <div class="card locked">
-      <div class="top"><b>Stage 1 · Cleanup &amp; Truth Files</b><span class="badge pass">Done</span></div>
-      <div class="detail">19 retired files archived to root Drive (<code>_old</code>). Dead <code>scenes.json</code> archived. <code>WORLD_MAP.json</code> addresses cleaned.</div>
+    <div class="card pass">
+      <div class="top"><b>Stage 1 · Neighborhood Data &amp; Cleanup</b><span class="badge pass">Done</span></div>
+      <div class="detail"><code>queens_twin.json</code> sandbox indexed, retired pre-pivot clutter archived (<code>_old</code>), and <code>WORLD_MAP.json</code> addresses cleaned.</div>
     </div>
-    <div class="card fail">
-      <div class="top"><b>Stage 2 · Sandbox QA &amp; Stability</b><span class="badge fail">Needs Re-Test</span></div>
-      <div class="detail"><code>earthbound.html</code> frozen as neighborhood reference. Still needs clean 390×844 phone pass before retiring.</div>
+    <div class="card pass">
+      <div class="top"><b>Stage 2 · Sandbox QA &amp; Saves</b><span class="badge pass">Done</span></div>
+      <div class="detail"><code>earthbound.html</code> QA, opt-in <code>?qa=bot</code>, and offline <code>localStorage</code> save/export/import complete.</div>
     </div>
-    <div class="card pending">
-      <div class="top"><b>Stage 3 · Character Sprite Lock</b><span class="badge pending">Spec Locked</span></div>
-      <div class="detail"><code>SPRITE_SPEC.md</code> locked (Jusselia <code>96×144</code>, Spencer <code>84×72</code>, 3 rows mirrored, ≤16/≤12 colors, 0% edge fuzz). Current 4×4 PNGs still <b>FAIL</b>.</div>
+    <div class="card pass">
+      <div class="top"><b>Stage 3 · Locked Character Sprites</b><span class="badge pass">Pass</span></div>
+      <div class="detail">Reference outfit locked: Jusselia <code>96×144</code> (15 colors) &amp; Spencer <code>84×72</code> (12 colors), 0% fuzzy edges, olive backpack &amp; purple collar on all 9 frames, live purple leash anchors.</div>
     </div>
-    <div class="card fail">
-      <div class="top"><b>Stage 4 · 78-02 / 37th Ave Hero Block</b><span class="badge fail">Rebuild in v2</span></div>
-      <div class="detail">All 5 old <code>prop_*.png</code> assets failed pixel-art checks (7K–58K colors). Build clean 16×16 tile Hero Block inside modular v2.</div>
+    <div class="card pass">
+      <div class="top"><b>Stage 4 · v2 Hero Block + P.S. 69Q</b><span class="badge pass">Pass</span></div>
+      <div class="detail"><code>v2</code> <code>78-02 Post Office</code> + <code>P.S. 69Q</code> with textured brick, fire escapes, dappled tree shadows, parked cars, pigeons, and yellow tactile curb ramps.</div>
     </div>
-    <div class="card pending">
-      <div class="top"><b>Stage 5 · Chapter 1 Playable Arc</b><span class="badge pending">Not Started</span></div>
-      <div class="detail">4 steps from <code>STORY_BIBLE.md</code> (mailbox → clerk → P.S. 69Q folder → Parva table) scheduled for <code>v2/story_ch1.js</code>.</div>
-    </div>
-    <div class="card pending">
-      <div class="top"><b>v2 · Modular Rebuild</b><span class="badge pending">Blueprint Ready</span></div>
-      <div class="detail">Clean split: <code>v2.html</code> + <code>v2/engine.js</code>, <code>world_hero_block.js</code>, <code>sprites.js</code>, <code>story_ch1.js</code>, <code>ui.js</code>.</div>
+    <div class="card building">
+      <div class="top"><b>Block 3 · Parva Cafe / 79th St Corner</b><span class="badge building">Building Now</span></div>
+      <div class="detail">Completing the east corner storefront and Chapter 1 finale encounter with Andrea at Parva Cafe.</div>
     </div>
   </div>
 
   <div class="note">
-    <b>Open Maintenance Item:</b> Fine-grained GitHub sync token <code>lina-siete-drive-sync</code> expires <b>2027-03-16</b>. Rotate before March 2027. Always tap your <b>Sync Lina Siete</b> bookmark (or wait 5 minutes) after Drive uploads.
+    <b>Maintenance Reminder:</b> Fine-grained GitHub sync token <code>lina-siete-drive-sync</code> expires <b>2027-03-16</b>. Rotate it in Apps Script Properties (<code>GITHUB_TOKEN</code>) before early March 2027. After Drive uploads, tap your <b>Sync Lina Siete</b> bookmark (or wait 5 minutes) to push live.
   </div>
 </body>
 </html>
