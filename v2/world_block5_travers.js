@@ -60,14 +60,16 @@
     const x0 = cx - span / 2;
     fillBrickPier(g, x0 - 10, y - 10, 10, 24);
     fillBrickPier(g, x0 + span, y - 10, 10, 24);
-    // Wrought-iron overhead arch bars
+    // Wrought-iron overhead arch bars + high-contrast gold-rimmed nameplate
     px(g, x0, y - 8, span, 2, '#1a3d2f');
     px(g, x0 + 4, y - 12, span - 8, 2, '#22523e');
     px(g, x0 + 10, y - 15, span - 20, 2, '#417d61');
-    g.fillStyle = '#f2e4b8';
-    g.font = 'bold 5px monospace';
+    px(g, cx - 28, y - 13, 56, 10, '#f2e4b8');
+    px(g, cx - 27, y - 12, 54, 8, '#173628');
+    g.fillStyle = '#fff5cf';
+    g.font = 'bold 6px monospace';
     g.textAlign = 'center';
-    g.fillText('TRAVERS PARK', cx, y - 4);
+    g.fillText('TRAVERS PARK', cx, y - 6);
     g.textAlign = 'left';
   }
 
@@ -169,7 +171,7 @@
       { id: 'travers_south_gate', x: 16 * TILE, y: 15 * TILE + 8, r: 26, label: 'TRAVERS PARK' },
       { id: 'travers_fountain', x: 17 * TILE + 8, y: 9 * TILE, r: 24, label: 'DRINKING FOUNTAIN' },
       { id: 'travers_pigeon_zone', x: 8 * TILE + 8, y: 9 * TILE + 8, r: 30, label: 'PIGEON ZONE' },
-      { id: 'travers_info_sign', x: 13 * TILE + 4, y: 14 * TILE + 8, r: 22, label: 'PARK BOARD' }
+      { id: 'travers_info_sign', x: 11 * TILE + 10, y: 14 * TILE + 8, r: 22, label: 'PARK BOARD' }
     ],
 
     draw(g, elapsed) {
@@ -322,10 +324,13 @@
       // Central drinking fountain
       drawDrinkingFountain(g, 17 * TILE + 8, 8 * TILE + 12, t);
 
-      // Park bulletin board near south gate
-      px(g, 13 * TILE, 14 * TILE + 2, 16, 12, '#6e4528');
-      px(g, 13 * TILE + 2, 14 * TILE + 4, 12, 8, '#f4ebd4');
-      px(g, 13 * TILE + 4, 14 * TILE + 6, 4, 4, '#62ab56');
+      // Park bulletin board shifted clear of left brick gate pier
+      px(g, 11 * TILE + 2, 14 * TILE, 16, 12, '#6e4528');
+      px(g, 11 * TILE + 4, 14 * TILE + 2, 12, 8, '#f4ebd4');
+      px(g, 11 * TILE + 6, 14 * TILE + 4, 4, 4, '#62ab56');
+      px(g, 11 * TILE + 12, 14 * TILE + 4, 3, 2, '#e8b93a');
+      px(g, 11 * TILE + 4, 14 * TILE + 12, 2, 4, '#4a2e1a');
+      px(g, 11 * TILE + 14, 14 * TILE + 12, 2, 4, '#4a2e1a');
 
       // Wrought-iron perimeter fences & brick gate piers
       drawIronFenceSegment(g, 2 * TILE, 2 * TILE, 28 * TILE, true);
