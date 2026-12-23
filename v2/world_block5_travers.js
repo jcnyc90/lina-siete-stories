@@ -143,6 +143,7 @@
     w: COLS * TILE,
     h: ROWS * TILE,
     spawn: { x: 16 * TILE, y: 15 * TILE, dir: 2 },
+    npcs: [],
 
     solids: [
       // Perimeter wrought-iron fence segments (leaving south/west/east gates open)
