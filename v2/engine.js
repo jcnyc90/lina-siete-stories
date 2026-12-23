@@ -1,4 +1,4 @@
-/* Lina Siete Stories v2 — Core 60 FPS Engine, Collision, Save/Export & ?qa=bot */
+/* Lina Siete Stories v2 — Core 60 FPS Engine (Two-Block Slice: P.S. 69Q + 78-02 Post Office) */
 (function () {
   const SAVE_KEY = 'lina_siete_v2_save';
   const canvas = document.getElementById('game');
@@ -8,17 +8,18 @@
   const vCanvas = document.createElement('canvas');
   const vCtx = vCanvas.getContext('2d');
   let viewW = window.innerWidth, viewH = window.innerHeight;
-  let vW = 320, vH = 240;
+  let vW = 420, vH = 236;
+  let isPortrait = false;
 
   function resize() {
     viewW = window.innerWidth;
     viewH = window.innerHeight;
     canvas.width = viewW;
     canvas.height = viewH;
-    // Crisp nearest-neighbor SNES logical framebuffer
-    const isPortrait = viewH > viewW;
-    vW = isPortrait ? 240 : 360;
-    vH = Math.max(200, Math.round((vW * viewH) / Math.max(1, viewW)));
+    isPortrait = viewH > viewW;
+    // Wide desktop framing shows full 78-02 POST OFFICE / P.S. 69Q roof, plaque & sidewalk cleanly!
+    vW = isPortrait ? 240 : 420;
+    vH = Math.max(216, Math.round((vW * viewH) / Math.max(1, viewW)));
     vCanvas.width = vW;
     vCanvas.height = vH;
     ctx.imageSmoothingEnabled = false;
@@ -27,7 +28,6 @@
   window.addEventListener('resize', resize);
   resize();
 
-  // Minimal 16-bit Web Audio SFX
   let audioCtx = null, bgmOn = false, bgmTimer = null;
   function ensureAudio() {
     if (!audioCtx) {
@@ -117,7 +117,7 @@
     sfxDoor(); transitioning = true; fadeEl.classList.add('on');
     setTimeout(() => {
       mode = 'exterior';
-      player.x = 15 * 16 + 8; player.y = 9 * 16 + 6; player.dir = 0;
+      player.x = 29 * 16 + 8; player.y = 9 * 16 + 6; player.dir = 0;
       spencer.x = player.x - 18; spencer.y = player.y + 2; spencer.trail = [];
       cam.x = player.x; cam.y = player.y;
       fadeEl.classList.remove('on'); transitioning = false;
@@ -171,24 +171,18 @@
       if (nearby.interior) { enterLobby(); return; }
       if (nearby.exit) { exitLobby(); return; }
       window.LinaStoryCh1.handleHotspot(nearby.id, storyFlags, (k, v) => {
-        storyFlags[k] = v;
-        ui.setObjective(window.LinaStoryCh1.getObjective(storyFlags));
-        writeSave(false);
+        storyFlags[k] = v; ui.setObjective(window.LinaStoryCh1.getObjective(storyFlags)); writeSave(false);
       }, ui.openDialog);
     },
     onRun: (v) => { running = v; },
   });
 
-  // Restore saved game gracefully
   try {
     const saved = localStorage.getItem(SAVE_KEY);
     if (saved) applySave(JSON.parse(saved));
-  } catch (e) {
-    ui.setSaveStatus('Ignored corrupt save', false);
-  }
+  } catch (e) { ui.setSaveStatus('Ignored corrupt save', false); }
   ui.setObjective(window.LinaStoryCh1.getObjective(storyFlags));
 
-  // Keyboard controls
   const keys = {};
   window.addEventListener('keydown', (e) => {
     keys[e.code] = true;
@@ -207,7 +201,6 @@
   });
   window.addEventListener('keyup', (e) => { keys[e.code] = false; });
 
-  // Clean AABB Collision Resolution
   function resolveSolids(ent, solids, pad = 7) {
     for (const s of solids) {
       const lx = s.x - pad, rx = s.x + s.w + pad;
@@ -224,7 +217,7 @@
     }
   }
 
-  // Opt-in QA Wandering Bot (?qa=bot)
+  // Opt-in QA Wandering Bot (?qa=bot) covering BOTH Block 2 (P.S. 69Q) & Block 1 (78-02 Post Office)
   const qaEnabled = new URLSearchParams(window.location.search).get('qa') === 'bot';
   const qaHud = document.getElementById('qa-bot-hud');
   const qaState = document.getElementById('qa-state');
@@ -232,10 +225,10 @@
   const qaLog = document.getElementById('qa-log');
   const qaToggle = document.getElementById('qa-toggle-btn');
   const qaTargets = [
-    { name: 'Mailbox', x: 11 * 16 + 8, y: 10 * 16 + 10 },
-    { name: 'Post Office Door', x: 15 * 16 + 8, y: 8 * 16 + 14 },
-    { name: 'Yellow Folder', x: 6 * 16 + 8, y: 10 * 16 + 12 },
-    { name: 'Andrea / Parva', x: 24 * 16, y: 10 * 16 + 12 },
+    { name: '78-02 Mailbox', x: 25 * 16 + 8, y: 10 * 16 + 10 },
+    { name: 'Post Office Door', x: 29 * 16 + 8, y: 8 * 16 + 14 },
+    { name: 'P.S. 69Q Folder', x: 11 * 16 + 8, y: 10 * 16 + 10 },
+    { name: 'Andrea / Parva', x: 38 * 16, y: 10 * 16 + 10 },
   ];
   const qa = { active: false, idx: 0, pass: 0, fail: 0, t: 0, log: [], lx: 0, ly: 0, stuck: 0 };
 
@@ -246,20 +239,15 @@
     qaLog.textContent = qa.log.length ? qa.log.join('\n') : 'No stuck spots recorded.';
   }
   if (qaEnabled) {
-    qaHud.classList.add('open');
-    updateQa();
+    qaHud.classList.add('open'); updateQa();
     qaToggle.addEventListener('click', () => {
       if (qa.idx >= qaTargets.length) { qa.idx = 0; qa.pass = 0; qa.fail = 0; qa.log = []; }
-      qa.active = !qa.active; qa.t = 0; qa.stuck = 0; qa.lx = player.x; qa.ly = player.y;
-      updateQa();
+      qa.active = !qa.active; qa.t = 0; qa.stuck = 0; qa.lx = player.x; qa.ly = player.y; updateQa();
     });
     document.getElementById('qa-reset-btn').addEventListener('click', () => {
-      qa.active = false; qa.idx = 0; qa.pass = 0; qa.fail = 0; qa.log = []; qa.t = 0; qa.stuck = 0;
-      updateQa();
+      qa.active = false; qa.idx = 0; qa.pass = 0; qa.fail = 0; qa.log = []; qa.t = 0; qa.stuck = 0; updateQa();
     });
-    document.getElementById('qa-close-btn').addEventListener('click', () => {
-      qa.active = false; qaHud.classList.remove('open');
-    });
+    document.getElementById('qa-close-btn').addEventListener('click', () => { qa.active = false; qaHud.classList.remove('open'); });
   }
 
   function stepQa(dt) {
@@ -270,7 +258,7 @@
     if (Math.hypot(player.x - qa.lx, player.y - qa.ly) < 0.6) qa.stuck += dt;
     else { qa.stuck = Math.max(0, qa.stuck - dt * 0.5); qa.lx = player.x; qa.ly = player.y; }
     if (d < 16) { qa.pass++; qa.idx++; qa.t = 0; qa.stuck = 0; updateQa(); return { ix: 0, iy: 0 }; }
-    if (qa.stuck > 1.8 || qa.t > 6) {
+    if (qa.stuck > 1.8 || qa.t > 8) {
       qa.fail++; qa.log.push(`STUCK @ ${tgt.name} (${Math.round(player.x)},${Math.round(player.y)})`);
       qa.idx++; qa.t = 0; qa.stuck = 0; updateQa(); return { ix: 0, iy: 0 };
     }
@@ -317,12 +305,10 @@
       player.anim += dt * (speed2x ? 10 : 7);
     } else player.anim = 0;
 
-    // Auto-exit when walking onto lobby doormat
     if (mode === 'interior' && !transitioning && player.y > LOBBY.h - 15 && Math.abs(player.x - LOBBY.exitX) < 16) {
       exitLobby();
     }
 
-    // Spencer party-chain follower
     const last = spencer.trail[spencer.trail.length - 1];
     if (!last || Math.hypot(player.x - last.x, player.y - last.y) > 4) {
       spencer.trail.push({ x: player.x, y: player.y });
@@ -337,7 +323,6 @@
       spencer.anim += dt * (speed2x ? 10 : 7);
     } else spencer.anim = 0;
 
-    // Detect nearby interactive hotspot
     nearby = null;
     let bestD = 999;
     for (const hs of zone.hotspots) {
@@ -346,20 +331,20 @@
     }
     ui.setActionPrompt(nearby ? nearby.label : null);
 
-    // Periodic offline save
     autoSaveTimer += dt;
     if (!qa.active && autoSaveTimer > 3 && Math.hypot(player.vx, player.vy) > 4) {
       autoSaveTimer = 0; writeSave(false);
     }
 
-    // Render crisp virtual framebuffer
     vCtx.imageSmoothingEnabled = false;
     vCtx.fillStyle = '#141020';
     vCtx.fillRect(0, 0, vW, vH);
 
     if (mode === 'exterior') {
+      // Gentle upward camera bias so the entire roof, cornice & plaque stay framed on desktop 1280x720!
+      const camBiasY = isPortrait ? -28 : -54;
       cam.x += (player.x - cam.x) * (1 - Math.exp(-9 * dt));
-      cam.y += (player.y - cam.y) * (1 - Math.exp(-9 * dt));
+      cam.y += ((player.y + camBiasY) - cam.y) * (1 - Math.exp(-9 * dt));
       const cx = EXT.w <= vW ? EXT.w / 2 : Math.max(vW / 2, Math.min(EXT.w - vW / 2, cam.x));
       const cy = EXT.h <= vH ? EXT.h / 2 : Math.max(vH / 2, Math.min(EXT.h - vH / 2, cam.y));
       vCtx.save();
@@ -373,7 +358,8 @@
       q.sort((a, b) => a.y - b.y);
       for (const item of q) item.fn();
       vCtx.restore();
-      ui.setLocation('37 AVE · 78 ST', speed2x ? '» 2X · Hero Block v2' : 'Hero Block v2');
+      const locLabel = player.x < 14 * 16 ? '37 AVE · 77 ST (P.S. 69Q)' : '37 AVE · 78 ST';
+      ui.setLocation(locLabel, speed2x ? '» 2X · Hero Block v2' : 'Hero Block v2');
     } else {
       const ox = Math.floor((vW - LOBBY.w) / 2), oy = Math.floor((vH - LOBBY.h) / 2);
       vCtx.save();
