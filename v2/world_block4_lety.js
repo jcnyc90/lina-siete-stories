@@ -476,30 +476,61 @@
       px(g, 0, h - TILE, 8 * TILE, TILE, '#4a291a');
       px(g, 10 * TILE, h - TILE, 8 * TILE, TILE, '#4a291a');
 
-      // Chalk menu board on back wall
-      px(g, 4 * TILE, 10, 6 * TILE, 20, '#6e4028');
-      px(g, 4 * TILE + 2, 12, 6 * TILE - 4, 16, '#263830');
+      // Warm interior window light along left-center back wall
+      px(g, 2 * TILE, 9, 28, 20, '#6e4028');
+      px(g, 2 * TILE + 2, 11, 24, 16, '#ffe8a8');
+      px(g, 2 * TILE + 2, 11, 11, 7, '#fff7dc');
+      px(g, 2 * TILE + 13, 11, 2, 16, '#6e4028');
+      px(g, 2 * TILE + 2, 18, 24, 2, '#6e4028');
+      // Soft diagonal sunbeam onto terracotta floor
+      g.fillStyle = 'rgba(255, 236, 170, 0.14)';
+      g.fillRect(2 * TILE + 4, 3 * TILE, 24, 26);
+
+      // Chalk menu board on back wall (shifted clean of lamp cords!)
+      px(g, 4 * TILE + 6, 9, 6 * TILE - 2, 21, '#6e4028');
+      px(g, 4 * TILE + 8, 11, 6 * TILE - 6, 17, '#21332b');
       g.fillStyle = '#fff5dc';
       g.font = 'bold 5px monospace';
       g.textAlign = 'left';
-      g.fillText('CONCHAS   $1.50', 4 * TILE + 6, 19);
-      g.fillText('TRES LECHES $4', 4 * TILE + 6, 25);
+      g.fillText('CONCHAS  $1.50', 4 * TILE + 12, 18);
+      g.fillText('TRES LECHES $4', 4 * TILE + 12, 25);
 
-      // Framed bakery art / wheat emblem
-      px(g, 11 * TILE + 8, 10, 28, 18, '#6e4028');
-      px(g, 11 * TILE + 10, 12, 24, 14, '#f2d388');
-      px(g, 11 * TILE + 18, 15, 8, 8, '#c84b3a');
-      px(g, 11 * TILE + 20, 17, 4, 4, '#fff5dc');
+      // Cozy floating wooden shelves with flour/spice jars & golden bread loaves
+      px(g, 10 * TILE + 12, 14, 42, 3, '#7a462d');
+      px(g, 10 * TILE + 14, 9, 6, 5, '#fdf1d6');   // ceramic jar
+      px(g, 10 * TILE + 15, 8, 4, 1, '#c84b3a');   // lid
+      px(g, 10 * TILE + 23, 10, 6, 4, '#d99e52');  // loaf
+      px(g, 10 * TILE + 32, 9, 5, 5, '#e8b93a');   // honey jar
+      px(g, 10 * TILE + 40, 10, 10, 4, '#c9783a'); // baguette
 
-      // Hanging pendant Edison lamps with subtle glow
-      for (const lx of [5 * TILE + 8, 9 * TILE, 13 * TILE + 8]) {
+      px(g, 10 * TILE + 12, 24, 42, 3, '#7a462d');
+      px(g, 10 * TILE + 14, 20, 8, 4, '#f299a9');  // stacked boxes
+      px(g, 10 * TILE + 25, 20, 7, 4, '#e3ad64');  // pan dulce tray
+      px(g, 10 * TILE + 35, 19, 6, 5, '#8a5a3c');  // coffee tin
+      px(g, 10 * TILE + 44, 19, 6, 5, '#fdf1d6');  // mug
+
+      // Framed vintage bakery print on right-back wall
+      px(g, 14 * TILE + 4, 9, 28, 20, '#6e4028');
+      px(g, 14 * TILE + 6, 11, 24, 16, '#f2d388');
+      px(g, 14 * TILE + 14, 14, 8, 9, '#c84b3a');
+      px(g, 14 * TILE + 16, 16, 4, 5, '#fff5dc');
+
+      // Small hanging potted plant on left corner beam
+      px(g, 1 * TILE + 9, 0, 1, 9, '#2b1e16');
+      px(g, 1 * TILE + 6, 9, 7, 5, '#b85c42');
+      px(g, 1 * TILE + 4, 11, 11, 4, '#3a8c4a');
+      px(g, 1 * TILE + 5, 15, 2, 3, '#5ca85d');
+      px(g, 1 * TILE + 12, 15, 2, 4, '#5ca85d');
+
+      // Hanging pendant Edison lamps placed CLEAR of the chalk menu board!
+      for (const lx of [3 * TILE + 10, 11 * TILE + 10, 15 * TILE + 12]) {
         const pulse = 0.08 + 0.02 * Math.sin(t * 2 + lx);
-        px(g, lx, 0, 1, 14, '#241812');
-        px(g, lx - 3, 14, 7, 3, '#c87e3c');
-        px(g, lx - 1, 17, 3, 2, '#fff5c2');
+        px(g, lx, 0, 1, 8, '#241812');
+        px(g, lx - 3, 8, 7, 3, '#c87e3c');
+        px(g, lx - 1, 11, 3, 2, '#fff5c2');
         g.fillStyle = 'rgba(255, 224, 130, ' + pulse.toFixed(3) + ')';
         g.beginPath();
-        g.arc(lx, 24, 28, 0, Math.PI * 2);
+        g.arc(lx, 18, 24, 0, Math.PI * 2);
         g.fill();
       }
 
