@@ -296,6 +296,7 @@
     title: 'Roosevelt Ave · 74th St–Broadway',
     subtitle: 'Elevated 7 Train Corridor',
     tileSize: TILE,
+    exitTo: { blockId: 'hero_37th', x: 248, y: 244, dir: 1 },
     cols: 48,
     rows: 18,
     w: 48 * TILE,
