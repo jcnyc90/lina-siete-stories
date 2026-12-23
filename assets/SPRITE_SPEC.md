@@ -104,7 +104,7 @@ A sprite sheet **immediately fails Stage 3 QA** if **any** of the following occu
 | File(s) in `lina-siete-sync` | Recommendation | Reason |
 | :--- | :--- | :--- |
 | `js/engine.js` | **ARCHIVE** | Retired pre-Dec 16 screen-by-screen engine. Unused by `earthbound.html`. |
-| `assets/bg_*.jpg` (8 files: `bg_post_office_37th.jpg`, `bg_ps69_37th.jpg`, `bg_parva_79th.jpg`, `bg_post_office_lobby.jpg`, `bg_travers_park.jpg`, `bg_roosevelt_7train.jpg`, `bg_garden_courtyard.jpg`, `bg_northern_blvd.jpg`, `bg_dusk_37th_finale.jpg`) | **ARCHIVE** | Retired 1280×720 painterly static backdrops from the old hub design. |
+| `assets/bg_*.jpg` (9 files: `bg_post_office_37th.jpg`, `bg_ps69_37th.jpg`, `bg_parva_79th.jpg`, `bg_post_office_lobby.jpg`, `bg_travers_park.jpg`, `bg_roosevelt_7train.jpg`, `bg_garden_courtyard.jpg`, `bg_northern_blvd.jpg`, `bg_dusk_37th_finale.jpg`) | **ARCHIVE** | Retired 1280×720 painterly static backdrops from the old hub design. |
 | `assets/hero_*.jpg` (4 files: `hero_post_office.jpg`, `hero_ps69q.jpg`, `hero_parva_corner.jpg`, `hero_lety_bakery.jpg`) | **ARCHIVE** | Retired high-res painted landmark cards; wrong art style for crisp 16-bit tiles. |
 | `assets/tex_*.jpg` (2 files: `tex_prewar_brick.jpg`, `tex_commercial_strip.jpg`) | **ARCHIVE** | High-res JPEG photos/textures; cannot be cleanly used as crisp 16-bit pixel tiles. |
 | `assets/jusselia_painted_walk.png`, `assets/spencer_painted_walk.png`, `assets/spencer_portrait.png` | **ARCHIVE** | Retired painterly sprite/portrait style superseded by this Stage 3 pixel spec. |
