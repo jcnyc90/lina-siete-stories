@@ -1,7 +1,8 @@
 /* Lina Siete Stories v2 — Block 8: Northern Blvd & 82nd St Commercial Strip
  * Registers on window.LS_BLOCKS.northern_blvd
- * Features: textured brick & storefront awnings, diner neon, K & L Deli, crosswalks,
- * yellow tactile curb ramps, Q66/Citi Bike hints, parked cars, colliders, hotspots.
+ * Features: textured brick & roofline cornice brackets, padded storefront neon signs,
+ * K & L Deli, crosswalks, yellow tactile curb ramps, Q66/Citi Bike, street trees with
+ * dappled shadows, green NYC streetlamps, parked cars, colliders, hotspots.
  */
 (function (root) {
   const TILE = 16;
@@ -27,6 +28,18 @@
     }
   }
 
+  function drawCornice(g, x, y, w, baseCol, trimCol, bracketCol) {
+    px(g, x, y - 4, w, 4, baseCol);
+    px(g, x, y - 5, w, 1, trimCol);
+    px(g, x, y, w, 2, 'rgba(20,16,28,0.34)');
+    // Ornate repeating cornice brackets along roofline
+    for (let bx = x + 4; bx < x + w - 4; bx += 10) {
+      px(g, bx, y, 3, 5, bracketCol);
+      px(g, bx + 1, y, 1, 4, trimCol);
+      px(g, bx, y + 4, 3, 1, '#1f1a24');
+    }
+  }
+
   function drawWindow(g, wx, wy, w, h, lit) {
     px(g, wx - 1, wy - 2, w + 2, 2, '#ded0b6');
     px(g, wx, wy, w, h, '#1c1622');
@@ -47,22 +60,49 @@
     px(g, x, y, w, 1, 'rgba(255,255,255,0.28)');
   }
 
-  function drawNeonSign(g, x, y, w, h, bg, glowColor, text, textColor, elapsed) {
-    const pulse = 0.78 + 0.22 * Math.sin((elapsed || 0) * 3.8 + x * 0.04);
+  function drawNeonSign(g, cx, y, minW, h, bg, glowColor, text, textColor, elapsed) {
+    const pulse = 0.78 + 0.22 * Math.sin((elapsed || 0) * 3.8 + cx * 0.04);
     g.save();
+    g.font = 'bold 6px "Courier New", monospace';
+    const measured = Math.ceil(g.measureText(text).width);
+    const w = Math.max(minW, measured + 16);
+    const x = Math.round(cx - w / 2);
+
     g.fillStyle = glowColor;
     g.globalAlpha = 0.24 * pulse;
-    g.fillRect(Math.round(x - 4), Math.round(y - 3), w + 8, h + 6);
+    g.fillRect(x - 3, Math.round(y - 2), w + 6, h + 4);
     g.globalAlpha = 1;
     px(g, x - 1, y - 1, w + 2, h + 2, '#181216');
     px(g, x, y, w, h, bg);
     g.strokeStyle = glowColor;
     g.lineWidth = 1;
     g.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
-    g.font = 'bold 6px "Courier New", monospace';
     g.textAlign = 'center';
+    g.textBaseline = 'middle';
     g.fillStyle = textColor;
-    g.fillText(text, x + Math.floor(w / 2), y + h - 3);
+    g.fillText(text, x + w / 2, y + h / 2 + 0.5);
+    g.restore();
+  }
+
+  function drawStreetSign(g, poleX, poleTopY, poleBottomY, text) {
+    px(g, poleX - 1, poleTopY, 2, poleBottomY - poleTopY, '#3a3f4a');
+    px(g, poleX - 2, poleBottomY - 2, 4, 2, '#2a2f3a');
+    g.save();
+    g.font = 'bold 6px "Courier New", monospace';
+    const tw = Math.ceil(g.measureText(text).width);
+    const w = tw + 14;
+    const h = 11;
+    const x = Math.round(poleX - w / 2);
+    const y = Math.round(poleTopY - h + 2);
+    px(g, x - 1, y - 1, w + 2, h + 2, '#181216');
+    px(g, x, y, w, h, '#1b6b3f');
+    g.strokeStyle = '#f5f7f5';
+    g.lineWidth = 1;
+    g.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillStyle = '#fffdf5';
+    g.fillText(text, x + w / 2, y + h / 2 + 0.5);
     g.restore();
   }
 
@@ -73,6 +113,57 @@
         px(g, x + dx, y + dy, 1, 1, '#9e7808');
       }
     }
+  }
+
+  function drawDappledShadow(g, cx, cy, rx, ry) {
+    const spots = [
+      [-10, -2, 5, 3], [-4, -4, 7, 3], [3, -3, 6, 3], [9, -1, 5, 2],
+      [-12, 1, 6, 2], [-5, 1, 8, 3], [4, 1, 7, 3], [11, 2, 4, 2],
+      [-8, 4, 6, 2], [0, 4, 7, 2], [7, 4, 5, 2],
+    ];
+    g.fillStyle = 'rgba(24, 28, 44, 0.18)';
+    for (const [dx, dy, w, h] of spots) {
+      g.fillRect(Math.round(cx + dx * (rx / 14)), Math.round(cy + dy * (ry / 5)), w, h);
+    }
+  }
+
+  function drawStreetTree(g, cx, cy) {
+    // Brick-bordered tree pit
+    px(g, cx - 10, cy - 3, 20, 8, '#7a7063');
+    px(g, cx - 8, cy - 2, 16, 6, '#4d3a2c');
+    px(g, cx - 5, cy - 1, 4, 2, '#5c4635');
+    // Dappled foliage shadow across sidewalk
+    drawDappledShadow(g, cx + 8, cy + 4, 16, 6);
+    // Textured trunk
+    px(g, cx - 3, cy - 22, 6, 22, '#573c28');
+    px(g, cx - 2, cy - 22, 2, 22, '#755339');
+    px(g, cx + 1, cy - 20, 1, 18, '#3d281a');
+    // Multi-tone rounded canopy clusters
+    px(g, cx - 13, cy - 34, 26, 15, '#265c36');
+    px(g, cx - 11, cy - 38, 22, 17, '#327846');
+    px(g, cx - 8, cy - 41, 16, 14, '#449957');
+    px(g, cx - 6, cy - 39, 9, 6, '#66bf70');
+    px(g, cx + 2, cy - 35, 6, 5, '#53ad61');
+    // Tiny sunlit leaf highlights
+    px(g, cx - 9, cy - 33, 3, 2, '#82d684');
+    px(g, cx + 4, cy - 30, 3, 2, '#2d6b3e');
+  }
+
+  function drawStreetLamp(g, cx, cy) {
+    // Subtle ground halo pool
+    g.fillStyle = 'rgba(255, 228, 150, 0.14)';
+    g.fillRect(Math.round(cx - 12), Math.round(cy - 2), 24, 9);
+    // Cast-iron green base & pole
+    px(g, cx - 4, cy - 3, 8, 5, '#1d382c');
+    px(g, cx - 3, cy - 6, 6, 3, '#294f3e');
+    px(g, cx - 1, cy - 42, 3, 36, '#1f4031');
+    px(g, cx - 1, cy - 42, 1, 36, '#396b54');
+    // Curved decorative arm + lantern
+    px(g, cx - 2, cy - 44, 9, 2, '#294f3e');
+    px(g, cx + 4, cy - 42, 4, 2, '#1a2e25');
+    px(g, cx + 3, cy - 40, 6, 6, '#ffe599');
+    px(g, cx + 4, cy - 39, 4, 4, '#fff8dc');
+    px(g, cx + 2, cy - 41, 8, 1, '#181216');
   }
 
   function drawParkedCar(g, x, y, bodyCol, roofCol) {
@@ -99,13 +190,22 @@
   }
 
   function drawBusSign(g, x, y) {
-    px(g, x + 5, y, 2, 26, '#505663');
-    px(g, x, y - 10, 12, 12, '#181216');
-    px(g, x + 1, y - 9, 10, 10, '#2a6cb8');
-    g.font = 'bold 4.5px "Courier New", monospace';
+    const w = 24, h = 13;
+    const sx = Math.round(x - w / 2);
+    const sy = Math.round(y - h);
+    px(g, x - 1, y, 2, 24, '#505663');
+    px(g, sx - 1, sy - 1, w + 2, h + 2, '#181216');
+    px(g, sx, sy, w, h, '#2466b5');
+    g.save();
+    g.strokeStyle = '#f2f7ff';
+    g.lineWidth = 1;
+    g.strokeRect(sx + 0.5, sy + 0.5, w - 1, h - 1);
+    g.font = 'bold 6px "Courier New", monospace';
     g.textAlign = 'center';
+    g.textBaseline = 'middle';
     g.fillStyle = '#fffdf5';
-    g.fillText('Q66', x + 6, y - 2);
+    g.fillText('Q66', sx + w / 2, sy + h / 2 + 0.5);
+    g.restore();
   }
 
   function drawCitiBikeDock(g, x, y) {
@@ -125,6 +225,8 @@
   // 48 tiles wide x 18 tiles tall (768 x 288 px)
   const BLOCK = {
     id: 'northern_blvd',
+    name: 'Northern Blvd & 82nd St',
+    address: '82-00 Northern Blvd (East Elmhurst / Corona Border)',
     title: 'Northern Blvd & 82nd St',
     subtitle: 'East Elmhurst / Corona Border',
     cols: 48,
@@ -138,6 +240,12 @@
       { x: 12 * TILE, y: 2 * TILE, w: 8 * TILE, h: 6 * TILE, id: 'bakery_shop_bldg' },
       { x: 26 * TILE, y: 1 * TILE, w: 10 * TILE, h: 7 * TILE, id: 'kl_deli_bldg' },
       { x: 37 * TILE, y: 2 * TILE, w: 10 * TILE, h: 6 * TILE, id: 'hardware_bldg' },
+      // Street tree pits
+      { x: 1 * TILE, y: 10 * TILE + 5, w: 16, h: 8, id: 'tree_pit_1' },
+      { x: 11 * TILE, y: 10 * TILE + 5, w: 16, h: 8, id: 'tree_pit_2' },
+      { x: 28 * TILE + 4, y: 10 * TILE + 5, w: 16, h: 8, id: 'tree_pit_3' },
+      { x: 36 * TILE, y: 10 * TILE + 5, w: 16, h: 8, id: 'tree_pit_4' },
+      { x: 45 * TILE, y: 10 * TILE + 5, w: 16, h: 8, id: 'tree_pit_5' },
       // Citi Bike dock
       { x: 39 * TILE, y: 10 * TILE + 4, w: 44, h: 12, id: 'citibike_solid' },
       // Parked cars along Northern Blvd curb
@@ -150,15 +258,17 @@
       { id: 'c5_kl_deli', x: 31 * TILE, y: 8 * TILE + 12, r: 28, label: 'K & L DELI' },
       { id: 'c5_q66_stop', x: 18 * TILE + 8, y: 11 * TILE + 2, r: 24, label: 'Q66 BUS' },
       { id: 'c5_citibike', x: 40 * TILE + 6, y: 10 * TILE + 10, r: 26, label: 'CITI BIKE' },
-      { id: 'northern_sign', x: 22 * TILE + 6, y: 11 * TILE + 2, r: 24, label: 'NORTHERN / 82 ST' },
+      { id: 'northern_sign', x: 25 * TILE + 10, y: 11 * TILE + 2, r: 24, label: 'NORTHERN · 82' },
     ],
     npcs: [
       { id: 'lizzy_npc', name: 'Lizzy', x: 31 * TILE + 4, y: 8 * TILE + 12, dir: 0 },
     ],
 
     drawGround(g, elapsed) {
+      // Soft sky/roofline backdrop behind buildings
+      px(g, 0, 0, this.w, 8 * TILE, '#353a4c');
+
       // Base asphalt road (Northern Blvd + 82nd St)
-      px(g, 0, 0, this.w, this.h, '#3f4457');
       for (let ty = 0; ty < this.rows; ty++) {
         for (let tx = 0; tx < this.cols; tx++) {
           const isRoad = ty >= 12 || (tx >= 21 && tx <= 24);
@@ -210,10 +320,10 @@
       drawCurbRamp(g, 20 * TILE + 4, 11 * TILE + 8, 12, 6);
       drawCurbRamp(g, 25 * TILE + 1, 11 * TILE + 8, 12, 6);
 
-      // Buildings
+      // Buildings with ornate roofline cornice brackets
       // 1) Northern Star Diner (classic retro neon)
       fillBrickWall(g, 1 * TILE, 1 * TILE, 10 * TILE, 7 * TILE, CREAM_BRICK, '#8f6c47');
-      px(g, 1 * TILE, 1 * TILE - 3, 10 * TILE, 4, '#2f2936');
+      drawCornice(g, 1 * TILE, 1 * TILE, 10 * TILE, '#4a3d33', '#efe2c6', '#6e5c4e');
       drawWindow(g, 2 * TILE, 2 * TILE, 18, 20, true);
       drawWindow(g, 5 * TILE, 2 * TILE, 18, 20, true);
       drawWindow(g, 8 * TILE, 2 * TILE, 18, 20, false);
@@ -222,11 +332,11 @@
       px(g, 2 * TILE + 6, 6 * TILE + 4, 30, 20, '#ffe49e');
       px(g, 6 * TILE + 10, 6 * TILE + 2, 22, 30, '#181216');
       px(g, 6 * TILE + 12, 6 * TILE + 4, 18, 28, '#2d4759');
-      drawNeonSign(g, 2 * TILE + 6, 4 * TILE + 4, 72, 13, '#1e132b', '#ff4f87', '82ND DINER', '#fff0f5', elapsed);
+      drawNeonSign(g, 6 * TILE, 4 * TILE + 4, 78, 13, '#1e132b', '#ff4f87', '82ND DINER', '#fff0f5', elapsed);
 
       // 2) Neighboring corner shop
       fillBrickWall(g, 12 * TILE, 2 * TILE, 8 * TILE, 6 * TILE, WARM_BRICK, '#753c2b');
-      px(g, 12 * TILE, 2 * TILE - 3, 8 * TILE, 4, '#2f2936');
+      drawCornice(g, 12 * TILE, 2 * TILE, 8 * TILE, '#3d302b', '#e6d3b3', '#614c44');
       drawWindow(g, 13 * TILE, 2 * TILE + 8, 18, 16, false);
       drawWindow(g, 17 * TILE, 2 * TILE + 8, 18, 16, true);
       drawAwning(g, 12 * TILE + 2, 5 * TILE + 6, 8 * TILE - 4, 8, '#367554', '#fff5d9');
@@ -235,7 +345,7 @@
 
       // 3) K & L Deli (Story Bible Ch. 5 & Ch. 7 landmark)
       fillBrickWall(g, 26 * TILE, 1 * TILE, 10 * TILE, 7 * TILE, WARM_BRICK, '#703a2b');
-      px(g, 26 * TILE, 1 * TILE - 3, 10 * TILE, 4, '#2f2936');
+      drawCornice(g, 26 * TILE, 1 * TILE, 10 * TILE, '#3b2e33', '#ebdcc0', '#634d56');
       drawWindow(g, 27 * TILE, 2 * TILE, 18, 20, true);
       drawWindow(g, 30 * TILE, 2 * TILE, 18, 20, false);
       drawWindow(g, 33 * TILE, 2 * TILE, 18, 20, true);
@@ -244,11 +354,11 @@
       px(g, 27 * TILE + 8, 6 * TILE + 4, 28, 20, '#9cc4de');
       px(g, 31 * TILE + 4, 6 * TILE + 2, 22, 30, '#181216');
       px(g, 31 * TILE + 6, 6 * TILE + 4, 18, 28, '#324854');
-      drawNeonSign(g, 27 * TILE + 12, 4 * TILE + 5, 72, 12, '#142033', '#52b8ff', 'K & L DELI', '#eaf6ff', elapsed);
+      drawNeonSign(g, 31 * TILE, 4 * TILE + 5, 78, 13, '#142033', '#52b8ff', 'K & L DELI', '#eaf6ff', elapsed);
 
       // 4) East Hardware / Pharmacy strip
       fillBrickWall(g, 37 * TILE, 2 * TILE, 10 * TILE, 6 * TILE, DARK_BRICK, '#4f2d28');
-      px(g, 37 * TILE, 2 * TILE - 3, 10 * TILE, 4, '#2f2936');
+      drawCornice(g, 37 * TILE, 2 * TILE, 10 * TILE, '#30282b', '#d9cab0', '#54464b');
       drawWindow(g, 38 * TILE, 2 * TILE + 8, 18, 16, false);
       drawWindow(g, 41 * TILE, 2 * TILE + 8, 18, 16, true);
       drawWindow(g, 44 * TILE, 2 * TILE + 8, 18, 16, false);
@@ -256,22 +366,34 @@
       px(g, 41 * TILE, 6 * TILE + 4, 22, 28, '#181216');
       px(g, 41 * TILE + 2, 6 * TILE + 6, 18, 26, '#384654');
 
+      // Street trees with dappled shadows
+      for (const tx of [1 * TILE + 8, 11 * TILE + 8, 28 * TILE + 12, 36 * TILE + 8, 45 * TILE + 8]) {
+        drawStreetTree(g, tx, 10 * TILE + 8);
+      }
+
+      // Green NYC cast-iron streetlamps
+      for (const lx of [9 * TILE + 6, 19 * TILE + 12, 30 * TILE + 2, 34 * TILE + 4, 43 * TILE + 8]) {
+        drawStreetLamp(g, lx, 11 * TILE + 8);
+      }
+
       // Q66 bus stop sign & Citi Bike dock
-      drawBusSign(g, 18 * TILE + 2, 10 * TILE + 2);
+      drawBusSign(g, 18 * TILE + 8, 10 * TILE + 2);
       drawCitiBikeDock(g, 39 * TILE, 10 * TILE);
 
-      // Street sign post: NORTHERN BLVD / 82 ST
-      px(g, 25 * TILE + 6, 10 * TILE + 4, 2, 20, '#3a3f4a');
-      px(g, 24 * TILE + 4, 10 * TILE + 1, 34, 7, '#1e6e42');
-      g.font = 'bold 4.5px "Courier New", monospace';
-      g.textAlign = 'center';
-      g.fillStyle = '#fffdf5';
-      g.fillText('NORTHERN · 82', 25 * TILE + 7, 10 * TILE + 6);
+      // Street sign post: NORTHERN · 82 (clear of trees & lamps)
+      drawStreetSign(g, 25 * TILE + 10, 10 * TILE + 2, 11 * TILE + 12, 'NORTHERN · 82');
 
       // Parked cars along Northern Blvd
       drawParkedCar(g, 4 * TILE, 12 * TILE + 2, '#c94949', '#b03a3a');
       drawParkedCar(g, 14 * TILE, 12 * TILE + 2, '#3d78a8', '#2f608a');
       drawParkedCar(g, 31 * TILE, 12 * TILE + 2, '#e3e6ed', '#c5cbd6');
+    },
+
+    drawForeground() {},
+
+    draw(g, t) {
+      this.drawGround(g, t);
+      this.drawForeground(g, t);
     },
   };
 
