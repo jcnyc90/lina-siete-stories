@@ -341,6 +341,60 @@
       z-index: 40;
     }
     #fade.on { opacity: 1; }
+  
+    /* Offline Save / Backup Row (inside MAP modal) */
+    .save-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      border-top: 2px solid #5c567d;
+      padding-top: 7px;
+      margin-top: 2px;
+    }
+    .save-status {
+      font-size: 10px;
+      color: #7ef2a6;
+      text-align: center;
+      min-height: 13px;
+    }
+    /* Opt-in QA Wandering Bot HUD (hidden in normal play unless ?qa=bot) */
+    #qa-bot-hud {
+      position: fixed;
+      right: max(8px, env(safe-area-inset-right));
+      bottom: max(76px, calc(env(safe-area-inset-bottom) + 66px));
+      width: min(240px, 84vw);
+      padding: 8px 9px;
+      z-index: 25;
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 10.5px;
+      line-height: 1.3;
+    }
+    #qa-bot-hud.open { display: flex; }
+    .qa-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid #5c567d;
+      padding-bottom: 3px;
+      color: #ffe27a;
+      font-weight: 900;
+    }
+    .qa-metrics { color: #d8d2f0; }
+    .qa-log {
+      background: #0b0914;
+      border: 1.5px solid #5c567d;
+      border-radius: 3px;
+      padding: 4px 5px;
+      max-height: 82px;
+      overflow-y: auto;
+      font-size: 9.5px;
+      color: #ff9c9c;
+      white-space: pre-wrap;
+    }
+    .qa-btns { display: flex; gap: 4px; }
+    .qa-btns .eb-btn { font-size: 9.5px; padding: 3px 6px; flex: 1; }
   </style>
 </head>
 <body>
@@ -376,7 +430,28 @@
         Bounds: 69th St/BQE (W) · Astoria Blvd/GCP (N) · Junction Blvd/94th St (E) · Roosevelt Ave/Broadway (S) · Tap map to fast-travel!
       </div>
       <canvas id="minimap" width="360" height="320"></canvas>
-      <div class="warp-grid" id="warp-grid"></div>
+            <div class="warp-grid" id="warp-grid"></div>
+      <div class="save-row">
+        <button class="eb-btn" id="save-now-btn" style="font-size:9.5px;padding:5px 4px;">SAVE NOW</button>
+        <button class="eb-btn" id="export-save-btn" style="font-size:9.5px;padding:5px 4px;">EXPORT</button>
+        <button class="eb-btn" id="import-save-btn" style="font-size:9.5px;padding:5px 4px;">IMPORT</button>
+      </div>
+      <input type="file" id="import-save-file" accept=".json,application/json" style="display:none;" />
+      <div class="save-status" id="save-status">Auto-save ready (offline localStorage)</div>
+    </div>
+  </div>
+
+    <div id="qa-bot-hud" class="eb-box" aria-live="polite">
+    <div class="qa-head">
+      <span>QA WANDER BOT</span>
+      <span id="qa-state">IDLE</span>
+    </div>
+    <div class="qa-metrics" id="qa-metrics">Pass: 0 · Fail: 0 · Checks: 0/0</div>
+    <div class="qa-log" id="qa-log">No stuck spots recorded.</div>
+    <div class="qa-btns">
+      <button class="eb-btn" id="qa-toggle-btn">START</button>
+      <button class="eb-btn" id="qa-reset-btn">RESET</button>
+      <button class="eb-btn" id="qa-close-btn">✕</button>
     </div>
   </div>
 
@@ -862,6 +937,299 @@
     const spencer = { x: 2838, y: 5630, dir: 0, anim: 0, trail: [] };
     const cam = { x: player.x, y: player.y };
     let activeDialog = null, nearbyTarget = null;
+    let currentInteriorKey = null;
+    const SAVE_KEY = 'lina_siete_save_v1';
+    let visitedLandmarks = new Set();
+    let storyFlags = {};
+    let autoSaveTimer = 0;
+
+    function getSavePayload() {
+      return {
+        version: 1,
+        savedAt: new Date().toISOString(),
+        mode,
+        interiorKey: mode === 'interior' ? currentInteriorKey : null,
+        x: Math.round(player.x * 10) / 10,
+        y: Math.round(player.y * 10) / 10,
+        dir: player.dir || 0,
+        returnPos: returnPos ? { x: Math.round(returnPos.x), y: Math.round(returnPos.y) } : null,
+        speed2x: !!speed2x,
+        overworldView: !!overworldView,
+        visitedLandmarks: Array.from(visitedLandmarks).slice(0, 120),
+        storyFlags: storyFlags && typeof storyFlags === 'object' ? storyFlags : {},
+      };
+    }
+
+    function setSaveStatus(msg, ok = true) {
+      const el = document.getElementById('save-status');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.color = ok ? '#7ef2a6' : '#ff9c9c';
+    }
+
+    function writeSave(showMsg = false) {
+      try {
+        const data = getSavePayload();
+        localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+        if (showMsg) setSaveStatus('Saved offline at ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+        return true;
+      } catch (e) {
+        if (showMsg) setSaveStatus('Save unavailable in this browser', false);
+        return false;
+      }
+    }
+
+    function applySaveObject(raw) {
+      if (!raw || typeof raw !== 'object') return false;
+      const numOk = (v) => typeof v === 'number' && Number.isFinite(v);
+      if (!numOk(raw.x) || !numOk(raw.y)) return false;
+
+      speed2x = !!raw.speed2x;
+      speedBtn.textContent = speed2x ? '» 2X' : '1X';
+      speedBtn.classList.toggle('active', speed2x);
+
+      overworldView = !!raw.overworldView;
+      zoomBtn.textContent = overworldView ? 'WORLD' : 'VIEW';
+      zoomBtn.classList.toggle('active', overworldView);
+      resize();
+
+      if (Array.isArray(raw.visitedLandmarks)) {
+        visitedLandmarks = new Set(raw.visitedLandmarks.filter((s) => typeof s === 'string'));
+      }
+      if (raw.storyFlags && typeof raw.storyFlags === 'object' && !Array.isArray(raw.storyFlags)) {
+        storyFlags = { ...raw.storyFlags };
+      }
+
+      if (raw.mode === 'interior' && raw.interiorKey && INTERIORS[raw.interiorKey]) {
+        const intr = INTERIORS[raw.interiorKey];
+        mode = 'interior';
+        currentInterior = intr;
+        currentInteriorKey = raw.interiorKey;
+        returnPos = (raw.returnPos && numOk(raw.returnPos.x) && numOk(raw.returnPos.y))
+          ? { x: Math.max(20, Math.min(WORLD_W - 20, raw.returnPos.x)), y: Math.max(20, Math.min(WORLD_H - 20, raw.returnPos.y)) }
+          : { x: 2856, y: 5628 };
+        player.x = Math.max(16, Math.min(intr.w - 16, raw.x));
+        player.y = Math.max(88, Math.min(intr.h - 14, raw.y));
+        player.dir = Number.isInteger(raw.dir) ? Math.max(0, Math.min(3, raw.dir)) : 0;
+        spencer.x = player.x - 16; spencer.y = player.y + 4; spencer.trail = [];
+      } else {
+        const safe = findNearestWalkable(
+          Math.max(20, Math.min(WORLD_W - 20, raw.x)),
+          Math.max(20, Math.min(WORLD_H - 20, raw.y))
+        );
+        mode = 'overworld';
+        currentInterior = null;
+        currentInteriorKey = null;
+        player.x = safe.x; player.y = safe.y;
+        player.dir = Number.isInteger(raw.dir) ? Math.max(0, Math.min(3, raw.dir)) : 0;
+        spencer.x = safe.x - 16; spencer.y = safe.y + 2; spencer.trail = [];
+        cam.x = safe.x; cam.y = safe.y;
+      }
+      return true;
+    }
+
+    function loadSavedGame() {
+      try {
+        const txt = localStorage.getItem(SAVE_KEY);
+        if (!txt) return false;
+        const parsed = JSON.parse(txt);
+        const ok = applySaveObject(parsed);
+        if (ok) setSaveStatus('Loaded offline save (' + (parsed.mode === 'interior' ? 'inside' : 'overworld') + ')');
+        return ok;
+      } catch (e) {
+        setSaveStatus('Ignored corrupt save; started fresh', false);
+        return false;
+      }
+    }
+
+    // Wire Save / Export / Import controls
+    document.getElementById('save-now-btn').addEventListener('click', () => {
+      ensureAudio(); sfxSelect();
+      writeSave(true);
+    });
+    document.getElementById('export-save-btn').addEventListener('click', () => {
+      ensureAudio(); sfxSelect();
+      try {
+        const blob = new Blob([JSON.stringify(getSavePayload(), null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'lina-siete-save.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setSaveStatus('Exported lina-siete-save.json');
+      } catch (e) {
+        setSaveStatus('Export failed', false);
+      }
+    });
+    const importFileEl = document.getElementById('import-save-file');
+    document.getElementById('import-save-btn').addEventListener('click', () => {
+      ensureAudio(); sfxSelect();
+      importFileEl.value = '';
+      importFileEl.click();
+    });
+    importFileEl.addEventListener('change', (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          if (applySaveObject(parsed)) {
+            writeSave(false);
+            setSaveStatus('Imported backup & resumed!');
+          } else {
+            setSaveStatus('Invalid backup file format', false);
+          }
+        } catch (e) {
+          setSaveStatus('Could not parse JSON backup', false);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // -----------------------------------------------------------------------
+    // Opt-in QA Wandering Bot (?qa=bot) — Hidden in normal play
+    // -----------------------------------------------------------------------
+    const qaEnabled = new URLSearchParams(window.location.search).get('qa') === 'bot';
+    const qaHud = document.getElementById('qa-bot-hud');
+    const qaStateEl = document.getElementById('qa-state');
+    const qaMetricsEl = document.getElementById('qa-metrics');
+    const qaLogEl = document.getElementById('qa-log');
+    const qaToggleBtn = document.getElementById('qa-toggle-btn');
+    const qaBot = {
+      active: false,
+      targets: [],
+      idx: 0,
+      stepTimer: 0,
+      lastX: 0,
+      lastY: 0,
+      stuckTime: 0,
+      pass: 0,
+      fail: 0,
+      stuckLog: [],
+    };
+
+    function updateQaHud() {
+      qaStateEl.textContent = qaBot.active ? 'RUNNING' : (qaBot.targets.length && qaBot.idx >= qaBot.targets.length ? 'DONE' : 'IDLE');
+      qaMetricsEl.textContent = `Pass: ${qaBot.pass} · Fail: ${qaBot.fail} · Checks: ${Math.min(qaBot.idx, qaBot.targets.length)}/${qaBot.targets.length}`;
+      qaToggleBtn.textContent = qaBot.active ? 'PAUSE' : 'START';
+      qaLogEl.textContent = qaBot.stuckLog.length ? qaBot.stuckLog.join('\n') : 'No stuck spots recorded.';
+    }
+
+    function buildQaTargets() {
+      const hero = places.filter((p) => p.cat === 'hero');
+      const list = [];
+      for (const pl of hero) {
+        list.push({ type: 'walk', name: pl.name, x: pl.wx, y: pl.wy });
+        if (pl.interior && INTERIORS[pl.interior]) {
+          list.push({ type: 'door', name: pl.name + ' (door)', interior: pl.interior, x: pl.wx, y: pl.wy });
+        }
+      }
+      return list;
+    }
+
+    function resetQaBot() {
+      qaBot.active = false;
+      qaBot.targets = buildQaTargets();
+      qaBot.idx = 0;
+      qaBot.stepTimer = 0;
+      qaBot.stuckTime = 0;
+      qaBot.pass = 0;
+      qaBot.fail = 0;
+      qaBot.stuckLog = [];
+      qaBot.lastX = player.x;
+      qaBot.lastY = player.y;
+      updateQaHud();
+    }
+
+    if (qaEnabled) {
+      qaHud.classList.add('open');
+      qaToggleBtn.addEventListener('click', () => {
+        if (!qaBot.targets.length) qaBot.targets = buildQaTargets();
+        if (qaBot.idx >= qaBot.targets.length) resetQaBot();
+        qaBot.active = !qaBot.active;
+        qaBot.lastX = player.x; qaBot.lastY = player.y;
+        qaBot.stuckTime = 0; qaBot.stepTimer = 0;
+        updateQaHud();
+      });
+      document.getElementById('qa-reset-btn').addEventListener('click', resetQaBot);
+      document.getElementById('qa-close-btn').addEventListener('click', () => {
+        qaBot.active = false;
+        qaHud.classList.remove('open');
+      });
+    }
+
+    function stepQaBot(dt) {
+      if (!qaBot.active || !qaBot.targets.length) return { ix: 0, iy: 0 };
+      if (qaBot.idx >= qaBot.targets.length) {
+        qaBot.active = false;
+        updateQaHud();
+        return { ix: 0, iy: 0 };
+      }
+      const tgt = qaBot.targets[qaBot.idx];
+      if (tgt.type === 'door') {
+        const intr = INTERIORS[tgt.interior];
+        if (!intr) {
+          qaBot.fail++;
+          qaBot.stuckLog.push(`FAIL door missing: ${tgt.name}`);
+        } else {
+          // Verify safe doorway round-trip bounds
+          const okIn = intr.exitX > 16 && intr.exitX < intr.w - 16 && intr.exitY > 88 && intr.exitY < intr.h;
+          if (okIn) qaBot.pass++;
+          else { qaBot.fail++; qaBot.stuckLog.push(`FAIL door bounds: ${tgt.name}`); }
+        }
+        qaBot.idx++;
+        qaBot.stepTimer = 0;
+        qaBot.stuckTime = 0;
+        updateQaHud();
+        return { ix: 0, iy: 0 };
+      }
+
+      if (qaBot.stepTimer === 0) {
+        // Warp near target corner (~72 px away) to walk across the block & curb into it
+        const approach = findNearestWalkable(tgt.x - 72, tgt.y + 18);
+        warpTo(approach.x, approach.y);
+        qaBot.lastX = player.x; qaBot.lastY = player.y;
+      }
+      qaBot.stepTimer += dt;
+      const dx = tgt.x - player.x, dy = tgt.y - player.y;
+      const dist = Math.hypot(dx, dy);
+      const moved = Math.hypot(player.x - qaBot.lastX, player.y - qaBot.lastY);
+      if (moved < 0.8) qaBot.stuckTime += dt;
+      else { qaBot.stuckTime = Math.max(0, qaBot.stuckTime - dt * 0.5); qaBot.lastX = player.x; qaBot.lastY = player.y; }
+
+      if (dist < 28) {
+        // Also check Spencer isn't stranded far behind
+        const spDist = Math.hypot(player.x - spencer.x, player.y - spencer.y);
+        if (spDist > 120) {
+          qaBot.fail++;
+          qaBot.stuckLog.push(`WARN Spencer lag ${Math.round(spDist)}px @ ${tgt.name} (${Math.round(player.x)},${Math.round(player.y)})`);
+        } else {
+          qaBot.pass++;
+        }
+        qaBot.idx++;
+        qaBot.stepTimer = 0;
+        qaBot.stuckTime = 0;
+        updateQaHud();
+        return { ix: 0, iy: 0 };
+      }
+      if (qaBot.stuckTime > 1.8 || qaBot.stepTimer > 6.5) {
+        const st = getNearestStreetName(player.x, player.y);
+        qaBot.fail++;
+        qaBot.stuckLog.push(`STUCK @ ${tgt.name} (${Math.round(player.x)},${Math.round(player.y)} ${st})`);
+        qaBot.idx++;
+        qaBot.stepTimer = 0;
+        qaBot.stuckTime = 0;
+        updateQaHud();
+        return { ix: 0, iy: 0 };
+      }
+      // Subtle sinusoidal weave to probe sidewalk/building edges
+      const ang = Math.atan2(dy, dx) + (qaBot.stuckTime > 0.6 ? Math.sin(qaBot.stepTimer * 6) * 1.1 : 0);
+      return { ix: Math.cos(ang), iy: Math.sin(ang) };
+    }
 
     const dialogBox = document.getElementById('dialog-box');
     const dialogSpeaker = document.getElementById('dialog-speaker');
@@ -877,7 +1245,7 @@
     function toggleSpeed2x() {
       ensureAudio(); sfxSelect(); speed2x = !speed2x;
       speedBtn.textContent = speed2x ? '» 2X' : '1X';
-      speedBtn.classList.toggle('active', speed2x);
+      speedBtn.classList.toggle('active', speed2x); writeSave(false);
     }
     speedBtn.addEventListener('click', toggleSpeed2x);
 
@@ -885,7 +1253,7 @@
       ensureAudio(); sfxSelect(); overworldView = !overworldView;
       zoomBtn.textContent = overworldView ? 'WORLD' : 'VIEW';
       zoomBtn.classList.toggle('active', overworldView);
-      resize();
+      resize(); writeSave(false);
     }
     zoomBtn.addEventListener('click', toggleOverworldView);
 
@@ -916,10 +1284,10 @@
       ensureAudio(); sfxDoor(); transitioning = true; fadeEl.classList.add('on');
       returnPos = { x: player.x, y: player.y };
       setTimeout(() => {
-        mode = 'interior'; currentInterior = INTERIORS[key];
+        mode = 'interior'; currentInterior = INTERIORS[key]; currentInteriorKey = key;
         player.x = currentInterior.exitX; player.y = currentInterior.exitY - 14; player.dir = 1;
         spencer.x = player.x - 16; spencer.y = player.y + 4; spencer.trail = [];
-        fadeEl.classList.remove('on'); transitioning = false;
+        fadeEl.classList.remove('on'); transitioning = false; writeSave(false);
       }, 200);
     }
     function exitInterior() {
@@ -927,7 +1295,7 @@
       ensureAudio(); sfxDoor(); transitioning = true; fadeEl.classList.add('on');
       const r = returnPos || { x: 2856, y: 5628 };
       setTimeout(() => {
-        mode = 'overworld'; currentInterior = null;
+        mode = 'overworld'; currentInterior = null; currentInteriorKey = null;
         player.x = r.x; player.y = r.y; player.dir = 0;
         spencer.x = r.x - 16; spencer.y = r.y; spencer.trail = [];
         cam.x = r.x; cam.y = r.y;
@@ -937,7 +1305,7 @@
 
     function warpTo(wx, wy) {
       const safe = findNearestWalkable(wx, wy);
-      mode = 'overworld'; currentInterior = null;
+      mode = 'overworld'; currentInterior = null; currentInteriorKey = null;
       player.x = safe.x; player.y = safe.y; player.dir = 0;
       spencer.x = safe.x - 16; spencer.y = safe.y + 2; spencer.trail = [];
       cam.x = safe.x; cam.y = safe.y;
@@ -1244,8 +1612,17 @@
         if (keys.KeyW || keys.ArrowUp)    iy -= 1;
         if (keys.KeyS || keys.ArrowDown)  iy += 1;
         if (stick.active) { ix += stick.dx; iy += stick.dy; }
+        if (qaBot.active) {
+          const bVec = stepQaBot(dt);
+          ix = bVec.ix; iy = bVec.iy;
+        }
         const mag = Math.hypot(ix, iy);
         if (mag > 1) { ix /= mag; iy /= mag; }
+      }
+      autoSaveTimer += dt;
+      if (!qaBot.active && autoSaveTimer > 2.5 && Math.hypot(player.vx, player.vy) > 4) {
+        autoSaveTimer = 0;
+        writeSave(false);
       }
 
       const baseSpd = (speed2x ? 190 : 95) * (overworldView ? 1.6 : 1.0);
@@ -1363,9 +1740,12 @@
         warpGrid.appendChild(b);
       });
 
-      // Spawn safely right outside 78-02 Post Office
-      const po = places.find((p) => p.id === 'post_office_ext') || places[0];
-      if (po) warpTo(po.wx, po.wy);
+      // Restore offline localStorage save if present & valid; otherwise spawn outside 78-02 Post Office
+      if (!loadSavedGame()) {
+        const po = places.find((p) => p.id === 'post_office_ext') || places[0];
+        if (po) warpTo(po.wx, po.wy);
+      }
+      if (qaEnabled) resetQaBot();
 
       loaderEl.classList.add('hidden');
       requestAnimationFrame(loop);
