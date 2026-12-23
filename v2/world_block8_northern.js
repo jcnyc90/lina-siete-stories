@@ -230,6 +230,7 @@
     title: 'Northern Blvd & 82nd St',
     subtitle: 'East Elmhurst / Corona Border',
     tileSize: TILE,
+    exitTo: { blockId: 'block6_courtyard', x: 402, y: 246, dir: 3 },
     cols: 48,
     rows: 18,
     w: 48 * TILE,
