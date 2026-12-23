@@ -145,6 +145,64 @@
   let speed2x = false;
   let running = false;
   let transitioning = false;
+  let edgeCooldown = 0;
+
+  // Bidirectional Jackson Heights street-edge walking transitions
+  const EDGE_LINKS = {
+    exterior: [
+      { edge: 'west',  label: "← Lety's",        check: (x, y) => x <= 24,                                   to: 'block4_lety',      land: { x: 344, y: 188, dir: 3 }, sign: { x: 18,  y: 162 } },
+      { edge: 'north', label: '↑ Travers Park',  check: (x, y) => y <= 34 && x >= 200 && x <= 312,           to: 'block5_travers',   land: { x: 256, y: 276, dir: 1 }, sign: { x: 248, y: 38  } },
+      { edge: 'east',  label: '→ Courtyard',     check: (x, y) => x >= 936,                                  to: 'block6_courtyard', land: { x: 44,  y: 246, dir: 2 }, sign: { x: 920, y: 162 } },
+      { edge: 'south', label: '↓ 7 Train',       check: (x, y) => y >= 270 && x >= 200 && x <= 312,          to: 'roosevelt_7train', land: { x: 434, y: 62,  dir: 0 }, sign: { x: 248, y: 264 } },
+    ],
+    block4_lety: [
+      { edge: 'east',  label: '→ 37th Ave',      check: (x, y) => x >= 360,                                  to: 'exterior',         land: { x: 44,  y: 170, dir: 2 }, sign: { x: 350, y: 180 } },
+    ],
+    block5_travers: [
+      { edge: 'south', label: '↓ 37th Ave',      check: (x, y) => y >= 298 && x >= 208 && x <= 304,          to: 'exterior',         land: { x: 248, y: 56,  dir: 0 }, sign: { x: 256, y: 294 } },
+      { edge: 'east',  label: '→ Northern Blvd', check: (x, y) => x >= 486,                                  to: 'northern_blvd',    land: { x: 384, y: 244, dir: 1 }, sign: { x: 472, y: 148 } },
+    ],
+    block6_courtyard: [
+      { edge: 'west',  label: '← Parva / 37th',  check: (x, y) => x <= 24,                                   to: 'exterior',         land: { x: 916, y: 170, dir: 3 }, sign: { x: 22,  y: 238 } },
+      { edge: 'east',  label: '→ Northern Blvd', check: (x, y) => x >= 424,                                  to: 'northern_blvd',    land: { x: 56,  y: 182, dir: 2 }, sign: { x: 408, y: 238 } },
+    ],
+    roosevelt_7train: [
+      { edge: 'north', label: '↑ 37th Ave',      check: (x, y) => y <= 36 && x >= 392 && x <= 476,           to: 'exterior',         land: { x: 248, y: 244, dir: 1 }, sign: { x: 434, y: 40  } },
+    ],
+    northern_blvd: [
+      { edge: 'west',  label: '← Courtyard',     check: (x, y) => x <= 24,                                   to: 'block6_courtyard', land: { x: 402, y: 246, dir: 3 }, sign: { x: 20,  y: 176 } },
+      { edge: 'south', label: '↓ Travers Park',  check: (x, y) => y >= 270 && x >= 330 && x <= 440,          to: 'block5_travers',   land: { x: 466, y: 152, dir: 3 }, sign: { x: 384, y: 266 } },
+    ],
+  };
+
+  function drawEdgeSignposts(g, activeMode, elapsed) {
+    const links = EDGE_LINKS[activeMode];
+    if (!links || !links.length) return;
+    const bob = Math.round(Math.sin(elapsed * 3.6) * 1.5);
+    g.save();
+    g.font = 'bold 6px "Courier New", monospace';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    for (const lk of links) {
+      const dist = Math.hypot(player.x - lk.sign.x, player.y - lk.sign.y);
+      const alpha = dist < 110 ? 0.95 : 0.62;
+      const sx = Math.round(lk.sign.x);
+      const sy = Math.round(lk.sign.y + (lk.edge === 'north' || lk.edge === 'south' ? bob : 0));
+      const tw = Math.ceil(g.measureText(lk.label).width);
+      const bw = tw + 8, bh = 10;
+      const clampedX = Math.max(bw / 2 + 2, Math.min((currentZone().w || 400) - bw / 2 - 2, sx));
+      const clampedY = Math.max(bh / 2 + 2, Math.min((currentZone().h || 280) - bh / 2 - 2, sy));
+      g.globalAlpha = alpha;
+      g.fillStyle = '#161229';
+      g.fillRect(Math.round(clampedX - bw / 2), Math.round(clampedY - bh / 2), bw, bh);
+      g.strokeStyle = dist < 110 ? '#7ef2a6' : '#ffe27a';
+      g.lineWidth = 1;
+      g.strokeRect(Math.round(clampedX - bw / 2) + 0.5, Math.round(clampedY - bh / 2) + 0.5, bw - 1, bh - 1);
+      g.fillStyle = '#fffdf5';
+      g.fillText(lk.label, Math.round(clampedX), Math.round(clampedY) + 0.5);
+    }
+    g.restore();
+  }
   let storyFlags = {};
   const player = { x: EXT.spawn.x, y: EXT.spawn.y, dir: EXT.spawn.dir, anim: 0, vx: 0, vy: 0 };
   const spencer = { x: player.x - 18, y: player.y + 2, dir: 0, anim: 0, trail: [] };
@@ -318,6 +376,7 @@
       spencer.x = player.x - 18; spencer.y = player.y + 2; spencer.trail = [];
       cam.x = player.x; cam.y = player.y;
       updateObjectiveForMode();
+      edgeCooldown = 0.55;
       fadeEl.classList.remove('on');
       transitioning = false;
       writeSave(false);
@@ -606,8 +665,16 @@
       player.anim += dt * (speed2x ? 10 : 7);
     } else player.anim = 0;
 
+    if (edgeCooldown > 0) edgeCooldown = Math.max(0, edgeCooldown - dt);
     if (INTERIORS[mode] && !transitioning && player.y > zone.h - 15 && Math.abs(player.x - zone.exitX) < 16) {
       exitInterior();
+    } else if (!qa.active && !transitioning && !ui.isDialogOpen() && !ui.isMapOpen() && edgeCooldown <= 0 && EDGE_LINKS[mode]) {
+      for (const lk of EDGE_LINKS[mode]) {
+        if (lk.check(player.x, player.y)) {
+          transitionToZone(lk.to, lk.land);
+          break;
+        }
+      }
     }
 
     const last = spencer.trail[spencer.trail.length - 1];
@@ -678,6 +745,7 @@
           vCtx.fillRect(Math.round(mo.x), Math.round(mo.y), 1, 1);
         }
       }
+      drawEdgeSignposts(vCtx, 'exterior', elapsed);
       if (weather && weather.drawStreetlampGlow && weather.isWarmLightingActive && weather.isWarmLightingActive()) {
         weather.drawStreetlampGlow(vCtx, 13 * 16 + 8, 9 * 16, elapsed);
         weather.drawStreetlampGlow(vCtx, 31 * 16 + 8, 9 * 16, elapsed);
@@ -731,6 +799,7 @@
       sprites.drawLeash(vCtx, player.x, player.y, player.dir, spencer.x, spencer.y, spencer.dir);
 
       if (zone.drawForeground) zone.drawForeground(vCtx, elapsed);
+      if (!zone.isBlockInterior) drawEdgeSignposts(vCtx, mode, elapsed);
       if (mode === 'block5_travers' && liquidFX && liquidFX.drawFountainSparkle) {
         liquidFX.drawFountainSparkle(vCtx, 17 * 16 + 8, 9 * 16, elapsed);
       }
@@ -751,5 +820,6 @@
   }
 
   window.LS_SAVE = { key: SAVE_KEY, getPayload: savePayload, apply: applySave, write: () => writeSave(false) };
+  window.LS_EDGE_LINKS = EDGE_LINKS;
   requestAnimationFrame(loop);
 })();
