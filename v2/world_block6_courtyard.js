@@ -146,6 +146,7 @@
     h: ROWS * TILE,
     spawn: { x: 14 * TILE, y: 15 * TILE + 6, dir: 2 },
     npcs: [],
+    exitTo: { blockId: 'hero_37th', x: 916, y: 170, dir: 3 },
 
     solids: [
       // North, West, and East historic brick apartment wings
