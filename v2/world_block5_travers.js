@@ -144,6 +144,7 @@
     h: ROWS * TILE,
     spawn: { x: 16 * TILE, y: 15 * TILE, dir: 2 },
     npcs: [],
+    exitTo: { blockId: 'hero_37th', x: 248, y: 56, dir: 0 },
 
     solids: [
       // Perimeter wrought-iron fence segments (leaving south/west/east gates open)
