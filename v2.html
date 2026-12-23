@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Lina Siete Stories v2 — 37th Ave Hero Block</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #141020;
+      color: #fffdf5;
+      font-family: "Courier New", Courier, ui-monospace, Menlo, monospace;
+      touch-action: none;
+    }
+    #game {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      touch-action: none;
+    }
+    .eb-box {
+      background: #161229;
+      border: 3px solid #fffdf5;
+      border-radius: 6px;
+      box-shadow: 0 0 0 2px #161229, inset 0 0 0 2px #5c567d, 0 4px 0 rgba(0, 0, 0, 0.45);
+      color: #fffdf5;
+      font-weight: 700;
+    }
+    .eb-btn {
+      background: #161229;
+      border: 2.5px solid #fffdf5;
+      border-radius: 6px;
+      box-shadow: 0 0 0 2px #161229, inset 0 0 0 1.5px #5c567d, 0 2px 0 rgba(0, 0, 0, 0.45);
+      color: #fffdf5;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 5px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .eb-btn:active { transform: translateY(1px); }
+    .eb-btn.active {
+      background: #f5c342;
+      color: #161229;
+      box-shadow: 0 0 0 2px #161229, inset 0 0 0 1.5px #b88418, 0 2px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    /* Single-row Top HUD (never wraps on 390x844) */
+    #top-hud {
+      position: fixed;
+      top: max(8px, env(safe-area-inset-top));
+      left: max(8px, env(safe-area-inset-left));
+      right: max(8px, env(safe-area-inset-right));
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      pointer-events: none;
+      z-index: 12;
+      flex-wrap: nowrap;
+    }
+    #loc-box {
+      padding: 4px 8px;
+      font-size: 11px;
+      line-height: 1.25;
+      pointer-events: auto;
+      min-width: 0;
+      max-width: 56vw;
+    }
+    #loc-main { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #loc-sub { color: #ffe27a; font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-btns {
+      display: flex;
+      gap: 4px;
+      pointer-events: auto;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Compact Chapter 1 Objective Banner */
+    #obj-bar {
+      position: fixed;
+      top: max(50px, calc(env(safe-area-inset-top) + 42px));
+      left: max(8px, env(safe-area-inset-left));
+      max-width: min(360px, 86vw);
+      padding: 4px 8px;
+      font-size: 10px;
+      line-height: 1.25;
+      z-index: 11;
+      pointer-events: none;
+      color: #fff6d6;
+      border-width: 2px;
+    }
+    #obj-bar span { color: #7ef2a6; font-weight: 900; }
+
+    /* Fade transition */
+    #fade {
+      position: fixed;
+      inset: 0;
+      background: #0b0914;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+      z-index: 28;
+    }
+    #fade.on { opacity: 1; }
+
+    /* EarthBound Dialogue Box */
+    #dialog-box {
+      position: fixed;
+      left: max(10px, env(safe-area-inset-left));
+      right: max(10px, env(safe-area-inset-right));
+      bottom: max(12px, env(safe-area-inset-bottom));
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 10px 12px 12px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 24;
+      cursor: pointer;
+    }
+    #dialog-box.open { display: flex; }
+    #dialog-speaker {
+      color: #ffe27a;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+    #dialog-text {
+      font-size: 12.5px;
+      line-height: 1.38;
+      min-height: 34px;
+      color: #fffdf5;
+    }
+    #dialog-cursor {
+      align-self: flex-end;
+      color: #ffe27a;
+      font-size: 11px;
+      animation: blink 0.7s steps(2) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Bottom Status + Virtual Controls */
+    #party-bar {
+      position: fixed;
+      left: max(10px, env(safe-area-inset-left));
+      bottom: max(10px, env(safe-area-inset-bottom));
+      display: flex;
+      gap: 6px;
+      z-index: 12;
+      pointer-events: none;
+    }
+    .status-card {
+      width: 82px;
+      padding: 3px 5px;
+      background: #1b1730;
+      border: 2.5px solid #fffdf5;
+      border-radius: 5px;
+      box-shadow: 0 0 0 2px #161229, inset 0 0 0 1.5px #6b638f, 0 3px 0 rgba(0, 0, 0, 0.45);
+    }
+    .sc-name {
+      font-size: 9.5px;
+      color: #ffe27a;
+      text-align: center;
+      border-bottom: 1.5px solid #4d476b;
+      padding-bottom: 1px;
+      margin-bottom: 2px;
+    }
+    .sc-row { display: flex; justify-content: space-between; font-size: 9.5px; margin-top: 1px; }
+    .sc-odo { color: #7ef2a6; font-weight: 900; }
+    .sc-odo.pp { color: #8cd8ff; }
+
+    /* Virtual Joystick + A/B Buttons */
+    #stick-zone {
+      position: fixed;
+      left: 0;
+      bottom: 66px;
+      width: 48vw;
+      height: 44vh;
+      z-index: 10;
+      touch-action: none;
+    }
+    #stick-base {
+      position: fixed;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: rgba(22, 18, 41, 0.45);
+      border: 2px solid rgba(255, 253, 245, 0.5);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      display: none;
+      z-index: 11;
+    }
+    #stick-knob {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #f5c342;
+      border: 2px solid #161229;
+      transform: translate(-50%, -50%);
+    }
+    #ab-btns {
+      position: fixed;
+      right: max(10px, env(safe-area-inset-right));
+      bottom: max(12px, env(safe-area-inset-bottom));
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      z-index: 14;
+    }
+    .ab-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3px solid #fffdf5;
+      box-shadow: 0 0 0 2px #161229, 0 3px 0 rgba(0, 0, 0, 0.45);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #fffdf5;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.05;
+    }
+    #btn-b { background: #4f528f; width: 42px; height: 42px; }
+    #btn-a { background: #c94c4c; }
+    #btn-a.ready { background: #2d9c5f; transform: scale(1.06); }
+
+    /* Compact Hint Pill */
+    #hint {
+      position: fixed;
+      left: max(10px, env(safe-area-inset-left));
+      bottom: max(68px, calc(env(safe-area-inset-bottom) + 58px));
+      padding: 3px 7px;
+      font-size: 9.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 68vw;
+      z-index: 11;
+      pointer-events: none;
+      border-width: 2px;
+    }
+    .hint-mob { display: none; }
+
+    /* MAP Modal — SAVE/EXPORT/IMPORT strictly above the fold */
+    #map-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 10, 22, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 30;
+    }
+    #map-modal.open { display: flex; }
+    #map-card {
+      width: min(420px, 95vw);
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .map-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #5c567d;
+      padding-bottom: 5px;
+    }
+    .map-head h2 { margin: 0; font-size: 12.5px; color: #ffe27a; }
+    #minimap {
+      display: block;
+      width: 100%;
+      max-height: 200px;
+      border: 2px solid #fffdf5;
+      border-radius: 4px;
+      image-rendering: pixelated;
+      background: #4e8c54;
+    }
+    .save-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .save-status {
+      font-size: 10px;
+      color: #7ef2a6;
+      text-align: center;
+      min-height: 12px;
+    }
+    .warp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .warp-btn {
+      background: #251f40;
+      border: 2px solid #6b6491;
+      border-radius: 4px;
+      color: #fffdf5;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 5px 6px;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .warp-btn:hover, .warp-btn:active { border-color: #ffe27a; color: #ffe27a; }
+
+    /* Opt-in QA Bot HUD (?qa=bot) */
+    #qa-bot-hud {
+      position: fixed;
+      right: max(8px, env(safe-area-inset-right));
+      bottom: max(72px, calc(env(safe-area-inset-bottom) + 64px));
+      width: min(236px, 84vw);
+      padding: 7px 8px;
+      z-index: 25;
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 10px;
+      line-height: 1.3;
+    }
+    #qa-bot-hud.open { display: flex; }
+    .qa-head {
+      display: flex;
+      justify-content: space-between;
+      color: #ffe27a;
+      border-bottom: 1.5px solid #5c567d;
+      padding-bottom: 3px;
+    }
+    .qa-log {
+      background: #0b0914;
+      border: 1.5px solid #5c567d;
+      border-radius: 3px;
+      padding: 4px 5px;
+      max-height: 76px;
+      overflow-y: auto;
+      font-size: 9px;
+      color: #ff9c9c;
+      white-space: pre-wrap;
+    }
+    .qa-btns { display: flex; gap: 4px; }
+    .qa-btns .eb-btn { font-size: 9.5px; padding: 3px 5px; flex: 1; }
+
+    /* Portrait 390x844 tuning */
+    @media (max-width: 520px) {
+      #loc-box { max-width: 46vw; padding: 4px 6px; }
+      #loc-main { font-size: 10px; }
+      #loc-sub { font-size: 8.5px; }
+      .top-btns .eb-btn { font-size: 10px; padding: 4px 6px; }
+      .hint-desk { display: none; }
+      .hint-mob { display: inline; }
+      #hint { font-size: 8.8px; max-width: 66vw; }
+      #obj-bar { font-size: 9.2px; max-width: 92vw; }
+      .status-card { width: 76px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="fade"></div>
+
+  <div id="top-hud">
+    <div id="loc-box" class="eb-box">
+      <div id="loc-main">37 AVE · 78 ST</div>
+      <div id="loc-sub">Hero Block v2</div>
+    </div>
+    <div class="top-btns">
+      <button class="eb-btn" id="speed-btn">1X</button>
+      <button class="eb-btn" id="bgm-btn">♪</button>
+      <button class="eb-btn" id="map-btn">MAP</button>
+    </div>
+  </div>
+
+  <div id="obj-bar" class="eb-box"><span>CH.1</span> <span id="obj-text" style="color:#fff6d6;font-weight:700;">Inspect the blue mailbox outside 78-02.</span></div>
+
+  <div id="map-modal">
+    <div id="map-card" class="eb-box">
+      <div class="map-head">
+        <h2>37TH AVE HERO BLOCK MAP</h2>
+        <button class="eb-btn" id="map-close">✕</button>
+      </div>
+      <canvas id="minimap" width="320" height="192"></canvas>
+      <div class="save-row">
+        <button class="eb-btn" id="save-now-btn" style="font-size:9.5px;padding:5px 4px;">SAVE NOW</button>
+        <button class="eb-btn" id="export-save-btn" style="font-size:9.5px;padding:5px 4px;">EXPORT</button>
+        <button class="eb-btn" id="import-save-btn" style="font-size:9.5px;padding:5px 4px;">IMPORT</button>
+      </div>
+      <input type="file" id="import-save-file" accept=".json,application/json" style="display:none;" />
+      <div class="save-status" id="save-status">Offline save ready</div>
+      <div class="warp-grid" id="warp-grid"></div>
+    </div>
+  </div>
+
+  <div id="qa-bot-hud" class="eb-box" aria-live="polite">
+    <div class="qa-head">
+      <span>QA WANDER BOT</span>
+      <span id="qa-state">IDLE</span>
+    </div>
+    <div id="qa-metrics">Pass: 0 · Fail: 0 · Steps: 0/0</div>
+    <div class="qa-log" id="qa-log">Ready to test Ch.1 path &amp; lobby door.</div>
+    <div class="qa-btns">
+      <button class="eb-btn" id="qa-toggle-btn">START</button>
+      <button class="eb-btn" id="qa-reset-btn">RESET</button>
+      <button class="eb-btn" id="qa-close-btn">✕</button>
+    </div>
+  </div>
+
+  <div id="dialog-box" class="eb-box">
+    <div id="dialog-speaker">JUSSELIA</div>
+    <div id="dialog-text"></div>
+    <div id="dialog-cursor">▼</div>
+  </div>
+
+  <div id="hint" class="eb-box">
+    <span class="hint-desk">WASD/Arrows · X=2X · M=Map · A/Space=Check</span>
+    <span class="hint-mob">Drag to walk · Tap A to check</span>
+  </div>
+
+  <div id="party-bar">
+    <div class="status-card">
+      <div class="sc-name">JUSSELIA</div>
+      <div class="sc-row"><span>HP</span><span class="sc-odo">120</span></div>
+      <div class="sc-row"><span>PP</span><span class="sc-odo pp">045</span></div>
+    </div>
+    <div class="status-card">
+      <div class="sc-name">SPENCER</div>
+      <div class="sc-row"><span>HP</span><span class="sc-odo">065</span></div>
+      <div class="sc-row"><span>PP</span><span class="sc-odo pp">012</span></div>
+    </div>
+  </div>
+
+  <div id="stick-zone"></div>
+  <div id="stick-base"><div id="stick-knob"></div></div>
+
+  <div id="ab-btns">
+    <button class="ab-btn" id="btn-b">RUN<br>B</button>
+    <button class="ab-btn" id="btn-a">CHK<br>A</button>
+  </div>
+
+  <script src="v2/sprites.js"></script>
+  <script src="v2/world_hero_block.js"></script>
+  <script src="v2/story_ch1.js"></script>
+  <script src="v2/ui.js"></script>
+  <script src="v2/engine.js"></script>
+</body>
+</html>
