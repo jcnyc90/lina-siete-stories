@@ -1,0 +1,88 @@
+name: Lina Siete Stories QA & Isolation Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  qa-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check JS syntax on v2/*.js
+        run: |
+          for f in v2/*.js sw.js; do
+            if [ -f "$f" ]; then
+              echo "Checking $f"
+              node --check "$f"
+            fi
+          done
+
+      - name: Check relative asset paths (no leading slash)
+        run: |
+          python3 - << 'PY'
+          import glob, re, sys
+          bad = []
+          for pat in ("v2.html", "board.html", "earthbound.html", "v2/*.js", "sw.js"):
+              for path in glob.glob(pat):
+                  txt = open(path, encoding="utf-8", errors="ignore").read()
+                  hits = re.findall(r'''["'](/(?:assets|world|js|v2)/[^"']+)["']''', txt)
+                  if hits:
+                      bad.append((path, hits))
+          if bad:
+              print("Leading-slash asset paths found:", bad)
+              sys.exit(1)
+          print("OK: all asset paths are relative.")
+          PY
+
+      - name: Check strict project isolation
+        run: |
+          python3 - << 'PY'
+          import glob, re, sys
+          leaks = []
+          for pat in ("v2.html", "board.html", "earthbound.html", "v2/*.js", "sw.js", "manifest.json"):
+              for path in glob.glob(pat):
+                  txt = open(path, encoding="utf-8", errors="ignore").read()
+                  if re.search(r'\b(paseo|tpc|travers park chronicles)\b', txt, re.I):
+                      leaks.append(path)
+          if leaks:
+              print("Isolation check failed in:", leaks)
+              sys.exit(1)
+          print("OK: strict project isolation verified.")
+          PY
+
+      - name: Check 3x3 sprite dimensions & color limits
+        run: |
+          python3 - << 'PY'
+          import os, sys
+          try:
+              from PIL import Image
+          except ImportError:
+              print("Pillow not installed; skipping sprite pixel check.")
+              sys.exit(0)
+          specs = [
+              ("assets/jusselia_16bit_3x3.png", (96, 144), 16),
+              ("assets/spencer_16bit_3x3.png", (84, 72), 12),
+          ]
+          for path, expected_size, max_colors in specs:
+              if not os.path.exists(path):
+                  print(f"SKIP: {path} not present yet.")
+                  continue
+              im = Image.open(path).convert("RGBA")
+              assert im.size == expected_size, f"{path}: expected {expected_size}, got {im.size}"
+              data = list(im.getdata())
+              fuzzy = sum(1 for r, g, b, a in data if 0 < a < 255)
+              assert fuzzy == 0, f"{path}: found {fuzzy} semi-transparent edge pixels"
+              colors = {px[:3] for px in data if px[3] == 255}
+              assert len(colors) <= max_colors, f"{path}: {len(colors)} colors exceeds {max_colors}"
+              print(f"OK: {path} ({im.size}, {len(colors)} solid colors, 0 fuzzy edges)")
+          PY
