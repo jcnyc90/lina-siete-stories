@@ -284,13 +284,19 @@
         });
       }
 
-      // West wing
+      // West wing + roofline cornice cap & stone base sill
       fillBrickWall(g, 2 * TILE, 5 * TILE, 4 * TILE, 9 * TILE, TRIM_BRICK, '#7a442d');
+      drawCornice(g, 2 * TILE, 5 * TILE - 4, 4 * TILE);
+      px(g, 2 * TILE - 1, 14 * TILE - 2, 4 * TILE + 2, 4, '#d8c7a9');
+      px(g, 2 * TILE - 1, 14 * TILE + 2, 4 * TILE + 2, 2, '#9e8d71');
       drawHistoricWindow(g, 3 * TILE, 6 * TILE + 8, 18, 24, { curtains: true, flowers: true });
       drawHistoricWindow(g, 3 * TILE, 10 * TILE + 4, 18, 24, { lit: true });
 
-      // East wing
+      // East wing + roofline cornice cap & stone base sill
       fillBrickWall(g, 22 * TILE, 5 * TILE, 4 * TILE, 9 * TILE, TRIM_BRICK, '#7a442d');
+      drawCornice(g, 22 * TILE, 5 * TILE - 4, 4 * TILE);
+      px(g, 22 * TILE - 1, 14 * TILE - 2, 4 * TILE + 2, 4, '#d8c7a9');
+      px(g, 22 * TILE - 1, 14 * TILE + 2, 4 * TILE + 2, 2, '#9e8d71');
       drawHistoricWindow(g, 23 * TILE, 6 * TILE + 8, 18, 24, { lit: true, flowers: true });
       drawHistoricWindow(g, 23 * TILE, 10 * TILE + 4, 18, 24, { curtains: true });
 
@@ -332,9 +338,20 @@
       g.font = 'bold 5px monospace';
       g.textAlign = 'center';
       g.fillText('81-10', gx + 2 * TILE, gy - 22);
-      // Swung-open decorative wrought-iron gate leaves
-      px(g, gx + 2, gy - 14, 10, 28, 'rgba(28, 32, 44, 0.72)');
-      px(g, gx + 4 * TILE - 12, gy - 14, 10, 28, 'rgba(28, 32, 44, 0.72)');
+      // Swung-open crisp barred wrought-iron gate leaves matching perimeter fence
+      const drawGateLeaf = (lx, ly) => {
+        // Horizontal rails
+        px(g, lx, ly + 2, 12, 2, '#1b1f29');
+        px(g, lx, ly + 13, 12, 2, '#1b1f29');
+        px(g, lx, ly + 25, 12, 2, '#1b1f29');
+        // Vertical pickets with pointed finials
+        for (let bx = 0; bx <= 10; bx += 3) {
+          px(g, lx + bx, ly, 2, 28, '#2d3344');
+          px(g, lx + bx, ly - 2, 2, 2, '#5d6782');
+        }
+      };
+      drawGateLeaf(gx + 2, gy - 13);
+      drawGateLeaf(gx + 4 * TILE - 14, gy - 13);
       g.textAlign = 'left';
 
       // Vintage cast-iron courtyard lamps
