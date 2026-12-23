@@ -229,6 +229,7 @@
     address: '82-00 Northern Blvd (East Elmhurst / Corona Border)',
     title: 'Northern Blvd & 82nd St',
     subtitle: 'East Elmhurst / Corona Border',
+    tileSize: TILE,
     cols: 48,
     rows: 18,
     w: 48 * TILE,
