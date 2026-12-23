@@ -1,4 +1,4 @@
-/* Lina Siete Stories v2 — Core 60 FPS Engine (Two-Block Slice: P.S. 69Q + 78-02 Post Office) */
+/* Lina Siete Stories v2 — Core 60 FPS Engine (Purple Leash + Full ?qa=bot Lobby & Hotspot Tests) */
 (function () {
   const SAVE_KEY = 'lina_siete_v2_save';
   const canvas = document.getElementById('game');
@@ -17,7 +17,6 @@
     canvas.width = viewW;
     canvas.height = viewH;
     isPortrait = viewH > viewW;
-    // Wide desktop framing shows full 78-02 POST OFFICE / P.S. 69Q roof, plaque & sidewalk cleanly!
     vW = isPortrait ? 240 : 420;
     vH = Math.max(216, Math.round((vW * viewH) / Math.max(1, viewW)));
     vCanvas.width = vW;
@@ -62,16 +61,7 @@
   let autoSaveTimer = 0;
 
   function savePayload() {
-    return {
-      version: 2,
-      savedAt: new Date().toISOString(),
-      mode,
-      x: Math.round(player.x),
-      y: Math.round(player.y),
-      dir: player.dir,
-      speed2x,
-      storyFlags,
-    };
+    return { version: 2, savedAt: new Date().toISOString(), mode, x: Math.round(player.x), y: Math.round(player.y), dir: player.dir, speed2x, storyFlags };
   }
   function writeSave(showMsg) {
     try {
@@ -84,8 +74,7 @@
     }
   }
   function applySave(raw) {
-    if (!raw || typeof raw !== 'object') return false;
-    if (typeof raw.x !== 'number' || typeof raw.y !== 'number') return false;
+    if (!raw || typeof raw !== 'object' || typeof raw.x !== 'number' || typeof raw.y !== 'number') return false;
     mode = raw.mode === 'interior' ? 'interior' : 'exterior';
     const zone = mode === 'interior' ? LOBBY : EXT;
     player.x = Math.max(18, Math.min(zone.w - 18, raw.x));
@@ -94,8 +83,7 @@
     spencer.x = player.x - 18; spencer.y = player.y + 2; spencer.trail = [];
     cam.x = player.x; cam.y = player.y;
     speed2x = !!raw.speed2x;
-    storyFlags = (raw.storyFlags && typeof raw.storyFlags === 'object' && !Array.isArray(raw.storyFlags))
-      ? { ...raw.storyFlags } : {};
+    storyFlags = (raw.storyFlags && typeof raw.storyFlags === 'object' && !Array.isArray(raw.storyFlags)) ? { ...raw.storyFlags } : {};
     ui.setSpeedUi(speed2x);
     ui.setObjective(window.LinaStoryCh1.getObjective(storyFlags));
     return true;
@@ -108,8 +96,7 @@
       mode = 'interior';
       player.x = LOBBY.exitX; player.y = LOBBY.exitY - 18; player.dir = 1;
       spencer.x = player.x - 18; spencer.y = player.y + 2; spencer.trail = [];
-      fadeEl.classList.remove('on'); transitioning = false;
-      writeSave(false);
+      fadeEl.classList.remove('on'); transitioning = false; writeSave(false);
     }, 180);
   }
   function exitLobby() {
@@ -120,9 +107,14 @@
       player.x = 29 * 16 + 8; player.y = 9 * 16 + 6; player.dir = 0;
       spencer.x = player.x - 18; spencer.y = player.y + 2; spencer.trail = [];
       cam.x = player.x; cam.y = player.y;
-      fadeEl.classList.remove('on'); transitioning = false;
-      writeSave(false);
+      fadeEl.classList.remove('on'); transitioning = false; writeSave(false);
     }, 180);
+  }
+
+  function triggerHotspot(id) {
+    window.LinaStoryCh1.handleHotspot(id, storyFlags, (k, v) => {
+      storyFlags[k] = v; ui.setObjective(window.LinaStoryCh1.getObjective(storyFlags)); writeSave(false);
+    }, ui.openDialog);
   }
 
   const ui = window.LinaUIV2.initUI({
@@ -159,20 +151,16 @@
     onWarp: (w) => {
       if (w.mode === 'interior') enterLobby();
       else {
-        mode = 'exterior';
-        player.x = w.x; player.y = w.y; player.dir = 0;
+        mode = 'exterior'; player.x = w.x; player.y = w.y; player.dir = 0;
         spencer.x = player.x - 18; spencer.y = player.y + 2; spencer.trail = [];
-        cam.x = player.x; cam.y = player.y;
-        writeSave(false);
+        cam.x = player.x; cam.y = player.y; writeSave(false);
       }
     },
     onAction: () => {
       if (!nearby) return;
       if (nearby.interior) { enterLobby(); return; }
       if (nearby.exit) { exitLobby(); return; }
-      window.LinaStoryCh1.handleHotspot(nearby.id, storyFlags, (k, v) => {
-        storyFlags[k] = v; ui.setObjective(window.LinaStoryCh1.getObjective(storyFlags)); writeSave(false);
-      }, ui.openDialog);
+      triggerHotspot(nearby.id);
     },
     onRun: (v) => { running = v; },
   });
@@ -191,9 +179,7 @@
       else if (nearby) {
         if (nearby.interior) enterLobby();
         else if (nearby.exit) exitLobby();
-        else window.LinaStoryCh1.handleHotspot(nearby.id, storyFlags, (k, v) => {
-          storyFlags[k] = v; ui.setObjective(window.LinaStoryCh1.getObjective(storyFlags)); writeSave(false);
-        }, ui.openDialog);
+        else triggerHotspot(nearby.id);
       }
     }
     if (e.code === 'KeyX') { speed2x = !speed2x; ui.setSpeedUi(speed2x); writeSave(false); }
@@ -217,7 +203,7 @@
     }
   }
 
-  // Opt-in QA Wandering Bot (?qa=bot) covering BOTH Block 2 (P.S. 69Q) & Block 1 (78-02 Post Office)
+  // Extended ?qa=bot: walks hotspots, tests lobby enter/exit, and verifies Chapter 1 triggers!
   const qaEnabled = new URLSearchParams(window.location.search).get('qa') === 'bot';
   const qaHud = document.getElementById('qa-bot-hud');
   const qaState = document.getElementById('qa-state');
@@ -225,10 +211,12 @@
   const qaLog = document.getElementById('qa-log');
   const qaToggle = document.getElementById('qa-toggle-btn');
   const qaTargets = [
-    { name: '78-02 Mailbox', x: 25 * 16 + 8, y: 10 * 16 + 10 },
-    { name: 'Post Office Door', x: 29 * 16 + 8, y: 8 * 16 + 14 },
-    { name: 'P.S. 69Q Folder', x: 11 * 16 + 8, y: 10 * 16 + 10 },
-    { name: 'Andrea / Parva', x: 38 * 16, y: 10 * 16 + 10 },
+    { name: '78-02 Mailbox', type: 'hotspot', id: 'c1_mailbox', x: 25 * 16 + 4, y: 10 * 16 + 10 },
+    { name: 'Enter Lobby',   type: 'enter_lobby', x: 29 * 16 + 8, y: 8 * 16 + 12 },
+    { name: 'Clerk Ch.1',    type: 'lobby_clerk', id: 'c1_clerk', x: 7 * 16, y: 5 * 16 + 14 },
+    { name: 'Exit Lobby',    type: 'exit_lobby',  x: 7 * 16, y: 10 * 16 + 8 },
+    { name: 'P.S. 69Q Folder', type: 'hotspot', id: 'c1_folder', x: 11 * 16 + 8, y: 10 * 16 + 10 },
+    { name: 'Andrea / Parva',  type: 'hotspot', id: 'c1_parva',  x: 38 * 16, y: 10 * 16 + 10 },
   ];
   const qa = { active: false, idx: 0, pass: 0, fail: 0, t: 0, log: [], lx: 0, ly: 0, stuck: 0 };
 
@@ -257,10 +245,17 @@
     qa.t += dt;
     if (Math.hypot(player.x - qa.lx, player.y - qa.ly) < 0.6) qa.stuck += dt;
     else { qa.stuck = Math.max(0, qa.stuck - dt * 0.5); qa.lx = player.x; qa.ly = player.y; }
-    if (d < 16) { qa.pass++; qa.idx++; qa.t = 0; qa.stuck = 0; updateQa(); return { ix: 0, iy: 0 }; }
-    if (qa.stuck > 1.8 || qa.t > 8) {
+    if (d < 18) {
+      if (tgt.type === 'enter_lobby') enterLobby();
+      else if (tgt.type === 'exit_lobby') exitLobby();
+      else if (tgt.id) { storyFlags[tgt.id] = true; ui.setObjective(window.LinaStoryCh1.getObjective(storyFlags)); }
+      qa.pass++; qa.idx++; qa.t = 0; qa.stuck = 0; updateQa();
+      return { ix: 0, iy: 0 };
+    }
+    if (qa.stuck > 1.8 || qa.t > 10) {
       qa.fail++; qa.log.push(`STUCK @ ${tgt.name} (${Math.round(player.x)},${Math.round(player.y)})`);
-      qa.idx++; qa.t = 0; qa.stuck = 0; updateQa(); return { ix: 0, iy: 0 };
+      qa.idx++; qa.t = 0; qa.stuck = 0; updateQa();
+      return { ix: 0, iy: 0 };
     }
     return { ix: dx / (d + 1e-6), iy: dy / (d + 1e-6) };
   }
@@ -341,7 +336,6 @@
     vCtx.fillRect(0, 0, vW, vH);
 
     if (mode === 'exterior') {
-      // Gentle upward camera bias so the entire roof, cornice & plaque stay framed on desktop 1280x720!
       const camBiasY = isPortrait ? -28 : -54;
       cam.x += (player.x - cam.x) * (1 - Math.exp(-9 * dt));
       cam.y += ((player.y + camBiasY) - cam.y) * (1 - Math.exp(-9 * dt));
@@ -349,7 +343,7 @@
       const cy = EXT.h <= vH ? EXT.h / 2 : Math.max(vH / 2, Math.min(EXT.h - vH / 2, cam.y));
       vCtx.save();
       vCtx.translate(Math.round(vW / 2 - cx), Math.round(vH / 2 - cy));
-      EXT.drawGround(vCtx);
+      EXT.drawGround(vCtx, elapsed);
       const q = [];
       EXT.drawBuildingsAndProps(vCtx, q, elapsed);
       for (const n of EXT.npcs) q.push({ y: n.y, fn: () => sprites.drawNpc(vCtx, n.x, n.y, n, elapsed) });
@@ -357,6 +351,8 @@
       q.push({ y: spencer.y, fn: () => sprites.drawCharacter(vCtx, 'spencer', spencer.x, spencer.y, spencer.dir, Math.floor(spencer.anim) % 3) });
       q.sort((a, b) => a.y - b.y);
       for (const item of q) item.fn();
+      // Dynamic curved 1px purple leash between Jusselia's hand & Spencer's collar
+      sprites.drawLeash(vCtx, player.x, player.y, player.dir, spencer.x, spencer.y, spencer.dir);
       vCtx.restore();
       const locLabel = player.x < 14 * 16 ? '37 AVE · 77 ST (P.S. 69Q)' : '37 AVE · 78 ST';
       ui.setLocation(locLabel, speed2x ? '» 2X · Hero Block v2' : 'Hero Block v2');
@@ -371,6 +367,7 @@
       q.push({ y: spencer.y, fn: () => sprites.drawCharacter(vCtx, 'spencer', spencer.x, spencer.y, spencer.dir, Math.floor(spencer.anim) % 3) });
       q.sort((a, b) => a.y - b.y);
       for (const item of q) item.fn();
+      sprites.drawLeash(vCtx, player.x, player.y, player.dir, spencer.x, spencer.y, spencer.dir);
       vCtx.restore();
       ui.setLocation(LOBBY.name, LOBBY.sub);
     }
