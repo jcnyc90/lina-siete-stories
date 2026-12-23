@@ -1,16 +1,17 @@
-/* Lina Siete Stories v2 — Playable Chapter 1 State Machine (STORY_BIBLE.md)
- * Steps: c1_mailbox -> c1_clerk -> c1_folder (P.S. 69Q) -> c1_parva
+/* Lina Siete Stories v2 — Complete Playable Chapter 1 State Machine (STORY_BIBLE.md)
+ * Steps: c1_mailbox -> c1_clerk -> c1_folder (P.S. 69Q) -> c1_parva (Parva Cafe Interior Finale!)
  */
 (function (root) {
   const STEPS = [
     { id: 'c1_mailbox', obj: 'Inspect the blue USPS mailbox outside 78-02.' },
     { id: 'c1_clerk',   obj: 'Enter 78-02 Lobby and ask the Postal Clerk.' },
     { id: 'c1_folder',  obj: 'Cross 78th St west to P.S. 69Q for the yellow folder.' },
-    { id: 'c1_parva',   obj: 'Meet Andrea east at the Parva Cafe awning.' },
-    { id: 'c1_done',    obj: 'Chapter 1 Complete! Free roam unlocked.' },
+    { id: 'c1_parva',   obj: 'Enter Parva Cafe east on 79th St & talk to Andrea.' },
+    { id: 'c1_done',    obj: 'Explore Jackson Heights' },
   ];
 
   function getObjective(flags) {
+    if (flags.ch1_complete || flags.c1_parva) return 'Explore Jackson Heights';
     for (const s of STEPS) {
       if (s.id === 'c1_done') return s.obj;
       if (!flags[s.id]) return s.obj;
@@ -18,7 +19,7 @@
     return STEPS[0].obj;
   }
 
-  function handleHotspot(id, flags, setFlag, openDialog) {
+  function handleHotspot(id, flags, setFlag, openDialog, onCh1Complete) {
     if (id === 'ps69_sign') {
       openDialog('P.S. 69Q · 77-02 37TH AVE', [
         'Historic red-brick Jackson Heights public elementary school on 37th Ave.',
@@ -53,7 +54,7 @@
           'Postal Clerk: "Whoever dropped those notices crossed 78th St west toward P.S. 69Q—look by the tree for a yellow folder."',
         ]);
       } else {
-        openDialog('POSTAL CLERK', ['Postal Clerk: "Cross 78th St west to P.S. 69Q for the yellow folder, then catch Andrea east by Parva Cafe!"']);
+        openDialog('POSTAL CLERK', ['Postal Clerk: "Cross 78th St west to P.S. 69Q for the yellow folder, then visit Andrea inside Parva Cafe on 79th St!"']);
       }
       return true;
     }
@@ -65,27 +66,33 @@
         setFlag('c1_folder', true);
         openDialog('YELLOW FOLDER · P.S. 69Q', [
           'Jusselia pulls out a crumpled route sheet listing buildings across 37th Ave.',
-          'Spencer sniffs the corner and barks—it smells like roasted coffee and pandebono!',
-          'Next stop: cross back east past 78-02 Post Office to meet Andrea by Parva Cafe.',
+          'Spencer sniffs the corner and barks—it smells like roasted coffee and warm pandebono!',
+          'Next stop: cross east past 78-02 Post Office and step inside Parva Cafe on 79th St.',
         ]);
       } else {
-        openDialog('YELLOW FOLDER · P.S. 69Q', ['Already logged! Bring the route sheet east to Andrea.']);
+        openDialog('YELLOW FOLDER · P.S. 69Q', ['Already logged! Bring the route sheet east inside Parva Cafe to Andrea.']);
       }
       return true;
     }
 
     if (id === 'c1_parva') {
       if (!flags.c1_folder) {
-        openDialog('ANDREA', ['Andrea: "Hey Jusselia! Grab the mailbox clue, talk to the clerk inside 78-02, and check that yellow folder outside P.S. 69Q first."']);
-      } else if (!flags.c1_parva) {
+        openDialog('ANDREA · PARVA CAFE', [
+          'Andrea: "Grab a warm pandebono! Check the 78-02 mailbox, ask the clerk inside, and grab the yellow folder outside P.S. 69Q first."',
+        ]);
+      } else if (!flags.ch1_complete) {
         setFlag('c1_parva', true);
-        openDialog('ANDREA · CHAPTER 1 COMPLETE', [
-          'Andrea: "Look at this ink stamp—it matches the phantom courier off the 7:14 Express!"',
-          '★ CHAPTER 1 COMPLETE: The Misdirected Notice!',
-          'Teaser: Next up — Chapter 2 under the elevated 7 Train at 74th St–Broadway.',
+        setFlag('ch1_complete', true);
+        if (onCh1Complete) onCh1Complete();
+        openDialog('ANDREA · ★ CH.1 COMPLETE', [
+          'Andrea: "Wait a second—this \'78-02 ANNEX\' stamp matches the phantom courier off the 7:14 Express!"',
+          '★ CHAPTER 1 COMPLETE: The Misdirected Notice! Progress saved offline.',
+          'Next up: free roam across all 3 blocks—Chapter 2 awaits under the 7 Train at 74th St–Broadway!',
         ]);
       } else {
-        openDialog('ANDREA', ['Andrea: "Chapter 1 is wrapped! Save your progress in MAP anytime before we head to 74th St."']);
+        openDialog('ANDREA · PARVA CAFE', [
+          'Andrea: "Cortado\'s on me whenever you want to explore Jackson Heights!"',
+        ]);
       }
       return true;
     }
