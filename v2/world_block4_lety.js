@@ -153,6 +153,7 @@
     spawn: { x: 12 * TILE + 8, y: 10 * TILE + 6, dir: 0 },
     door: { x: 12 * TILE + 8, y: 8 * TILE + 6, target: 'lety_bakery_interior' },
     exit: { x: 9 * TILE, y: 11 * TILE, target: 'block4_lety' },
+    npcs: [],
 
     solids: [
       // West neighbor storefront
