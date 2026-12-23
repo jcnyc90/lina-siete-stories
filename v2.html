@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Lina Siete Stories v2 — 37th Ave Hero Block</title>
+  <title>Lina Siete Stories v2 — Jackson Heights 16-Bit</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#161229" />
   <style>
     * {
       box-sizing: border-box;
@@ -52,6 +54,7 @@
       padding: 5px 8px;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .eb-btn:active { transform: translateY(1px); }
     .eb-btn.active {
@@ -69,18 +72,19 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 6px;
+      gap: 5px;
       pointer-events: none;
       z-index: 12;
       flex-wrap: nowrap;
     }
     #loc-box {
-      padding: 4px 8px;
+      padding: 4px 7px;
       font-size: 11px;
       line-height: 1.25;
       pointer-events: auto;
       min-width: 0;
-      max-width: 56vw;
+      max-width: 48vw;
+      flex: 0 1 auto;
     }
     #loc-main { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     #loc-sub { color: #ffe27a; font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -90,14 +94,15 @@
       pointer-events: auto;
       flex-wrap: nowrap;
       flex-shrink: 0;
+      align-items: center;
     }
 
-    /* Compact Chapter 1 Objective Banner */
+    /* Compact Objective Banner */
     #obj-bar {
       position: fixed;
       top: max(50px, calc(env(safe-area-inset-top) + 42px));
       left: max(8px, env(safe-area-inset-left));
-      max-width: min(360px, 86vw);
+      max-width: min(370px, 88vw);
       padding: 4px 8px;
       font-size: 10px;
       line-height: 1.25;
@@ -106,7 +111,7 @@
       color: #fff6d6;
       border-width: 2px;
     }
-    #obj-bar span { color: #7ef2a6; font-weight: 900; }
+    #obj-tag { color: #7ef2a6; font-weight: 900; }
 
     /* Fade transition */
     #fade {
@@ -266,7 +271,7 @@
     }
     .hint-mob { display: none; }
 
-    /* MAP Modal — SAVE/EXPORT/IMPORT strictly above the fold */
+    /* MAP Modal — SAVE/EXPORT/IMPORT & all 8 block travel buttons above the fold */
     #map-modal {
       position: fixed;
       inset: 0;
@@ -274,31 +279,31 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 10px;
       z-index: 30;
     }
     #map-modal.open { display: flex; }
     #map-card {
-      width: min(420px, 95vw);
-      max-height: 90dvh;
+      width: min(440px, 95vw);
+      max-height: 92dvh;
       overflow-y: auto;
-      padding: 10px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
     .map-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 2px solid #5c567d;
-      padding-bottom: 5px;
+      padding-bottom: 4px;
     }
-    .map-head h2 { margin: 0; font-size: 12.5px; color: #ffe27a; }
+    .map-head h2 { margin: 0; font-size: 12px; color: #ffe27a; }
     #minimap {
       display: block;
       width: 100%;
-      max-height: 200px;
+      max-height: 145px;
       border: 2px solid #fffdf5;
       border-radius: 4px;
       image-rendering: pixelated;
@@ -310,15 +315,22 @@
       gap: 5px;
     }
     .save-status {
-      font-size: 10px;
+      font-size: 9.5px;
       color: #7ef2a6;
       text-align: center;
-      min-height: 12px;
+      min-height: 11px;
+    }
+    .warp-section {
+      font-size: 9px;
+      color: #ffe27a;
+      letter-spacing: 0.4px;
+      margin-top: 2px;
+      text-transform: uppercase;
     }
     .warp-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 5px;
+      gap: 4px;
     }
     .warp-btn {
       background: #251f40;
@@ -326,7 +338,7 @@
       border-radius: 4px;
       color: #fffdf5;
       font-family: inherit;
-      font-size: 10px;
+      font-size: 9.8px;
       font-weight: 800;
       padding: 5px 6px;
       text-align: left;
@@ -336,6 +348,7 @@
       text-overflow: ellipsis;
     }
     .warp-btn:hover, .warp-btn:active { border-color: #ffe27a; color: #ffe27a; }
+    .warp-btn.active { border-color: #7ef2a6; background: #1d3630; color: #7ef2a6; }
 
     /* Opt-in QA Bot HUD (?qa=bot) */
     #qa-bot-hud {
@@ -373,12 +386,13 @@
     .qa-btns { display: flex; gap: 4px; }
     .qa-btns .eb-btn { font-size: 9.5px; padding: 3px 5px; flex: 1; }
 
-    /* Portrait 390x844 tuning */
+    /* Portrait 390x844 tuning — single-row top bar with 4 compact buttons */
     @media (max-width: 520px) {
-      #loc-box { max-width: 46vw; padding: 4px 6px; }
-      #loc-main { font-size: 10px; }
-      #loc-sub { font-size: 8.5px; }
-      .top-btns .eb-btn { font-size: 10px; padding: 4px 6px; }
+      #loc-box { max-width: 40vw; padding: 3px 5px; }
+      #loc-main { font-size: 9.2px; }
+      #loc-sub { font-size: 8px; }
+      .top-btns { gap: 3px; }
+      .top-btns .eb-btn { font-size: 9px; padding: 4px 5px; border-width: 2px; }
       .hint-desk { display: none; }
       .hint-mob { display: inline; }
       #hint { font-size: 8.8px; max-width: 66vw; }
@@ -397,21 +411,22 @@
       <div id="loc-sub">Hero Block v2</div>
     </div>
     <div class="top-btns">
+      <button class="eb-btn" id="time-btn" title="Cycle time of day">DAY</button>
       <button class="eb-btn" id="speed-btn">1X</button>
       <button class="eb-btn" id="bgm-btn">♪</button>
       <button class="eb-btn" id="map-btn">MAP</button>
     </div>
   </div>
 
-  <div id="obj-bar" class="eb-box"><span>CH.1</span> <span id="obj-text" style="color:#fff6d6;font-weight:700;">Inspect the blue mailbox outside 78-02.</span></div>
+  <div id="obj-bar" class="eb-box"><span id="obj-tag">CH.1</span> <span id="obj-text" style="color:#fff6d6;font-weight:700;">Inspect the blue mailbox outside 78-02.</span></div>
 
   <div id="map-modal">
     <div id="map-card" class="eb-box">
       <div class="map-head">
-        <h2>37TH AVE HERO BLOCK MAP</h2>
+        <h2>JACKSON HEIGHTS TRAVEL MAP</h2>
         <button class="eb-btn" id="map-close">✕</button>
       </div>
-      <canvas id="minimap" width="320" height="192"></canvas>
+      <canvas id="minimap" width="320" height="150"></canvas>
       <div class="save-row">
         <button class="eb-btn" id="save-now-btn" style="font-size:9.5px;padding:5px 4px;">SAVE NOW</button>
         <button class="eb-btn" id="export-save-btn" style="font-size:9.5px;padding:5px 4px;">EXPORT</button>
@@ -419,7 +434,10 @@
       </div>
       <input type="file" id="import-save-file" accept=".json,application/json" style="display:none;" />
       <div class="save-status" id="save-status">Offline save ready</div>
-      <div class="warp-grid" id="warp-grid"></div>
+      <div class="warp-section">Hero Corridor · 37th Ave (Blocks 1–3)</div>
+      <div class="warp-grid" id="warp-grid-hero"></div>
+      <div class="warp-section">Neighborhood Expansion (Blocks 4–8)</div>
+      <div class="warp-grid" id="warp-grid-ext"></div>
     </div>
   </div>
 
@@ -444,7 +462,7 @@
   </div>
 
   <div id="hint" class="eb-box">
-    <span class="hint-desk">WASD/Arrows · X=2X · M=Map · A/Space=Check</span>
+    <span class="hint-desk">WASD/Arrows · X=2X · M=Map · T=Time · A=Check</span>
     <span class="hint-mob">Drag to walk · Tap A to check</span>
   </div>
 
@@ -469,10 +487,38 @@
     <button class="ab-btn" id="btn-a">CHK<br>A</button>
   </div>
 
+  <!-- Core Hero Block -->
   <script src="v2/sprites.js"></script>
   <script src="v2/world_hero_block.js"></script>
   <script src="v2/story_ch1.js"></script>
+
+  <!-- Atmosphere, Audio, FX, Dialogue & Collectibles -->
+  <script src="v2/liquid_fx.js"></script>
+  <script src="v2/weather_time.js"></script>
+  <script src="v2/audio.js"></script>
+  <script src="v2/npc_dialogue.js"></script>
+  <script src="v2/collectibles.js"></script>
+
+  <!-- Expansion Blocks 4–8 & Chapters 2–3 -->
+  <script src="v2/world_block4_lety.js"></script>
+  <script src="v2/world_block5_travers.js"></script>
+  <script src="v2/world_block6_courtyard.js"></script>
+  <script src="v2/world_block7_roosevelt.js"></script>
+  <script src="v2/world_block8_northern.js"></script>
+  <script src="v2/story_ch2.js"></script>
+  <script src="v2/story_ch3.js"></script>
+
+  <!-- UI & Core Engine -->
   <script src="v2/ui.js"></script>
   <script src="v2/engine.js"></script>
+
+  <!-- Safe PWA Registration (skipped on file:// or unsupported hosts) -->
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
