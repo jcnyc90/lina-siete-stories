@@ -418,6 +418,14 @@
       .hint-desk { display: none; }
       .hint-mob { display: inline; }
     }
+
+    .top-btns { flex-wrap: nowrap !important; flex-shrink: 0; }
+    @media (max-width: 520px) {
+      #loc-box { max-width: 46vw !important; padding: 4px 7px !important; }
+      #loc-main { font-size: 10px !important; }
+      #loc-sub { font-size: 9px !important; }
+      .top-btns .eb-btn { font-size: 10px !important; padding: 4px 6px !important; }
+    }
   </style>
 </head>
 <body>
@@ -1125,33 +1133,7 @@
         g.stroke();
       }
 
-      // Hero 78-02 Post Office double entrance doors, steps & crisp facade sign!
-      if (isPO && poFrontEdge && !overworldView) {
-        const [fx1, fy1, fx2, fy2] = poFrontEdge;
-        const mx = Math.round((fx1 + fx2) * 0.5);
-        const my = Math.round((fy1 + fy2) * 0.5);
-        // Stone entrance steps
-        px(g, mx - 11, my - 1, 22, 3, '#cfc3ab');
-        px(g, mx - 12, my + 1, 24, 2, '#9e927c');
-        // Double brass-trimmed oak/glass doors
-        px(g, mx - 8, my - 11, 16, 11, '#201a2a');
-        px(g, mx - 7, my - 10, 6, 9, '#7a4b32');
-        px(g, mx + 1, my - 10, 6, 9, '#7a4b32');
-        px(g, mx - 6, my - 9, 4, 4, '#ffe7a6');
-        px(g, mx + 2, my - 9, 4, 4, '#ffe7a6');
-        px(g, mx - 2, my - 5, 1, 2, '#ffd86b');
-        px(g, mx + 1, my - 5, 1, 2, '#ffd86b');
-        // Crisp facade plaque sign: 78-02 POST OFFICE
-        const sy = Math.round(my - extH + 3);
-        const sx = Math.round(mx + dx - 31);
-        px(g, sx, sy, 62, 9, '#1c2c4a');
-        g.strokeStyle = '#f5d27a'; g.lineWidth = 1;
-        g.strokeRect(sx + 0.5, sy + 0.5, 61, 8);
-        g.font = 'bold 5.5px "Courier New", monospace';
-        g.textAlign = 'center';
-        g.fillStyle = '#fff5d4';
-        g.fillText('78-02 POST OFFICE', sx + 31, sy + 6.5);
-      }
+
 
       // 3. Elevated Oblique Rooftop Polygon with parapet trim & rooftop AC/vents
       g.fillStyle = isPO ? '#676282' : pal.roof;
@@ -1177,6 +1159,39 @@
         px(g, rx + 1, ry + 1, 8, 2, '#d5dbe6');
         px(g, rx + 2, ry + 4, 3, 2, '#4a5268');
         px(g, rx + 6, ry + 4, 2, 2, '#4a5268');
+      }
+
+      // Hero 78-02 Post Office facade sign, brass double doors & stone steps (always visible on center-front!)
+      if (isPO && !overworldView) {
+        const mx = Math.round((b.minX + b.maxX) * 0.5);
+        const my = Math.round(b.maxY - 5);
+        // Stone entrance steps with subtle contact shadow
+        px(g, mx - 14, my + 2, 28, 3, 'rgba(18,16,32,0.28)');
+        px(g, mx - 13, my - 1, 26, 3, '#ded3be');
+        px(g, mx - 14, my + 1, 28, 2, '#a89a82');
+        // Double brass-trimmed oak/glass doors
+        px(g, mx - 9, my - 13, 18, 12, '#1e1728');
+        px(g, mx - 8, my - 12, 7, 10, '#7d4b30');
+        px(g, mx + 1, my - 12, 7, 10, '#7d4b30');
+        px(g, mx - 7, my - 11, 5, 5, '#ffe8a8');
+        px(g, mx + 2, my - 11, 5, 5, '#ffe8a8');
+        px(g, mx - 7, my - 11, 2, 2, '#fffdf2');
+        px(g, mx + 2, my - 11, 2, 2, '#fffdf2');
+        // Brass door handles & transom trim
+        px(g, mx - 2, my - 6, 1, 2, '#ffd659');
+        px(g, mx + 1, my - 6, 1, 2, '#ffd659');
+        px(g, mx - 10, my - 14, 20, 2, '#f5d27a');
+        // Crisp navy-and-gold facade plaque mounted squarely above the doors
+        const sy = Math.round(my - extH - 2);
+        const sx = Math.round(mx - 36);
+        px(g, sx + 1, sy + 1, 72, 11, 'rgba(16,12,26,0.45)');
+        px(g, sx, sy, 72, 11, '#1a2d4f');
+        g.strokeStyle = '#f5d27a'; g.lineWidth = 1;
+        g.strokeRect(sx + 0.5, sy + 0.5, 71, 10);
+        g.font = 'bold 6px "Courier New", monospace';
+        g.textAlign = 'center';
+        g.fillStyle = '#fff8dc';
+        g.fillText('78-02 POST OFFICE', sx + 36, sy + 7.5);
       }
     }
 
@@ -1840,6 +1855,16 @@
               g.fillStyle = 'rgba(255,224,130,0.22)';
               g.beginPath(); g.arc(pr.x, pr.y - 13, 10, 0, Math.PI * 2); g.fill();
               g.drawImage(TILES.lamp, pr.x - 4, pr.y - 15);
+              // Crisp NYC green corner sign blade on the 78th St / 37th Ave corner lamp
+              if (heroPostOffice && pr.x < heroPostOffice.minX) {
+                px(g, pr.x - 16, pr.y - 23, 34, 7, '#1d6e43');
+                g.strokeStyle = '#f5f2eb'; g.lineWidth = 0.7;
+                g.strokeRect(pr.x - 15.5, pr.y - 22.5, 33, 6);
+                g.font = 'bold 4.2px "Courier New", monospace';
+                g.textAlign = 'center';
+                g.fillStyle = '#fffdf5';
+                g.fillText('37 AVE / 78 ST', pr.x + 1, pr.y - 17.8);
+              }
             } else if (pr.type === 'tree') {
               g.fillStyle = 'rgba(18,16,32,0.30)';
               g.beginPath(); g.ellipse(pr.x + 4, pr.y + 1, 11, 4.5, 0.15, 0, Math.PI * 2); g.fill();
@@ -1896,18 +1921,116 @@
 
     function drawInterior(g, elapsed) {
       const room = currentInterior;
+      const isPOLobby = currentInteriorKey === 'post_office';
       px(g, 0, 0, vW, vH, '#141020');
       const ox = Math.floor((vW - room.w) / 2), oy = Math.floor((vH - room.h) / 2);
       g.save(); g.translate(ox, oy);
-      for (let fx = 0; fx < room.w; fx += 16) {
-        for (let fy = 40; fy < room.h; fy += 16) px(g, fx, fy, 16, 16, ((fx/16)+(fy/16))%2===0 ? room.floor1 : room.floor2);
+
+      if (isPOLobby) {
+        // Warm terrazzo floor tiles with brass divider strips & subtle speckles
+        for (let fx = 0; fx < room.w; fx += 16) {
+          for (let fy = 40; fy < room.h; fy += 16) {
+            const alt = ((fx / 16) + (fy / 16)) % 2 === 0;
+            px(g, fx, fy, 16, 16, alt ? '#e8dfd0' : '#d8ccb8');
+            px(g, fx, fy, 16, 1, 'rgba(184,154,88,0.35)');
+            px(g, fx, fy, 1, 16, 'rgba(184,154,88,0.35)');
+            // Terrazzo mineral flecks
+            px(g, fx + 4, fy + 5, 1, 1, '#a69682');
+            px(g, fx + 11, fy + 9, 1, 1, '#7a5c46');
+            px(g, fx + 7, fy + 13, 1, 1, '#c9a66b');
+          }
+        }
+        // Wood wainscot floor border
+        px(g, 0, 40, 12, room.h - 40, '#6e4934');
+        px(g, room.w - 12, 40, 12, room.h - 40, '#6e4934');
+        // Limestone upper wall + warm oak wainscoting
+        px(g, 0, 0, room.w, 42, '#cbbba0');
+        px(g, 0, 32, room.w, 10, '#6b442d');
+        px(g, 0, 31, room.w, 2, '#d4af5f');
+
+        // 1940 WPA-style Jackson Heights Mural framed behind the clerk counter!
+        const mx = 42, my = 5, mw = room.w - 84, mh = 24;
+        px(g, mx - 2, my - 2, mw + 4, mh + 4, '#593926');
+        px(g, mx - 1, my - 1, mw + 2, mh + 2, '#e3be68');
+        // Golden sky gradient bands
+        px(g, mx, my, mw, 9, '#f2b866');
+        px(g, mx, my + 9, mw, 7, '#f7d68d');
+        px(g, mx, my + 16, mw, 8, '#8ec2a3');
+        // Soft clouds
+        px(g, mx + 10, my + 4, 14, 3, '#fff6db');
+        px(g, mx + 56, my + 3, 18, 3, '#fff6db');
+        // Pre-war garden apartment silhouettes
+        px(g, mx + 6, my + 11, 16, 10, '#b55d47');
+        px(g, mx + 26, my + 9, 14, 12, '#c97e57');
+        px(g, mx + 68, my + 10, 18, 11, '#9c4e43');
+        // Elevated 7 Train viaduct silhouette
+        px(g, mx, my + 15, mw, 3, '#4f4a66');
+        px(g, mx + 18, my + 18, 3, 6, '#38344a');
+        px(g, mx + 50, my + 18, 3, 6, '#38344a');
+        px(g, mx + 40, my + 12, 16, 3, '#3b73a8');
+        px(g, mx + 41, my + 13, 3, 1, '#ffe599');
+        px(g, mx + 46, my + 13, 3, 1, '#ffe599');
+        px(g, mx + 51, my + 13, 3, 1, '#ffe599');
+
+        // Brass P.O. Boxes lining the left & right side walls
+        for (const sideX of [14, room.w - 36]) {
+          px(g, sideX - 1, 7, 24, 24, '#2a1d17');
+          for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 4; c++) {
+              const bx = sideX + c * 5.5, by = 9 + r * 7;
+              px(g, Math.round(bx), Math.round(by), 5, 6, '#c79e4a');
+              px(g, Math.round(bx + 1), Math.round(by + 1), 3, 2, '#5c4119');
+              px(g, Math.round(bx + 2), Math.round(by + 4), 1, 1, '#ffe89c');
+            }
+          }
+        }
+
+        // Side-wall vertical brass P.O. box bank strip near entrance
+        for (let r = 0; r < 5; r++) {
+          px(g, 2, 52 + r * 12, 9, 10, '#c79e4a');
+          px(g, 4, 54 + r * 12, 5, 4, '#4d3515');
+          px(g, room.w - 11, 52 + r * 12, 9, 10, '#c79e4a');
+          px(g, room.w - 9, 54 + r * 12, 5, 4, '#4d3515');
+        }
+
+        // Diagonal golden window light beams across the terrazzo floor
+        g.fillStyle = 'rgba(255, 232, 160, 0.16)';
+        g.beginPath(); g.moveTo(42, 42); g.lineTo(74, 42); g.lineTo(96, 134); g.lineTo(54, 134); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(106, 42); g.lineTo(132, 42); g.lineTo(154, 134); g.lineTo(116, 134); g.closePath(); g.fill();
+
+        // Wooden clerk counter with marble top, brass teller grille & service bell
+        px(g, 28, 66, room.w - 56, 20, '#6e432c');
+        px(g, 28, 62, room.w - 56, 5, '#f2e8d5');
+        px(g, 28, 66, room.w - 56, 2, '#d4af5f');
+        // Brass teller bars above counter
+        for (let gx = 42; gx <= room.w - 46; gx += 12) {
+          px(g, gx, 52, 2, 10, '#d4af5f');
+        }
+        px(g, 42, 52, room.w - 86, 2, '#d4af5f');
+        // Tiny brass bell & envelopes
+        px(g, 64, 59, 4, 3, '#ffd86b');
+        px(g, 110, 60, 7, 3, '#fffdf5');
+        px(g, 112, 61, 3, 1, '#c73e4c');
+
+        // Crisp floor plaque + Welcome/Exit mat
+        px(g, room.exitX - 18, room.h - 11, 36, 11, '#1a2d4f');
+        px(g, room.exitX - 15, room.h - 9, 30, 7, '#f5d27a');
+        g.font = 'bold 5px "Courier New", monospace';
+        g.textAlign = 'center';
+        g.fillStyle = '#1a2d4f';
+        g.fillText('37 AVE', room.exitX, room.h - 4);
+      } else {
+        for (let fx = 0; fx < room.w; fx += 16) {
+          for (let fy = 40; fy < room.h; fy += 16) px(g, fx, fy, 16, 16, ((fx/16)+(fy/16))%2===0 ? room.floor1 : room.floor2);
+        }
+        px(g, 0, 0, room.w, 42, room.wallCol); px(g, 0, 32, room.w, 10, '#5e3c2c');
+        for (const wx of [22, room.w - 50]) {
+          px(g, wx, 8, 28, 20, '#181624'); px(g, wx + 2, 10, 24, 16, '#ffe599'); px(g, wx + 13, 10, 2, 16, '#fffdf5');
+        }
+        px(g, 30, 64, room.w - 60, 18, '#7a4d36'); px(g, 30, 62, room.w - 60, 5, '#e8d8be');
+        px(g, room.exitX - 16, room.h - 10, 32, 10, '#c73e4c'); px(g, room.exitX - 13, room.h - 8, 26, 6, '#ffe27a');
       }
-      px(g, 0, 0, room.w, 42, room.wallCol); px(g, 0, 32, room.w, 10, '#5e3c2c');
-      for (const wx of [22, room.w - 50]) {
-        px(g, wx, 8, 28, 20, '#181624'); px(g, wx + 2, 10, 24, 16, '#ffe599'); px(g, wx + 13, 10, 2, 16, '#fffdf5');
-      }
-      px(g, 30, 64, room.w - 60, 18, '#7a4d36'); px(g, 30, 62, room.w - 60, 5, '#e8d8be');
-      px(g, room.exitX - 16, room.h - 10, 32, 10, '#c73e4c'); px(g, room.exitX - 13, room.h - 8, 26, 6, '#ffe27a');
+
       const q = [
         { y: room.clerk.y, fn: () => drawChibiNpc(g, room.clerk, elapsed) },
         { y: player.y, fn: () => drawCharSprite(g, SPRITES.jusselia, player.x, player.y, 34, player.dir, Math.floor(player.anim) % 4) },
