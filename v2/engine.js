@@ -179,25 +179,41 @@
     }
   }
 
+  function currentZoneId() {
+    if (mode === 'exterior') return 'hero_37th';
+    return mode;
+  }
+  function readCollectiblesArray() {
+    if (collectibles && collectibles.serialize) {
+      try {
+        const res = collectibles.serialize(storyFlags);
+        if (Array.isArray(res)) return res;
+      } catch (e) {}
+    }
+    return Object.keys(storyFlags).filter((k) => k.startsWith('col_') && storyFlags[k]);
+  }
   function savePayload() {
+    const timePhase = (weather && weather.getPhase) ? weather.getPhase() : 'day';
+    const audioMuted = (linaAudio && linaAudio.isMuted) ? !!linaAudio.isMuted() : !bgmOn;
     return {
-      version: 3,
+      version: 2,
       savedAt: new Date().toISOString(),
+      zone: currentZoneId(),
       mode,
       x: Math.round(player.x),
       y: Math.round(player.y),
       dir: player.dir,
-      speed2x,
-      storyFlags,
-      weather: weather && weather.serialize ? weather.serialize() : null,
+      speed2x: !!speed2x,
+      storyFlags: { ...storyFlags },
+      timePhase,
+      audioMuted,
+      collectibles: readCollectiblesArray(),
     };
   }
   function writeSave(showMsg) {
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify(savePayload()));
-      if (collectibles && collectibles.saveToLocalStorage) {
-        try { collectibles.saveToLocalStorage(); } catch (e) {}
-      }
+      const payload = savePayload();
+      localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
       if (showMsg) ui.setSaveStatus('Saved offline!');
       return true;
     } catch (e) {
@@ -205,9 +221,37 @@
       return false;
     }
   }
+  function migrateLegacyKeys() {
+    // Gracefully absorb any older standalone module keys into current state once
+    try {
+      if (weather && weather.STORAGE_KEY && weather.setPhase) {
+        const oldW = localStorage.getItem(weather.STORAGE_KEY);
+        if (oldW) {
+          const parsed = JSON.parse(oldW);
+          if (parsed && parsed.phase) weather.setPhase(parsed.phase, true);
+        }
+      }
+    } catch (e) {}
+    try {
+      if (linaAudio && linaAudio.STORAGE_KEY && linaAudio.setMuted) {
+        const oldA = localStorage.getItem(linaAudio.STORAGE_KEY);
+        if (oldA) {
+          const parsed = JSON.parse(oldA);
+          if (parsed && typeof parsed.muted === 'boolean') linaAudio.setMuted(parsed.muted);
+        }
+      }
+    } catch (e) {}
+    try {
+      if (collectibles && collectibles.STORAGE_KEY && collectibles.fromStorageString) {
+        const oldC = localStorage.getItem(collectibles.STORAGE_KEY);
+        if (oldC) collectibles.fromStorageString(oldC, storyFlags);
+      }
+    } catch (e) {}
+  }
   function applySave(raw) {
     if (!raw || typeof raw !== 'object' || typeof raw.x !== 'number' || typeof raw.y !== 'number') return false;
-    if (raw.mode && (INTERIORS[raw.mode] || EXPANSION_ZONES[raw.mode])) mode = raw.mode;
+    const requested = raw.mode || (raw.zone === 'hero_37th' ? 'exterior' : raw.zone);
+    if (requested && (INTERIORS[requested] || EXPANSION_ZONES[requested])) mode = requested;
     else mode = 'exterior';
     const zone = currentZone();
     player.x = Math.max(18, Math.min(zone.w - 18, raw.x));
@@ -217,10 +261,37 @@
     cam.x = player.x; cam.y = player.y;
     speed2x = !!raw.speed2x;
     storyFlags = (raw.storyFlags && typeof raw.storyFlags === 'object' && !Array.isArray(raw.storyFlags)) ? { ...raw.storyFlags } : {};
-    if (weather && raw.weather && weather.restore) {
-      const p = weather.restore(raw.weather);
+
+    // Unified collectibles array restore
+    if (Array.isArray(raw.collectibles)) {
+      if (collectibles && collectibles.deserialize) {
+        try { collectibles.deserialize(raw.collectibles, storyFlags); } catch (e) {}
+      } else {
+        for (const cid of raw.collectibles) {
+          if (typeof cid === 'string') storyFlags['col_' + cid] = true;
+        }
+      }
+    }
+
+    // Unified timePhase (with fallback to legacy raw.weather object)
+    const phase = typeof raw.timePhase === 'string'
+      ? raw.timePhase
+      : (raw.weather && typeof raw.weather.phase === 'string' ? raw.weather.phase : null);
+    if (weather && phase && weather.setPhase) {
+      const p = weather.setPhase(phase, true);
       ui.setTimeUi(shortTimeLabel(p), weather.isWarmLightingActive && weather.isWarmLightingActive());
     }
+
+    // Unified audioMuted
+    if (typeof raw.audioMuted === 'boolean') {
+      if (linaAudio && linaAudio.setMuted) linaAudio.setMuted(raw.audioMuted);
+      if (raw.audioMuted) {
+        bgmOn = false;
+        if (linaAudio && linaAudio.stopMusic) linaAudio.stopMusic();
+        ui.setBgmUi(false);
+      }
+    }
+
     ui.setSpeedUi(speed2x);
     updateObjectiveForMode();
     return true;
@@ -371,8 +442,15 @@
 
   try {
     const saved = localStorage.getItem(SAVE_KEY);
-    if (saved) applySave(JSON.parse(saved));
-  } catch (e) { ui.setSaveStatus('Ignored corrupt save', false); }
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (!applySave(parsed)) ui.setSaveStatus('Ignored invalid save', false);
+    } else {
+      migrateLegacyKeys();
+    }
+  } catch (e) {
+    ui.setSaveStatus('Ignored corrupt save', false);
+  }
   updateObjectiveForMode();
 
   const keys = {};
@@ -672,5 +750,6 @@
     ctx.drawImage(vCanvas, 0, 0, vW, vH, 0, 0, viewW, viewH);
   }
 
+  window.LS_SAVE = { key: SAVE_KEY, getPayload: savePayload, apply: applySave, write: () => writeSave(false) };
   requestAnimationFrame(loop);
 })();
