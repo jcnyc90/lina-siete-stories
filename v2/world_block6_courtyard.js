@@ -145,6 +145,7 @@
     w: COLS * TILE,
     h: ROWS * TILE,
     spawn: { x: 14 * TILE, y: 15 * TILE + 6, dir: 2 },
+    npcs: [],
 
     solids: [
       // North, West, and East historic brick apartment wings
