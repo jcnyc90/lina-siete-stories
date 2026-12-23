@@ -154,6 +154,7 @@
     door: { x: 12 * TILE + 8, y: 8 * TILE + 6, target: 'lety_bakery_interior' },
     exit: { x: 9 * TILE, y: 11 * TILE, target: 'block4_lety' },
     npcs: [],
+    exitTo: { blockId: 'hero_37th', x: 44, y: 170, dir: 2 },
 
     solids: [
       // West neighbor storefront
