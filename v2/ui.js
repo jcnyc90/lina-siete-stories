@@ -1,4 +1,4 @@
-/* Lina Siete Stories v2 — Mobile-First UI, Dialogue, Map Modal & Save Controls */
+/* Lina Siete Stories v2 — Mobile-First UI, Dialogue, Two-Block Map Modal & Save Controls */
 (function (root) {
   function initUI(hooks) {
     const dialogBox = document.getElementById('dialog-box');
@@ -27,7 +27,6 @@
       dialogBox.classList.add('open');
       hooks.sfxSelect();
     }
-
     function advanceDialog() {
       if (!activeDialog) return;
       const full = activeDialog.lines[activeDialog.index];
@@ -46,7 +45,6 @@
         dialogText.textContent = '';
       }
     }
-
     function tickDialog(dt) {
       if (!activeDialog) return;
       const full = activeDialog.lines[activeDialog.index];
@@ -58,7 +56,6 @@
         dialogCursor.style.visibility = 'visible';
       }
     }
-
     function setSaveStatus(msg, ok = true) {
       saveStatus.textContent = msg;
       saveStatus.style.color = ok ? '#7ef2a6' : '#ff9c9c';
@@ -75,35 +72,36 @@
       const sx = w / ext.w, sy = h / ext.h;
       // 78th St + 37th Ave
       g.fillStyle = '#44495e';
-      g.fillRect(0, 0, 3 * 16 * sx, h);
+      g.fillRect(14 * 16 * sx, 0, 3 * 16 * sx, h);
       g.fillRect(0, 12 * 16 * sy, w, 6 * 16 * sy);
-      // Sidewalk
+      // Sidewalks
       g.fillStyle = '#e8dcc3';
-      g.fillRect(3 * 16 * sx, 8 * 16 * sy, w, 4 * 16 * sy);
-      // Buildings
+      g.fillRect(0, 8 * 16 * sy, 14 * 16 * sx, 4 * 16 * sy);
+      g.fillRect(17 * 16 * sx, 8 * 16 * sy, w, 4 * 16 * sy);
+      // Block 2: P.S. 69Q
+      g.fillStyle = '#a84f3f';
+      g.fillRect(3 * 16 * sx, 1 * 16 * sy, 9 * 16 * sx, 7 * 16 * sy);
+      // Block 1: Storefronts + 78-02 Post Office
       g.fillStyle = '#b85c4b';
-      g.fillRect(4 * 16 * sx, 2 * 16 * sy, 6 * 16 * sx, 6 * 16 * sy);
+      g.fillRect(18 * 16 * sx, 2 * 16 * sy, 6 * 16 * sx, 6 * 16 * sy);
       g.fillStyle = '#e6d6b5';
-      g.fillRect(11 * 16 * sx, 1 * 16 * sy, 9 * 16 * sx, 7 * 16 * sy);
+      g.fillRect(25 * 16 * sx, 1 * 16 * sy, 9 * 16 * sx, 7 * 16 * sy);
       g.fillStyle = '#d9955e';
-      g.fillRect(21 * 16 * sx, 2 * 16 * sy, 6 * 16 * sx, 6 * 16 * sy);
-
+      g.fillRect(35 * 16 * sx, 2 * 16 * sy, 6 * 16 * sx, 6 * 16 * sy);
       // Hotspots
       for (const hs of ext.hotspots) {
         g.fillStyle = hs.interior ? '#ffe24a' : '#7ef2a6';
         g.fillRect(hs.x * sx - 3, hs.y * sy - 3, 6, 6);
       }
       // Player dot
-      const px0 = state.mode === 'interior' ? 15.5 * 16 : state.player.x;
+      const px0 = state.mode === 'interior' ? 29.5 * 16 : state.player.x;
       const py0 = state.mode === 'interior' ? 8 * 16 : state.player.y;
       g.fillStyle = '#ff5a5f';
       g.fillRect(px0 * sx - 4, py0 * sy - 4, 8, 8);
-      g.strokeStyle = '#fffdf5';
-      g.lineWidth = 1.5;
+      g.strokeStyle = '#fffdf5'; g.lineWidth = 1.5;
       g.strokeRect(px0 * sx - 4, py0 * sy - 4, 8, 8);
     }
 
-    // Wire buttons
     dialogBox.addEventListener('click', advanceDialog);
     speedBtn.addEventListener('click', () => hooks.onToggleSpeed());
     bgmBtn.addEventListener('click', () => hooks.onToggleBgm());
@@ -117,20 +115,11 @@
       if (e.target === mapModal) mapModal.classList.remove('open');
     });
 
-    // Save / Export / Import
-    document.getElementById('save-now-btn').addEventListener('click', () => {
-      hooks.sfxSelect();
-      hooks.onSaveNow();
-    });
-    document.getElementById('export-save-btn').addEventListener('click', () => {
-      hooks.sfxSelect();
-      hooks.onExportSave();
-    });
+    document.getElementById('save-now-btn').addEventListener('click', () => { hooks.sfxSelect(); hooks.onSaveNow(); });
+    document.getElementById('export-save-btn').addEventListener('click', () => { hooks.sfxSelect(); hooks.onExportSave(); });
     const importFile = document.getElementById('import-save-file');
     document.getElementById('import-save-btn').addEventListener('click', () => {
-      hooks.sfxSelect();
-      importFile.value = '';
-      importFile.click();
+      hooks.sfxSelect(); importFile.value = ''; importFile.click();
     });
     importFile.addEventListener('change', (ev) => {
       const f = ev.target.files && ev.target.files[0];
@@ -140,40 +129,32 @@
       r.readAsText(f);
     });
 
-    // Warp Grid
     const warpGrid = document.getElementById('warp-grid');
     const warps = [
-      { label: '★ 78-02 Mailbox', x: 11 * 16 + 8, y: 10 * 16 + 8, mode: 'exterior' },
+      { label: '★ P.S. 69Q (77-02)', x: 11 * 16 + 8, y: 10 * 16 + 8, mode: 'exterior' },
+      { label: '★ 78-02 Mailbox', x: 25 * 16 + 8, y: 10 * 16 + 8, mode: 'exterior' },
       { label: '★ Post Office Lobby', mode: 'interior' },
-      { label: '★ Yellow Folder (W)', x: 6 * 16 + 8, y: 10 * 16 + 8, mode: 'exterior' },
-      { label: '★ Andrea / Parva (E)', x: 24 * 16, y: 10 * 16 + 8, mode: 'exterior' },
+      { label: '★ Andrea / Parva (E)', x: 38 * 16, y: 10 * 16 + 8, mode: 'exterior' },
     ];
     for (const w of warps) {
       const b = document.createElement('button');
       b.className = 'warp-btn';
       b.textContent = w.label;
       b.addEventListener('click', () => {
-        hooks.sfxSelect();
-        hooks.onWarp(w);
-        mapModal.classList.remove('open');
+        hooks.sfxSelect(); hooks.onWarp(w); mapModal.classList.remove('open');
       });
       warpGrid.appendChild(b);
     }
 
-    // Virtual Joystick
     const stickZone = document.getElementById('stick-zone');
     const stickBase = document.getElementById('stick-base');
     const stickKnob = document.getElementById('stick-knob');
     const stick = { active: false, id: null, ox: 0, oy: 0, dx: 0, dy: 0 };
-
     stickZone.addEventListener('pointerdown', (e) => {
-      stick.active = true; stick.id = e.pointerId;
-      stick.ox = e.clientX; stick.oy = e.clientY;
+      stick.active = true; stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY;
       stick.dx = 0; stick.dy = 0;
-      stickBase.style.left = e.clientX + 'px';
-      stickBase.style.top = e.clientY + 'px';
-      stickBase.style.display = 'block';
-      stickKnob.style.transform = 'translate(-50%, -50%)';
+      stickBase.style.left = e.clientX + 'px'; stickBase.style.top = e.clientY + 'px';
+      stickBase.style.display = 'block'; stickKnob.style.transform = 'translate(-50%, -50%)';
     });
     window.addEventListener('pointermove', (e) => {
       if (!stick.active || e.pointerId !== stick.id) return;
@@ -186,47 +167,32 @@
     });
     const endStick = (e) => {
       if (stick.active && e.pointerId === stick.id) {
-        stick.active = false; stick.dx = 0; stick.dy = 0;
-        stickBase.style.display = 'none';
+        stick.active = false; stick.dx = 0; stick.dy = 0; stickBase.style.display = 'none';
       }
     };
     window.addEventListener('pointerup', endStick);
     window.addEventListener('pointercancel', endStick);
 
-    btnA.addEventListener('click', () => {
-      if (activeDialog) advanceDialog();
-      else hooks.onAction();
-    });
+    btnA.addEventListener('click', () => { if (activeDialog) advanceDialog(); else hooks.onAction(); });
     btnB.addEventListener('pointerdown', () => hooks.onRun(true));
     btnB.addEventListener('pointerup', () => hooks.onRun(false));
     btnB.addEventListener('pointercancel', () => hooks.onRun(false));
 
     return {
-      openDialog,
-      advanceDialog,
-      tickDialog,
+      openDialog, advanceDialog, tickDialog,
       isDialogOpen: () => !!activeDialog,
       isMapOpen: () => mapModal.classList.contains('open'),
       setSaveStatus,
       setObjective: (t) => { objText.textContent = t; },
       setLocation: (main, sub) => { locMain.textContent = main; locSub.textContent = sub; },
-      setSpeedUi: (on) => {
-        speedBtn.textContent = on ? '» 2X' : '1X';
-        speedBtn.classList.toggle('active', on);
-      },
+      setSpeedUi: (on) => { speedBtn.textContent = on ? '» 2X' : '1X'; speedBtn.classList.toggle('active', on); },
       setBgmUi: (on) => bgmBtn.classList.toggle('active', on),
       setActionPrompt: (label) => {
-        if (label && !activeDialog) {
-          btnA.classList.add('ready');
-          btnA.innerHTML = label + '<br>A';
-        } else {
-          btnA.classList.remove('ready');
-          btnA.innerHTML = 'CHK<br>A';
-        }
+        if (label && !activeDialog) { btnA.classList.add('ready'); btnA.innerHTML = label + '<br>A'; }
+        else { btnA.classList.remove('ready'); btnA.innerHTML = 'CHK<br>A'; }
       },
       stick,
     };
   }
-
   root.LinaUIV2 = { initUI };
 })(window);
