@@ -3,68 +3,131 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lina Siete Stories — Cloud Production Board</title>
+  <title>Lina Siete Stories — Honest Production Board</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      margin: 0; padding: 20px; background: #16121d; color: #fff7e8;
+      margin: 0;
+      padding: 20px 16px 40px;
+      background: #141020;
+      color: #fffdf5;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 900px; margin-inline: auto;
+      max-width: 900px;
+      margin-inline: auto;
     }
-    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-    h1 { margin: 0; font-size: 22px; color: #f4c15d; }
-    .sub { color: #b9adc8; font-size: 13px; margin-top: 4px; }
-    .play-btn {
-      background: #f4c15d; color: #1b1424; text-decoration: none;
-      padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 14px;
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid #352e52;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    h1 { margin: 0; font-size: 21px; color: #ffe27a; }
+    .sub { color: #b9b1d4; font-size: 13px; margin-top: 4px; line-height: 1.4; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-block;
+      background: #251f40;
+      color: #fffdf5;
+      border: 1px solid #5f5685;
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    .btn.primary { background: #ffe27a; color: #161229; border-color: #ffe27a; }
+    h2 { font-size: 15px; color: #ffe27a; margin: 20px 0 10px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
     .card {
-      background: #231c2e; border: 1.5px solid #443757; border-radius: 12px; padding: 14px;
-      display: flex; flex-direction: column; gap: 8px;
+      background: #1e1933;
+      border: 1.5px solid #413863;
+      border-radius: 10px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-    .card.live { border-color: #5ee389; }
+    .card.pass { border-color: #5ee389; }
+    .card.fail { border-color: #ff6b6b; }
+    .card.pending { border-color: #f5c342; }
     .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .badge { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
-    .badge.live { background: rgba(94,227,137,0.18); color: #5ee389; }
-    .badge.planned { background: rgba(185,173,200,0.16); color: #b9adc8; }
-    .addr { font-size: 12px; color: #f4c15d; font-weight: 600; }
-    .notes { font-size: 13px; color: #ddd3e8; line-height: 1.4; }
-    .edges { font-size: 11px; color: #a799ba; border-top: 1px solid #352b45; padding-top: 8px; }
+    .badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge.pass { background: rgba(94,227,137,0.18); color: #5ee389; }
+    .badge.fail { background: rgba(255,107,107,0.18); color: #ff8585; }
+    .badge.pending { background: rgba(245,195,66,0.18); color: #ffe27a; }
+    .badge.locked { background: rgba(138,216,255,0.18); color: #8ad8ff; }
+    .detail { font-size: 12.5px; color: #d5cee8; line-height: 1.4; }
+    .note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: #201a36;
+      border-left: 3px solid #ffe27a;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #d5cee8;
+      line-height: 1.45;
+    }
   </style>
 </head>
 <body>
   <header>
     <div>
       <h1>Lina Siete Stories · Production Board</h1>
-      <div class="sub" id="meta">Loading world/WORLD_MAP.json…</div>
+      <div class="sub">Honest Stage 1–5 &amp; v2 Hero Block status · 16×16 px SNES tile architecture</div>
     </div>
-    <a class="play-btn" href="./">Play Live Game ▸</a>
+    <div class="actions">
+      <a class="btn primary" href="earthbound.html">Open Sandbox (earthbound.html) ▸</a>
+      <a class="btn" href="V2_BLUEPRINT.md">V2 Blueprint</a>
+      <a class="btn" href="STUDIO_RULES.md">Studio Rules</a>
+      <a class="btn" href="assets/SPRITE_SPEC.md">Sprite Spec</a>
+    </div>
   </header>
-  <div class="grid" id="cards"></div>
-  <script>
-    fetch('world/WORLD_MAP.json')
-      .then(r => r.json())
-      .then(data => {
-        const liveCount = data.landmarks.filter(l => l.status === 'live').length;
-        document.getElementById('meta').textContent =
-          `${data.style} · ${liveCount}/${data.landmarks.length} Hero Screens Live · Height Ruler: ${data.heightRulerPx.adultCharacter}px adult`;
-        const el = document.getElementById('cards');
-        for (const lm of data.landmarks) {
-          const edgeText = Object.entries(lm.edges || {}).map(([k, v]) => `<b>${k}:</b> ${v}`).join(' · ');
-          const card = document.createElement('div');
-          card.className = 'card ' + lm.status;
-          card.innerHTML = `
-            <div class="top">
-              <b>${lm.name}</b>
-              <span class="badge ${lm.status}">${lm.status}${lm.qaPassed ? ' · QA ✓' : ''}</span>
-            </div>
-            <div class="addr">${lm.address}</div>
-            <div class="notes">${lm.notes}</div>
-            <div class="edges">${edgeText}</div>
-          `;
-          el.appendChild(card);
-        }
-      });
-  </script>
+
+  <h2>Stage Gates (Truth Status)</h2>
+  <div class="grid">
+    <div class="card locked">
+      <div class="top"><b>Stage 1 · Cleanup &amp; Truth Files</b><span class="badge pass">Done</span></div>
+      <div class="detail">19 retired files archived to root Drive (<code>_old</code>). Dead <code>scenes.json</code> archived. <code>WORLD_MAP.json</code> addresses cleaned.</div>
+    </div>
+    <div class="card fail">
+      <div class="top"><b>Stage 2 · Sandbox QA &amp; Stability</b><span class="badge fail">Needs Re-Test</span></div>
+      <div class="detail"><code>earthbound.html</code> frozen as neighborhood reference. Still needs clean 390×844 phone pass before retiring.</div>
+    </div>
+    <div class="card pending">
+      <div class="top"><b>Stage 3 · Character Sprite Lock</b><span class="badge pending">Spec Locked</span></div>
+      <div class="detail"><code>SPRITE_SPEC.md</code> locked (Jusselia <code>96×144</code>, Spencer <code>84×72</code>, 3 rows mirrored, ≤16/≤12 colors, 0% edge fuzz). Current 4×4 PNGs still <b>FAIL</b>.</div>
+    </div>
+    <div class="card fail">
+      <div class="top"><b>Stage 4 · 78-02 / 37th Ave Hero Block</b><span class="badge fail">Rebuild in v2</span></div>
+      <div class="detail">All 5 old <code>prop_*.png</code> assets failed pixel-art checks (7K–58K colors). Build clean 16×16 tile Hero Block inside modular v2.</div>
+    </div>
+    <div class="card pending">
+      <div class="top"><b>Stage 5 · Chapter 1 Playable Arc</b><span class="badge pending">Not Started</span></div>
+      <div class="detail">4 steps from <code>STORY_BIBLE.md</code> (mailbox → clerk → P.S. 69Q folder → Parva table) scheduled for <code>v2/story_ch1.js</code>.</div>
+    </div>
+    <div class="card pending">
+      <div class="top"><b>v2 · Modular Rebuild</b><span class="badge pending">Blueprint Ready</span></div>
+      <div class="detail">Clean split: <code>v2.html</code> + <code>v2/engine.js</code>, <code>world_hero_block.js</code>, <code>sprites.js</code>, <code>story_ch1.js</code>, <code>ui.js</code>.</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Open Maintenance Item:</b> Fine-grained GitHub sync token <code>lina-siete-drive-sync</code> expires <b>2027-03-16</b>. Rotate before March 2027. Always tap your <b>Sync Lina Siete</b> bookmark (or wait 5 minutes) after Drive uploads.
+  </div>
 </body>
 </html>
