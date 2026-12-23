@@ -270,7 +270,12 @@
   function stepQa(dt) {
     if (!qa.active || qa.idx >= qaTargets.length) { qa.active = false; updateQa(); return { ix: 0, iy: 0 }; }
     const tgt = qaTargets[qa.idx];
+    // Clean sidewalk-lane waypoint (y=172) when crossing long exterior blocks so mailbox/bench/tables are cleared
+    const useLane = mode === 'exterior' && Math.abs(tgt.x - player.x) > 42 && player.y < 168;
+    const goalX = (mode === 'exterior' && Math.abs(tgt.x - player.x) > 42 && Math.abs(player.y - 172) > 10) ? player.x : tgt.x;
+    const goalY = (mode === 'exterior' && Math.abs(tgt.x - player.x) > 42) ? 172 : tgt.y;
     const dx = tgt.x - player.x, dy = tgt.y - player.y, d = Math.hypot(dx, dy);
+    const sdx = goalX - player.x, sdy = goalY - player.y, sd = Math.hypot(sdx, sdy);
     qa.t += dt;
     if (Math.hypot(player.x - qa.lx, player.y - qa.ly) < 0.6) qa.stuck += dt;
     else { qa.stuck = Math.max(0, qa.stuck - dt * 0.5); qa.lx = player.x; qa.ly = player.y; }
@@ -280,11 +285,11 @@
       else if (tgt.id) { storyFlags[tgt.id] = true; if (tgt.id === 'c1_parva') storyFlags.ch1_complete = true; ui.setObjective(window.LinaStoryCh1.getObjective(storyFlags)); }
       qa.pass++; qa.idx++; qa.t = 0; qa.stuck = 0; updateQa(); return { ix: 0, iy: 0 };
     }
-    if (qa.stuck > 1.8 || qa.t > 12) {
+    if (qa.stuck > 1.8 || qa.t > 14) {
       qa.fail++; qa.log.push(`STUCK @ ${tgt.name} (${Math.round(player.x)},${Math.round(player.y)})`);
       qa.idx++; qa.t = 0; qa.stuck = 0; updateQa(); return { ix: 0, iy: 0 };
     }
-    return { ix: dx / (d + 1e-6), iy: dy / (d + 1e-6) };
+    return { ix: sdx / (sd + 1e-6), iy: sdy / (sd + 1e-6) };
   }
 
   function pickDir(dx, dy, cur) {
