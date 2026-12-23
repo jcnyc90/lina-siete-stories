@@ -1,4 +1,4 @@
-/* Lina Siete Stories v2 — Mobile-First UI, Dialogue, Two-Block Map Modal & Save Controls */
+/* Lina Siete Stories v2 — Mobile-First UI, Dialogue, Three-Block Map Modal & Save Controls */
 (function (root) {
   function initUI(hooks) {
     const dialogBox = document.getElementById('dialog-box');
@@ -20,6 +20,19 @@
 
     let activeDialog = null;
 
+    // Celebratory toast banner for Chapter 1 Complete!
+    const toastEl = document.createElement('div');
+    toastEl.className = 'eb-box';
+    toastEl.style.cssText = 'position:fixed;top:max(88px,14vh);left:50%;transform:translateX(-50%);padding:6px 12px;font-size:11px;color:#ffe27a;border-color:#7ef2a6;z-index:26;display:none;white-space:nowrap;';
+    document.body.appendChild(toastEl);
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.style.display = 'block';
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 3600);
+    }
+
     function openDialog(speaker, lines) {
       activeDialog = { speaker, lines, index: 0, chars: 0 };
       dialogSpeaker.textContent = speaker;
@@ -31,18 +44,14 @@
       if (!activeDialog) return;
       const full = activeDialog.lines[activeDialog.index];
       if (activeDialog.chars < full.length) {
-        activeDialog.chars = full.length;
-        dialogText.textContent = full;
-        return;
+        activeDialog.chars = full.length; dialogText.textContent = full; return;
       }
       hooks.sfxSelect();
       activeDialog.index++;
       if (activeDialog.index >= activeDialog.lines.length) {
-        activeDialog = null;
-        dialogBox.classList.remove('open');
+        activeDialog = null; dialogBox.classList.remove('open');
       } else {
-        activeDialog.chars = 0;
-        dialogText.textContent = '';
+        activeDialog.chars = 0; dialogText.textContent = '';
       }
     }
     function tickDialog(dt) {
@@ -52,9 +61,7 @@
         activeDialog.chars = Math.min(full.length, activeDialog.chars + dt * 52);
         dialogText.textContent = full.slice(0, Math.floor(activeDialog.chars));
         dialogCursor.style.visibility = 'hidden';
-      } else {
-        dialogCursor.style.visibility = 'visible';
-      }
+      } else dialogCursor.style.visibility = 'visible';
     }
     function setSaveStatus(msg, ok = true) {
       saveStatus.textContent = msg;
@@ -70,57 +77,41 @@
 
       const ext = root.LinaWorldV2.EXTERIOR;
       const sx = w / ext.w, sy = h / ext.h;
-      // 78th St + 37th Ave
       g.fillStyle = '#44495e';
       g.fillRect(14 * 16 * sx, 0, 3 * 16 * sx, h);
+      g.fillRect(42 * 16 * sx, 0, 3 * 16 * sx, h);
       g.fillRect(0, 12 * 16 * sy, w, 6 * 16 * sy);
-      // Sidewalks
       g.fillStyle = '#e8dcc3';
       g.fillRect(0, 8 * 16 * sy, 14 * 16 * sx, 4 * 16 * sy);
-      g.fillRect(17 * 16 * sx, 8 * 16 * sy, w, 4 * 16 * sy);
-      // Block 2: P.S. 69Q
-      g.fillStyle = '#a84f3f';
-      g.fillRect(3 * 16 * sx, 1 * 16 * sy, 9 * 16 * sx, 7 * 16 * sy);
-      // Block 1: Storefronts + 78-02 Post Office
-      g.fillStyle = '#b85c4b';
-      g.fillRect(18 * 16 * sx, 2 * 16 * sy, 6 * 16 * sx, 6 * 16 * sy);
-      g.fillStyle = '#e6d6b5';
-      g.fillRect(25 * 16 * sx, 1 * 16 * sy, 9 * 16 * sx, 7 * 16 * sy);
-      g.fillStyle = '#d9955e';
-      g.fillRect(35 * 16 * sx, 2 * 16 * sy, 6 * 16 * sx, 6 * 16 * sy);
-      // Hotspots
+      g.fillRect(17 * 16 * sx, 8 * 16 * sy, 25 * 16 * sx, 4 * 16 * sy);
+      g.fillRect(45 * 16 * sx, 8 * 16 * sy, 15 * 16 * sx, 4 * 16 * sy);
+      // Buildings
+      g.fillStyle = '#a84f3f'; g.fillRect(3 * 16 * sx, 1 * 16 * sy, 9 * 16 * sx, 7 * 16 * sy);
+      g.fillStyle = '#b85c4b'; g.fillRect(18 * 16 * sx, 2 * 16 * sy, 6 * 16 * sx, 6 * 16 * sy);
+      g.fillStyle = '#e6d6b5'; g.fillRect(25 * 16 * sx, 1 * 16 * sy, 9 * 16 * sx, 7 * 16 * sy);
+      g.fillStyle = '#d9955e'; g.fillRect(35 * 16 * sx, 2 * 16 * sy, 6 * 16 * sx, 6 * 16 * sy);
+      g.fillStyle = '#b56c4c'; g.fillRect(47 * 16 * sx, 1 * 16 * sy, 9 * 16 * sx, 7 * 16 * sy);
       for (const hs of ext.hotspots) {
         g.fillStyle = hs.interior ? '#ffe24a' : '#7ef2a6';
-        g.fillRect(hs.x * sx - 3, hs.y * sy - 3, 6, 6);
+        g.fillRect(hs.x * sx - 2.5, hs.y * sy - 2.5, 5, 5);
       }
-      // Player dot
-      const px0 = state.mode === 'interior' ? 29.5 * 16 : state.player.x;
-      const py0 = state.mode === 'interior' ? 8 * 16 : state.player.y;
-      g.fillStyle = '#ff5a5f';
-      g.fillRect(px0 * sx - 4, py0 * sy - 4, 8, 8);
-      g.strokeStyle = '#fffdf5'; g.lineWidth = 1.5;
-      g.strokeRect(px0 * sx - 4, py0 * sy - 4, 8, 8);
+      const px0 = state.mode === 'post_office_lobby' ? 29.5 * 16 : (state.mode === 'parva_cafe_interior' ? 51.5 * 16 : state.player.x);
+      const py0 = state.mode === 'exterior' ? state.player.y : 8 * 16;
+      g.fillStyle = '#ff5a5f'; g.fillRect(px0 * sx - 4, py0 * sy - 4, 8, 8);
+      g.strokeStyle = '#fffdf5'; g.lineWidth = 1.5; g.strokeRect(px0 * sx - 4, py0 * sy - 4, 8, 8);
     }
 
     dialogBox.addEventListener('click', advanceDialog);
     speedBtn.addEventListener('click', () => hooks.onToggleSpeed());
     bgmBtn.addEventListener('click', () => hooks.onToggleBgm());
-    mapBtn.addEventListener('click', () => {
-      hooks.sfxSelect();
-      drawMinimap(hooks.getState());
-      mapModal.classList.add('open');
-    });
+    mapBtn.addEventListener('click', () => { hooks.sfxSelect(); drawMinimap(hooks.getState()); mapModal.classList.add('open'); });
     mapClose.addEventListener('click', () => mapModal.classList.remove('open'));
-    mapModal.addEventListener('click', (e) => {
-      if (e.target === mapModal) mapModal.classList.remove('open');
-    });
+    mapModal.addEventListener('click', (e) => { if (e.target === mapModal) mapModal.classList.remove('open'); });
 
     document.getElementById('save-now-btn').addEventListener('click', () => { hooks.sfxSelect(); hooks.onSaveNow(); });
     document.getElementById('export-save-btn').addEventListener('click', () => { hooks.sfxSelect(); hooks.onExportSave(); });
     const importFile = document.getElementById('import-save-file');
-    document.getElementById('import-save-btn').addEventListener('click', () => {
-      hooks.sfxSelect(); importFile.value = ''; importFile.click();
-    });
+    document.getElementById('import-save-btn').addEventListener('click', () => { hooks.sfxSelect(); importFile.value = ''; importFile.click(); });
     importFile.addEventListener('change', (ev) => {
       const f = ev.target.files && ev.target.files[0];
       if (!f) return;
@@ -132,17 +123,15 @@
     const warpGrid = document.getElementById('warp-grid');
     const warps = [
       { label: '★ P.S. 69Q (77-02)', x: 11 * 16 + 8, y: 10 * 16 + 8, mode: 'exterior' },
-      { label: '★ 78-02 Mailbox', x: 25 * 16 + 8, y: 10 * 16 + 8, mode: 'exterior' },
-      { label: '★ Post Office Lobby', mode: 'interior' },
-      { label: '★ Andrea / Parva (E)', x: 38 * 16, y: 10 * 16 + 8, mode: 'exterior' },
+      { label: '★ 78-02 Post Office', x: 29 * 16 + 8, y: 10 * 16 + 8, mode: 'exterior' },
+      { label: '★ Post Office Lobby', mode: 'post_office_lobby' },
+      { label: '★ Parva Cafe (79 St)', x: 51 * 16 + 8, y: 10 * 16 + 8, mode: 'exterior' },
+      { label: '★ Inside Parva Cafe', mode: 'parva_cafe_interior' },
     ];
     for (const w of warps) {
       const b = document.createElement('button');
-      b.className = 'warp-btn';
-      b.textContent = w.label;
-      b.addEventListener('click', () => {
-        hooks.sfxSelect(); hooks.onWarp(w); mapModal.classList.remove('open');
-      });
+      b.className = 'warp-btn'; b.textContent = w.label;
+      b.addEventListener('click', () => { hooks.sfxSelect(); hooks.onWarp(w); mapModal.classList.remove('open'); });
       warpGrid.appendChild(b);
     }
 
@@ -179,7 +168,7 @@
     btnB.addEventListener('pointercancel', () => hooks.onRun(false));
 
     return {
-      openDialog, advanceDialog, tickDialog,
+      openDialog, advanceDialog, tickDialog, showToast,
       isDialogOpen: () => !!activeDialog,
       isMapOpen: () => mapModal.classList.contains('open'),
       setSaveStatus,
